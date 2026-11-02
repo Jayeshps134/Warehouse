@@ -1,0 +1,28 @@
+[
+  {
+    "model_id": "streams_ridge_baseline",
+    "model_family": "regularized_linear_regression_ridge",
+    "artifact_path": "output/runs/spotify_plan_01/evidence/R7_T3/streams_ridge_baseline.joblib",
+    "hyperparameter_selection_procedure": "Grid over alpha=[0.1, 1.0, 10.0] scored by validation R^2 on deterministic split; best alpha=10.0.",
+    "train_validation_split": {
+      "test_size": 0.2,
+      "random_state": 42,
+      "n_train": 761,
+      "n_val": 191
+    },
+    "final_performance_deferred": true
+  },
+  {
+    "model_id": "streams_random_forest_alternative",
+    "model_family": "tree_based_ensemble_random_forest",
+    "artifact_path": "output/runs/spotify_plan_01/evidence/R7_T3/streams_random_forest_alternative.joblib",
+    "hyperparameter_selection_procedure": "Grid over [{'n_estimators': 200, 'max_depth': None, 'min_samples_leaf': 1}, {'n_estimators': 200, 'max_depth': 12, 'min_samples_leaf': 2}] scored by validation R^2; best params={'max_depth': 12, 'min_samples_leaf': 2, 'n_estimators': 200}.",
+    "train_validation_split": {
+      "test_size": 0.2,
+      "random_state": 42,
+      "n_train": 761,
+      "n_val": 191
+    },
+    "final_performance_deferred": true
+  }
+]

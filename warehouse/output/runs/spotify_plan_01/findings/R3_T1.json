@@ -1,0 +1,1150 @@
+{
+  "responsibility_id": "R3",
+  "task_id": "T1",
+  "run_id": "spotify_plan_01",
+  "status": "completed",
+  "row_count": 953,
+  "observational_statement": "All results are observational associations only; no causal claims are made. Associations may reflect confounding and do not imply that audio features cause popularity.",
+  "audio_features": [
+    "bpm",
+    "danceability_%",
+    "valence_%",
+    "energy_%",
+    "acousticness_%",
+    "instrumentalness_%",
+    "liveness_%",
+    "speechiness_%",
+    "key",
+    "mode"
+  ],
+  "outcomes": [
+    "streams",
+    "in_spotify_playlists",
+    "in_spotify_charts",
+    "in_apple_playlists",
+    "in_apple_charts",
+    "in_deezer_playlists",
+    "in_deezer_charts",
+    "in_shazam_charts"
+  ],
+  "association_results": [
+    {
+      "feature": "bpm",
+      "outcome": "streams",
+      "method": "spearman",
+      "effect_size": 0.003626,
+      "ci_low": -0.059925,
+      "ci_high": 0.067148,
+      "n": 952,
+      "multiple_comparison_flag": false
+    },
+    {
+      "feature": "bpm",
+      "outcome": "in_spotify_playlists",
+      "method": "spearman",
+      "effect_size": 0.000202,
+      "ci_low": -0.063303,
+      "ci_high": 0.063706,
+      "n": 953,
+      "multiple_comparison_flag": false
+    },
+    {
+      "feature": "bpm",
+      "outcome": "in_spotify_charts",
+      "method": "spearman",
+      "effect_size": 0.056102,
+      "ci_low": -0.007428,
+      "ci_high": 0.119182,
+      "n": 953,
+      "multiple_comparison_flag": false
+    },
+    {
+      "feature": "bpm",
+      "outcome": "in_apple_playlists",
+      "method": "spearman",
+      "effect_size": 0.018112,
+      "ci_low": -0.045444,
+      "ci_high": 0.081522,
+      "n": 953,
+      "multiple_comparison_flag": false
+    },
+    {
+      "feature": "bpm",
+      "outcome": "in_apple_charts",
+      "method": "spearman",
+      "effect_size": 0.038948,
+      "ci_low": -0.024617,
+      "ci_high": 0.102199,
+      "n": 953,
+      "multiple_comparison_flag": false
+    },
+    {
+      "feature": "bpm",
+      "outcome": "in_deezer_playlists",
+      "method": "spearman",
+      "effect_size": 0.019225,
+      "ci_low": -0.044333,
+      "ci_high": 0.082629,
+      "n": 953,
+      "multiple_comparison_flag": false
+    },
+    {
+      "feature": "bpm",
+      "outcome": "in_deezer_charts",
+      "method": "spearman",
+      "effect_size": 0.036769,
+      "ci_low": -0.026798,
+      "ci_high": 0.100039,
+      "n": 953,
+      "multiple_comparison_flag": false
+    },
+    {
+      "feature": "bpm",
+      "outcome": "in_shazam_charts",
+      "method": "spearman",
+      "effect_size": 0.054779,
+      "ci_low": -0.010498,
+      "ci_high": 0.119591,
+      "n": 903,
+      "multiple_comparison_flag": false
+    },
+    {
+      "feature": "danceability_%",
+      "outcome": "streams",
+      "method": "spearman",
+      "effect_size": -0.081668,
+      "ci_low": -0.144456,
+      "ci_high": -0.018225,
+      "n": 952,
+      "multiple_comparison_flag": false
+    },
+    {
+      "feature": "danceability_%",
+      "outcome": "in_spotify_playlists",
+      "method": "spearman",
+      "effect_size": -0.106539,
+      "ci_low": -0.168901,
+      "ci_high": -0.043328,
+      "n": 953,
+      "multiple_comparison_flag": true
+    },
+    {
+      "feature": "danceability_%",
+      "outcome": "in_spotify_charts",
+      "method": "spearman",
+      "effect_size": 0.037186,
+      "ci_low": -0.02638,
+      "ci_high": 0.100453,
+      "n": 953,
+      "multiple_comparison_flag": false
+    },
+    {
+      "feature": "danceability_%",
+      "outcome": "in_apple_playlists",
+      "method": "spearman",
+      "effect_size": 0.001073,
+      "ci_low": -0.062435,
+      "ci_high": 0.064573,
+      "n": 953,
+      "multiple_comparison_flag": false
+    },
+    {
+      "feature": "danceability_%",
+      "outcome": "in_apple_charts",
+      "method": "spearman",
+      "effect_size": -0.018363,
+      "ci_low": -0.081772,
+      "ci_high": 0.045193,
+      "n": 953,
+      "multiple_comparison_flag": false
+    },
+    {
+      "feature": "danceability_%",
+      "outcome": "in_deezer_playlists",
+      "method": "spearman",
+      "effect_size": -0.07033,
+      "ci_low": -0.133239,
+      "ci_high": -0.006857,
+      "n": 953,
+      "multiple_comparison_flag": false
+    },
+    {
+      "feature": "danceability_%",
+      "outcome": "in_deezer_charts",
+      "method": "spearman",
+      "effect_size": 0.108498,
+      "ci_low": 0.045306,
+      "ci_high": 0.170825,
+      "n": 953,
+      "multiple_comparison_flag": true
+    },
+    {
+      "feature": "danceability_%",
+      "outcome": "in_shazam_charts",
+      "method": "spearman",
+      "effect_size": 0.00054,
+      "ci_low": -0.064701,
+      "ci_high": 0.065777,
+      "n": 903,
+      "multiple_comparison_flag": false
+    },
+    {
+      "feature": "valence_%",
+      "outcome": "streams",
+      "method": "spearman",
+      "effect_size": -0.037821,
+      "ci_low": -0.101116,
+      "ci_high": 0.025778,
+      "n": 952,
+      "multiple_comparison_flag": false
+    },
+    {
+      "feature": "valence_%",
+      "outcome": "in_spotify_playlists",
+      "method": "spearman",
+      "effect_size": -0.076942,
+      "ci_low": -0.139763,
+      "ci_high": -0.013504,
+      "n": 953,
+      "multiple_comparison_flag": false
+    },
+    {
+      "feature": "valence_%",
+      "outcome": "in_spotify_charts",
+      "method": "spearman",
+      "effect_size": 0.046598,
+      "ci_low": -0.016956,
+      "ci_high": 0.109777,
+      "n": 953,
+      "multiple_comparison_flag": false
+    },
+    {
+      "feature": "valence_%",
+      "outcome": "in_apple_playlists",
+      "method": "spearman",
+      "effect_size": 0.020476,
+      "ci_low": -0.043084,
+      "ci_high": 0.083871,
+      "n": 953,
+      "multiple_comparison_flag": false
+    },
+    {
+      "feature": "valence_%",
+      "outcome": "in_apple_charts",
+      "method": "spearman",
+      "effect_size": 0.036502,
+      "ci_low": -0.027065,
+      "ci_high": 0.099775,
+      "n": 953,
+      "multiple_comparison_flag": false
+    },
+    {
+      "feature": "valence_%",
+      "outcome": "in_deezer_playlists",
+      "method": "spearman",
+      "effect_size": -0.017847,
+      "ci_low": -0.081259,
+      "ci_high": 0.045709,
+      "n": 953,
+      "multiple_comparison_flag": false
+    },
+    {
+      "feature": "valence_%",
+      "outcome": "in_deezer_charts",
+      "method": "spearman",
+      "effect_size": 0.12606,
+      "ci_low": 0.063061,
+      "ci_high": 0.188059,
+      "n": 953,
+      "multiple_comparison_flag": true
+    },
+    {
+      "feature": "valence_%",
+      "outcome": "in_shazam_charts",
+      "method": "spearman",
+      "effect_size": -0.002206,
+      "ci_low": -0.067436,
+      "ci_high": 0.063042,
+      "n": 903,
+      "multiple_comparison_flag": false
+    },
+    {
+      "feature": "energy_%",
+      "outcome": "streams",
+      "method": "spearman",
+      "effect_size": -0.032472,
+      "ci_low": -0.095812,
+      "ci_high": 0.031129,
+      "n": 952,
+      "multiple_comparison_flag": false
+    },
+    {
+      "feature": "energy_%",
+      "outcome": "in_spotify_playlists",
+      "method": "spearman",
+      "effect_size": -0.026339,
+      "ci_low": -0.089693,
+      "ci_high": 0.037227,
+      "n": 953,
+      "multiple_comparison_flag": false
+    },
+    {
+      "feature": "energy_%",
+      "outcome": "in_spotify_charts",
+      "method": "spearman",
+      "effect_size": 0.101403,
+      "ci_low": 0.038145,
+      "ci_high": 0.163852,
+      "n": 953,
+      "multiple_comparison_flag": true
+    },
+    {
+      "feature": "energy_%",
+      "outcome": "in_apple_playlists",
+      "method": "spearman",
+      "effect_size": 0.058611,
+      "ci_low": -0.004912,
+      "ci_high": 0.121662,
+      "n": 953,
+      "multiple_comparison_flag": false
+    },
+    {
+      "feature": "energy_%",
+      "outcome": "in_apple_charts",
+      "method": "spearman",
+      "effect_size": 0.108353,
+      "ci_low": 0.04516,
+      "ci_high": 0.170683,
+      "n": 953,
+      "multiple_comparison_flag": true
+    },
+    {
+      "feature": "energy_%",
+      "outcome": "in_deezer_playlists",
+      "method": "spearman",
+      "effect_size": 0.030841,
+      "ci_low": -0.032727,
+      "ci_high": 0.094161,
+      "n": 953,
+      "multiple_comparison_flag": false
+    },
+    {
+      "feature": "energy_%",
+      "outcome": "in_deezer_charts",
+      "method": "spearman",
+      "effect_size": 0.137138,
+      "ci_low": 0.074281,
+      "ci_high": 0.19891,
+      "n": 953,
+      "multiple_comparison_flag": true
+    },
+    {
+      "feature": "energy_%",
+      "outcome": "in_shazam_charts",
+      "method": "spearman",
+      "effect_size": 0.072595,
+      "ci_low": 0.007391,
+      "ci_high": 0.137185,
+      "n": 903,
+      "multiple_comparison_flag": false
+    },
+    {
+      "feature": "acousticness_%",
+      "outcome": "streams",
+      "method": "spearman",
+      "effect_size": -0.060358,
+      "ci_low": -0.123422,
+      "ci_high": 0.003192,
+      "n": 952,
+      "multiple_comparison_flag": false
+    },
+    {
+      "feature": "acousticness_%",
+      "outcome": "in_spotify_playlists",
+      "method": "spearman",
+      "effect_size": -0.086693,
+      "ci_low": -0.149374,
+      "ci_high": -0.023317,
+      "n": 953,
+      "multiple_comparison_flag": true
+    },
+    {
+      "feature": "acousticness_%",
+      "outcome": "in_spotify_charts",
+      "method": "spearman",
+      "effect_size": -0.059154,
+      "ci_low": -0.122199,
+      "ci_high": 0.004366,
+      "n": 953,
+      "multiple_comparison_flag": false
+    },
+    {
+      "feature": "acousticness_%",
+      "outcome": "in_apple_playlists",
+      "method": "spearman",
+      "effect_size": -0.128653,
+      "ci_low": -0.1906,
+      "ci_high": -0.065686,
+      "n": 953,
+      "multiple_comparison_flag": true
+    },
+    {
+      "feature": "acousticness_%",
+      "outcome": "in_apple_charts",
+      "method": "spearman",
+      "effect_size": -0.080583,
+      "ci_low": -0.143354,
+      "ci_high": -0.017167,
+      "n": 953,
+      "multiple_comparison_flag": false
+    },
+    {
+      "feature": "acousticness_%",
+      "outcome": "in_deezer_playlists",
+      "method": "spearman",
+      "effect_size": -0.083898,
+      "ci_low": -0.146621,
+      "ci_high": -0.020503,
+      "n": 953,
+      "multiple_comparison_flag": false
+    },
+    {
+      "feature": "acousticness_%",
+      "outcome": "in_deezer_charts",
+      "method": "spearman",
+      "effect_size": -0.024339,
+      "ci_low": -0.087708,
+      "ci_high": 0.039226,
+      "n": 953,
+      "multiple_comparison_flag": false
+    },
+    {
+      "feature": "acousticness_%",
+      "outcome": "in_shazam_charts",
+      "method": "spearman",
+      "effect_size": -0.049113,
+      "ci_low": -0.113987,
+      "ci_high": 0.016178,
+      "n": 903,
+      "multiple_comparison_flag": false
+    },
+    {
+      "feature": "instrumentalness_%",
+      "outcome": "streams",
+      "method": "spearman",
+      "effect_size": -0.004567,
+      "ci_low": -0.068084,
+      "ci_high": 0.058988,
+      "n": 952,
+      "multiple_comparison_flag": false
+    },
+    {
+      "feature": "instrumentalness_%",
+      "outcome": "in_spotify_playlists",
+      "method": "spearman",
+      "effect_size": 0.047737,
+      "ci_low": -0.015815,
+      "ci_high": 0.110905,
+      "n": 953,
+      "multiple_comparison_flag": false
+    },
+    {
+      "feature": "instrumentalness_%",
+      "outcome": "in_spotify_charts",
+      "method": "spearman",
+      "effect_size": -0.0323,
+      "ci_low": -0.095608,
+      "ci_high": 0.031268,
+      "n": 953,
+      "multiple_comparison_flag": false
+    },
+    {
+      "feature": "instrumentalness_%",
+      "outcome": "in_apple_playlists",
+      "method": "spearman",
+      "effect_size": -0.043843,
+      "ci_low": -0.107049,
+      "ci_high": 0.019716,
+      "n": 953,
+      "multiple_comparison_flag": false
+    },
+    {
+      "feature": "instrumentalness_%",
+      "outcome": "in_apple_charts",
+      "method": "spearman",
+      "effect_size": -0.042557,
+      "ci_low": -0.105775,
+      "ci_high": 0.021004,
+      "n": 953,
+      "multiple_comparison_flag": false
+    },
+    {
+      "feature": "instrumentalness_%",
+      "outcome": "in_deezer_playlists",
+      "method": "spearman",
+      "effect_size": -0.000707,
+      "ci_low": -0.064209,
+      "ci_high": 0.062799,
+      "n": 953,
+      "multiple_comparison_flag": false
+    },
+    {
+      "feature": "instrumentalness_%",
+      "outcome": "in_deezer_charts",
+      "method": "spearman",
+      "effect_size": -0.03321,
+      "ci_low": -0.09651,
+      "ci_high": 0.030358,
+      "n": 953,
+      "multiple_comparison_flag": false
+    },
+    {
+      "feature": "instrumentalness_%",
+      "outcome": "in_shazam_charts",
+      "method": "spearman",
+      "effect_size": -0.024714,
+      "ci_low": -0.089808,
+      "ci_high": 0.040591,
+      "n": 903,
+      "multiple_comparison_flag": false
+    },
+    {
+      "feature": "liveness_%",
+      "outcome": "streams",
+      "method": "spearman",
+      "effect_size": -0.059693,
+      "ci_low": -0.122765,
+      "ci_high": 0.003859,
+      "n": 952,
+      "multiple_comparison_flag": false
+    },
+    {
+      "feature": "liveness_%",
+      "outcome": "in_spotify_playlists",
+      "method": "spearman",
+      "effect_size": -0.04041,
+      "ci_low": -0.103649,
+      "ci_high": 0.023153,
+      "n": 953,
+      "multiple_comparison_flag": false
+    },
+    {
+      "feature": "liveness_%",
+      "outcome": "in_spotify_charts",
+      "method": "spearman",
+      "effect_size": -0.040161,
+      "ci_low": -0.103401,
+      "ci_high": 0.023403,
+      "n": 953,
+      "multiple_comparison_flag": false
+    },
+    {
+      "feature": "liveness_%",
+      "outcome": "in_apple_playlists",
+      "method": "spearman",
+      "effect_size": -0.029576,
+      "ci_low": -0.092905,
+      "ci_high": 0.033992,
+      "n": 953,
+      "multiple_comparison_flag": false
+    },
+    {
+      "feature": "liveness_%",
+      "outcome": "in_apple_charts",
+      "method": "spearman",
+      "effect_size": -0.006746,
+      "ci_low": -0.07022,
+      "ci_high": 0.056782,
+      "n": 953,
+      "multiple_comparison_flag": false
+    },
+    {
+      "feature": "liveness_%",
+      "outcome": "in_deezer_playlists",
+      "method": "spearman",
+      "effect_size": -0.00868,
+      "ci_low": -0.072144,
+      "ci_high": 0.054855,
+      "n": 953,
+      "multiple_comparison_flag": false
+    },
+    {
+      "feature": "liveness_%",
+      "outcome": "in_deezer_charts",
+      "method": "spearman",
+      "effect_size": 0.020446,
+      "ci_low": -0.043114,
+      "ci_high": 0.083841,
+      "n": 953,
+      "multiple_comparison_flag": false
+    },
+    {
+      "feature": "liveness_%",
+      "outcome": "in_shazam_charts",
+      "method": "spearman",
+      "effect_size": -0.029746,
+      "ci_low": -0.094801,
+      "ci_high": 0.035563,
+      "n": 903,
+      "multiple_comparison_flag": false
+    },
+    {
+      "feature": "speechiness_%",
+      "outcome": "streams",
+      "method": "spearman",
+      "effect_size": -0.107816,
+      "ci_low": -0.170188,
+      "ci_high": -0.044584,
+      "n": 952,
+      "multiple_comparison_flag": true
+    },
+    {
+      "feature": "speechiness_%",
+      "outcome": "in_spotify_playlists",
+      "method": "spearman",
+      "effect_size": -0.062108,
+      "ci_low": -0.125119,
+      "ci_high": 0.001401,
+      "n": 953,
+      "multiple_comparison_flag": false
+    },
+    {
+      "feature": "speechiness_%",
+      "outcome": "in_spotify_charts",
+      "method": "spearman",
+      "effect_size": -0.087791,
+      "ci_low": -0.150457,
+      "ci_high": -0.024423,
+      "n": 953,
+      "multiple_comparison_flag": true
+    },
+    {
+      "feature": "speechiness_%",
+      "outcome": "in_apple_playlists",
+      "method": "spearman",
+      "effect_size": -0.076757,
+      "ci_low": -0.139581,
+      "ci_high": -0.013318,
+      "n": 953,
+      "multiple_comparison_flag": false
+    },
+    {
+      "feature": "speechiness_%",
+      "outcome": "in_apple_charts",
+      "method": "spearman",
+      "effect_size": -0.118533,
+      "ci_low": -0.180677,
+      "ci_high": -0.055446,
+      "n": 953,
+      "multiple_comparison_flag": true
+    },
+    {
+      "feature": "speechiness_%",
+      "outcome": "in_deezer_playlists",
+      "method": "spearman",
+      "effect_size": -0.09879,
+      "ci_low": -0.161282,
+      "ci_high": -0.035509,
+      "n": 953,
+      "multiple_comparison_flag": true
+    },
+    {
+      "feature": "speechiness_%",
+      "outcome": "in_deezer_charts",
+      "method": "spearman",
+      "effect_size": -0.030255,
+      "ci_low": -0.093579,
+      "ci_high": 0.033313,
+      "n": 953,
+      "multiple_comparison_flag": false
+    },
+    {
+      "feature": "speechiness_%",
+      "outcome": "in_shazam_charts",
+      "method": "spearman",
+      "effect_size": -0.098079,
+      "ci_low": -0.16228,
+      "ci_high": -0.033051,
+      "n": 903,
+      "multiple_comparison_flag": true
+    },
+    {
+      "feature": "key",
+      "outcome": "streams",
+      "method": "kruskal_wallis_epsilon_squared",
+      "effect_size": 0.0,
+      "ci_low": null,
+      "ci_high": null,
+      "n": 857,
+      "multiple_comparison_flag": false
+    },
+    {
+      "feature": "key",
+      "outcome": "in_spotify_playlists",
+      "method": "kruskal_wallis_epsilon_squared",
+      "effect_size": 0.000463,
+      "ci_low": null,
+      "ci_high": null,
+      "n": 858,
+      "multiple_comparison_flag": false
+    },
+    {
+      "feature": "key",
+      "outcome": "in_spotify_charts",
+      "method": "kruskal_wallis_epsilon_squared",
+      "effect_size": 0.005747,
+      "ci_low": null,
+      "ci_high": null,
+      "n": 858,
+      "multiple_comparison_flag": false
+    },
+    {
+      "feature": "key",
+      "outcome": "in_apple_playlists",
+      "method": "kruskal_wallis_epsilon_squared",
+      "effect_size": 0.000228,
+      "ci_low": null,
+      "ci_high": null,
+      "n": 858,
+      "multiple_comparison_flag": false
+    },
+    {
+      "feature": "key",
+      "outcome": "in_apple_charts",
+      "method": "kruskal_wallis_epsilon_squared",
+      "effect_size": 0.0,
+      "ci_low": null,
+      "ci_high": null,
+      "n": 858,
+      "multiple_comparison_flag": false
+    },
+    {
+      "feature": "key",
+      "outcome": "in_deezer_playlists",
+      "method": "kruskal_wallis_epsilon_squared",
+      "effect_size": 0.000532,
+      "ci_low": null,
+      "ci_high": null,
+      "n": 858,
+      "multiple_comparison_flag": false
+    },
+    {
+      "feature": "key",
+      "outcome": "in_deezer_charts",
+      "method": "kruskal_wallis_epsilon_squared",
+      "effect_size": 0.000612,
+      "ci_low": null,
+      "ci_high": null,
+      "n": 858,
+      "multiple_comparison_flag": false
+    },
+    {
+      "feature": "key",
+      "outcome": "in_shazam_charts",
+      "method": "kruskal_wallis_epsilon_squared",
+      "effect_size": 0.0,
+      "ci_low": null,
+      "ci_high": null,
+      "n": 817,
+      "multiple_comparison_flag": false
+    },
+    {
+      "feature": "mode",
+      "outcome": "streams",
+      "method": "kruskal_wallis_epsilon_squared",
+      "effect_size": 0.001744,
+      "ci_low": null,
+      "ci_high": null,
+      "n": 952,
+      "multiple_comparison_flag": false
+    },
+    {
+      "feature": "mode",
+      "outcome": "in_spotify_playlists",
+      "method": "kruskal_wallis_epsilon_squared",
+      "effect_size": 0.002706,
+      "ci_low": null,
+      "ci_high": null,
+      "n": 953,
+      "multiple_comparison_flag": false
+    },
+    {
+      "feature": "mode",
+      "outcome": "in_spotify_charts",
+      "method": "kruskal_wallis_epsilon_squared",
+      "effect_size": 0.0,
+      "ci_low": null,
+      "ci_high": null,
+      "n": 953,
+      "multiple_comparison_flag": false
+    },
+    {
+      "feature": "mode",
+      "outcome": "in_apple_playlists",
+      "method": "kruskal_wallis_epsilon_squared",
+      "effect_size": 0.002802,
+      "ci_low": null,
+      "ci_high": null,
+      "n": 953,
+      "multiple_comparison_flag": false
+    },
+    {
+      "feature": "mode",
+      "outcome": "in_apple_charts",
+      "method": "kruskal_wallis_epsilon_squared",
+      "effect_size": 0.0,
+      "ci_low": null,
+      "ci_high": null,
+      "n": 953,
+      "multiple_comparison_flag": false
+    },
+    {
+      "feature": "mode",
+      "outcome": "in_deezer_playlists",
+      "method": "kruskal_wallis_epsilon_squared",
+      "effect_size": 0.001644,
+      "ci_low": null,
+      "ci_high": null,
+      "n": 953,
+      "multiple_comparison_flag": false
+    },
+    {
+      "feature": "mode",
+      "outcome": "in_deezer_charts",
+      "method": "kruskal_wallis_epsilon_squared",
+      "effect_size": 0.001061,
+      "ci_low": null,
+      "ci_high": null,
+      "n": 953,
+      "multiple_comparison_flag": false
+    },
+    {
+      "feature": "mode",
+      "outcome": "in_shazam_charts",
+      "method": "kruskal_wallis_epsilon_squared",
+      "effect_size": 0.0,
+      "ci_low": null,
+      "ci_high": null,
+      "n": 903,
+      "multiple_comparison_flag": false
+    }
+  ],
+  "consistency_summary": {
+    "thresholds": {
+      "nontrivial_abs_effect": 0.1,
+      "consistency_min_outcomes": 3,
+      "consistency_same_sign_share": 0.75,
+      "fdr_alpha": 0.05
+    },
+    "per_feature": [
+      {
+        "feature": "energy_%",
+        "feature_kind": "continuous",
+        "n_outcomes_tested": 8,
+        "n_nontrivial": 3,
+        "n_positive": 3,
+        "n_negative": 0,
+        "dominant_sign_share": 1.0,
+        "dominant_direction": "positive",
+        "consistent_nontrivial": true,
+        "max_abs_effect": 0.137138,
+        "nontrivial_outcomes": [
+          "in_spotify_charts",
+          "in_apple_charts",
+          "in_deezer_charts"
+        ]
+      },
+      {
+        "feature": "acousticness_%",
+        "feature_kind": "continuous",
+        "n_outcomes_tested": 8,
+        "n_nontrivial": 1,
+        "n_positive": 0,
+        "n_negative": 1,
+        "dominant_sign_share": 1.0,
+        "dominant_direction": "negative",
+        "consistent_nontrivial": false,
+        "max_abs_effect": 0.128653,
+        "nontrivial_outcomes": [
+          "in_apple_playlists"
+        ]
+      },
+      {
+        "feature": "valence_%",
+        "feature_kind": "continuous",
+        "n_outcomes_tested": 8,
+        "n_nontrivial": 1,
+        "n_positive": 1,
+        "n_negative": 0,
+        "dominant_sign_share": 1.0,
+        "dominant_direction": "positive",
+        "consistent_nontrivial": false,
+        "max_abs_effect": 0.12606,
+        "nontrivial_outcomes": [
+          "in_deezer_charts"
+        ]
+      },
+      {
+        "feature": "speechiness_%",
+        "feature_kind": "continuous",
+        "n_outcomes_tested": 8,
+        "n_nontrivial": 2,
+        "n_positive": 0,
+        "n_negative": 2,
+        "dominant_sign_share": 1.0,
+        "dominant_direction": "negative",
+        "consistent_nontrivial": false,
+        "max_abs_effect": 0.118533,
+        "nontrivial_outcomes": [
+          "streams",
+          "in_apple_charts"
+        ]
+      },
+      {
+        "feature": "danceability_%",
+        "feature_kind": "continuous",
+        "n_outcomes_tested": 8,
+        "n_nontrivial": 2,
+        "n_positive": 1,
+        "n_negative": 1,
+        "dominant_sign_share": 0.5,
+        "dominant_direction": "positive",
+        "consistent_nontrivial": false,
+        "max_abs_effect": 0.108498,
+        "nontrivial_outcomes": [
+          "in_spotify_playlists",
+          "in_deezer_charts"
+        ]
+      },
+      {
+        "feature": "liveness_%",
+        "feature_kind": "continuous",
+        "n_outcomes_tested": 8,
+        "n_nontrivial": 0,
+        "n_positive": 0,
+        "n_negative": 0,
+        "dominant_sign_share": 0.0,
+        "dominant_direction": "none",
+        "consistent_nontrivial": false,
+        "max_abs_effect": 0.059693,
+        "nontrivial_outcomes": []
+      },
+      {
+        "feature": "bpm",
+        "feature_kind": "continuous",
+        "n_outcomes_tested": 8,
+        "n_nontrivial": 0,
+        "n_positive": 0,
+        "n_negative": 0,
+        "dominant_sign_share": 0.0,
+        "dominant_direction": "none",
+        "consistent_nontrivial": false,
+        "max_abs_effect": 0.056102,
+        "nontrivial_outcomes": []
+      },
+      {
+        "feature": "instrumentalness_%",
+        "feature_kind": "continuous",
+        "n_outcomes_tested": 8,
+        "n_nontrivial": 0,
+        "n_positive": 0,
+        "n_negative": 0,
+        "dominant_sign_share": 0.0,
+        "dominant_direction": "none",
+        "consistent_nontrivial": false,
+        "max_abs_effect": 0.047737,
+        "nontrivial_outcomes": []
+      },
+      {
+        "feature": "key",
+        "feature_kind": "categorical",
+        "n_outcomes_tested": 8,
+        "n_nontrivial": 0,
+        "n_positive": 0,
+        "n_negative": 0,
+        "dominant_sign_share": 0.0,
+        "dominant_direction": "none",
+        "consistent_nontrivial": false,
+        "max_abs_effect": 0.005747,
+        "nontrivial_outcomes": []
+      },
+      {
+        "feature": "mode",
+        "feature_kind": "categorical",
+        "n_outcomes_tested": 8,
+        "n_nontrivial": 0,
+        "n_positive": 0,
+        "n_negative": 0,
+        "dominant_sign_share": 0.0,
+        "dominant_direction": "none",
+        "consistent_nontrivial": false,
+        "max_abs_effect": 0.002802,
+        "nontrivial_outcomes": []
+      }
+    ],
+    "consistent_nontrivial_features": [
+      "energy_%"
+    ],
+    "weak_or_noise_like_features": [
+      "acousticness_%",
+      "valence_%",
+      "speechiness_%",
+      "danceability_%",
+      "liveness_%",
+      "bpm",
+      "instrumentalness_%",
+      "key",
+      "mode"
+    ]
+  },
+  "missingness": {
+    "key": {
+      "missing_count": 95,
+      "missing_share": 0.099685,
+      "effect_on_estimates": "Key group comparisons use pairwise-complete rows only; the 95 missing-key rows are excluded, reducing n for key x outcome tests and potentially biasing estimates if missingness is non-random with respect to popularity."
+    },
+    "in_shazam_charts": {
+      "missing_count": 50,
+      "missing_share": 0.052466,
+      "effect_on_estimates": "in_shazam_charts associations use pairwise-complete rows only; the 50 missing rows are excluded, reducing n for all feature x in_shazam_charts tests and potentially biasing estimates if missingness is non-random."
+    }
+  },
+  "numeric_conversion": {
+    "coerced_fields": [
+      "streams",
+      "in_deezer_playlists",
+      "in_shazam_charts",
+      "in_spotify_playlists",
+      "in_spotify_charts",
+      "in_apple_playlists",
+      "in_apple_charts",
+      "in_deezer_charts"
+    ],
+    "total_failures": 1,
+    "conversion_reports": [
+      {
+        "field": "streams",
+        "total_rows": 953,
+        "converted_count": 952,
+        "failure_count": 1,
+        "missing_count": 0,
+        "example_failures": "BPM110KeyAModeMajorDanceability53Valence75Energy69Acousticness7Instrumentalness0Liveness17Speechiness3"
+      },
+      {
+        "field": "in_deezer_playlists",
+        "total_rows": 953,
+        "converted_count": 953,
+        "failure_count": 0,
+        "missing_count": 0,
+        "example_failures": ""
+      },
+      {
+        "field": "in_shazam_charts",
+        "total_rows": 953,
+        "converted_count": 903,
+        "failure_count": 0,
+        "missing_count": 50,
+        "example_failures": ""
+      },
+      {
+        "field": "in_spotify_playlists",
+        "total_rows": 953,
+        "converted_count": 953,
+        "failure_count": 0,
+        "missing_count": 0,
+        "example_failures": ""
+      },
+      {
+        "field": "in_spotify_charts",
+        "total_rows": 953,
+        "converted_count": 953,
+        "failure_count": 0,
+        "missing_count": 0,
+        "example_failures": ""
+      },
+      {
+        "field": "in_apple_playlists",
+        "total_rows": 953,
+        "converted_count": 953,
+        "failure_count": 0,
+        "missing_count": 0,
+        "example_failures": ""
+      },
+      {
+        "field": "in_apple_charts",
+        "total_rows": 953,
+        "converted_count": 953,
+        "failure_count": 0,
+        "missing_count": 0,
+        "example_failures": ""
+      },
+      {
+        "field": "in_deezer_charts",
+        "total_rows": 953,
+        "converted_count": 953,
+        "failure_count": 0,
+        "missing_count": 0,
+        "example_failures": ""
+      }
+    ]
+  },
+  "discrepancies_vs_profile_evidence": [],
+  "checks": [
+    {
+      "name": "all_pairs_covered",
+      "passed": true,
+      "details": "rows=80 expected=80"
+    },
+    {
+      "name": "evidence_csv_written",
+      "passed": true,
+      "details": "output/runs/spotify_plan_01/evidence/R3_T1/audio_feature_outcome_associations.csv"
+    },
+    {
+      "name": "heatmap_written",
+      "passed": true,
+      "details": "output/runs/spotify_plan_01/evidence/R3_T1/audio_feature_association_heatmap.png"
+    },
+    {
+      "name": "numeric_conversion_tracked",
+      "passed": true,
+      "details": "total_failures=1"
+    }
+  ],
+  "limitations": [
+    "Observational associations only; no causal claims are made.",
+    "Correlations use pairwise-complete observations; pairwise n varies by pair.",
+    "Spearman CIs use a large-sample Fisher-z approximation on rho.",
+    "Kruskal-Wallis epsilon-squared CIs are not provided (no closed-form CI).",
+    "Platform indicators are engagement metrics, not causal drivers.",
+    "String-typed numeric fields were coerced in-memory for analysis only; no cleaned dataset was persisted."
+  ],
+  "errors": [],
+  "evidence_artifacts": [
+    {
+      "artifact_id": "R3_T1_E01",
+      "path": "output/runs/spotify_plan_01/evidence/R3_T1/audio_feature_outcome_associations.csv",
+      "format": "csv",
+      "description": "Complete audio-feature x popularity-outcome association table.",
+      "purpose": "Supports association conclusions.",
+      "columns": [
+        "feature",
+        "outcome",
+        "method",
+        "effect_size",
+        "ci_low",
+        "ci_high",
+        "n",
+        "multiple_comparison_flag"
+      ],
+      "record_count": 80
+    },
+    {
+      "artifact_id": "R3_T1_E02",
+      "path": "output/runs/spotify_plan_01/evidence/R3_T1/audio_feature_association_heatmap.png",
+      "format": "png",
+      "description": "Heatmap of audio-feature x outcome association effect sizes.",
+      "purpose": "Visualizes consistency across related outcomes."
+    }
+  ]
+}

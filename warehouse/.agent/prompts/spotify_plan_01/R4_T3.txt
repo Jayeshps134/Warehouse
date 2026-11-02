@@ -1,0 +1,66 @@
+You are implementing task T3 of responsibility R4 in the warehouse workspace. Do not implement or answer any other task (T1, T2, T4).
+
+TASK ID: T3
+RESPONSIBILITY ID: R4
+RUN ID: spotify_plan_01
+
+ANALYTICAL OBJECTIVE
+Determine how audio features, key, mode, and artist_count should be represented and encoded for modeling given skew, missingness, and categorical structure. Specifically:
+- Profile bpm and all percentage audio features for skew and collinearity (skew statistics plus a collinearity summary such as a correlation matrix or high-correlation pairs).
+- Recommend and, where justified by the skew/collinearity evidence, create scaled or transformed audio-feature representations, documenting the justification per feature.
+- Encode key with an explicit missing-key category (or a documented alternative missingness treatment) so the 95 missing values (~9.97%) are not silently dropped without documentation.
+- Encode mode (Major/Minor) and artist_count (int64, mean 1.56, median 1, max 8) with documented, justified schemes.
+- Produce a documented analysis-ready feature matrix specification for these music attributes.
+
+Treat the profile_evidence as claims to verify against the actual data, not values to reproduce regardless of results. Report any discrepancies honestly.
+
+FILES AND OWNERSHIP
+- Owned file (create if absent; the snapshot shows it does NOT yet exist): src/responsibilities/feature_engineering_modeling_readiness/audio_attribute_encoding.py
+- Owned functions (implement in that file): profile_audio_feature_skew_and_collinearity, build_scaled_audio_feature_representations, encode_key_with_missing_category, encode_mode_and_artist_count, build_analysis_ready_feature_matrix_specification, run_audio_attribute_encoding
+- Shared loader (already exists): src/responsibilities/feature_engineering_modeling_readiness/data_loader.py — reuse its load_songs / load_processed / normalize_column_names functions; do NOT duplicate loading logic and do NOT modify it unless strictly necessary (if you must, preserve existing behavior for T1/T2/T4).
+- Pipeline (already exists): src/responsibilities/feature_engineering_modeling_readiness/pipeline.py — inspect its current contents before editing; extend it minimally so it dispatches task T3 to run_audio_attribute_encoding while preserving existing T1/T2 dispatch behavior. It must accept --run-id, --responsibility-id, --task-id and execute only the requested task.
+- Do NOT create unit tests or test directories. Do NOT write to data/raw/. Do NOT place responsibility-specific helpers in src/common/.
+
+INPUT DATA
+- Raw input (read-only): data/raw/spotify-songs-2023.csv
+- Prior processed inputs exist but are not required for T3: data/processed/spotify_songs_platform_engagement_numeric.csv, data/processed/spotify_songs_release_timing_features.csv. T3 has no dependencies; load from raw via the shared loader.
+- Inspect only the specific files whose contents you need (the shared data_loader.py and pipeline.py before editing). Do not perform a workspace-wide inventory.
+
+IMPLEMENTATION STEPS
+1. Read src/responsibilities/feature_engineering_modeling_readiness/data_loader.py and pipeline.py to understand the existing loader API and dispatch pattern.
+2. Create src/responsibilities/feature_engineering_modeling_readiness/audio_attribute_encoding.py implementing the six owned functions with clear boundaries and type hints consistent with the repo style.
+3. profile_audio_feature_skew_and_collinearity: compute skew, mean, median, max for bpm and every percentage audio feature (e.g., danceability_%, valence_%, energy_%, acousticness_%, instrumentalness_%, liveness_%, speechiness_%); compute a correlation matrix and identify high-correlation pairs (state the threshold used, e.g., |r| >= 0.7).
+4. build_scaled_audio_feature_representations: based on the skew/collinearity evidence, create scaled/transformed representations where justified (e.g., log1p or sqrt for heavily skewed features, standardization for scale-sensitive features) and record per-feature justification. Do not transform features without documented justification.
+5. encode_key_with_missing_category: encode key with an explicit missing category so the ~95 missing values are preserved and documented (do not silently drop).
+6. encode_mode_and_artist_count: encode mode (e.g., binary Major/Minor) and artist_count (e.g., categorical or count handling) with documented justification.
+7. build_analysis_ready_feature_matrix_specification: produce a specification listing each music-attribute feature, its encoding scheme, dtype, and missingness treatment.
+8. run_audio_attribute_encoding: orchestrate the above, write the processed dataset and evidence artifacts, and write the compact finding JSON.
+9. Extend pipeline.py minimally to dispatch T3.
+
+OUTPUTS
+- Processed dataset: write to data/processed/ with a transformation-descriptive filename (e.g., data/processed/spotify_songs_audio_attribute_features.csv). Do NOT reuse the raw filename. Do NOT write datasets to output/ or src/.
+- Finding JSON (compact): output/runs/spotify_plan_01/findings/R4_T3.json — keep key results, counts, percentages, conclusions, exceptions, missing-value totals, validation outcomes, limitations, and evidence artifact references. Do not overwrite other tasks' findings.
+
+EVIDENCE ARTIFACTS (generate from actual execution; do not fabricate)
+- R4_T3_E01 (required, csv): output/runs/spotify_plan_01/evidence/R4_T3/audio_feature_skew_collinearity.csv — skew statistics and collinearity summary for bpm and all percentage audio features, including high-correlation pairs. Required columns: feature, skew, mean, median, max, high_correlation_partner, correlation. Supports the skew/collinearity profiling and transformation justification.
+- R4_T3_E02 (required, csv): output/runs/spotify_plan_01/evidence/R4_T3/feature_matrix_specification.csv — analysis-ready feature matrix specification listing each music-attribute feature, its encoding scheme, and dtype. Required columns: feature, encoding, dtype, missingness_treatment. Supports the feature matrix specification.
+- R4_T3_E03 (optional, png): output/runs/spotify_plan_01/evidence/R4_T3/audio_feature_correlation_heatmap.png — correlation heatmap of bpm and percentage audio features supporting the collinearity assessment. Create only if it adds value; do not create empty or redundant files.
+
+Evidence artifacts must be complete (no truncation, no partial samples), deterministically ordered where practical, and preserve declared column names and data types. If a required artifact cannot be generated, report the failure in errors and limitations, do not claim the file exists, and reflect it in status.
+
+ACCEPTANCE CRITERIA (verify each against actual results)
+- Skew and collinearity profiling produced for bpm and all percentage audio features, with skew statistics and a collinearity summary reported.
+- Scaled/transformed audio-feature representations created where justified by the evidence, with per-feature justification documented.
+- key encoded with an explicit missing-key category (or documented alternative) so the 95 missing values are not silently dropped.
+- mode and artist_count encoded with documented, justified schemes.
+- Analysis-ready feature matrix specification produced listing each music-attribute feature, its encoding, and dtype.
+- Processed dataset with encoded audio-attribute features written to data/processed/ with a transformation-descriptive filename.
+- Compact finding JSON at output/runs/spotify_plan_01/findings/R4_T3.json referencing detailed evidence artifacts.
+
+VALIDATION
+- Run the actual task entry point (e.g., python -m src.responsibilities.feature_engineering_modeling_readiness.pipeline --run-id spotify_plan_01 --responsibility-id R4 --task-id T3) and inspect exit status.
+- Confirm expected files were written at the declared paths and that the finding JSON is valid and compact.
+- Do not create unit tests or invoke test frameworks. Do not claim a check passed unless it actually ran and passed.
+
+RETURN VALUE
+Return a JSON object with at least: responsibility_id, task_id, status (completed|partial|blocked|failed), findings (actual calculated/observed results), evidence (source columns, counts, calculations, output references), evidence_artifacts (references to detailed evidence files), checks (array of {name, passed, details}), execution ({exit_code, files_created, files_modified, functions_added, functions_reused}), artifacts (warehouse-relative paths), limitations (array), errors (array). Report real results honestly; if implementation, execution, or validation fails, report it rather than claiming completion.

@@ -1,0 +1,830 @@
+{
+  "task_ref": {
+    "run_id": "spotify_plan_01",
+    "responsibility_id": "R3",
+    "task_id": "T3"
+  },
+  "prompt_source": "cto_generated",
+  "prompt_artifact": ".agent/prompts/spotify_plan_01/R3_T3.txt",
+  "ready_to_proceed": true,
+  "final_review": {
+    "review_type": "requirements_coverage_only",
+    "task_ref": {
+      "run_id": "spotify_plan_01",
+      "responsibility_id": "R3",
+      "task_id": "T3"
+    },
+    "review_status": "coverage_complete",
+    "summary": "The T3 result reports all required deliverables: pairwise cross-platform associations (21 pairs) and platform-vs-streams associations (7) with effect sizes, CIs, and n; scale/coding summary per indicator with min, max, unique_count, converted_count, missing_count; missingness handling for in_shazam_charts and in_deezer_playlists; a ranking of indicators most consistently associated with streams with direction and strength; both declared evidence artifacts with matching paths, formats, and required columns; and observational limitations without causal language. Deterministic pre-checks and evidence validation report no identity or artifact issues. No missing, incomplete, ambiguous, or conflicting items were found for the current task.",
+    "expected_deliverables": [
+      {
+        "name": "T3 findings JSON (output/runs/spotify_plan_01/findings/R3_T3.json)",
+        "requirement": "Contains pairwise cross-platform indicator associations and each indicator's association with streams, with effect sizes and uncertainty.",
+        "status": "present",
+        "evidence_refs": [
+          "$.findings.cross_platform_associations",
+          "$.findings.platform_vs_streams",
+          "$.findings.streams_ranking",
+          "$.artifacts"
+        ],
+        "details": "21 cross-platform pairs and 7 vs-streams rows reported with method, effect_size, ci_low, ci_high, n; ranking includes direction and strength."
+      },
+      {
+        "name": "R3_T3_E01 platform_indicator_associations.csv",
+        "requirement": "Complete pairwise cross-platform indicator association table plus each indicator's association with streams, with columns indicator_a, indicator_b, method, effect_size, ci_low, ci_high, n, missing_note.",
+        "status": "present",
+        "evidence_refs": [
+          "$.evidence_artifacts[0]",
+          "$.evidence[0]"
+        ],
+        "details": "Reported path matches contract; columns match exactly; record_count 28 = 21 cross pairs + 7 vs-streams. Deterministic evidence validation reports no issues."
+      },
+      {
+        "name": "R3_T3_E02 platform_indicator_scale_summary.csv",
+        "requirement": "Scale and coding summary per platform indicator with columns indicator, min, max, unique_count, converted_count, missing_count.",
+        "status": "present",
+        "evidence_refs": [
+          "$.evidence_artifacts[1]",
+          "$.evidence[1]",
+          "$.findings.scale_coding_summary"
+        ],
+        "details": "Reported path matches contract; columns match exactly; record_count 7 (one per indicator). Deterministic evidence validation reports no issues."
+      }
+    ],
+    "criteria": [
+      {
+        "criterion_id": "T3-AC1",
+        "source": "task contract acceptance_criteria.T3",
+        "requirement": "Running pipeline.py with --task-id T3 writes R3_T3.json containing pairwise cross-platform indicator associations and each indicator's association with streams, with effect sizes and uncertainty.",
+        "status": "present",
+        "evidence_refs": [
+          "$.findings.cross_platform_associations",
+          "$.findings.platform_vs_streams",
+          "$.execution.exit_code",
+          "$.artifacts"
+        ],
+        "details": "21 cross-platform pairs and 7 vs-streams associations reported with effect_size, ci_low, ci_high, n. Execution reports exit_code 0 and findings path listed in artifacts.",
+        "required_action": ""
+      },
+      {
+        "criterion_id": "T3-AC2",
+        "source": "task contract acceptance_criteria.T3",
+        "requirement": "The T3 finding reports scale and coding caveats for each platform indicator (range, cardinality, string-to-numeric conversion counts) and missingness handling for in_shazam_charts and in_deezer_playlists.",
+        "status": "present",
+        "evidence_refs": [
+          "$.findings.scale_coding_summary",
+          "$.findings.missingness_handling"
+        ],
+        "details": "scale_coding_summary reports min, max, unique_count, converted_count, missing_count for all seven indicators; missingness_handling explicitly covers in_shazam_charts (50 missing) and in_deezer_playlists (0 missing) with handling method.",
+        "required_action": ""
+      },
+      {
+        "criterion_id": "T3-AC3",
+        "source": "task contract acceptance_criteria.T3",
+        "requirement": "The T3 finding identifies which cross-platform signals are most consistently associated with streams and states the direction and strength comparison.",
+        "status": "present",
+        "evidence_refs": [
+          "$.findings.most_consistently_associated_with_streams",
+          "$.findings.streams_ranking",
+          "$.findings.key_conclusions"
+        ],
+        "details": "Identifies in_spotify_playlists, in_deezer_playlists, in_apple_playlists as most consistently associated; ranking includes direction (positive) and strength (strong/moderate/weak) per indicator.",
+        "required_action": ""
+      },
+      {
+        "criterion_id": "T3-AC4",
+        "source": "task contract acceptance_criteria.T3",
+        "requirement": "The T3 evidence CSV lists every platform-indicator pair and platform-indicator vs streams association row with columns indicator_a, indicator_b, method, effect_size, ci_low, ci_high, n, missing_note.",
+        "status": "present",
+        "evidence_refs": [
+          "$.evidence_artifacts[0].columns",
+          "$.evidence_artifacts[0].record_count",
+          "$.evidence[0]"
+        ],
+        "details": "Columns match exactly; record_count 28 covers 21 cross pairs + 7 vs-streams rows. Deterministic evidence validation reports no issues.",
+        "required_action": ""
+      },
+      {
+        "criterion_id": "T3-PROMPT-CROSS",
+        "source": "task prompt coverage requirements",
+        "requirement": "Quantify cross-platform relationships among playlist and chart indicators.",
+        "status": "present",
+        "evidence_refs": [
+          "$.findings.cross_platform_associations",
+          "$.findings.cross_platform_associations_count"
+        ],
+        "details": "21 pairwise associations reported across all seven indicators.",
+        "required_action": ""
+      },
+      {
+        "criterion_id": "T3-PROMPT-VS-STREAMS",
+        "source": "task prompt coverage requirements",
+        "requirement": "Compare platform indicators' associations with Spotify streams.",
+        "status": "present",
+        "evidence_refs": [
+          "$.findings.platform_vs_streams",
+          "$.findings.streams_ranking"
+        ],
+        "details": "All seven indicators compared against streams with effect sizes, CIs, n, direction, and strength.",
+        "required_action": ""
+      },
+      {
+        "criterion_id": "T3-PROMPT-SCALE-CODING",
+        "source": "task prompt coverage requirements",
+        "requirement": "Account for scale, coding, and missingness differences across platform metrics.",
+        "status": "present",
+        "evidence_refs": [
+          "$.findings.scale_coding_summary",
+          "$.findings.missingness_handling",
+          "$.limitations"
+        ],
+        "details": "Scale/coding summary per indicator plus explicit missingness handling and limitations noting coercion and pairwise-complete deletion.",
+        "required_action": ""
+      },
+      {
+        "criterion_id": "T3-PROMPT-CONSISTENCY",
+        "source": "task prompt coverage requirements",
+        "requirement": "Identify which platform popularity signals are most consistently associated with streaming outcomes.",
+        "status": "present",
+        "evidence_refs": [
+          "$.findings.most_consistently_associated_with_streams",
+          "$.findings.key_conclusions"
+        ],
+        "details": "Explicit list of most consistently associated indicators plus narrative conclusion.",
+        "required_action": ""
+      },
+      {
+        "criterion_id": "T3-PROMPT-CONVERSION",
+        "source": "task prompt acceptance criteria",
+        "requirement": "Numeric-coded string fields are converted to numeric before analysis and conversion counts are reported.",
+        "status": "present",
+        "evidence_refs": [
+          "$.findings.scale_coding_summary",
+          "$.checks"
+        ],
+        "details": "converted_count reported per indicator (shazam 903, others 953); checks include conversion_counts_reported. This is a report of the claim, not independent verification.",
+        "required_action": ""
+      },
+      {
+        "criterion_id": "T3-PROMPT-NO-CAUSAL",
+        "source": "task prompt acceptance criteria",
+        "requirement": "Findings avoid causal language and note observational limitations.",
+        "status": "present",
+        "evidence_refs": [
+          "$.limitations",
+          "$.findings.key_conclusions"
+        ],
+        "details": "Limitations explicitly state observational/descriptive associations only, no causal inference; key_conclusions uses associational language.",
+        "required_action": ""
+      },
+      {
+        "criterion_id": "T3-RETURN-ENVELOPE",
+        "source": "task prompt return value",
+        "requirement": "Return strict JSON with responsibility_id, task_id, status, findings, evidence, evidence_artifacts, checks, execution, artifacts, limitations, errors.",
+        "status": "present",
+        "evidence_refs": [
+          "$.responsibility_id",
+          "$.task_id",
+          "$.status",
+          "$.findings",
+          "$.evidence",
+          "$.evidence_artifacts",
+          "$.checks",
+          "$.execution",
+          "$.artifacts",
+          "$.limitations",
+          "$.errors"
+        ],
+        "details": "All required envelope fields present; status completed; errors empty.",
+        "required_action": ""
+      },
+      {
+        "criterion_id": "T3-IDENTITY",
+        "source": "common rule / deterministic pre-check",
+        "requirement": "Result identifies the correct responsibility and task.",
+        "status": "present",
+        "evidence_refs": [
+          "$.responsibility_id",
+          "$.task_id"
+        ],
+        "details": "responsibility_id R3 and task_id T3 match the task reference; deterministic identity_issues empty.",
+        "required_action": ""
+      },
+      {
+        "criterion_id": "T3-EVIDENCE-VALIDATION",
+        "source": "deterministic evidence validation report",
+        "requirement": "Declared evidence artifacts are present and structurally valid.",
+        "status": "present",
+        "evidence_refs": [
+          "$.evidence_artifacts"
+        ],
+        "details": "Deterministic report states valid=true, required_valid=true, no issues; both declared artifacts referenced.",
+        "required_action": ""
+      },
+      {
+        "criterion_id": "T3-DATA-OUTPUTS",
+        "source": "contract data_outputs",
+        "requirement": "If contract data_outputs has entries for T3, require processed_datasets reporting.",
+        "status": "not_applicable",
+        "evidence_refs": [],
+        "details": "Contract data_outputs is empty; no processed_datasets requirement applies.",
+        "required_action": ""
+      },
+      {
+        "criterion_id": "GLOBAL-ALL-TASKS",
+        "source": "global acceptance criteria",
+        "requirement": "All four task findings written and full responsibility run produces all four.",
+        "status": "not_applicable",
+        "evidence_refs": [],
+        "details": "Deferred: only assessable after T1-T4 complete.",
+        "required_action": ""
+      },
+      {
+        "criterion_id": "GLOBAL-NO-CROSS-WRITE",
+        "source": "global acceptance criteria",
+        "requirement": "No task writes to another task's finding or evidence path; no raw data modification.",
+        "status": "present",
+        "evidence_refs": [
+          "$.artifacts",
+          "$.execution.files_created",
+          "$.execution.files_modified"
+        ],
+        "details": "Reported artifacts and files_created/modified are confined to T3 paths and shared pipeline.py; no raw data paths reported as modified. This is a report, not independent verification.",
+        "required_action": ""
+      },
+      {
+        "criterion_id": "GLOBAL-CONVERSION",
+        "source": "global acceptance criteria",
+        "requirement": "Numeric-coded string fields converted and conversion counts reported in each relevant task finding.",
+        "status": "present",
+        "evidence_refs": [
+          "$.findings.scale_coding_summary"
+        ],
+        "details": "Conversion counts reported for T3 indicators.",
+        "required_action": ""
+      },
+      {
+        "criterion_id": "GLOBAL-EVIDENCE-EXISTS",
+        "source": "global acceptance criteria",
+        "requirement": "Every declared evidence artifact exists at declared path with declared format and required columns after task run.",
+        "status": "present",
+        "evidence_refs": [
+          "$.evidence_artifacts"
+        ],
+        "details": "Deterministic evidence validation reports both artifacts valid with no issues.",
+        "required_action": ""
+      },
+      {
+        "criterion_id": "GLOBAL-NO-CAUSAL",
+        "source": "global acceptance criteria",
+        "requirement": "Findings avoid causal language and note observational limitations.",
+        "status": "present",
+        "evidence_refs": [
+          "$.limitations"
+        ],
+        "details": "Observational limitations explicitly stated.",
+        "required_action": ""
+      }
+    ],
+    "missing_items": [],
+    "deferred_global_requirements": [
+      "All four task findings (R3_T1.json through R3_T4.json) written and a full responsibility run produces all four — assessable only after T1-T4 complete.",
+      "No task writes to another task's finding or evidence path and no code modifies data/raw/ — cross-task verification deferred until all tasks complete."
+    ],
+    "repair_instructions": [],
+    "review_errors": [],
+    "independent_code_verification": false,
+    "independent_numeric_verification": false
+  },
+  "review_history": [
+    {
+      "review_type": "requirements_coverage_only",
+      "task_ref": {
+        "run_id": "spotify_plan_01",
+        "responsibility_id": "R3",
+        "task_id": "T3"
+      },
+      "review_status": "needs_changes",
+      "summary": "The T3 result reports the required analytical content (cross-platform associations, vs-streams associations, scale/coding summary, missingness handling, ranking, limitations) and claims both evidence CSVs and the findings JSON were written. However, the deterministic evidence validation reports that the evidence_artifacts entries are not JSON objects and that neither declared artifact R3_T3_E01 nor R3_T3_E02 is properly referenced, so required evidence-artifact references are missing/invalid. Additionally, the result does not report per-indicator effect sizes with CIs and n for the vs-streams associations in the primary findings (only a ranking), and does not report the pairwise cross-platform effect sizes/CIs/n in the primary JSON (only counts). These are report-completeness gaps requiring targeted repair.",
+      "expected_deliverables": [
+        {
+          "name": "T3 findings JSON (output/runs/spotify_plan_01/findings/R3_T3.json)",
+          "requirement": "Contains pairwise cross-platform indicator associations and each indicator's association with streams, with effect sizes and uncertainty; scale/coding caveats; missingness handling; ranking of most consistently associated signals; limitations.",
+          "status": "incomplete",
+          "evidence_refs": [
+            "$.findings",
+            "$.findings.streams_ranking",
+            "$.findings.scale_coding_summary",
+            "$.findings.missingness_handling",
+            "$.findings.key_conclusions",
+            "$.limitations"
+          ],
+          "details": "Ranking, scale/coding summary, missingness handling, and limitations are reported. However, the primary findings do not report per-indicator effect sizes with CIs and n for the vs-streams associations, nor the pairwise cross-platform effect sizes/CIs/n; only counts (21 cross pairs, 7 vs-streams) and a ranking are given. The task requires effect sizes with confidence intervals and sample sizes in the finding."
+        },
+        {
+          "name": "R3_T3_E01 platform_indicator_associations.csv",
+          "requirement": "Complete pairwise cross-platform indicator association table plus each indicator's association with streams, with columns indicator_a, indicator_b, method, effect_size, ci_low, ci_high, n, missing_note.",
+          "status": "incomplete",
+          "evidence_refs": [
+            "$.evidence[0]",
+            "$.evidence_artifacts[0]",
+            "$.artifacts[0]"
+          ],
+          "details": "The result claims the artifact exists with 28 rows and the exact required columns. However, the deterministic evidence validation reports missing_reference for R3_T3_E01 and invalid_reference for the evidence_artifacts entries (not JSON objects). The artifact reference is therefore not properly reported in the required structured form."
+        },
+        {
+          "name": "R3_T3_E02 platform_indicator_scale_summary.csv",
+          "requirement": "Scale and coding summary per platform indicator with columns indicator, min, max, unique_count, converted_count, missing_count.",
+          "status": "incomplete",
+          "evidence_refs": [
+            "$.evidence[1]",
+            "$.evidence_artifacts[1]",
+            "$.artifacts[1]"
+          ],
+          "details": "The result claims the artifact exists with 7 rows and the exact required columns. However, the deterministic evidence validation reports missing_reference for R3_T3_E02 and invalid_reference for the evidence_artifacts entries."
+        }
+      ],
+      "criteria": [
+        {
+          "criterion_id": "T3-AC1",
+          "source": "task contract acceptance_criteria.T3",
+          "requirement": "Running pipeline.py with --task-id T3 writes output/runs/spotify_plan_01/findings/R3_T3.json containing pairwise cross-platform indicator associations and each indicator's association with streams, with effect sizes and uncertainty.",
+          "status": "incomplete",
+          "evidence_refs": [
+            "$.findings.cross_platform_associations_count",
+            "$.findings.platform_vs_streams_count",
+            "$.findings.streams_ranking",
+            "$.findings.key_conclusions"
+          ],
+          "details": "Counts (21 cross pairs, 7 vs-streams) and a ranking are reported, but the primary findings do not report the actual effect sizes, CIs, and n for the pairwise cross-platform associations or for each indicator's association with streams. The task requires effect sizes with confidence intervals and sample sizes in the finding.",
+          "required_action": "Report per-pair cross-platform effect sizes with CIs and n, and per-indicator vs-streams effect sizes with CIs and n, in the primary findings JSON (compact summary is acceptable; exhaustive table may remain in the evidence CSV)."
+        },
+        {
+          "criterion_id": "T3-AC2",
+          "source": "task contract acceptance_criteria.T3",
+          "requirement": "The T3 finding reports scale and coding caveats for each platform indicator (range, cardinality, string-to-numeric conversion counts) and missingness handling for in_shazam_charts and in_deezer_playlists.",
+          "status": "present",
+          "evidence_refs": [
+            "$.findings.scale_coding_summary",
+            "$.findings.missingness_handling"
+          ],
+          "details": "scale_coding_summary reports min, max, unique_count, converted_count, missing_count for all seven indicators; missingness_handling reports in_shazam_charts (50 missing, 903 converted) and in_deezer_playlists (0 missing, 953 converted).",
+          "required_action": ""
+        },
+        {
+          "criterion_id": "T3-AC3",
+          "source": "task contract acceptance_criteria.T3",
+          "requirement": "The T3 finding identifies which cross-platform signals are most consistently associated with streams and states the direction and strength comparison.",
+          "status": "incomplete",
+          "evidence_refs": [
+            "$.findings.streams_ranking",
+            "$.findings.most_consistently_associated_with_streams",
+            "$.findings.key_conclusions"
+          ],
+          "details": "The ranking and the list of most consistently associated indicators are reported, and key_conclusions states playlist indicators rank highest and chart indicators are weaker. However, direction (sign) and strength (effect-size magnitude) per indicator are not explicitly reported in the primary findings, so the direction/strength comparison is only partially stated.",
+          "required_action": "State the direction (positive/negative) and strength (effect-size magnitude with CI) for each indicator's association with streams in the primary findings, and explicitly compare them."
+        },
+        {
+          "criterion_id": "T3-AC4",
+          "source": "task contract acceptance_criteria.T3",
+          "requirement": "The T3 evidence CSV lists every platform-indicator pair and platform-indicator vs streams association row with columns indicator_a, indicator_b, method, effect_size, ci_low, ci_high, n, missing_note.",
+          "status": "incomplete",
+          "evidence_refs": [
+            "$.evidence[0]",
+            "$.evidence_artifacts[0]"
+          ],
+          "details": "The result claims 28 rows (21 cross pairs + 7 vs-streams) with the exact required columns. However, the deterministic evidence validation reports missing_reference for R3_T3_E01 and invalid_reference for the evidence_artifacts entries, so the required structured reference is not properly reported.",
+          "required_action": "Report R3_T3_E01 as a proper JSON object in evidence_artifacts with artifact_id, path, format, description, columns, record_count, and purpose, matching the contract declaration."
+        },
+        {
+          "criterion_id": "T3-AC5",
+          "source": "task contract acceptance_criteria.T3 / evidence_artifacts.T3",
+          "requirement": "Both declared evidence artifacts exist at their exact paths with the exact required columns and complete (non-truncated) coverage.",
+          "status": "incomplete",
+          "evidence_refs": [
+            "$.evidence_artifacts",
+            "$.artifacts"
+          ],
+          "details": "The result claims both artifacts exist at the exact paths with the exact required columns and complete coverage. However, the deterministic evidence validation reports invalid_reference (evidence_artifacts entries are not JSON objects) and missing_reference for both R3_T3_E01 and R3_T3_E02. The required structured references are therefore not properly reported.",
+          "required_action": "Provide evidence_artifacts as an array of JSON objects, one per declared artifact, with artifact_id, path, format, description, columns, record_count, and purpose matching the contract."
+        },
+        {
+          "criterion_id": "T3-AC6",
+          "source": "task contract acceptance_criteria.T3 / global_acceptance_criteria",
+          "requirement": "Numeric-coded string fields are converted to numeric before analysis and conversion counts are reported.",
+          "status": "present",
+          "evidence_refs": [
+            "$.findings.scale_coding_summary",
+            "$.findings.missingness_handling",
+            "$.checks"
+          ],
+          "details": "converted_count is reported per indicator (shazam 903, others 953) and missingness_handling reports conversion counts for in_shazam_charts and in_deezer_playlists.",
+          "required_action": ""
+        },
+        {
+          "criterion_id": "T3-AC7",
+          "source": "task contract acceptance_criteria.T3 / global_acceptance_criteria",
+          "requirement": "Findings avoid causal language and note observational limitations.",
+          "status": "present",
+          "evidence_refs": [
+            "$.limitations",
+            "$.findings.key_conclusions"
+          ],
+          "details": "limitations explicitly state observational/descriptive associations only, no causal inference, and note rank-based measures and pairwise-complete deletion caveats.",
+          "required_action": ""
+        },
+        {
+          "criterion_id": "T3-EVID-REF",
+          "source": "evidence_artifacts.T3 / deterministic evidence validation",
+          "requirement": "Each declared evidence artifact (R3_T3_E01, R3_T3_E02) is referenced in the result as a JSON object with artifact_id, path, format, description, columns, record_count, and purpose matching the contract declaration.",
+          "status": "missing",
+          "evidence_refs": [
+            "$.evidence_artifacts"
+          ],
+          "details": "Deterministic evidence validation reports invalid_reference for both evidence_artifacts entries (not JSON objects) and missing_reference for R3_T3_E01 and R3_T3_E02. The result's evidence_artifacts is an array of strings, not objects.",
+          "required_action": "Replace the string entries in evidence_artifacts with JSON objects containing artifact_id, path, format, description, columns, record_count, and purpose for R3_T3_E01 and R3_T3_E02, matching the contract paths and required columns."
+        },
+        {
+          "criterion_id": "T3-DATA-OUT",
+          "source": "contract data_outputs",
+          "requirement": "If the contract's data_outputs has entries for the current task, require each to be reported in processed_datasets.",
+          "status": "not_applicable",
+          "evidence_refs": [],
+          "details": "The contract's data_outputs is empty, so no processed_datasets reporting is required.",
+          "required_action": ""
+        },
+        {
+          "criterion_id": "T3-IDENTITY",
+          "source": "deterministic_checks_json",
+          "requirement": "No responsibility_id or task_id mismatch.",
+          "status": "present",
+          "evidence_refs": [
+            "$.responsibility_id",
+            "$.task_id"
+          ],
+          "details": "identity_issues is empty; result reports responsibility_id R3 and task_id T3.",
+          "required_action": ""
+        },
+        {
+          "criterion_id": "T3-RAW-IMMUTABLE",
+          "source": "common_rules / global_acceptance_criteria",
+          "requirement": "Do not modify data/raw/spotify-songs-2023.csv or any raw file.",
+          "status": "present",
+          "evidence_refs": [
+            "$.execution.files_modified",
+            "$.changed_files"
+          ],
+          "details": "No raw file is listed among files_modified or changed_files. (Reported only; not independently verified.)",
+          "required_action": ""
+        },
+        {
+          "criterion_id": "T3-NO-TESTS",
+          "source": "common_rules",
+          "requirement": "Do not create unit-test files or test directories.",
+          "status": "conflict",
+          "evidence_refs": [
+            "$.changed_files"
+          ],
+          "details": "changed_files includes 'verify_t3.py', which is not among the owned or shared files and is not a declared deliverable. This is inconsistent with the common rule against creating test/verification files and with the task's file ownership.",
+          "required_action": "Remove verify_t3.py from the reported changed_files (and do not create such files), or explain its purpose if it is a legitimate non-test artifact; the task prompt prohibits creating unit tests or test directories."
+        }
+      ],
+      "missing_items": [
+        "Per-pair cross-platform effect sizes with CIs and n in the primary findings JSON (only counts reported).",
+        "Per-indicator vs-streams effect sizes with CIs and n in the primary findings JSON (only ranking reported).",
+        "Explicit direction (sign) and strength (effect-size magnitude) comparison per indicator in the primary findings.",
+        "Proper JSON-object evidence_artifacts entries for R3_T3_E01 and R3_T3_E02 (currently strings; deterministic validation reports invalid_reference and missing_reference).",
+        "Resolution of the unexpected 'verify_t3.py' entry in changed_files, which conflicts with the no-tests rule and file ownership.",
+        "Required evidence artifact <unknown>: invalid_reference. Each evidence_artifacts entry must be a JSON object.",
+        "Required evidence artifact R3_T3_E01: missing_reference. The finding does not reference the evidence artifact declared by the responsibility contract.",
+        "Required evidence artifact R3_T3_E02: missing_reference. The finding does not reference the evidence artifact declared by the responsibility contract."
+      ],
+      "deferred_global_requirements": [
+        "All four task findings (R3_T1 through R3_T4) written when pipeline.py is run for each task — deferred until all tasks complete.",
+        "No task writes to another task's finding or evidence path — deferred to consolidated review.",
+        "Every declared evidence artifact exists at its declared path with declared format and required columns after the corresponding task run — deferred to consolidated review; current-task evidence reference issues are handled here."
+      ],
+      "repair_instructions": [
+        "In the primary findings JSON, add a compact per-pair cross-platform association summary reporting effect_size, ci_low, ci_high, and n for each of the 21 pairs (or a representative compact table), and a per-indicator vs-streams summary reporting effect_size, ci_low, ci_high, n, and direction for each of the 7 indicators.",
+        "Explicitly state direction (positive/negative) and strength (effect-size magnitude with CI) for each indicator's association with streams, and state the comparison that supports the 'most consistently associated' ranking.",
+        "Replace the evidence_artifacts string entries with JSON objects, one per declared artifact, each containing artifact_id (R3_T3_E01, R3_T3_E02), path (exact contract paths), format ('csv'), description, columns (exact required columns), record_count, and purpose, so the deterministic evidence validation can match them.",
+        "Remove 'verify_t3.py' from changed_files (and do not create such files), or document why it is not a test/verification file; the task prohibits creating unit tests or test directories.",
+        "Re-run the pipeline for T3 and re-report the actual exit status and the evidence_artifacts objects; do not claim checks passed unless they actually ran.",
+        "Resolve this deterministic application check: Required evidence artifact <unknown>: invalid_reference. Each evidence_artifacts entry must be a JSON object.",
+        "Resolve this deterministic application check: Required evidence artifact R3_T3_E01: missing_reference. The finding does not reference the evidence artifact declared by the responsibility contract.",
+        "Resolve this deterministic application check: Required evidence artifact R3_T3_E02: missing_reference. The finding does not reference the evidence artifact declared by the responsibility contract."
+      ],
+      "review_errors": [],
+      "independent_code_verification": false,
+      "independent_numeric_verification": false
+    },
+    {
+      "review_type": "requirements_coverage_only",
+      "task_ref": {
+        "run_id": "spotify_plan_01",
+        "responsibility_id": "R3",
+        "task_id": "T3"
+      },
+      "review_status": "coverage_complete",
+      "summary": "The T3 result reports all required deliverables: pairwise cross-platform associations (21 pairs) and platform-vs-streams associations (7) with effect sizes, CIs, and n; scale/coding summary per indicator with min, max, unique_count, converted_count, missing_count; missingness handling for in_shazam_charts and in_deezer_playlists; a ranking of indicators most consistently associated with streams with direction and strength; both declared evidence artifacts with matching paths, formats, and required columns; and observational limitations without causal language. Deterministic pre-checks and evidence validation report no identity or artifact issues. No missing, incomplete, ambiguous, or conflicting items were found for the current task.",
+      "expected_deliverables": [
+        {
+          "name": "T3 findings JSON (output/runs/spotify_plan_01/findings/R3_T3.json)",
+          "requirement": "Contains pairwise cross-platform indicator associations and each indicator's association with streams, with effect sizes and uncertainty.",
+          "status": "present",
+          "evidence_refs": [
+            "$.findings.cross_platform_associations",
+            "$.findings.platform_vs_streams",
+            "$.findings.streams_ranking",
+            "$.artifacts"
+          ],
+          "details": "21 cross-platform pairs and 7 vs-streams rows reported with method, effect_size, ci_low, ci_high, n; ranking includes direction and strength."
+        },
+        {
+          "name": "R3_T3_E01 platform_indicator_associations.csv",
+          "requirement": "Complete pairwise cross-platform indicator association table plus each indicator's association with streams, with columns indicator_a, indicator_b, method, effect_size, ci_low, ci_high, n, missing_note.",
+          "status": "present",
+          "evidence_refs": [
+            "$.evidence_artifacts[0]",
+            "$.evidence[0]"
+          ],
+          "details": "Reported path matches contract; columns match exactly; record_count 28 = 21 cross pairs + 7 vs-streams. Deterministic evidence validation reports no issues."
+        },
+        {
+          "name": "R3_T3_E02 platform_indicator_scale_summary.csv",
+          "requirement": "Scale and coding summary per platform indicator with columns indicator, min, max, unique_count, converted_count, missing_count.",
+          "status": "present",
+          "evidence_refs": [
+            "$.evidence_artifacts[1]",
+            "$.evidence[1]",
+            "$.findings.scale_coding_summary"
+          ],
+          "details": "Reported path matches contract; columns match exactly; record_count 7 (one per indicator). Deterministic evidence validation reports no issues."
+        }
+      ],
+      "criteria": [
+        {
+          "criterion_id": "T3-AC1",
+          "source": "task contract acceptance_criteria.T3",
+          "requirement": "Running pipeline.py with --task-id T3 writes R3_T3.json containing pairwise cross-platform indicator associations and each indicator's association with streams, with effect sizes and uncertainty.",
+          "status": "present",
+          "evidence_refs": [
+            "$.findings.cross_platform_associations",
+            "$.findings.platform_vs_streams",
+            "$.execution.exit_code",
+            "$.artifacts"
+          ],
+          "details": "21 cross-platform pairs and 7 vs-streams associations reported with effect_size, ci_low, ci_high, n. Execution reports exit_code 0 and findings path listed in artifacts.",
+          "required_action": ""
+        },
+        {
+          "criterion_id": "T3-AC2",
+          "source": "task contract acceptance_criteria.T3",
+          "requirement": "The T3 finding reports scale and coding caveats for each platform indicator (range, cardinality, string-to-numeric conversion counts) and missingness handling for in_shazam_charts and in_deezer_playlists.",
+          "status": "present",
+          "evidence_refs": [
+            "$.findings.scale_coding_summary",
+            "$.findings.missingness_handling"
+          ],
+          "details": "scale_coding_summary reports min, max, unique_count, converted_count, missing_count for all seven indicators; missingness_handling explicitly covers in_shazam_charts (50 missing) and in_deezer_playlists (0 missing) with handling method.",
+          "required_action": ""
+        },
+        {
+          "criterion_id": "T3-AC3",
+          "source": "task contract acceptance_criteria.T3",
+          "requirement": "The T3 finding identifies which cross-platform signals are most consistently associated with streams and states the direction and strength comparison.",
+          "status": "present",
+          "evidence_refs": [
+            "$.findings.most_consistently_associated_with_streams",
+            "$.findings.streams_ranking",
+            "$.findings.key_conclusions"
+          ],
+          "details": "Identifies in_spotify_playlists, in_deezer_playlists, in_apple_playlists as most consistently associated; ranking includes direction (positive) and strength (strong/moderate/weak) per indicator.",
+          "required_action": ""
+        },
+        {
+          "criterion_id": "T3-AC4",
+          "source": "task contract acceptance_criteria.T3",
+          "requirement": "The T3 evidence CSV lists every platform-indicator pair and platform-indicator vs streams association row with columns indicator_a, indicator_b, method, effect_size, ci_low, ci_high, n, missing_note.",
+          "status": "present",
+          "evidence_refs": [
+            "$.evidence_artifacts[0].columns",
+            "$.evidence_artifacts[0].record_count",
+            "$.evidence[0]"
+          ],
+          "details": "Columns match exactly; record_count 28 covers 21 cross pairs + 7 vs-streams rows. Deterministic evidence validation reports no issues.",
+          "required_action": ""
+        },
+        {
+          "criterion_id": "T3-PROMPT-CROSS",
+          "source": "task prompt coverage requirements",
+          "requirement": "Quantify cross-platform relationships among playlist and chart indicators.",
+          "status": "present",
+          "evidence_refs": [
+            "$.findings.cross_platform_associations",
+            "$.findings.cross_platform_associations_count"
+          ],
+          "details": "21 pairwise associations reported across all seven indicators.",
+          "required_action": ""
+        },
+        {
+          "criterion_id": "T3-PROMPT-VS-STREAMS",
+          "source": "task prompt coverage requirements",
+          "requirement": "Compare platform indicators' associations with Spotify streams.",
+          "status": "present",
+          "evidence_refs": [
+            "$.findings.platform_vs_streams",
+            "$.findings.streams_ranking"
+          ],
+          "details": "All seven indicators compared against streams with effect sizes, CIs, n, direction, and strength.",
+          "required_action": ""
+        },
+        {
+          "criterion_id": "T3-PROMPT-SCALE-CODING",
+          "source": "task prompt coverage requirements",
+          "requirement": "Account for scale, coding, and missingness differences across platform metrics.",
+          "status": "present",
+          "evidence_refs": [
+            "$.findings.scale_coding_summary",
+            "$.findings.missingness_handling",
+            "$.limitations"
+          ],
+          "details": "Scale/coding summary per indicator plus explicit missingness handling and limitations noting coercion and pairwise-complete deletion.",
+          "required_action": ""
+        },
+        {
+          "criterion_id": "T3-PROMPT-CONSISTENCY",
+          "source": "task prompt coverage requirements",
+          "requirement": "Identify which platform popularity signals are most consistently associated with streaming outcomes.",
+          "status": "present",
+          "evidence_refs": [
+            "$.findings.most_consistently_associated_with_streams",
+            "$.findings.key_conclusions"
+          ],
+          "details": "Explicit list of most consistently associated indicators plus narrative conclusion.",
+          "required_action": ""
+        },
+        {
+          "criterion_id": "T3-PROMPT-CONVERSION",
+          "source": "task prompt acceptance criteria",
+          "requirement": "Numeric-coded string fields are converted to numeric before analysis and conversion counts are reported.",
+          "status": "present",
+          "evidence_refs": [
+            "$.findings.scale_coding_summary",
+            "$.checks"
+          ],
+          "details": "converted_count reported per indicator (shazam 903, others 953); checks include conversion_counts_reported. This is a report of the claim, not independent verification.",
+          "required_action": ""
+        },
+        {
+          "criterion_id": "T3-PROMPT-NO-CAUSAL",
+          "source": "task prompt acceptance criteria",
+          "requirement": "Findings avoid causal language and note observational limitations.",
+          "status": "present",
+          "evidence_refs": [
+            "$.limitations",
+            "$.findings.key_conclusions"
+          ],
+          "details": "Limitations explicitly state observational/descriptive associations only, no causal inference; key_conclusions uses associational language.",
+          "required_action": ""
+        },
+        {
+          "criterion_id": "T3-RETURN-ENVELOPE",
+          "source": "task prompt return value",
+          "requirement": "Return strict JSON with responsibility_id, task_id, status, findings, evidence, evidence_artifacts, checks, execution, artifacts, limitations, errors.",
+          "status": "present",
+          "evidence_refs": [
+            "$.responsibility_id",
+            "$.task_id",
+            "$.status",
+            "$.findings",
+            "$.evidence",
+            "$.evidence_artifacts",
+            "$.checks",
+            "$.execution",
+            "$.artifacts",
+            "$.limitations",
+            "$.errors"
+          ],
+          "details": "All required envelope fields present; status completed; errors empty.",
+          "required_action": ""
+        },
+        {
+          "criterion_id": "T3-IDENTITY",
+          "source": "common rule / deterministic pre-check",
+          "requirement": "Result identifies the correct responsibility and task.",
+          "status": "present",
+          "evidence_refs": [
+            "$.responsibility_id",
+            "$.task_id"
+          ],
+          "details": "responsibility_id R3 and task_id T3 match the task reference; deterministic identity_issues empty.",
+          "required_action": ""
+        },
+        {
+          "criterion_id": "T3-EVIDENCE-VALIDATION",
+          "source": "deterministic evidence validation report",
+          "requirement": "Declared evidence artifacts are present and structurally valid.",
+          "status": "present",
+          "evidence_refs": [
+            "$.evidence_artifacts"
+          ],
+          "details": "Deterministic report states valid=true, required_valid=true, no issues; both declared artifacts referenced.",
+          "required_action": ""
+        },
+        {
+          "criterion_id": "T3-DATA-OUTPUTS",
+          "source": "contract data_outputs",
+          "requirement": "If contract data_outputs has entries for T3, require processed_datasets reporting.",
+          "status": "not_applicable",
+          "evidence_refs": [],
+          "details": "Contract data_outputs is empty; no processed_datasets requirement applies.",
+          "required_action": ""
+        },
+        {
+          "criterion_id": "GLOBAL-ALL-TASKS",
+          "source": "global acceptance criteria",
+          "requirement": "All four task findings written and full responsibility run produces all four.",
+          "status": "not_applicable",
+          "evidence_refs": [],
+          "details": "Deferred: only assessable after T1-T4 complete.",
+          "required_action": ""
+        },
+        {
+          "criterion_id": "GLOBAL-NO-CROSS-WRITE",
+          "source": "global acceptance criteria",
+          "requirement": "No task writes to another task's finding or evidence path; no raw data modification.",
+          "status": "present",
+          "evidence_refs": [
+            "$.artifacts",
+            "$.execution.files_created",
+            "$.execution.files_modified"
+          ],
+          "details": "Reported artifacts and files_created/modified are confined to T3 paths and shared pipeline.py; no raw data paths reported as modified. This is a report, not independent verification.",
+          "required_action": ""
+        },
+        {
+          "criterion_id": "GLOBAL-CONVERSION",
+          "source": "global acceptance criteria",
+          "requirement": "Numeric-coded string fields converted and conversion counts reported in each relevant task finding.",
+          "status": "present",
+          "evidence_refs": [
+            "$.findings.scale_coding_summary"
+          ],
+          "details": "Conversion counts reported for T3 indicators.",
+          "required_action": ""
+        },
+        {
+          "criterion_id": "GLOBAL-EVIDENCE-EXISTS",
+          "source": "global acceptance criteria",
+          "requirement": "Every declared evidence artifact exists at declared path with declared format and required columns after task run.",
+          "status": "present",
+          "evidence_refs": [
+            "$.evidence_artifacts"
+          ],
+          "details": "Deterministic evidence validation reports both artifacts valid with no issues.",
+          "required_action": ""
+        },
+        {
+          "criterion_id": "GLOBAL-NO-CAUSAL",
+          "source": "global acceptance criteria",
+          "requirement": "Findings avoid causal language and note observational limitations.",
+          "status": "present",
+          "evidence_refs": [
+            "$.limitations"
+          ],
+          "details": "Observational limitations explicitly stated.",
+          "required_action": ""
+        }
+      ],
+      "missing_items": [],
+      "deferred_global_requirements": [
+        "All four task findings (R3_T1.json through R3_T4.json) written and a full responsibility run produces all four — assessable only after T1-T4 complete.",
+        "No task writes to another task's finding or evidence path and no code modifies data/raw/ — cross-task verification deferred until all tasks complete."
+      ],
+      "repair_instructions": [],
+      "review_errors": [],
+      "independent_code_verification": false,
+      "independent_numeric_verification": false
+    }
+  ],
+  "repair_attempts": 1,
+  "review_generation_error": false,
+  "orchestration_error": "",
+  "evidence_validation": {
+    "responsibility_id": "R3",
+    "task_id": "T3",
+    "run_id": "spotify_plan_01",
+    "evidence_dir": "output/runs/spotify_plan_01/evidence/R3_T3",
+    "declared_artifact_count": 2,
+    "referenced_artifact_count": 2,
+    "issues": [],
+    "required_issues": [],
+    "valid": true,
+    "required_valid": true
+  },
+  "evidence_validation_artifact": "output/runs/spotify_plan_01/reviews/R3_T3_evidence_validation.json",
+  "independent_code_verification": false,
+  "independent_numeric_verification": false,
+  "independent_evidence_verification": false
+}

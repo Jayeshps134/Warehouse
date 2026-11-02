@@ -1,0 +1,401 @@
+attribute,group,outcome,n,median,mean
+bpm,"(100.0, 121.0]",streams,231,323437194.0,544472766.506493
+bpm,"(121.0, 140.0]",streams,229,244585109.0,455456202.938865
+bpm,"(140.0, 206.0]",streams,238,295257976.0,524749219.508403
+bpm,"(64.999, 100.0]",streams,254,298341408.5,529511160.484252
+bpm,"(100.0, 121.0]",in_spotify_charts,232,2.0,10.448276
+bpm,"(121.0, 140.0]",in_spotify_charts,229,5.0,14.340611
+bpm,"(140.0, 206.0]",in_spotify_charts,238,3.5,11.710084
+bpm,"(64.999, 100.0]",in_spotify_charts,254,2.0,11.614173
+bpm,"(100.0, 121.0]",in_apple_charts,232,37.5,52.116379
+bpm,"(121.0, 140.0]",in_apple_charts,229,53.0,59.489083
+bpm,"(140.0, 206.0]",in_apple_charts,238,37.0,49.310924
+bpm,"(64.999, 100.0]",in_apple_charts,254,26.0,47.318898
+bpm,"(100.0, 121.0]",in_deezer_charts,232,0.0,2.676724
+bpm,"(121.0, 140.0]",in_deezer_charts,229,0.0,3.10917
+bpm,"(140.0, 206.0]",in_deezer_charts,238,0.0,2.546218
+bpm,"(64.999, 100.0]",in_deezer_charts,254,0.0,2.370079
+bpm,"(100.0, 121.0]",in_shazam_charts,220,2.5,50.768182
+bpm,"(121.0, 140.0]",in_shazam_charts,216,7.5,76.018519
+bpm,"(140.0, 206.0]",in_shazam_charts,224,2.0,65.879464
+bpm,"(64.999, 100.0]",in_shazam_charts,243,2.0,48.683128
+danceability_%,"(22.999, 57.0]",streams,246,366765363.0,592442106.337398
+danceability_%,"(57.0, 69.0]",streams,235,286400165.0,515911337.855319
+danceability_%,"(69.0, 78.0]",streams,240,301426477.5,514211334.533333
+danceability_%,"(78.0, 96.0]",streams,231,254218729.0,428866604.757576
+danceability_%,"(22.999, 57.0]",in_spotify_charts,247,2.0,12.093117
+danceability_%,"(57.0, 69.0]",in_spotify_charts,235,4.0,12.110638
+danceability_%,"(69.0, 78.0]",in_spotify_charts,240,4.0,11.558333
+danceability_%,"(78.0, 96.0]",in_spotify_charts,231,3.0,12.285714
+danceability_%,"(22.999, 57.0]",in_apple_charts,247,42.0,55.62753
+danceability_%,"(57.0, 69.0]",in_apple_charts,235,36.0,49.195745
+danceability_%,"(69.0, 78.0]",in_apple_charts,240,48.5,53.7875
+danceability_%,"(78.0, 96.0]",in_apple_charts,231,29.0,48.74026
+danceability_%,"(22.999, 57.0]",in_deezer_charts,247,0.0,2.222672
+danceability_%,"(57.0, 69.0]",in_deezer_charts,235,0.0,2.289362
+danceability_%,"(69.0, 78.0]",in_deezer_charts,240,0.0,3.304167
+danceability_%,"(78.0, 96.0]",in_deezer_charts,231,0.0,2.861472
+danceability_%,"(22.999, 57.0]",in_shazam_charts,232,2.0,66.857759
+danceability_%,"(57.0, 69.0]",in_shazam_charts,223,2.0,63.44843
+danceability_%,"(69.0, 78.0]",in_shazam_charts,225,5.0,48.022222
+danceability_%,"(78.0, 96.0]",in_shazam_charts,223,2.0,61.484305
+valence_%,"(3.999, 32.0]",streams,239,304079786.0,520173193.761506
+valence_%,"(32.0, 51.0]",streams,238,306510221.5,560640466.806723
+valence_%,"(51.0, 70.0]",streams,241,291709698.0,502801273.365145
+valence_%,"(70.0, 97.0]",streams,234,261350338.5,472349988.25641
+valence_%,"(3.999, 32.0]",in_spotify_charts,239,2.0,10.635983
+valence_%,"(32.0, 51.0]",in_spotify_charts,238,3.0,12.621849
+valence_%,"(51.0, 70.0]",in_spotify_charts,241,4.0,12.917012
+valence_%,"(70.0, 97.0]",in_spotify_charts,235,3.0,11.855319
+valence_%,"(3.999, 32.0]",in_apple_charts,239,32.0,48.364017
+valence_%,"(32.0, 51.0]",in_apple_charts,238,29.0,47.12605
+valence_%,"(51.0, 70.0]",in_apple_charts,241,55.0,60.348548
+valence_%,"(70.0, 97.0]",in_apple_charts,235,39.0,51.702128
+valence_%,"(3.999, 32.0]",in_deezer_charts,239,0.0,2.330544
+valence_%,"(32.0, 51.0]",in_deezer_charts,238,0.0,2.021008
+valence_%,"(51.0, 70.0]",in_deezer_charts,241,0.0,3.174274
+valence_%,"(70.0, 97.0]",in_deezer_charts,235,0.0,3.140426
+valence_%,"(3.999, 32.0]",in_shazam_charts,229,2.0,71.737991
+valence_%,"(32.0, 51.0]",in_shazam_charts,224,4.0,52.383929
+valence_%,"(51.0, 70.0]",in_shazam_charts,229,3.0,56.362445
+valence_%,"(70.0, 97.0]",in_shazam_charts,221,2.0,59.307692
+energy_%,"(53.0, 66.0]",streams,254,310241720.5,518188269.582677
+energy_%,"(66.0, 77.0]",streams,230,279065469.0,491709234.534783
+energy_%,"(77.0, 97.0]",streams,227,265548837.0,495626146.955947
+energy_%,"(8.999, 53.0]",streams,241,297328960.0,548708501.103734
+energy_%,"(53.0, 66.0]",in_spotify_charts,254,4.0,12.145669
+energy_%,"(66.0, 77.0]",in_spotify_charts,231,4.0,13.640693
+energy_%,"(77.0, 97.0]",in_spotify_charts,227,4.0,13.048458
+energy_%,"(8.999, 53.0]",in_spotify_charts,241,1.0,9.323651
+energy_%,"(53.0, 66.0]",in_apple_charts,254,31.5,50.519685
+energy_%,"(66.0, 77.0]",in_apple_charts,231,47.0,56.965368
+energy_%,"(77.0, 97.0]",in_apple_charts,227,52.0,56.991189
+energy_%,"(8.999, 53.0]",in_apple_charts,241,26.0,43.738589
+energy_%,"(53.0, 66.0]",in_deezer_charts,254,0.0,2.220472
+energy_%,"(66.0, 77.0]",in_deezer_charts,231,0.0,3.437229
+energy_%,"(77.0, 97.0]",in_deezer_charts,227,0.0,3.176211
+energy_%,"(8.999, 53.0]",in_deezer_charts,241,0.0,1.917012
+energy_%,"(53.0, 66.0]",in_shazam_charts,242,2.0,60.103306
+energy_%,"(66.0, 77.0]",in_shazam_charts,217,3.0,59.769585
+energy_%,"(77.0, 97.0]",in_shazam_charts,217,3.0,71.935484
+energy_%,"(8.999, 53.0]",in_shazam_charts,227,2.0,48.682819
+acousticness_%,"(-0.001, 6.0]",streams,265,342779426.0,584466274.611321
+acousticness_%,"(18.0, 43.0]",streams,231,273914335.0,461770563.428571
+acousticness_%,"(43.0, 97.0]",streams,230,284120288.5,538446485.191304
+acousticness_%,"(6.0, 18.0]",streams,226,284233217.5,460458292.141593
+acousticness_%,"(-0.001, 6.0]",in_spotify_charts,265,4.0,11.686792
+acousticness_%,"(18.0, 43.0]",in_spotify_charts,231,4.0,12.722944
+acousticness_%,"(43.0, 97.0]",in_spotify_charts,230,2.0,9.752174
+acousticness_%,"(6.0, 18.0]",in_spotify_charts,227,4.0,13.947137
+acousticness_%,"(-0.001, 6.0]",in_apple_charts,265,52.0,56.573585
+acousticness_%,"(18.0, 43.0]",in_apple_charts,231,40.0,52.051948
+acousticness_%,"(43.0, 97.0]",in_apple_charts,230,29.0,46.495652
+acousticness_%,"(6.0, 18.0]",in_apple_charts,227,33.0,51.801762
+acousticness_%,"(-0.001, 6.0]",in_deezer_charts,265,0.0,2.656604
+acousticness_%,"(18.0, 43.0]",in_deezer_charts,231,0.0,3.238095
+acousticness_%,"(43.0, 97.0]",in_deezer_charts,230,0.0,2.130435
+acousticness_%,"(6.0, 18.0]",in_deezer_charts,227,0.0,2.638767
+acousticness_%,"(-0.001, 6.0]",in_shazam_charts,252,3.0,59.428571
+acousticness_%,"(18.0, 43.0]",in_shazam_charts,216,2.0,56.782407
+acousticness_%,"(43.0, 97.0]",in_shazam_charts,214,1.5,59.570093
+acousticness_%,"(6.0, 18.0]",in_shazam_charts,221,3.0,64.19457
+instrumentalness_%,"(-0.001, 91.0]",streams,952,290530915.0,514137424.939076
+instrumentalness_%,"(-0.001, 91.0]",in_spotify_charts,953,3.0,12.009444
+instrumentalness_%,"(-0.001, 91.0]",in_apple_charts,953,38.0,51.908709
+instrumentalness_%,"(-0.001, 91.0]",in_deezer_charts,953,0.0,2.666317
+instrumentalness_%,"(-0.001, 91.0]",in_shazam_charts,903,2.0,59.99557
+liveness_%,"(10.0, 12.0]",streams,174,225775958.0,443952649.367816
+liveness_%,"(12.0, 24.0]",streams,231,313113297.0,513751012.549784
+liveness_%,"(2.999, 10.0]",streams,314,319556810.0,573201143.528662
+liveness_%,"(24.0, 97.0]",streams,233,258714692.0,487336586.201717
+liveness_%,"(10.0, 12.0]",in_spotify_charts,174,4.0,13.362069
+liveness_%,"(12.0, 24.0]",in_spotify_charts,232,3.0,10.452586
+liveness_%,"(2.999, 10.0]",in_spotify_charts,314,3.0,12.952229
+liveness_%,"(24.0, 97.0]",in_spotify_charts,233,2.0,11.27897
+liveness_%,"(10.0, 12.0]",in_apple_charts,174,32.5,52.045977
+liveness_%,"(12.0, 24.0]",in_apple_charts,232,35.0,50.556034
+liveness_%,"(2.999, 10.0]",in_apple_charts,314,43.5,53.828025
+liveness_%,"(24.0, 97.0]",in_apple_charts,233,38.0,50.566524
+liveness_%,"(10.0, 12.0]",in_deezer_charts,174,0.0,2.252874
+liveness_%,"(12.0, 24.0]",in_deezer_charts,232,0.0,2.25431
+liveness_%,"(2.999, 10.0]",in_deezer_charts,314,0.0,2.882166
+liveness_%,"(24.0, 97.0]",in_deezer_charts,233,0.0,3.094421
+liveness_%,"(10.0, 12.0]",in_shazam_charts,164,3.0,67.365854
+liveness_%,"(12.0, 24.0]",in_shazam_charts,225,3.0,49.106667
+liveness_%,"(2.999, 10.0]",in_shazam_charts,296,2.0,69.391892
+liveness_%,"(24.0, 97.0]",in_shazam_charts,218,2.0,52.931193
+speechiness_%,"(1.999, 4.0]",streams,329,338564981.0,559296860.768997
+speechiness_%,"(11.0, 64.0]",streams,233,245095641.0,413725777.296137
+speechiness_%,"(4.0, 6.0]",streams,206,299607381.0,545200653.635922
+speechiness_%,"(6.0, 11.0]",streams,184,283787882.0,525764785.815217
+speechiness_%,"(1.999, 4.0]",in_spotify_charts,330,4.0,12.39697
+speechiness_%,"(11.0, 64.0]",in_spotify_charts,233,0.0,9.618026
+speechiness_%,"(4.0, 6.0]",in_spotify_charts,206,4.0,13.582524
+speechiness_%,"(6.0, 11.0]",in_spotify_charts,184,4.0,12.581522
+speechiness_%,"(1.999, 4.0]",in_apple_charts,330,53.0,57.463636
+speechiness_%,"(11.0, 64.0]",in_apple_charts,233,22.0,40.729614
+speechiness_%,"(4.0, 6.0]",in_apple_charts,206,40.0,51.694175
+speechiness_%,"(6.0, 11.0]",in_apple_charts,184,47.5,56.342391
+speechiness_%,"(1.999, 4.0]",in_deezer_charts,330,0.0,2.606061
+speechiness_%,"(11.0, 64.0]",in_deezer_charts,233,0.0,1.832618
+speechiness_%,"(4.0, 6.0]",in_deezer_charts,206,0.0,3.257282
+speechiness_%,"(6.0, 11.0]",in_deezer_charts,184,0.0,3.168478
+speechiness_%,"(1.999, 4.0]",in_shazam_charts,309,4.0,64.737864
+speechiness_%,"(11.0, 64.0]",in_shazam_charts,227,1.0,44.77533
+speechiness_%,"(4.0, 6.0]",in_shazam_charts,196,6.0,56.44898
+speechiness_%,"(6.0, 11.0]",in_shazam_charts,171,3.0,75.695906
+released_year,"(1929.999, 2020.0]",streams,256,922119492.5,1068124466.550781
+released_year,"(2020.0, 2022.0]",streams,521,263280370.0,365087295.587332
+released_year,"(2022.0, 2023.0]",streams,175,107753850.0,147477052.022857
+released_year,"(1929.999, 2020.0]",in_spotify_charts,257,4.0,12.910506
+released_year,"(2020.0, 2022.0]",in_spotify_charts,521,0.0,7.506718
+released_year,"(2022.0, 2023.0]",in_spotify_charts,175,15.0,24.091429
+released_year,"(1929.999, 2020.0]",in_apple_charts,257,60.0,63.634241
+released_year,"(2020.0, 2022.0]",in_apple_charts,521,23.0,40.138196
+released_year,"(2022.0, 2023.0]",in_apple_charts,175,64.0,69.731429
+released_year,"(1929.999, 2020.0]",in_deezer_charts,257,0.0,1.782101
+released_year,"(2020.0, 2022.0]",in_deezer_charts,521,0.0,2.548944
+released_year,"(2022.0, 2023.0]",in_deezer_charts,175,1.0,4.314286
+released_year,"(1929.999, 2020.0]",in_shazam_charts,227,5.0,69.259912
+released_year,"(2020.0, 2022.0]",in_shazam_charts,501,1.0,23.333333
+released_year,"(2022.0, 2023.0]",in_shazam_charts,175,50.0,152.937143
+released_month,1,streams,133,500340342.0,727506136.917293
+released_month,2,streams,61,233801632.0,353153502.196721
+released_month,3,streams,86,226553274.0,477052608.616279
+released_month,4,streams,66,201545267.0,404145979.757576
+released_month,5,streams,128,230577871.5,415669054.5
+released_month,6,streams,86,170794017.5,410044671.05814
+released_month,7,streams,62,354748772.5,482176477.66129
+released_month,8,streams,46,426845417.0,631265700.978261
+released_month,9,streams,56,414941972.5,734644353.107143
+released_month,10,streams,73,342779426.0,588902402.054795
+released_month,11,streams,80,346327667.0,552592270.6125
+released_month,12,streams,75,247737946.0,369573391.64
+released_month,1,in_spotify_charts,134,0.0,11.455224
+released_month,2,in_spotify_charts,61,9.0,13.868852
+released_month,3,in_spotify_charts,86,3.5,13.244186
+released_month,4,in_spotify_charts,66,4.0,11.454545
+released_month,5,in_spotify_charts,128,2.5,10.164062
+released_month,6,in_spotify_charts,86,6.0,16.790698
+released_month,7,in_spotify_charts,62,14.5,21.5
+released_month,8,in_spotify_charts,46,4.5,11.913043
+released_month,9,in_spotify_charts,56,2.0,7.767857
+released_month,10,in_spotify_charts,73,0.0,8.136986
+released_month,11,in_spotify_charts,80,0.0,8.575
+released_month,12,in_spotify_charts,75,3.0,11.04
+released_month,1,in_apple_charts,134,46.0,55.373134
+released_month,2,in_apple_charts,61,33.0,47.590164
+released_month,3,in_apple_charts,86,40.5,55.651163
+released_month,4,in_apple_charts,66,41.0,50.772727
+released_month,5,in_apple_charts,128,20.5,43.34375
+released_month,6,in_apple_charts,86,47.0,58.569767
+released_month,7,in_apple_charts,62,52.0,61.258065
+released_month,8,in_apple_charts,46,24.5,52.73913
+released_month,9,in_apple_charts,56,34.0,51.982143
+released_month,10,in_apple_charts,73,34.0,51.657534
+released_month,11,in_apple_charts,80,42.5,48.3875
+released_month,12,in_apple_charts,75,31.0,48.626667
+released_month,1,in_deezer_charts,134,0.0,1.985075
+released_month,2,in_deezer_charts,61,1.0,2.606557
+released_month,3,in_deezer_charts,86,0.0,3.151163
+released_month,4,in_deezer_charts,66,0.0,2.757576
+released_month,5,in_deezer_charts,128,0.0,2.398438
+released_month,6,in_deezer_charts,86,1.0,3.988372
+released_month,7,in_deezer_charts,62,1.0,3.870968
+released_month,8,in_deezer_charts,46,0.0,2.5
+released_month,9,in_deezer_charts,56,0.0,2.928571
+released_month,10,in_deezer_charts,73,0.0,2.109589
+released_month,11,in_deezer_charts,80,0.0,2.3875
+released_month,12,in_deezer_charts,75,0.0,1.986667
+released_month,1,in_shazam_charts,123,2.0,65.756098
+released_month,2,in_shazam_charts,60,3.0,77.616667
+released_month,3,in_shazam_charts,82,6.5,71.621951
+released_month,4,in_shazam_charts,66,10.5,73.636364
+released_month,5,in_shazam_charts,124,1.0,47.080645
+released_month,6,in_shazam_charts,81,5.0,115.753086
+released_month,7,in_shazam_charts,56,5.5,94.946429
+released_month,8,in_shazam_charts,43,2.0,46.674419
+released_month,9,in_shazam_charts,51,4.0,41.686275
+released_month,10,in_shazam_charts,69,1.0,26.318841
+released_month,11,in_shazam_charts,75,1.0,23.64
+released_month,12,in_shazam_charts,73,2.0,33.493151
+released_day,"(0.999, 6.0]",streams,268,344543796.5,571890130.503731
+released_day,"(13.0, 22.0]",streams,255,298063749.0,488862165.047059
+released_day,"(22.0, 31.0]",streams,210,324917104.0,574088723.32381
+released_day,"(6.0, 13.0]",streams,219,211372494.0,415405431.881279
+released_day,"(0.999, 6.0]",in_spotify_charts,269,4.0,11.869888
+released_day,"(13.0, 22.0]",in_spotify_charts,255,4.0,12.533333
+released_day,"(22.0, 31.0]",in_spotify_charts,210,4.0,13.638095
+released_day,"(6.0, 13.0]",in_spotify_charts,219,0.0,10.009132
+released_day,"(0.999, 6.0]",in_apple_charts,269,39.0,51.531599
+released_day,"(13.0, 22.0]",in_apple_charts,255,38.0,51.211765
+released_day,"(22.0, 31.0]",in_apple_charts,210,41.5,53.819048
+released_day,"(6.0, 13.0]",in_apple_charts,219,34.0,51.351598
+released_day,"(0.999, 6.0]",in_deezer_charts,269,0.0,2.182156
+released_day,"(13.0, 22.0]",in_deezer_charts,255,0.0,2.439216
+released_day,"(22.0, 31.0]",in_deezer_charts,210,0.0,3.557143
+released_day,"(6.0, 13.0]",in_deezer_charts,219,0.0,2.671233
+released_day,"(0.999, 6.0]",in_shazam_charts,259,2.0,54.675676
+released_day,"(13.0, 22.0]",in_shazam_charts,240,4.0,66.320833
+released_day,"(22.0, 31.0]",in_shazam_charts,199,4.0,67.648241
+released_day,"(6.0, 13.0]",in_shazam_charts,205,2.0,51.882927
+artist_count,1,streams,586,333619963.0,568211662.209898
+artist_count,2,streams,254,249408543.5,462480785.791339
+artist_count,3,streams,85,231332117.0,381342098.305882
+artist_count,4,streams,15,159240673.0,306106246.466667
+artist_count,5,streams,5,133753727.0,144808200.4
+artist_count,6,streams,3,120847157.0,87466453.0
+artist_count,7,streams,2,339060067.5,339060067.5
+artist_count,8,streams,2,173221173.5,173221173.5
+artist_count,1,in_spotify_charts,587,3.0,11.855196
+artist_count,2,in_spotify_charts,254,4.0,12.783465
+artist_count,3,in_spotify_charts,85,1.0,12.8
+artist_count,4,in_spotify_charts,15,0.0,4.866667
+artist_count,5,in_spotify_charts,5,8.0,7.6
+artist_count,6,in_spotify_charts,3,4.0,2.666667
+artist_count,7,in_spotify_charts,2,0.5,0.5
+artist_count,8,in_spotify_charts,2,15.5,15.5
+artist_count,1,in_apple_charts,587,41.0,53.674617
+artist_count,2,in_apple_charts,254,43.0,54.751969
+artist_count,3,in_apple_charts,85,21.0,38.894118
+artist_count,4,in_apple_charts,15,6.0,20.0
+artist_count,5,in_apple_charts,5,10.0,25.2
+artist_count,6,in_apple_charts,3,78.0,65.333333
+artist_count,7,in_apple_charts,2,47.0,47.0
+artist_count,8,in_apple_charts,2,16.5,16.5
+artist_count,1,in_deezer_charts,587,0.0,2.50937
+artist_count,2,in_deezer_charts,254,1.0,3.224409
+artist_count,3,in_deezer_charts,85,0.0,2.411765
+artist_count,4,in_deezer_charts,15,0.0,2.133333
+artist_count,5,in_deezer_charts,5,1.0,1.0
+artist_count,6,in_deezer_charts,3,0.0,0.0
+artist_count,7,in_deezer_charts,2,0.0,0.0
+artist_count,8,in_deezer_charts,2,3.5,3.5
+artist_count,1,in_shazam_charts,549,2.0,60.03643
+artist_count,2,in_shazam_charts,245,4.0,63.008163
+artist_count,3,in_shazam_charts,83,1.0,62.036145
+artist_count,4,in_shazam_charts,15,1.0,26.266667
+artist_count,5,in_shazam_charts,5,0.0,10.4
+artist_count,6,in_shazam_charts,3,0.0,0.0
+artist_count,7,in_shazam_charts,1,0.0,0.0
+artist_count,8,in_shazam_charts,2,92.0,92.0
+in_spotify_playlists,"(2224.0, 5542.0]",streams,237,401036314.0,454538745.135021
+in_spotify_playlists,"(30.999, 875.0]",streams,239,122763672.0,144853016.351464
+in_spotify_playlists,"(5542.0, 52898.0]",streams,238,1161134881.5,1248276960.315126
+in_spotify_playlists,"(875.0, 2224.0]",streams,238,182544412.0,210182178.495798
+in_spotify_playlists,"(2224.0, 5542.0]",in_spotify_charts,238,2.5,11.89916
+in_spotify_playlists,"(30.999, 875.0]",in_spotify_charts,239,4.0,9.656904
+in_spotify_playlists,"(5542.0, 52898.0]",in_spotify_charts,238,7.0,17.941176
+in_spotify_playlists,"(875.0, 2224.0]",in_spotify_charts,238,0.0,8.55042
+in_spotify_playlists,"(2224.0, 5542.0]",in_apple_charts,238,42.0,49.844538
+in_spotify_playlists,"(30.999, 875.0]",in_apple_charts,239,25.0,48.154812
+in_spotify_playlists,"(5542.0, 52898.0]",in_apple_charts,238,76.5,77.588235
+in_spotify_playlists,"(875.0, 2224.0]",in_apple_charts,238,14.0,32.063025
+in_spotify_playlists,"(2224.0, 5542.0]",in_deezer_charts,238,0.0,3.239496
+in_spotify_playlists,"(30.999, 875.0]",in_deezer_charts,239,0.0,1.112971
+in_spotify_playlists,"(5542.0, 52898.0]",in_deezer_charts,238,1.0,4.878151
+in_spotify_playlists,"(875.0, 2224.0]",in_deezer_charts,238,0.0,1.441176
+in_spotify_playlists,"(2224.0, 5542.0]",in_shazam_charts,228,3.0,66.118421
+in_spotify_playlists,"(30.999, 875.0]",in_shazam_charts,238,1.0,42.806723
+in_spotify_playlists,"(5542.0, 52898.0]",in_shazam_charts,200,16.5,82.875
+in_spotify_playlists,"(875.0, 2224.0]",in_shazam_charts,237,0.0,52.059072
+in_spotify_charts,"(-0.001, 3.0]",streams,480,231827009.5,389316071.064583
+in_spotify_charts,"(16.0, 147.0]",streams,234,525540730.5,738920921.145299
+in_spotify_charts,"(3.0, 16.0]",streams,238,306570603.5,544872348.247899
+in_spotify_charts,"(-0.001, 3.0]",in_spotify_charts,481,0.0,0.320166
+in_spotify_charts,"(16.0, 147.0]",in_spotify_charts,234,34.0,39.478632
+in_spotify_charts,"(3.0, 16.0]",in_spotify_charts,238,8.0,8.62605
+in_spotify_charts,"(-0.001, 3.0]",in_apple_charts,481,13.0,30.430353
+in_spotify_charts,"(16.0, 147.0]",in_apple_charts,234,91.5,93.423077
+in_spotify_charts,"(3.0, 16.0]",in_apple_charts,238,50.0,54.5
+in_spotify_charts,"(-0.001, 3.0]",in_deezer_charts,481,0.0,0.721414
+in_spotify_charts,"(16.0, 147.0]",in_deezer_charts,234,4.0,7.333333
+in_spotify_charts,"(3.0, 16.0]",in_deezer_charts,238,0.5,2.008403
+in_spotify_charts,"(-0.001, 3.0]",in_shazam_charts,455,0.0,11.90989
+in_spotify_charts,"(16.0, 147.0]",in_shazam_charts,220,60.0,173.213636
+in_spotify_charts,"(3.0, 16.0]",in_shazam_charts,228,13.0,46.710526
+in_apple_playlists,"(-0.001, 13.0]",streams,241,138517666.0,219612542.506224
+in_apple_playlists,"(13.0, 34.0]",streams,239,194902696.0,279712596.90795
+in_apple_playlists,"(34.0, 88.0]",streams,236,342838682.0,463331493.665254
+in_apple_playlists,"(88.0, 672.0]",streams,236,964687449.0,1103112977.254237
+in_apple_playlists,"(-0.001, 13.0]",in_spotify_charts,241,0.0,6.041494
+in_apple_playlists,"(13.0, 34.0]",in_spotify_charts,240,3.0,9.4875
+in_apple_playlists,"(34.0, 88.0]",in_spotify_charts,236,4.0,15.0
+in_apple_playlists,"(88.0, 672.0]",in_spotify_charts,236,6.0,17.677966
+in_apple_playlists,"(-0.001, 13.0]",in_apple_charts,241,10.0,27.091286
+in_apple_playlists,"(13.0, 34.0]",in_apple_charts,240,24.5,43.183333
+in_apple_playlists,"(34.0, 88.0]",in_apple_charts,236,45.0,55.377119
+in_apple_playlists,"(88.0, 672.0]",in_apple_charts,236,79.5,82.65678
+in_apple_playlists,"(-0.001, 13.0]",in_deezer_charts,241,0.0,0.647303
+in_apple_playlists,"(13.0, 34.0]",in_deezer_charts,240,0.0,1.254167
+in_apple_playlists,"(34.0, 88.0]",in_deezer_charts,236,0.0,2.970339
+in_apple_playlists,"(88.0, 672.0]",in_deezer_charts,236,1.0,5.860169
+in_apple_playlists,"(-0.001, 13.0]",in_shazam_charts,240,0.0,17.491667
+in_apple_playlists,"(13.0, 34.0]",in_shazam_charts,238,1.0,28.718487
+in_apple_playlists,"(34.0, 88.0]",in_shazam_charts,225,7.0,104.4
+in_apple_playlists,"(88.0, 672.0]",in_shazam_charts,200,21.5,98.265
+in_apple_charts,"(-0.001, 7.0]",streams,243,184308753.0,323384358.740741
+in_apple_charts,"(38.0, 87.0]",streams,242,386661056.0,576321521.247934
+in_apple_charts,"(7.0, 38.0]",streams,233,253650850.0,381583133.193133
+in_apple_charts,"(87.0, 275.0]",streams,234,525931251.5,779904919.623932
+in_apple_charts,"(-0.001, 7.0]",in_spotify_charts,244,0.0,3.012295
+in_apple_charts,"(38.0, 87.0]",in_spotify_charts,242,6.0,12.665289
+in_apple_charts,"(7.0, 38.0]",in_spotify_charts,233,0.0,5.854077
+in_apple_charts,"(87.0, 275.0]",in_spotify_charts,234,18.0,26.84188
+in_apple_charts,"(-0.001, 7.0]",in_apple_charts,244,1.0,1.909836
+in_apple_charts,"(38.0, 87.0]",in_apple_charts,242,65.0,63.607438
+in_apple_charts,"(7.0, 38.0]",in_apple_charts,233,18.0,19.922747
+in_apple_charts,"(87.0, 275.0]",in_apple_charts,234,113.0,123.794872
+in_apple_charts,"(-0.001, 7.0]",in_deezer_charts,244,0.0,0.885246
+in_apple_charts,"(38.0, 87.0]",in_deezer_charts,242,1.0,2.752066
+in_apple_charts,"(7.0, 38.0]",in_deezer_charts,233,0.0,1.150215
+in_apple_charts,"(87.0, 275.0]",in_deezer_charts,234,1.5,5.944444
+in_apple_charts,"(-0.001, 7.0]",in_shazam_charts,240,0.0,5.866667
+in_apple_charts,"(38.0, 87.0]",in_shazam_charts,229,9.0,57.126638
+in_apple_charts,"(7.0, 38.0]",in_shazam_charts,224,1.0,30.191964
+in_apple_charts,"(87.0, 275.0]",in_shazam_charts,210,55.0,156.77619
+in_deezer_playlists,"(-0.001, 13.0]",streams,241,126443991.0,181031793.423237
+in_deezer_playlists,"(13.0, 44.0]",streams,238,194173295.5,238380438.294118
+in_deezer_playlists,"(164.0, 12367.0]",streams,238,1111636021.0,1199978564.180672
+in_deezer_playlists,"(44.0, 164.0]",streams,235,349585590.0,440428611.651064
+in_deezer_playlists,"(-0.001, 13.0]",in_spotify_charts,241,1.0,5.883817
+in_deezer_playlists,"(13.0, 44.0]",in_spotify_charts,238,1.0,9.37395
+in_deezer_playlists,"(164.0, 12367.0]",in_spotify_charts,238,6.5,17.205882
+in_deezer_playlists,"(44.0, 164.0]",in_spotify_charts,236,5.0,15.682203
+in_deezer_playlists,"(-0.001, 13.0]",in_apple_charts,241,17.0,37.186722
+in_deezer_playlists,"(13.0, 44.0]",in_apple_charts,238,18.0,37.441176
+in_deezer_playlists,"(164.0, 12367.0]",in_apple_charts,238,74.5,75.369748
+in_deezer_playlists,"(44.0, 164.0]",in_apple_charts,236,48.0,57.872881
+in_deezer_playlists,"(-0.001, 13.0]",in_deezer_charts,241,0.0,0.439834
+in_deezer_playlists,"(13.0, 44.0]",in_deezer_charts,238,0.0,1.415966
+in_deezer_playlists,"(164.0, 12367.0]",in_deezer_charts,238,1.0,4.962185
+in_deezer_playlists,"(44.0, 164.0]",in_deezer_charts,236,1.0,3.885593
+in_deezer_playlists,"(-0.001, 13.0]",in_shazam_charts,239,0.0,19.39749
+in_deezer_playlists,"(13.0, 44.0]",in_shazam_charts,236,1.0,33.131356
+in_deezer_playlists,"(164.0, 12367.0]",in_shazam_charts,202,14.0,98.633663
+in_deezer_playlists,"(44.0, 164.0]",in_shazam_charts,226,7.0,96.446903
+in_deezer_charts,"(-0.001, 2.0]",streams,742,253934789.5,451581663.97035
+in_deezer_charts,"(2.0, 58.0]",streams,210,492591241.5,735167780.361905
+in_deezer_charts,"(-0.001, 2.0]",in_spotify_charts,743,0.0,6.56393
+in_deezer_charts,"(2.0, 58.0]",in_spotify_charts,210,29.0,31.27619
+in_deezer_charts,"(-0.001, 2.0]",in_apple_charts,743,24.0,41.625841
+in_deezer_charts,"(2.0, 58.0]",in_apple_charts,210,84.0,88.290476
+in_deezer_charts,"(-0.001, 2.0]",in_deezer_charts,743,0.0,0.313594
+in_deezer_charts,"(2.0, 58.0]",in_deezer_charts,210,9.0,10.990476
+in_deezer_charts,"(-0.001, 2.0]",in_shazam_charts,708,1.0,30.015537
+in_deezer_charts,"(2.0, 58.0]",in_shazam_charts,195,56.0,168.846154
+in_shazam_charts,"(-0.001, 2.0]",streams,451,212351890.0,359549412.833703
+in_shazam_charts,"(2.0, 37.0]",streams,227,374191487.0,593302873.938326
+in_shazam_charts,"(37.0, 1451.0]",streams,224,307359357.5,564335012.392857
+in_shazam_charts,"(-0.001, 2.0]",in_spotify_charts,452,0.0,4.880531
+in_shazam_charts,"(2.0, 37.0]",in_spotify_charts,227,5.0,10.079295
+in_shazam_charts,"(37.0, 1451.0]",in_spotify_charts,224,20.5,27.785714
+in_shazam_charts,"(-0.001, 2.0]",in_apple_charts,452,11.0,27.376106
+in_shazam_charts,"(2.0, 37.0]",in_apple_charts,227,63.0,58.136564
+in_shazam_charts,"(37.0, 1451.0]",in_apple_charts,224,89.5,87.933036
+in_shazam_charts,"(-0.001, 2.0]",in_deezer_charts,452,0.0,1.042035
+in_shazam_charts,"(2.0, 37.0]",in_deezer_charts,227,0.0,2.348018
+in_shazam_charts,"(37.0, 1451.0]",in_deezer_charts,224,2.0,5.6875
+in_shazam_charts,"(-0.001, 2.0]",in_shazam_charts,452,0.0,0.316372
+in_shazam_charts,"(2.0, 37.0]",in_shazam_charts,227,11.0,14.832599
+in_shazam_charts,"(37.0, 1451.0]",in_shazam_charts,224,137.5,226.1875

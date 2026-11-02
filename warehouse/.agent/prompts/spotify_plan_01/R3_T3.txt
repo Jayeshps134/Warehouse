@@ -1,0 +1,53 @@
+You are implementing task T3 within responsibility R3 (association analysis) in the warehouse/ workspace. Do not implement or answer any other task (T1, T2, T4). Work only on T3.
+
+TASK ID: T3
+RESPONSIBILITY ID: R3
+RUN ID: spotify_plan_01
+
+ANALYTICAL OBJECTIVE
+Quantify pairwise relationships among the platform indicators (in_spotify_playlists, in_spotify_charts, in_apple_playlists, in_apple_charts, in_deezer_playlists, in_deezer_charts, in_shazam_charts) and each indicator's association with Spotify streams. Convert numeric-coded string fields (streams, in_deezer_playlists, in_shazam_charts, and any other platform indicator stored as string) to numeric before analysis, track conversion counts, and handle missing values explicitly. Use rank-based association measures (e.g., Spearman) as the primary method because distributions are skewed and chart fields may encode rank/presence semantics; you may also report Pearson as a secondary measure. Report effect sizes with confidence intervals and sample sizes. Compare direction and strength of each platform indicator's association with streams, identify which cross-platform signals are most consistently associated with streams, and report scale/coding caveats (range, cardinality, string-to-numeric conversion counts, missingness). Treat profile evidence as information to verify against the actual data, not values to reproduce regardless of results. Avoid causal language; note observational limitations.
+
+COVERAGE REQUIREMENTS
+- Quantify cross-platform relationships among playlist and chart indicators.
+- Compare platform indicators' associations with Spotify streams.
+- Account for scale, coding, and missingness differences across platform metrics.
+- Identify which platform popularity signals are most consistently associated with streaming outcomes.
+
+FILES AND OWNERSHIP
+- Owned file to create/implement: src/responsibilities/association_analysis/platform_indicator_associations.py
+  - Must implement these functions (exact names): compute_cross_platform_associations, compare_platform_indicators_vs_streams, run_platform_indicator_associations.
+- Shared files to reuse (do NOT duplicate their logic; import from them):
+  - src/responsibilities/association_analysis/data_loader.py — provides load_prepared_songs (reads data/raw/spotify-songs-2023.csv, coerces numeric-coded string fields, exposes prepared DataFrame plus conversion metadata). Read this file first to learn its exact return signature and metadata structure before using it.
+  - src/responsibilities/association_analysis/association_metrics.py — provides pairwise_association, spearman_with_ci, pearson_with_ci, fisher_ci, spearman_ci, bh_fdr_flags, and related helpers. Read this file first to learn exact signatures and return shapes before calling them.
+- Pipeline entry point: src/responsibilities/association_analysis/pipeline.py already exists. Read it first. It must accept --run-id, --responsibility-id, and --task-id and dispatch to run_platform_indicator_associations for T3. If it does not already dispatch T3, extend it minimally to do so without changing existing T1/T2 behavior. Do not create a separate pipeline.
+- Do NOT modify data/raw/spotify-songs-2023.csv or any raw file. Do NOT modify other tasks' modules or findings. Do NOT create unit tests or test directories. Do NOT add third-party dependencies; use pandas, numpy, and scipy only if already available.
+
+IMPLEMENTATION STEPS
+1. Read src/responsibilities/association_analysis/data_loader.py, association_metrics.py, and pipeline.py to learn their exact interfaces. Read only these specific files; do not perform a workspace-wide inventory.
+2. Create src/responsibilities/association_analysis/platform_indicator_associations.py implementing the three owned functions:
+   - compute_cross_platform_associations: compute pairwise associations among all seven platform indicators using pairwise_association (rank-based primary, with CI and n), skipping pairs with insufficient overlap, and record missing_note per pair describing how missing values were handled.
+   - compare_platform_indicators_vs_streams: compute each platform indicator's association with streams (rank-based primary with CI and n; optionally Pearson secondary), and rank indicators by strength and consistency of association with streams.
+   - run_platform_indicator_associations: orchestrate loading via load_prepared_songs, run both computations, build the scale/coding summary (min, max, unique_count, converted_count, missing_count per indicator), write the two evidence CSVs and the findings JSON, and return a structured result dict.
+3. Build the scale/coding summary from the loader's conversion metadata and the prepared DataFrame: for each of the seven indicators report min, max, unique_count, converted_count (number of values successfully converted from string to numeric), and missing_count. Verify against actual data; if observed ranges/cardinalities differ from profile_evidence, report the actual values.
+4. Write evidence artifacts (mandatory, complete, deterministic ordering, exact required columns):
+   - output/runs/spotify_plan_01/evidence/R3_T3/platform_indicator_associations.csv (format csv). Required columns exactly: indicator_a, indicator_b, method, effect_size, ci_low, ci_high, n, missing_note. Must include every cross-platform indicator pair AND every platform-indicator-vs-streams row (use indicator_b = 'streams' for the streams rows). Do not truncate or sample.
+   - output/runs/spotify_plan_01/evidence/R3_T3/platform_indicator_scale_summary.csv (format csv). Required columns exactly: indicator, min, max, unique_count, converted_count, missing_count. One row per platform indicator.
+5. Write the primary finding JSON to output/runs/spotify_plan_01/findings/R3_T3.json. Keep it compact but include: pairwise cross-platform association results (effect sizes, CIs, n), each indicator's association with streams with direction and strength, the ranking of indicators most consistently associated with streams, scale/coding caveats per indicator (range, cardinality, conversion counts), missingness handling for in_shazam_charts and in_deezer_playlists, key conclusions, limitations, and references to the two evidence artifacts. Do not overwrite other tasks' findings.
+6. Execute the task by running: python src/responsibilities/association_analysis/pipeline.py --run-id spotify_plan_01 --responsibility-id R3 --task-id T3 (adjust invocation only if pipeline.py's actual interface requires it, after reading the file). Inspect the real exit status and confirm both evidence CSVs and the findings JSON were written with the required columns and complete coverage. Do not claim a check passed unless it actually ran and passed.
+
+ACCEPTANCE CRITERIA (verify against actual execution)
+- Running pipeline.py with --task-id T3 writes output/runs/spotify_plan_01/findings/R3_T3.json containing pairwise cross-platform indicator associations and each indicator's association with streams, with effect sizes and uncertainty.
+- The T3 finding reports scale and coding caveats for each platform indicator (range, cardinality, string-to-numeric conversion counts) and missingness handling for in_shazam_charts and in_deezer_playlists.
+- The T3 finding identifies which cross-platform signals are most consistently associated with streams and states direction and strength comparison.
+- The T3 evidence CSV lists every platform-indicator pair and platform-indicator-vs-streams association row with columns indicator_a, indicator_b, method, effect_size, ci_low, ci_high, n, missing_note.
+- Both declared evidence artifacts exist at their exact paths with the exact required columns and complete (non-truncated) coverage.
+- Numeric-coded string fields are converted to numeric before analysis and conversion counts are reported.
+- Findings avoid causal language and note observational limitations.
+
+EVIDENCE ARTIFACTS (mandatory, generated from actual execution)
+- R3_T3_E01: output/runs/spotify_plan_01/evidence/R3_T3/platform_indicator_associations.csv — csv — complete pairwise cross-platform indicator association table plus each indicator's association with streams, including scale/coding and missingness notes. Required columns: indicator_a, indicator_b, method, effect_size, ci_low, ci_high, n, missing_note. Supports T3 cross-platform association conclusions.
+- R3_T3_E02: output/runs/spotify_plan_01/evidence/R3_T3/platform_indicator_scale_summary.csv — csv — scale and coding summary per platform indicator. Required columns: indicator, min, max, unique_count, converted_count, missing_count. Supports scale and coding caveats in T3.
+If a required artifact cannot be generated, report the failure in errors and limitations, do not claim the file exists, and set status accordingly.
+
+RETURN VALUE
+Return STRICT JSON only (no markdown fences) with at least these fields: responsibility_id, task_id, status (completed|partial|blocked|failed), findings (object with actual calculated/observed results), evidence (array of source columns, counts, calculations, or output references), evidence_artifacts (array of references to the two evidence files), checks (array of {name, passed, details}), execution (object with exit_code, files_created, files_modified, functions_added, functions_reused), artifacts (array of warehouse-relative paths), limitations (array), errors (array). Report the real execution result honestly; if implementation, execution, or validation fails, report that rather than claiming completion.

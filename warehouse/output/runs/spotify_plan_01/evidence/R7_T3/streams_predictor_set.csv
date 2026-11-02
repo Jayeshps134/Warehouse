@@ -1,0 +1,49 @@
+predictor,source_group,role,rationale
+in_apple_charts,non-leaking platform indicators,excluded-leakage,Cross-platform chart count; contemporaneous engagement proxy correlated with streams.
+in_apple_playlists,non-leaking platform indicators,excluded-leakage,Cross-platform playlist count; contemporaneous engagement proxy correlated with streams.
+in_deezer_charts,non-leaking platform indicators,excluded-leakage,Cross-platform chart count; contemporaneous engagement proxy correlated with streams.
+in_deezer_playlists,non-leaking platform indicators,excluded-leakage,Cross-platform playlist count; contemporaneous engagement proxy correlated with streams.
+in_shazam_charts,non-leaking platform indicators,excluded-leakage,Cross-platform chart count; contemporaneous engagement proxy correlated with streams.
+in_spotify_charts,non-leaking platform indicators,excluded-leakage,Direct Spotify chart count; contemporaneous proxy of streams.
+in_spotify_playlists,non-leaking platform indicators,excluded-leakage,Direct Spotify platform engagement count; contemporaneous proxy of streams.
+streams,non-leaking platform indicators,excluded-leakage,Target outcome; must never be used as a predictor.
+artist_count,artist_count,predictor,Leakage-safe predictor available prior to/independent of Spotify stream outcome.
+acousticness_pct,audio features,predictor,Leakage-safe predictor available prior to/independent of Spotify stream outcome.
+acousticness_pct_zscore,audio features,predictor,Leakage-safe predictor available prior to/independent of Spotify stream outcome.
+bpm,audio features,predictor,Leakage-safe predictor available prior to/independent of Spotify stream outcome.
+bpm_zscore,audio features,predictor,Leakage-safe predictor available prior to/independent of Spotify stream outcome.
+danceability_pct,audio features,predictor,Leakage-safe predictor available prior to/independent of Spotify stream outcome.
+danceability_pct_zscore,audio features,predictor,Leakage-safe predictor available prior to/independent of Spotify stream outcome.
+energy_pct,audio features,predictor,Leakage-safe predictor available prior to/independent of Spotify stream outcome.
+energy_pct_zscore,audio features,predictor,Leakage-safe predictor available prior to/independent of Spotify stream outcome.
+instrumentalness_pct,audio features,predictor,Leakage-safe predictor available prior to/independent of Spotify stream outcome.
+instrumentalness_pct_log1p,audio features,predictor,Leakage-safe predictor available prior to/independent of Spotify stream outcome.
+instrumentalness_pct_zscore,audio features,predictor,Leakage-safe predictor available prior to/independent of Spotify stream outcome.
+key,audio features,predictor,Leakage-safe predictor available prior to/independent of Spotify stream outcome.
+key_a,audio features,predictor,Leakage-safe predictor available prior to/independent of Spotify stream outcome.
+key_b,audio features,predictor,Leakage-safe predictor available prior to/independent of Spotify stream outcome.
+key_c,audio features,predictor,Leakage-safe predictor available prior to/independent of Spotify stream outcome.
+key_d,audio features,predictor,Leakage-safe predictor available prior to/independent of Spotify stream outcome.
+key_e,audio features,predictor,Leakage-safe predictor available prior to/independent of Spotify stream outcome.
+key_f,audio features,predictor,Leakage-safe predictor available prior to/independent of Spotify stream outcome.
+key_g,audio features,predictor,Leakage-safe predictor available prior to/independent of Spotify stream outcome.
+key_missing,audio features,predictor,Leakage-safe predictor available prior to/independent of Spotify stream outcome.
+liveness_pct,audio features,predictor,Leakage-safe predictor available prior to/independent of Spotify stream outcome.
+liveness_pct_log1p,audio features,predictor,Leakage-safe predictor available prior to/independent of Spotify stream outcome.
+liveness_pct_zscore,audio features,predictor,Leakage-safe predictor available prior to/independent of Spotify stream outcome.
+mode,audio features,predictor,Leakage-safe predictor available prior to/independent of Spotify stream outcome.
+mode_is_major,audio features,predictor,Leakage-safe predictor available prior to/independent of Spotify stream outcome.
+speechiness_pct,audio features,predictor,Leakage-safe predictor available prior to/independent of Spotify stream outcome.
+speechiness_pct_log1p,audio features,predictor,Leakage-safe predictor available prior to/independent of Spotify stream outcome.
+speechiness_pct_zscore,audio features,predictor,Leakage-safe predictor available prior to/independent of Spotify stream outcome.
+valence_pct,audio features,predictor,Leakage-safe predictor available prior to/independent of Spotify stream outcome.
+valence_pct_zscore,audio features,predictor,Leakage-safe predictor available prior to/independent of Spotify stream outcome.
+month_cos,release timing,predictor,Leakage-safe predictor available prior to/independent of Spotify stream outcome.
+month_sin,release timing,predictor,Leakage-safe predictor available prior to/independent of Spotify stream outcome.
+quarter,release timing,predictor,Leakage-safe predictor available prior to/independent of Spotify stream outcome.
+release_age,release timing,predictor,Leakage-safe predictor available prior to/independent of Spotify stream outcome.
+released_day,release timing,predictor,Leakage-safe predictor available prior to/independent of Spotify stream outcome.
+released_month,release timing,predictor,Leakage-safe predictor available prior to/independent of Spotify stream outcome.
+released_year,release timing,predictor,Leakage-safe predictor available prior to/independent of Spotify stream outcome.
+season,release timing,predictor,Leakage-safe predictor available prior to/independent of Spotify stream outcome.
+artist_count_is_group,track/artist metadata,predictor,Leakage-safe predictor available prior to/independent of Spotify stream outcome.

@@ -1,0 +1,50 @@
+You are implementing task T2 of responsibility R8 in the warehouse workspace. Do not implement or answer any other task (T1, T3, T4) of R8.
+
+TASK
+- responsibility_id: R8
+- task_id: T2
+- Question: Do the candidate models exhibit overfitting or unstable performance across resampling?
+- Objective: For each candidate model produced under R7 (predictive_modeling), compare training-set performance with validation/out-of-fold performance, run repeated cross-validation and (where feasible) learning-curve analysis, quantify the train-vs-validation performance gap, and quantify variability of metrics across folds/resamples to assess overfitting, variance, and stability. Report results per model and per outcome metric.
+- Coverage: (a) overfitting assessment, (b) robustness and stability across resampling, (c) train-versus-validation performance comparison.
+- Profile evidence to verify (not to force): dataset has 953 rows and 24 columns (limited sample); many audio/release/artist/platform predictors create overfitting risk; no predefined target column, so metrics must align with the outcome selected under R7.
+
+OWNERSHIP AND FILES
+- You own and must implement: src/responsibilities/model_evaluation_validation/overfitting_stability.py (this file does NOT yet exist in the snapshot; create it directly with write_file at that exact path — write_file creates parent directories; do not repeatedly list the parent directory).
+- You own these functions in that file: compute_train_validation_gap, run_repeated_cv_stability, compute_learning_curve_gap, summarize_overfitting_and_stability, run_overfitting_stability.
+- Reuse (do not duplicate) existing shared modules already present in the snapshot:
+  - src/responsibilities/model_evaluation_validation/data_loader.py (load_analysis_frame, resolve_r7_outcomes, resolve_model_artifact_references, findings_dir)
+  - src/responsibilities/model_evaluation_validation/evaluation_metrics.py (metrics_for_outcome_type, compute_metrics, summarize_fold_values)
+  - src/responsibilities/model_evaluation_validation/validation_protocol.py (make_repeated_cv, iter_repeated_cv_splits, make_held_out_split, protocol_description)
+  - src/responsibilities/model_evaluation_validation/baseline_comparison.py (for reference on how R7 models/preprocessors are constructed and evaluated; reuse its _build_preprocessor/_make_model patterns if appropriate rather than re-implementing)
+- You may update src/responsibilities/model_evaluation_validation/pipeline.py to dispatch --task-id T2 to run_overfitting_stability, preserving existing behavior for other task IDs. Do not modify other responsibility modules. Do not modify data/raw/.
+- Before editing pipeline.py or reusing baseline_comparison.py helpers, read those specific existing files to confirm signatures and behavior. Do not perform a workspace-wide inventory.
+
+IMPLEMENTATION STEPS
+1. Read the specific existing files listed above (data_loader.py, evaluation_metrics.py, validation_protocol.py, baseline_comparison.py, pipeline.py) to learn the R7 outcome resolution, predictor specification, model construction, and metric APIs.
+2. In overfitting_stability.py implement:
+   - compute_train_validation_gap: given per-fold train and validation metric values, compute the gap (train - validation) per model/metric/fold and aggregate mean/std/range.
+   - run_repeated_cv_stability: for each R7 candidate model, run repeated cross-validation using validation_protocol.iter_repeated_cv_splits, fit on each train fold, compute metrics on both train and validation portions using evaluation_metrics.compute_metrics, and record per-fold train/validation values plus gaps. Use the outcome type and metric set from R7 (regression: RMSE, MAE, R2; classification: accuracy, precision, recall, F1, AUC as applicable).
+   - compute_learning_curve_gap: where feasible (sample size permits), compute learning-curve train vs validation metric values across increasing training-set fractions; if not feasible, record a clear limitation rather than fabricating results.
+   - summarize_overfitting_and_stability: produce a compact summary with per-model/per-metric train-vs-validation gaps, repeated-CV variability (std, range), learning-curve results where available, and a stability conclusion.
+   - run_overfitting_stability: orchestrate the above, write the finding JSON and evidence artifacts, and return the structured result object.
+3. Ensure the outcome type and metric set are taken from the R7 artifacts (via data_loader.resolve_r7_outcomes / resolve_model_artifact_references); do not hardcode a target. If R7 artifacts are missing, report status blocked/partial honestly with errors and limitations — do not fabricate.
+4. Update pipeline.py so `--task-id T2` runs only run_overfitting_stability and writes only this task's findings; other task IDs must remain unaffected.
+
+EVIDENCE ARTIFACTS (generate from actual execution; do not fabricate; do not truncate)
+- R8_T2_E01 (mandatory, csv): output/runs/spotify_plan_01/evidence/R8_T2/train_validation_gap.csv
+  - Description: per-model, per-metric, per-fold train and validation values with computed gaps.
+  - Required columns: model, metric, fold, split, value, gap.
+  - Coverage: every candidate model from R7, every metric in the R7 metric set, every fold from the repeated CV; deterministic ordering.
+  - Supports: overfitting and stability assessment.
+- R8_T2_E02 (mandatory, png): output/runs/spotify_plan_01/evidence/R8_T2/stability_plot.png
+  - Description: plot of train-versus-validation metric distributions per model across folds.
+  - Supports: stability conclusion.
+If a required artifact cannot be generated, record the failure in errors and limitations, do not claim the file exists, and set status accordingly.
+
+FINDINGS
+- Write output/runs/spotify_plan_01/findings/R8_T2.json (compact but complete): per-model/per-metric train-vs-validation gaps, repeated-CV variability (std, range), learning-curve results where feasible, key conclusions, important exceptions, validation/check outcomes, limitations, and evidence artifact references. Do not overwrite other tasks' findings or prior runs.
+
+VALIDATION
+- Execute the actual task entry point (e.g., python -m src.responsibilities.model_evaluation_validation.pipeline --run-id spotify_plan_01 --responsibility-id R8 --task-id T2) and inspect exit status and that the expected files were written. Do not create unit tests or invoke test frameworks. Report real results only; never claim a check passed unless it ran and passed.
+
+RETURN a JSON object with at least: responsibility_id, task_id, status (completed|partial|blocked|failed), findings (object with actual results), evidence (array of source columns/counts/calculations/output refs), evidence_artifacts (array of refs), checks (array of {name, passed, details}), execution (object with exit_code, files_created, files_modified, functions_added, functions_reused), artifacts (array of warehouse-relative paths), limitations (array), errors (array).

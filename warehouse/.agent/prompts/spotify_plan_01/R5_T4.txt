@@ -1,0 +1,34 @@
+Implement task T4 for responsibility R5 in the warehouse workspace. Do not implement or answer any other task (T1, T2, T3) in this responsibility.
+
+ANALYTICAL OBJECTIVE
+Segment songs into interpretable collaboration groups using artist_count (solo = 1 artist, two-artist = 2, three-or-more = >=3). For each group report: song count, median/mean numeric streams (after converting the string streams column to numeric), median/mean numeric platform playlist/chart indicators, release year/month distributions, and median audio-feature values. Then characterize the most distinct collaboration segments descriptively (no formal significance testing). This is a descriptive segmentation task, not a clustering task — do not apply KMeans or silhouette selection here.
+
+FILES AND OWNERSHIP
+- Create the new file src/responsibilities/segmentation_archetype_analysis/collaboration_segmentation.py (it does not yet exist in the snapshot; create it directly with write_file — do not repeatedly list its parent directory).
+- Implement exactly these owned functions in that file: define_collaboration_groups, characterize_collaboration_segments, run_collaboration_segmentation.
+- Reuse the existing shared loader src/responsibilities/segmentation_archetype_analysis/data_loader.py (function load_prepared_songs) for all raw-data loading and numeric coercion. Do not duplicate loading logic. Read that file first to confirm the exact returned column names and dtypes before writing code.
+- Reuse src/responsibilities/segmentation_archetype_analysis/clustering_utils.py only if you need generic summarization helpers; do not add clustering here.
+- Update src/responsibilities/segmentation_archetype_analysis/pipeline.py to add a T4 dispatch branch (a _run_t4 function analogous to the existing _run_t1/_run_t2/_run_t3) and wire it into main so that --task-id T4 executes only this task. Read the existing pipeline.py first to preserve its existing behavior and argument handling (--run-id, --responsibility-id, --task-id). Do not break T1/T2/T3 dispatch.
+- Do not modify data/raw/ files. Do not write outside output/runs/spotify_plan_01/ or data/processed/.
+
+IMPLEMENTATION STEPS
+1. Read src/responsibilities/segmentation_archetype_analysis/data_loader.py and pipeline.py to confirm the prepared DataFrame schema (column names for artist_count, streams, in_spotify_playlists, in_spotify_charts, in_apple_playlists, in_apple_charts, in_deezer_charts, released_year, released_month, and the eight audio features bpm, danceability_%, valence_%, energy_%, acousticness_%, instrumentalness_%, liveness_%, speechiness_%).
+2. define_collaboration_groups(df): add a collaboration_group column mapping artist_count 1 -> 'solo', 2 -> 'two_artist', >=3 -> 'three_or_more'. Handle any missing/non-numeric artist_count defensively (report counts, do not silently drop without noting). Return the labeled frame.
+3. characterize_collaboration_segments(df): for each collaboration_group compute song_count, streams_median, streams_mean (streams coerced to numeric), median of each of the five numeric platform indicators, released_year_median, released_month_median, and median of each of the eight audio features. Also compute release year/month distributions (e.g., counts by year and by month per group) for the finding. Return a per-group table plus the distribution detail.
+4. run_collaboration_segmentation(run_id, ...): orchestrate the above, write the finding JSON and evidence artifacts, and return a structured result dict.
+5. Descriptively characterize the most distinct collaboration segments (e.g., which group has highest median streams, most platform presence, newest/oldest release timing, most distinct audio profile) using plain comparisons — no p-values, no significance tests.
+
+EVIDENCE ARTIFACTS (generate from actual execution; do not fabricate)
+- R5_T4_E01 (required): output/runs/spotify_plan_01/evidence/R5_T4/collaboration_segment_characterization.csv — CSV, one row per collaboration group, with exactly these columns present: collaboration_group, song_count, streams_median, streams_mean, in_spotify_playlists_median, in_spotify_charts_median, in_apple_playlists_median, in_apple_charts_median, in_deezer_charts_median, released_year_median, released_month_median, bpm_median, danceability_pct_median, valence_pct_median, energy_pct_median, acousticness_pct_median, instrumentalness_pct_median, liveness_pct_median, speechiness_pct_median. Must cover every collaboration group; song_count values must sum to the total number of songs. Deterministic row ordering.
+- R5_T4_E02 (optional): output/runs/spotify_plan_01/evidence/R5_T4/collaboration_group_sizes.png — bar chart of song counts per collaboration group. Create only if plotting is available; otherwise skip and note in limitations.
+
+FINDINGS
+Write output/runs/spotify_plan_01/findings/R5_T4.json (compact but complete). It must contain: the collaboration group definitions, per-group song counts summing to total songs, per-group median/mean streams, median/mean platform indicators, release year/month distributions, median audio features, and a descriptive characterization of the most distinct segments. Include evidence artifact references. Do not overwrite other tasks' findings.
+
+VALIDATION
+- Run the pipeline with --run-id spotify_plan_01 --responsibility-id R5 --task-id T4 and inspect the actual exit status.
+- Confirm output/runs/spotify_plan_01/findings/R5_T4.json exists and parses as JSON.
+- Confirm R5_T4_E01 exists with all required columns and that song_count sums to the total song count.
+- Do not create unit tests or invoke test frameworks. Report real results only; if something fails, report it honestly in errors/limitations and set status accordingly.
+
+RETURN a strict JSON object with fields: responsibility_id, task_id, status (completed|partial|blocked|failed), findings (object with actual results), evidence (array of source columns/counts/calculations/output refs), evidence_artifacts (array of artifact refs), checks (array of {name, passed, details}), execution (object with exit_code, files_created, files_modified, functions_added, functions_reused), artifacts (array of warehouse-relative paths), limitations (array), errors (array).

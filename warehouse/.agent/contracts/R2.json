@@ -1,0 +1,387 @@
+{
+  "responsibility_id": "R2",
+  "objective": "Produce descriptive distribution, concentration, and preliminary bivariate summaries for the Spotify songs dataset across platform popularity metrics, release timing, artist participation, and audio features, without formal inference, modeling, or causal claims.",
+  "code_structure": [
+    {
+      "path": "src/responsibilities/descriptive_distribution_analysis/__init__.py",
+      "purpose": "Package marker for the descriptive distribution analysis responsibility."
+    },
+    {
+      "path": "src/responsibilities/descriptive_distribution_analysis/data_loader.py",
+      "purpose": "Responsibility-local loader that reads data/raw/spotify-songs-2023.csv via the existing dataset_quality_profiling loader and exposes a documented temporary numeric coercion helper for string-typed numeric fields (streams, in_deezer_playlists, in_shazam_charts) with conversion-failure tracking."
+    },
+    {
+      "path": "src/responsibilities/descriptive_distribution_analysis/distribution_summary.py",
+      "purpose": "Task T1 implementation: descriptive distribution summaries, dispersion, zero/low-end prevalence, skew/tail indicators, and concentration for platform popularity and engagement metrics, plus cross-platform scale comparison."
+    },
+    {
+      "path": "src/responsibilities/descriptive_distribution_analysis/release_artist_summary.py",
+      "purpose": "Task T2 implementation: release timing distributions, artist_count distributions, artist-level song frequency, and descriptive comparisons of artist-count groups by release timing."
+    },
+    {
+      "path": "src/responsibilities/descriptive_distribution_analysis/audio_feature_summary.py",
+      "purpose": "Task T3 implementation: marginal audio-feature distributions, key/mode frequencies, missingness reporting, and descriptive pairwise correlation/rank-correlation co-occurrence summaries."
+    },
+    {
+      "path": "src/responsibilities/descriptive_distribution_analysis/bivariate_screening.py",
+      "purpose": "Task T4 implementation: descriptive bivariate screening of candidate attributes against popularity measures using grouped summaries, binned trends, and correlation/rank-correlation summaries with sample sizes and missingness caveats."
+    },
+    {
+      "path": "src/responsibilities/descriptive_distribution_analysis/pipeline.py",
+      "purpose": "Responsibility-level reproducible entry point accepting --run-id, --responsibility-id, and --task-id; dispatches to the requested task module and writes output/runs/<run_id>/findings/R2_<task_id>.json plus declared evidence artifacts."
+    }
+  ],
+  "shared_files": [
+    "src/responsibilities/descriptive_distribution_analysis/data_loader.py",
+    "src/responsibilities/descriptive_distribution_analysis/pipeline.py"
+  ],
+  "task_ownership": {
+    "T1": {
+      "functions": [
+        "summarize_platform_metric_distributions",
+        "assess_zero_and_low_end_prevalence",
+        "compute_skew_and_tail_indicators",
+        "compute_top_song_concentration",
+        "compare_cross_platform_scales",
+        "run_distribution_summary"
+      ],
+      "files": [
+        "src/responsibilities/descriptive_distribution_analysis/distribution_summary.py"
+      ]
+    },
+    "T2": {
+      "functions": [
+        "summarize_release_timing",
+        "summarize_artist_count",
+        "compute_artist_song_frequency",
+        "compare_artist_count_by_release_timing",
+        "run_release_artist_summary"
+      ],
+      "files": [
+        "src/responsibilities/descriptive_distribution_analysis/release_artist_summary.py"
+      ]
+    },
+    "T3": {
+      "functions": [
+        "summarize_audio_feature_marginals",
+        "summarize_key_mode_frequencies",
+        "compute_audio_feature_cooccurrence",
+        "flag_common_feature_ranges",
+        "run_audio_feature_summary"
+      ],
+      "files": [
+        "src/responsibilities/descriptive_distribution_analysis/audio_feature_summary.py"
+      ]
+    },
+    "T4": {
+      "functions": [
+        "screen_audio_features_vs_popularity",
+        "screen_release_timing_vs_popularity",
+        "screen_artist_count_vs_popularity",
+        "screen_platform_indicators_vs_popularity",
+        "run_bivariate_screening"
+      ],
+      "files": [
+        "src/responsibilities/descriptive_distribution_analysis/bivariate_screening.py"
+      ]
+    }
+  },
+  "dependencies": {
+    "T1": [],
+    "T2": [],
+    "T3": [],
+    "T4": []
+  },
+  "acceptance_criteria": {
+    "T1": [
+      "Running pipeline.py with --task-id T1 writes output/runs/spotify_plan_01/findings/R2_T1.json containing per-metric count, missingness, min, quartiles, median, mean, max, dispersion, zero/low-end prevalence, and skew/tail indicators for streams, in_spotify_playlists, in_spotify_charts, in_apple_playlists, in_apple_charts, in_deezer_playlists, in_deezer_charts, and in_shazam_charts.",
+      "The finding records documented temporary numeric conversion outcomes for streams, in_deezer_playlists, and in_shazam_charts, including counts of conversion failures and the number of values successfully coerced.",
+      "The finding includes a cross-platform scale comparison section that explicitly notes differing metric scales and does not rank platforms on raw magnitudes without scale caveats.",
+      "The finding includes top-song concentration results (e.g., share of total metric held by top-k songs) for at least streams and in_spotify_playlists.",
+      "Declared evidence artifacts for T1 exist at the declared paths and are non-empty."
+    ],
+    "T2": [
+      "Running pipeline.py with --task-id T2 writes output/runs/spotify_plan_01/findings/R2_T2.json containing distributions of released_year, released_month, released_day, and artist_count with counts, missingness, central tendency, spread, and range.",
+      "The finding reports the most frequently occurring artists and the distribution of songs per artist, with the top artists and their song counts listed.",
+      "The finding reports descriptive comparisons of artist-count groups by release timing where sample sizes permit, and explicitly flags any group with insufficient sample size.",
+      "The finding highlights notable concentration or sparse release periods without inferential or causal claims.",
+      "Declared evidence artifacts for T2 exist at the declared paths and are non-empty."
+    ],
+    "T3": [
+      "Running pipeline.py with --task-id T3 writes output/runs/spotify_plan_01/findings/R2_T3.json containing marginal distribution summaries for bpm, key, mode, danceability_%, valence_%, energy_%, acousticness_%, instrumentalness_%, liveness_%, and speechiness_%.",
+      "The finding reports key missingness (expected near 95 missing values, 9.97%) and mode category frequencies (Major/Minor) validated against the actual data.",
+      "The finding includes a descriptive pairwise correlation or rank-correlation matrix among audio features and flags commonly co-occurring feature ranges or profiles.",
+      "The finding contains no formal modeling or causal interpretation.",
+      "Declared evidence artifacts for T3 exist at the declared paths and are non-empty."
+    ],
+    "T4": [
+      "Running pipeline.py with --task-id T4 writes output/runs/spotify_plan_01/findings/R2_T4.json containing descriptive bivariate screening results for audio features, release timing, artist_count, and available platform playlist/chart indicators against streams and chart metrics.",
+      "The finding reports effect directions, tentative patterns, sample sizes, and missingness caveats for each screened attribute-outcome pair.",
+      "The finding explicitly states that no formal inferential tests, models, or causal claims were performed and that results are for prioritization only.",
+      "The finding records documented temporary numeric conversion of streams for screening and any conversion failures.",
+      "Declared evidence artifacts for T4 exist at the declared paths and are non-empty."
+    ]
+  },
+  "global_acceptance_criteria": [
+    "All source files are placed under src/responsibilities/descriptive_distribution_analysis/ and no unit-test files or test directories are created.",
+    "pipeline.py accepts --run-id, --responsibility-id, and --task-id, executes only the requested task for a task-scoped run, and writes findings to output/runs/<run_id>/findings/<responsibility_id>_<task_id>.json.",
+    "A full responsibility execution (no --task-id or explicit all-tasks mode) produces all four task findings R2_T1.json through R2_T4.json.",
+    "No code modifies, overwrites, renames, or deletes files under data/raw/; the raw CSV is read-only.",
+    "No transformed datasets are written to output/ or src/; if any processed dataset is produced it is written under data/processed/ with a descriptive transformation-stating filename.",
+    "All evidence artifacts are written under output/runs/spotify_plan_01/evidence/R2_<task_id>/ and match their declared formats and required_columns.",
+    "No task writes to another task's finding or evidence paths.",
+    "No new third-party dependencies are introduced beyond those already permitted by the coding agent's policy; standard library and existing environment packages are used."
+  ],
+  "common_rules": [
+    "Use workspace-relative paths only; do not use absolute paths or paths containing '..'.",
+    "Reuse src/responsibilities/dataset_quality_profiling/data_loader.py for loading data/raw/spotify-songs-2023.csv rather than re-implementing file reading.",
+    "Keep temporary numeric conversion of string-typed numeric fields (streams, in_deezer_playlists, in_shazam_charts) documented and exploratory only; do not treat it as final cleaning and do not persist a cleaned dataset unless a task explicitly declares a data_output.",
+    "Keep primary finding JSON compact; place exhaustive cross-tabulations, full group-level records, and large matrices in declared evidence artifacts.",
+    "Do not perform formal inferential tests, model fitting, or causal claims in any task.",
+    "Account for differing metric scales across platforms and avoid misleading raw-magnitude comparisons.",
+    "Report missingness and sample sizes alongside every descriptive comparison.",
+    "Do not create unit-test files or test directories; verify functionality through execution results and generated artifacts."
+  ],
+  "evidence_artifacts": {
+    "T1": [
+      {
+        "artifact_id": "R2_T1_E01",
+        "path": "output/runs/spotify_plan_01/evidence/R2_T1/platform_metric_distribution_table.csv",
+        "format": "csv",
+        "description": "Full per-metric distribution summary table covering streams, in_spotify_playlists, in_spotify_charts, in_apple_playlists, in_apple_charts, in_deezer_playlists, in_deezer_charts, and in_shazam_charts with count, missingness, min, quartiles, median, mean, max, dispersion, zero/low-end prevalence, and skew/tail indicators.",
+        "required_columns": [
+          "metric",
+          "count",
+          "missing",
+          "min",
+          "q1",
+          "median",
+          "q3",
+          "mean",
+          "max",
+          "std",
+          "zero_count",
+          "low_end_count",
+          "skew_indicator"
+        ],
+        "purpose": "Detailed supporting evidence for T1 distribution conclusions.",
+        "required": true
+      },
+      {
+        "artifact_id": "R2_T1_E02",
+        "path": "output/runs/spotify_plan_01/evidence/R2_T1/numeric_conversion_failures.csv",
+        "format": "csv",
+        "description": "Record of temporary numeric conversion outcomes for string-typed fields streams, in_deezer_playlists, and in_shazam_charts, including per-field counts of successful conversions and failures with example failing values.",
+        "required_columns": [
+          "field",
+          "total_rows",
+          "converted_count",
+          "failure_count",
+          "example_failures"
+        ],
+        "purpose": "Documents conversion failures required by the T1 task.",
+        "required": true
+      },
+      {
+        "artifact_id": "R2_T1_E03",
+        "path": "output/runs/spotify_plan_01/evidence/R2_T1/top_song_concentration.csv",
+        "format": "csv",
+        "description": "Top-k song concentration table for streams and in_spotify_playlists showing cumulative share of total metric held by top-k songs.",
+        "required_columns": [
+          "metric",
+          "k",
+          "top_k_sum",
+          "total_sum",
+          "share"
+        ],
+        "purpose": "Detailed concentration evidence supporting T1 tail/concentration conclusions.",
+        "required": true
+      },
+      {
+        "artifact_id": "R2_T1_E04",
+        "path": "output/runs/spotify_plan_01/evidence/R2_T1/platform_metric_distributions.png",
+        "format": "png",
+        "description": "Visual comparison of platform metric distributions across the eight popularity and engagement metrics, using scale-aware panels.",
+        "required_columns": [],
+        "purpose": "Visual evidence supporting cross-platform scale comparison in T1.",
+        "required": true
+      }
+    ],
+    "T2": [
+      {
+        "artifact_id": "R2_T2_E01",
+        "path": "output/runs/spotify_plan_01/evidence/R2_T2/release_timing_distribution_table.csv",
+        "format": "csv",
+        "description": "Full distribution summary for released_year, released_month, released_day, and artist_count with counts, missingness, central tendency, spread, and range.",
+        "required_columns": [
+          "field",
+          "count",
+          "missing",
+          "min",
+          "q1",
+          "median",
+          "q3",
+          "mean",
+          "max",
+          "std"
+        ],
+        "purpose": "Detailed supporting evidence for T2 release-timing and artist-count conclusions.",
+        "required": true
+      },
+      {
+        "artifact_id": "R2_T2_E02",
+        "path": "output/runs/spotify_plan_01/evidence/R2_T2/artist_song_frequency.csv",
+        "format": "csv",
+        "description": "Complete artist-level song frequency table for all artists in artist(s)_name, sorted by song count.",
+        "required_columns": [
+          "artist",
+          "song_count"
+        ],
+        "purpose": "Detailed artist concentration evidence for T2.",
+        "required": true
+      },
+      {
+        "artifact_id": "R2_T2_E03",
+        "path": "output/runs/spotify_plan_01/evidence/R2_T2/artist_count_by_release_timing.csv",
+        "format": "csv",
+        "description": "Descriptive comparison of artist-count groups by release timing (year and month) with group sample sizes.",
+        "required_columns": [
+          "artist_count",
+          "release_period",
+          "n",
+          "median_release_year",
+          "mean_release_year"
+        ],
+        "purpose": "Detailed supporting evidence for T2 artist-count-by-release-timing comparisons.",
+        "required": true
+      },
+      {
+        "artifact_id": "R2_T2_E04",
+        "path": "output/runs/spotify_plan_01/evidence/R2_T2/release_year_distribution.png",
+        "format": "png",
+        "description": "Histogram or bar chart of released_year across the full 1930-2023 range showing concentration in recent years.",
+        "required_columns": [],
+        "purpose": "Visual evidence supporting T2 temporal concentration conclusions.",
+        "required": true
+      }
+    ],
+    "T3": [
+      {
+        "artifact_id": "R2_T3_E01",
+        "path": "output/runs/spotify_plan_01/evidence/R2_T3/audio_feature_marginal_table.csv",
+        "format": "csv",
+        "description": "Full marginal distribution summary for bpm, danceability_%, valence_%, energy_%, acousticness_%, instrumentalness_%, liveness_%, and speechiness_% with counts, missingness, central tendency, spread, and range.",
+        "required_columns": [
+          "feature",
+          "count",
+          "missing",
+          "min",
+          "q1",
+          "median",
+          "q3",
+          "mean",
+          "max",
+          "std"
+        ],
+        "purpose": "Detailed supporting evidence for T3 audio-feature marginal conclusions.",
+        "required": true
+      },
+      {
+        "artifact_id": "R2_T3_E02",
+        "path": "output/runs/spotify_plan_01/evidence/R2_T3/key_mode_frequencies.csv",
+        "format": "csv",
+        "description": "Complete frequency table for key (including missing count) and mode categories.",
+        "required_columns": [
+          "field",
+          "category",
+          "count",
+          "share"
+        ],
+        "purpose": "Detailed key and mode frequency evidence for T3.",
+        "required": true
+      },
+      {
+        "artifact_id": "R2_T3_E03",
+        "path": "output/runs/spotify_plan_01/evidence/R2_T3/audio_feature_correlation_matrix.csv",
+        "format": "csv",
+        "description": "Full pairwise Pearson and Spearman correlation matrix among audio features, with feature names as row and column identifiers.",
+        "required_columns": [
+          "feature",
+          "pearson",
+          "spearman"
+        ],
+        "purpose": "Detailed co-occurrence evidence supporting T3 correlation conclusions.",
+        "required": true
+      },
+      {
+        "artifact_id": "R2_T3_E04",
+        "path": "output/runs/spotify_plan_01/evidence/R2_T3/audio_feature_correlation_heatmap.png",
+        "format": "png",
+        "description": "Heatmap visualization of the audio-feature correlation matrix.",
+        "required_columns": [],
+        "purpose": "Visual evidence supporting T3 co-occurrence conclusions.",
+        "required": true
+      }
+    ],
+    "T4": [
+      {
+        "artifact_id": "R2_T4_E01",
+        "path": "output/runs/spotify_plan_01/evidence/R2_T4/bivariate_screening_table.csv",
+        "format": "csv",
+        "description": "Full descriptive bivariate screening table for each candidate attribute against each popularity outcome, including effect direction, summary statistic, sample size, and missingness caveat.",
+        "required_columns": [
+          "attribute",
+          "outcome",
+          "method",
+          "statistic",
+          "direction",
+          "n",
+          "missing_note"
+        ],
+        "purpose": "Detailed supporting evidence for T4 screening conclusions.",
+        "required": true
+      },
+      {
+        "artifact_id": "R2_T4_E02",
+        "path": "output/runs/spotify_plan_01/evidence/R2_T4/grouped_medians_by_attribute.csv",
+        "format": "csv",
+        "description": "Grouped medians and means of popularity outcomes by binned or categorical candidate attributes, with group sample sizes.",
+        "required_columns": [
+          "attribute",
+          "group",
+          "outcome",
+          "n",
+          "median",
+          "mean"
+        ],
+        "purpose": "Detailed grouped-summary evidence for T4.",
+        "required": true
+      },
+      {
+        "artifact_id": "R2_T4_E03",
+        "path": "output/runs/spotify_plan_01/evidence/R2_T4/streams_conversion_failures.csv",
+        "format": "csv",
+        "description": "Record of temporary numeric conversion outcomes for streams used in T4 screening, including counts of successful conversions and failures with example failing values.",
+        "required_columns": [
+          "field",
+          "total_rows",
+          "converted_count",
+          "failure_count",
+          "example_failures"
+        ],
+        "purpose": "Documents streams conversion failures required by the T4 task.",
+        "required": true
+      },
+      {
+        "artifact_id": "R2_T4_E04",
+        "path": "output/runs/spotify_plan_01/evidence/R2_T4/screening_effect_direction_summary.png",
+        "format": "png",
+        "description": "Visual summary of effect directions and relative magnitudes across screened attribute-outcome pairs.",
+        "required_columns": [],
+        "purpose": "Visual evidence supporting T4 prioritization conclusions.",
+        "required": true
+      }
+    ]
+  },
+  "data_outputs": {}
+}

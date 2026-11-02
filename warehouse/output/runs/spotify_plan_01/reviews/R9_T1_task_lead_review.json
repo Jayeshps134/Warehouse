@@ -1,0 +1,805 @@
+{
+  "task_ref": {
+    "run_id": "spotify_plan_01",
+    "responsibility_id": "R9",
+    "task_id": "T1"
+  },
+  "prompt_source": "cto_generated",
+  "prompt_artifact": ".agent/prompts/spotify_plan_01/R9_T1.txt",
+  "ready_to_proceed": true,
+  "final_review": {
+    "review_type": "requirements_coverage_only",
+    "task_ref": {
+      "run_id": "spotify_plan_01",
+      "responsibility_id": "R9",
+      "task_id": "T1"
+    },
+    "review_status": "coverage_complete",
+    "summary": "The T1 result reports all seven named limitations with the required fields (limitation_id, affected_variables, observed_value, likely_consequence, qualifying_language, evidence_source), a validation_outcome confirming each profile-evidence item was checked against the actual dataset with measured vs claimed values, references to both required evidence artifacts (R9_T1_E01, R9_T1_E02) with matching paths/formats/columns, and execution metadata. Deterministic pre-checks report no identity or evidence-artifact issues. The prompt-vs-contract conflict regarding direct data/raw/ reads is explicitly reported in limitations, which is the correct handling. No missing or incomplete required report fields were found.",
+    "expected_deliverables": [
+      {
+        "name": "R9_T1.json primary findings",
+        "requirement": "Findings JSON with limitation register covering all seven named issues, each with affected_variables, likely_consequence, qualifying_language; validation outcome; evidence artifact references; limitations; errors.",
+        "status": "present",
+        "evidence_refs": [
+          "$.findings.limitation_register",
+          "$.findings.validation_outcome",
+          "$.evidence_artifacts",
+          "$.limitations",
+          "$.errors"
+        ],
+        "details": "Seven entries L01-L07 present; validation_outcome.all_claims_checked=true with per-item measured vs claimed values; both artifacts referenced."
+      },
+      {
+        "name": "R9_T1_E01 limitation_register.csv",
+        "requirement": "CSV with exact columns limitation_id, affected_variables, observed_value, likely_consequence, qualifying_language, evidence_source; one row per limitation.",
+        "status": "present",
+        "evidence_refs": [
+          "$.evidence_artifacts[0]"
+        ],
+        "details": "Reported with artifact_id R9_T1_E01, path output/runs/spotify_plan_01/evidence/R9_T1/limitation_register.csv, format csv, columns matching contract exactly, rows=7. Deterministic evidence validation reports no issues."
+      },
+      {
+        "name": "R9_T1_E02 limitation_register.md",
+        "requirement": "Markdown rendering with one section per limitation including qualifying language.",
+        "status": "present",
+        "evidence_refs": [
+          "$.evidence_artifacts[1]"
+        ],
+        "details": "Reported with artifact_id R9_T1_E02, path output/runs/spotify_plan_01/evidence/R9_T1/limitation_register.md, format md, sections=7. Deterministic evidence validation reports no issues."
+      }
+    ],
+    "criteria": [
+      {
+        "criterion_id": "C1",
+        "source": "task prompt / contract acceptance criteria T1",
+        "requirement": "R9_T1.json contains at least one entry for each of the seven named issues: missing key, missing in_shazam_charts, text streams, text in_deezer_playlists, absent target column, wide release-year span, unequal platform metric ranges.",
+        "status": "present",
+        "evidence_refs": [
+          "$.findings.limitation_register"
+        ],
+        "details": "L01-L07 map one-to-one to the seven named issues.",
+        "required_action": ""
+      },
+      {
+        "criterion_id": "C2",
+        "source": "task prompt / contract acceptance criteria T1",
+        "requirement": "Each limitation entry includes affected_variables, likely_consequence, and qualifying_language.",
+        "status": "present",
+        "evidence_refs": [
+          "$.findings.limitation_register[*].affected_variables",
+          "$.findings.limitation_register[*].likely_consequence",
+          "$.findings.limitation_register[*].qualifying_language"
+        ],
+        "details": "All seven entries report these fields.",
+        "required_action": ""
+      },
+      {
+        "criterion_id": "C3",
+        "source": "task prompt / contract acceptance criteria T1",
+        "requirement": "Missingness percentages are validated against the actual data rather than copied from the profile.",
+        "status": "present",
+        "evidence_refs": [
+          "$.findings.validation_outcome.items",
+          "$.findings.validation_outcome.all_claims_checked"
+        ],
+        "details": "validation_outcome reports measured_missing_pct and measured_missing_count per item with confirmed flags; all_claims_checked=true. This is a reported validation, not independently verified here.",
+        "required_action": ""
+      },
+      {
+        "criterion_id": "C4",
+        "source": "task prompt / contract acceptance criteria T1",
+        "requirement": "R9_T1.json references both evidence artifacts and reports a validation outcome confirming each profile-evidence item was checked against the actual dataset.",
+        "status": "present",
+        "evidence_refs": [
+          "$.evidence_artifacts",
+          "$.findings.validation_outcome"
+        ],
+        "details": "Both R9_T1_E01 and R9_T1_E02 referenced with artifact_id, path, format, description, purpose; validation_outcome covers PE01-PE07.",
+        "required_action": ""
+      },
+      {
+        "criterion_id": "C5",
+        "source": "task contract evidence_artifacts T1",
+        "requirement": "R9_T1_E01 declared with path output/runs/spotify_plan_01/evidence/R9_T1/limitation_register.csv, format csv, required columns exactly as declared.",
+        "status": "present",
+        "evidence_refs": [
+          "$.evidence_artifacts[0]"
+        ],
+        "details": "Path, format, and columns match contract declaration; deterministic evidence validation reports no issues.",
+        "required_action": ""
+      },
+      {
+        "criterion_id": "C6",
+        "source": "task contract evidence_artifacts T1",
+        "requirement": "R9_T1_E02 declared with path output/runs/spotify_plan_01/evidence/R9_T1/limitation_register.md, format md.",
+        "status": "present",
+        "evidence_refs": [
+          "$.evidence_artifacts[1]"
+        ],
+        "details": "Path and format match contract declaration; deterministic evidence validation reports no issues.",
+        "required_action": ""
+      },
+      {
+        "criterion_id": "C7",
+        "source": "task prompt",
+        "requirement": "Result reports execution metadata: exit_code, files_created, files_modified, functions_added, functions_reused.",
+        "status": "present",
+        "evidence_refs": [
+          "$.execution"
+        ],
+        "details": "execution object reports exit_code=0, files_created, files_modified, functions_added (all six owned functions), functions_reused.",
+        "required_action": ""
+      },
+      {
+        "criterion_id": "C8",
+        "source": "task prompt",
+        "requirement": "Result reports limitations and errors arrays.",
+        "status": "present",
+        "evidence_refs": [
+          "$.limitations",
+          "$.errors"
+        ],
+        "details": "limitations reports the prompt-vs-contract data/raw conflict; errors is empty.",
+        "required_action": ""
+      },
+      {
+        "criterion_id": "C9",
+        "source": "task prompt",
+        "requirement": "Result reports status field with one of completed|partial|blocked|failed.",
+        "status": "present",
+        "evidence_refs": [
+          "$.status"
+        ],
+        "details": "status=completed.",
+        "required_action": ""
+      },
+      {
+        "criterion_id": "C10",
+        "source": "task prompt",
+        "requirement": "Result reports checks array of {name, passed, details}.",
+        "status": "present",
+        "evidence_refs": [
+          "$.checks"
+        ],
+        "details": "Eight checks reported with name/passed/details. These are self-reported, not independently verified.",
+        "required_action": ""
+      },
+      {
+        "criterion_id": "C11",
+        "source": "task prompt",
+        "requirement": "Result reports artifacts array of warehouse-relative paths.",
+        "status": "present",
+        "evidence_refs": [
+          "$.artifacts"
+        ],
+        "details": "Seven warehouse-relative paths listed.",
+        "required_action": ""
+      },
+      {
+        "criterion_id": "C12",
+        "source": "task prompt",
+        "requirement": "Result reports evidence array of source columns, counts, calculations, or output references.",
+        "status": "present",
+        "evidence_refs": [
+          "$.evidence"
+        ],
+        "details": "Six evidence entries with source and calculation.",
+        "required_action": ""
+      },
+      {
+        "criterion_id": "C13",
+        "source": "task prompt",
+        "requirement": "Prompt-vs-contract conflict (direct data/raw read vs global criterion forbidding it) must be reported rather than silently resolved.",
+        "status": "present",
+        "evidence_refs": [
+          "$.limitations[0]"
+        ],
+        "details": "Conflict explicitly reported in limitations.",
+        "required_action": ""
+      },
+      {
+        "criterion_id": "C14",
+        "source": "task contract data_outputs",
+        "requirement": "data_outputs is empty for T1; processed_datasets not required.",
+        "status": "not_applicable",
+        "evidence_refs": [],
+        "details": "Contract data_outputs is empty; no processed_datasets obligation.",
+        "required_action": ""
+      },
+      {
+        "criterion_id": "C15",
+        "source": "global acceptance criteria",
+        "requirement": "pipeline.py accepts --run-id, --responsibility-id, --task-id and executes only the requested task.",
+        "status": "present",
+        "evidence_refs": [
+          "$.execution.files_created",
+          "$.checks[0]"
+        ],
+        "details": "pipeline.py reported created; check reports T1-only execution. Full-run behavior (no --task-id) is a global criterion deferred to responsibility completion.",
+        "required_action": ""
+      },
+      {
+        "criterion_id": "C16",
+        "source": "global acceptance criteria",
+        "requirement": "Full responsibility run produces all four task findings and all declared evidence artifacts.",
+        "status": "not_applicable",
+        "evidence_refs": [],
+        "details": "Deferred global requirement; only T1 is in scope for this review.",
+        "required_action": ""
+      },
+      {
+        "criterion_id": "C17",
+        "source": "global acceptance criteria",
+        "requirement": "No unit-test files or test directories created.",
+        "status": "present",
+        "evidence_refs": [
+          "$.execution.files_created",
+          "$.artifacts"
+        ],
+        "details": "No test files or directories reported.",
+        "required_action": ""
+      }
+    ],
+    "missing_items": [],
+    "deferred_global_requirements": [
+      "Full responsibility run (no --task-id) must produce R9_T1.json through R9_T4.json and all declared evidence artifacts.",
+      "T4 qualifying_limitation_reference values must resolve to limitation_ids present in R9_T1.json (cross-task check at responsibility completion).",
+      "Consolidated responsibility-level verification that no task reads/writes data/raw/ directly (the T1 prompt-vs-contract conflict is reported and should be resolved at responsibility level)."
+    ],
+    "repair_instructions": [],
+    "review_errors": [],
+    "independent_code_verification": false,
+    "independent_numeric_verification": false
+  },
+  "review_history": [
+    {
+      "review_type": "requirements_coverage_only",
+      "task_ref": {
+        "run_id": "spotify_plan_01",
+        "responsibility_id": "R9",
+        "task_id": "T1"
+      },
+      "review_status": "needs_changes",
+      "summary": "The result reports all seven named limitations, a validation outcome with measured vs claimed values, and references both required evidence artifacts. However, the deterministic evidence validation reports that both required evidence references (R9_T1_E01, R9_T1_E02) are missing required metadata fields 'description' and 'purpose'. Additionally, the primary findings JSON does not include the full limitation register entries (limitation_id, affected_variables, observed_value, likely_consequence, qualifying_language) as required by the task prompt; it only reports limitation_ids and issue names. These are report-completeness gaps requiring targeted repair.",
+      "expected_deliverables": [
+        {
+          "name": "R9_T1.json primary findings",
+          "requirement": "Findings JSON at output/runs/spotify_plan_01/findings/R9_T1.json containing limitation register entries for all seven named issues, each with limitation_id, affected_variables, observed_value, likely_consequence, qualifying_language; validation outcome; evidence artifact references; limitations; errors.",
+          "status": "incomplete",
+          "evidence_refs": [
+            "$.findings.limitation_ids",
+            "$.findings.issues_covered",
+            "$.findings.validation_outcome",
+            "$.evidence_artifacts"
+          ],
+          "details": "The result reports limitation_ids L01-L07 and issue names, and a validation_outcome with measured values, but does not include the actual limitation register entries with affected_variables, observed_value, likely_consequence, and qualifying_language per entry. The task prompt requires these entries to be retained in the primary JSON."
+        },
+        {
+          "name": "R9_T1_E01 limitation_register.csv",
+          "requirement": "CSV evidence artifact at output/runs/spotify_plan_01/evidence/R9_T1/limitation_register.csv with exact columns limitation_id, affected_variables, observed_value, likely_consequence, qualifying_language, evidence_source; one row per limitation covering all seven issues.",
+          "status": "incomplete",
+          "evidence_refs": [
+            "$.evidence_artifacts[0]"
+          ],
+          "details": "The reference reports artifact_id, path, format, rows=7, and columns matching the contract. However, the deterministic evidence validation reports the reference is missing required metadata fields 'description' and 'purpose'."
+        },
+        {
+          "name": "R9_T1_E02 limitation_register.md",
+          "requirement": "Markdown evidence artifact at output/runs/spotify_plan_01/evidence/R9_T1/limitation_register.md with one section per limitation, each including qualifying language.",
+          "status": "incomplete",
+          "evidence_refs": [
+            "$.evidence_artifacts[1]"
+          ],
+          "details": "The reference reports artifact_id, path, format, and sections=7. However, the deterministic evidence validation reports the reference is missing required metadata fields 'description' and 'purpose'."
+        }
+      ],
+      "criteria": [
+        {
+          "criterion_id": "C1",
+          "source": "task prompt / contract acceptance criteria T1",
+          "requirement": "R9_T1.json contains at least one entry for each of the seven named issues: missing 'key', missing 'in_shazam_charts', text-typed 'streams', text-typed 'in_deezer_playlists', absence of designated target column, wide release-year span, unequal platform metric ranges.",
+          "status": "present",
+          "evidence_refs": [
+            "$.findings.limitation_ids",
+            "$.findings.issues_covered"
+          ],
+          "details": "Seven limitation_ids L01-L07 and seven issue names are reported.",
+          "required_action": ""
+        },
+        {
+          "criterion_id": "C2",
+          "source": "task prompt / contract acceptance criteria T1",
+          "requirement": "Each limitation entry in R9_T1.json includes affected_variables, likely_consequence, and qualifying_language fields.",
+          "status": "missing",
+          "evidence_refs": [
+            "$.findings.limitation_ids",
+            "$.checks"
+          ],
+          "details": "The result reports limitation_ids and issue names but does not include the per-entry fields affected_variables, likely_consequence, or qualifying_language in the findings JSON. The checks claim these fields exist, but the supplied findings object does not contain them.",
+          "required_action": ""
+        },
+        {
+          "criterion_id": "C3",
+          "source": "task prompt / contract acceptance criteria T1",
+          "requirement": "Observed missingness percentages are validated against the actual data rather than copied from the profile, with measured vs claimed values and discrepancies reported.",
+          "status": "present",
+          "evidence_refs": [
+            "$.findings.validation_outcome"
+          ],
+          "details": "validation_outcome reports all_claims_checked=true, all_confirmed=true, discrepancies=[], and measured values for key missing pct/count, in_shazam_charts missing pct/count, dtypes, parse failures, target_column/target_type, released_year min/max/std, and platform metric maxima.",
+          "required_action": ""
+        },
+        {
+          "criterion_id": "C4",
+          "source": "task prompt / contract acceptance criteria T1",
+          "requirement": "R9_T1_E01 exists with exact required columns limitation_id, affected_variables, observed_value, likely_consequence, qualifying_language, evidence_source.",
+          "status": "incomplete",
+          "evidence_refs": [
+            "$.evidence_artifacts[0]"
+          ],
+          "details": "The reference reports the exact required columns and rows=7, but the deterministic evidence validation reports missing required metadata fields 'description' and 'purpose' on the reference.",
+          "required_action": ""
+        },
+        {
+          "criterion_id": "C5",
+          "source": "task prompt / contract acceptance criteria T1",
+          "requirement": "R9_T1_E02 exists with one section per limitation.",
+          "status": "incomplete",
+          "evidence_refs": [
+            "$.evidence_artifacts[1]"
+          ],
+          "details": "The reference reports sections=7, but the deterministic evidence validation reports missing required metadata fields 'description' and 'purpose' on the reference.",
+          "required_action": ""
+        },
+        {
+          "criterion_id": "C6",
+          "source": "task prompt / contract acceptance criteria T1",
+          "requirement": "R9_T1.json references both evidence artifacts and reports a validation outcome confirming each profile-evidence item was checked against the actual dataset.",
+          "status": "present",
+          "evidence_refs": [
+            "$.evidence_artifacts",
+            "$.findings.validation_outcome"
+          ],
+          "details": "Both artifact references are present with artifact_id and path, and validation_outcome reports all_claims_checked=true with measured values.",
+          "required_action": ""
+        },
+        {
+          "criterion_id": "C7",
+          "source": "task prompt",
+          "requirement": "Primary findings JSON retains the limitation register entries (each with limitation_id, affected_variables, observed_value, likely_consequence, qualifying_language).",
+          "status": "missing",
+          "evidence_refs": [
+            "$.findings"
+          ],
+          "details": "The findings object contains limitation_ids and issues_covered but not the actual register entries with the required per-entry fields.",
+          "required_action": ""
+        },
+        {
+          "criterion_id": "C8",
+          "source": "task prompt",
+          "requirement": "Findings JSON includes limitations and errors arrays.",
+          "status": "present",
+          "evidence_refs": [
+            "$.limitations",
+            "$.errors"
+          ],
+          "details": "Both arrays are present; limitations notes upstream findings availability, errors is empty.",
+          "required_action": ""
+        },
+        {
+          "criterion_id": "C9",
+          "source": "task prompt",
+          "requirement": "Execution metadata reports exit_code, files_created, files_modified, functions_added, functions_reused.",
+          "status": "present",
+          "evidence_refs": [
+            "$.execution"
+          ],
+          "details": "execution object includes exit_code=0, files_created, files_modified, functions_added, functions_reused.",
+          "required_action": ""
+        },
+        {
+          "criterion_id": "C10",
+          "source": "contract task_ownership T1",
+          "requirement": "All six owned functions are reported as implemented: load_profile_evidence, load_upstream_quality_findings, build_limitation_register, attach_qualifying_language, write_limitation_register_evidence, run_limitation_register.",
+          "status": "present",
+          "evidence_refs": [
+            "$.execution.functions_added"
+          ],
+          "details": "All six owned functions are listed in functions_added.",
+          "required_action": ""
+        },
+        {
+          "criterion_id": "C11",
+          "source": "contract common_rules / task prompt",
+          "requirement": "Shared loader data_loader.py is created and reused; task modules do not duplicate loading logic.",
+          "status": "present",
+          "evidence_refs": [
+            "$.execution.files_created",
+            "$.execution.functions_reused"
+          ],
+          "details": "data_loader.py is listed in files_created and functions_reused references data_loader accessors.",
+          "required_action": ""
+        },
+        {
+          "criterion_id": "C12",
+          "source": "contract common_rules",
+          "requirement": "No writes to data/raw/; no unit tests or test directories created.",
+          "status": "present",
+          "evidence_refs": [
+            "$.execution.files_created",
+            "$.artifacts"
+          ],
+          "details": "No data/raw/ writes or test files are reported in files_created or artifacts.",
+          "required_action": ""
+        },
+        {
+          "criterion_id": "C13",
+          "source": "contract data_outputs",
+          "requirement": "data_outputs is empty for T1; processed_datasets not required.",
+          "status": "not_applicable",
+          "evidence_refs": [],
+          "details": "Contract declares data_outputs as empty object; no processed_datasets requirement applies.",
+          "required_action": ""
+        },
+        {
+          "criterion_id": "C14",
+          "source": "global acceptance criteria",
+          "requirement": "pipeline.py accepts --run-id, --responsibility-id, --task-id and executes only the requested task, writing output/runs/<run_id>/findings/R9_<task_id>.json.",
+          "status": "present",
+          "evidence_refs": [
+            "$.checks[0]",
+            "$.execution.files_created"
+          ],
+          "details": "Check pipeline_exit_code reports pipeline.py --task-id T1 exited 0; pipeline.py and R9_T1.json are listed in files_created.",
+          "required_action": ""
+        },
+        {
+          "criterion_id": "C15",
+          "source": "global acceptance criteria",
+          "requirement": "Full responsibility run (no --task-id) produces all four task findings and all declared evidence artifacts.",
+          "status": "not_applicable",
+          "evidence_refs": [],
+          "details": "Deferred to global review after all tasks complete; not required for T1.",
+          "required_action": ""
+        },
+        {
+          "criterion_id": "C16",
+          "source": "global acceptance criteria",
+          "requirement": "All findings and evidence written beneath output/runs/spotify_plan_01/; no source writes outside that directory or data/processed/.",
+          "status": "present",
+          "evidence_refs": [
+            "$.artifacts"
+          ],
+          "details": "Reported artifacts are under src/responsibilities/interpretation_synthesis/ and output/runs/spotify_plan_01/.",
+          "required_action": ""
+        },
+        {
+          "criterion_id": "C17",
+          "source": "global acceptance criteria",
+          "requirement": "No task reads or writes data/raw/ files directly; upstream findings read from output/runs/<run_id>/findings/ and evidence from output/runs/<run_id>/evidence/.",
+          "status": "conflict",
+          "evidence_refs": [
+            "$.evidence",
+            "$.limitations"
+          ],
+          "details": "The task prompt explicitly instructs reading data/raw/spotify-songs-2023.csv to validate profile evidence, and the result reports evidence sources as data/raw/spotify-songs-2023.csv. The global criterion states no task reads data/raw/ directly. This is a prompt-vs-contract conflict; the task prompt's explicit instruction to validate against the raw dataset conflicts with the global criterion. Reported as conflict rather than silently resolved.",
+          "required_action": ""
+        },
+        {
+          "criterion_id": "C18",
+          "source": "global acceptance criteria",
+          "requirement": "Every task finding JSON references its declared evidence artifacts by artifact_id and path.",
+          "status": "present",
+          "evidence_refs": [
+            "$.evidence_artifacts"
+          ],
+          "details": "Both R9_T1_E01 and R9_T1_E02 are referenced with artifact_id and path.",
+          "required_action": ""
+        },
+        {
+          "criterion_id": "C19",
+          "source": "global acceptance criteria",
+          "requirement": "No unit-test files or test directories are created.",
+          "status": "present",
+          "evidence_refs": [
+            "$.execution.files_created",
+            "$.artifacts"
+          ],
+          "details": "No test files or directories are reported.",
+          "required_action": ""
+        }
+      ],
+      "missing_items": [
+        "Per-entry limitation register fields in R9_T1.json findings: affected_variables, observed_value, likely_consequence, qualifying_language for each of L01-L07.",
+        "Evidence reference R9_T1_E01 is missing required metadata fields 'description' and 'purpose'.",
+        "Evidence reference R9_T1_E02 is missing required metadata fields 'description' and 'purpose'.",
+        "Required evidence artifact R9_T1_E01: incomplete_metadata. Evidence reference is missing required metadata field 'description'.",
+        "Required evidence artifact R9_T1_E01: incomplete_metadata. Evidence reference is missing required metadata field 'purpose'.",
+        "Required evidence artifact R9_T1_E02: incomplete_metadata. Evidence reference is missing required metadata field 'description'.",
+        "Required evidence artifact R9_T1_E02: incomplete_metadata. Evidence reference is missing required metadata field 'purpose'."
+      ],
+      "deferred_global_requirements": [
+        "Full responsibility run (no --task-id) produces all four task findings R9_T1.json through R9_T4.json and all declared evidence artifacts.",
+        "T4 qualifying_limitation_reference resolution against R9_T1.json limitation_ids (depends on T4 completion)."
+      ],
+      "repair_instructions": [
+        "In output/runs/spotify_plan_01/findings/R9_T1.json, include the full limitation register entries under findings (e.g., findings.limitation_register as an array of objects), each with limitation_id, affected_variables, observed_value, likely_consequence, and qualifying_language, for all seven issues L01-L07.",
+        "Add 'description' and 'purpose' fields to the evidence_artifacts references for R9_T1_E01 and R9_T1_E02, matching the contract declarations (description and purpose text from the contract evidence_artifacts entries).",
+        "Re-run pipeline.py --task-id T1 and confirm the deterministic evidence validation reports no incomplete_metadata issues for R9_T1_E01 and R9_T1_E02.",
+        "Note the prompt-vs-contract conflict regarding direct data/raw/ reads: the task prompt instructs validating against data/raw/spotify-songs-2023.csv while the global criterion forbids direct data/raw/ reads. Report this conflict explicitly in the findings limitations so it can be resolved at the responsibility level; do not silently choose one.",
+        "Resolve this deterministic application check: Required evidence artifact R9_T1_E01: incomplete_metadata. Evidence reference is missing required metadata field 'description'.",
+        "Resolve this deterministic application check: Required evidence artifact R9_T1_E01: incomplete_metadata. Evidence reference is missing required metadata field 'purpose'.",
+        "Resolve this deterministic application check: Required evidence artifact R9_T1_E02: incomplete_metadata. Evidence reference is missing required metadata field 'description'.",
+        "Resolve this deterministic application check: Required evidence artifact R9_T1_E02: incomplete_metadata. Evidence reference is missing required metadata field 'purpose'."
+      ],
+      "review_errors": [],
+      "independent_code_verification": false,
+      "independent_numeric_verification": false
+    },
+    {
+      "review_type": "requirements_coverage_only",
+      "task_ref": {
+        "run_id": "spotify_plan_01",
+        "responsibility_id": "R9",
+        "task_id": "T1"
+      },
+      "review_status": "coverage_complete",
+      "summary": "The T1 result reports all seven named limitations with the required fields (limitation_id, affected_variables, observed_value, likely_consequence, qualifying_language, evidence_source), a validation_outcome confirming each profile-evidence item was checked against the actual dataset with measured vs claimed values, references to both required evidence artifacts (R9_T1_E01, R9_T1_E02) with matching paths/formats/columns, and execution metadata. Deterministic pre-checks report no identity or evidence-artifact issues. The prompt-vs-contract conflict regarding direct data/raw/ reads is explicitly reported in limitations, which is the correct handling. No missing or incomplete required report fields were found.",
+      "expected_deliverables": [
+        {
+          "name": "R9_T1.json primary findings",
+          "requirement": "Findings JSON with limitation register covering all seven named issues, each with affected_variables, likely_consequence, qualifying_language; validation outcome; evidence artifact references; limitations; errors.",
+          "status": "present",
+          "evidence_refs": [
+            "$.findings.limitation_register",
+            "$.findings.validation_outcome",
+            "$.evidence_artifacts",
+            "$.limitations",
+            "$.errors"
+          ],
+          "details": "Seven entries L01-L07 present; validation_outcome.all_claims_checked=true with per-item measured vs claimed values; both artifacts referenced."
+        },
+        {
+          "name": "R9_T1_E01 limitation_register.csv",
+          "requirement": "CSV with exact columns limitation_id, affected_variables, observed_value, likely_consequence, qualifying_language, evidence_source; one row per limitation.",
+          "status": "present",
+          "evidence_refs": [
+            "$.evidence_artifacts[0]"
+          ],
+          "details": "Reported with artifact_id R9_T1_E01, path output/runs/spotify_plan_01/evidence/R9_T1/limitation_register.csv, format csv, columns matching contract exactly, rows=7. Deterministic evidence validation reports no issues."
+        },
+        {
+          "name": "R9_T1_E02 limitation_register.md",
+          "requirement": "Markdown rendering with one section per limitation including qualifying language.",
+          "status": "present",
+          "evidence_refs": [
+            "$.evidence_artifacts[1]"
+          ],
+          "details": "Reported with artifact_id R9_T1_E02, path output/runs/spotify_plan_01/evidence/R9_T1/limitation_register.md, format md, sections=7. Deterministic evidence validation reports no issues."
+        }
+      ],
+      "criteria": [
+        {
+          "criterion_id": "C1",
+          "source": "task prompt / contract acceptance criteria T1",
+          "requirement": "R9_T1.json contains at least one entry for each of the seven named issues: missing key, missing in_shazam_charts, text streams, text in_deezer_playlists, absent target column, wide release-year span, unequal platform metric ranges.",
+          "status": "present",
+          "evidence_refs": [
+            "$.findings.limitation_register"
+          ],
+          "details": "L01-L07 map one-to-one to the seven named issues.",
+          "required_action": ""
+        },
+        {
+          "criterion_id": "C2",
+          "source": "task prompt / contract acceptance criteria T1",
+          "requirement": "Each limitation entry includes affected_variables, likely_consequence, and qualifying_language.",
+          "status": "present",
+          "evidence_refs": [
+            "$.findings.limitation_register[*].affected_variables",
+            "$.findings.limitation_register[*].likely_consequence",
+            "$.findings.limitation_register[*].qualifying_language"
+          ],
+          "details": "All seven entries report these fields.",
+          "required_action": ""
+        },
+        {
+          "criterion_id": "C3",
+          "source": "task prompt / contract acceptance criteria T1",
+          "requirement": "Missingness percentages are validated against the actual data rather than copied from the profile.",
+          "status": "present",
+          "evidence_refs": [
+            "$.findings.validation_outcome.items",
+            "$.findings.validation_outcome.all_claims_checked"
+          ],
+          "details": "validation_outcome reports measured_missing_pct and measured_missing_count per item with confirmed flags; all_claims_checked=true. This is a reported validation, not independently verified here.",
+          "required_action": ""
+        },
+        {
+          "criterion_id": "C4",
+          "source": "task prompt / contract acceptance criteria T1",
+          "requirement": "R9_T1.json references both evidence artifacts and reports a validation outcome confirming each profile-evidence item was checked against the actual dataset.",
+          "status": "present",
+          "evidence_refs": [
+            "$.evidence_artifacts",
+            "$.findings.validation_outcome"
+          ],
+          "details": "Both R9_T1_E01 and R9_T1_E02 referenced with artifact_id, path, format, description, purpose; validation_outcome covers PE01-PE07.",
+          "required_action": ""
+        },
+        {
+          "criterion_id": "C5",
+          "source": "task contract evidence_artifacts T1",
+          "requirement": "R9_T1_E01 declared with path output/runs/spotify_plan_01/evidence/R9_T1/limitation_register.csv, format csv, required columns exactly as declared.",
+          "status": "present",
+          "evidence_refs": [
+            "$.evidence_artifacts[0]"
+          ],
+          "details": "Path, format, and columns match contract declaration; deterministic evidence validation reports no issues.",
+          "required_action": ""
+        },
+        {
+          "criterion_id": "C6",
+          "source": "task contract evidence_artifacts T1",
+          "requirement": "R9_T1_E02 declared with path output/runs/spotify_plan_01/evidence/R9_T1/limitation_register.md, format md.",
+          "status": "present",
+          "evidence_refs": [
+            "$.evidence_artifacts[1]"
+          ],
+          "details": "Path and format match contract declaration; deterministic evidence validation reports no issues.",
+          "required_action": ""
+        },
+        {
+          "criterion_id": "C7",
+          "source": "task prompt",
+          "requirement": "Result reports execution metadata: exit_code, files_created, files_modified, functions_added, functions_reused.",
+          "status": "present",
+          "evidence_refs": [
+            "$.execution"
+          ],
+          "details": "execution object reports exit_code=0, files_created, files_modified, functions_added (all six owned functions), functions_reused.",
+          "required_action": ""
+        },
+        {
+          "criterion_id": "C8",
+          "source": "task prompt",
+          "requirement": "Result reports limitations and errors arrays.",
+          "status": "present",
+          "evidence_refs": [
+            "$.limitations",
+            "$.errors"
+          ],
+          "details": "limitations reports the prompt-vs-contract data/raw conflict; errors is empty.",
+          "required_action": ""
+        },
+        {
+          "criterion_id": "C9",
+          "source": "task prompt",
+          "requirement": "Result reports status field with one of completed|partial|blocked|failed.",
+          "status": "present",
+          "evidence_refs": [
+            "$.status"
+          ],
+          "details": "status=completed.",
+          "required_action": ""
+        },
+        {
+          "criterion_id": "C10",
+          "source": "task prompt",
+          "requirement": "Result reports checks array of {name, passed, details}.",
+          "status": "present",
+          "evidence_refs": [
+            "$.checks"
+          ],
+          "details": "Eight checks reported with name/passed/details. These are self-reported, not independently verified.",
+          "required_action": ""
+        },
+        {
+          "criterion_id": "C11",
+          "source": "task prompt",
+          "requirement": "Result reports artifacts array of warehouse-relative paths.",
+          "status": "present",
+          "evidence_refs": [
+            "$.artifacts"
+          ],
+          "details": "Seven warehouse-relative paths listed.",
+          "required_action": ""
+        },
+        {
+          "criterion_id": "C12",
+          "source": "task prompt",
+          "requirement": "Result reports evidence array of source columns, counts, calculations, or output references.",
+          "status": "present",
+          "evidence_refs": [
+            "$.evidence"
+          ],
+          "details": "Six evidence entries with source and calculation.",
+          "required_action": ""
+        },
+        {
+          "criterion_id": "C13",
+          "source": "task prompt",
+          "requirement": "Prompt-vs-contract conflict (direct data/raw read vs global criterion forbidding it) must be reported rather than silently resolved.",
+          "status": "present",
+          "evidence_refs": [
+            "$.limitations[0]"
+          ],
+          "details": "Conflict explicitly reported in limitations.",
+          "required_action": ""
+        },
+        {
+          "criterion_id": "C14",
+          "source": "task contract data_outputs",
+          "requirement": "data_outputs is empty for T1; processed_datasets not required.",
+          "status": "not_applicable",
+          "evidence_refs": [],
+          "details": "Contract data_outputs is empty; no processed_datasets obligation.",
+          "required_action": ""
+        },
+        {
+          "criterion_id": "C15",
+          "source": "global acceptance criteria",
+          "requirement": "pipeline.py accepts --run-id, --responsibility-id, --task-id and executes only the requested task.",
+          "status": "present",
+          "evidence_refs": [
+            "$.execution.files_created",
+            "$.checks[0]"
+          ],
+          "details": "pipeline.py reported created; check reports T1-only execution. Full-run behavior (no --task-id) is a global criterion deferred to responsibility completion.",
+          "required_action": ""
+        },
+        {
+          "criterion_id": "C16",
+          "source": "global acceptance criteria",
+          "requirement": "Full responsibility run produces all four task findings and all declared evidence artifacts.",
+          "status": "not_applicable",
+          "evidence_refs": [],
+          "details": "Deferred global requirement; only T1 is in scope for this review.",
+          "required_action": ""
+        },
+        {
+          "criterion_id": "C17",
+          "source": "global acceptance criteria",
+          "requirement": "No unit-test files or test directories created.",
+          "status": "present",
+          "evidence_refs": [
+            "$.execution.files_created",
+            "$.artifacts"
+          ],
+          "details": "No test files or directories reported.",
+          "required_action": ""
+        }
+      ],
+      "missing_items": [],
+      "deferred_global_requirements": [
+        "Full responsibility run (no --task-id) must produce R9_T1.json through R9_T4.json and all declared evidence artifacts.",
+        "T4 qualifying_limitation_reference values must resolve to limitation_ids present in R9_T1.json (cross-task check at responsibility completion).",
+        "Consolidated responsibility-level verification that no task reads/writes data/raw/ directly (the T1 prompt-vs-contract conflict is reported and should be resolved at responsibility level)."
+      ],
+      "repair_instructions": [],
+      "review_errors": [],
+      "independent_code_verification": false,
+      "independent_numeric_verification": false
+    }
+  ],
+  "repair_attempts": 1,
+  "review_generation_error": false,
+  "orchestration_error": "",
+  "evidence_validation": {
+    "responsibility_id": "R9",
+    "task_id": "T1",
+    "run_id": "spotify_plan_01",
+    "evidence_dir": "output/runs/spotify_plan_01/evidence/R9_T1",
+    "declared_artifact_count": 2,
+    "referenced_artifact_count": 2,
+    "issues": [],
+    "required_issues": [],
+    "valid": true,
+    "required_valid": true
+  },
+  "evidence_validation_artifact": "output/runs/spotify_plan_01/reviews/R9_T1_evidence_validation.json",
+  "independent_code_verification": false,
+  "independent_numeric_verification": false,
+  "independent_evidence_verification": false
+}

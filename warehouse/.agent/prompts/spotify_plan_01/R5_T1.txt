@@ -1,0 +1,55 @@
+You are implementing task T1 of responsibility R5 (segmentation and archetype analysis) in the warehouse workspace. Run ID is spotify_plan_01. Implement ONLY T1; do not implement T2, T3, or T4.
+
+ANALYTICAL OBJECTIVE
+Answer: "What distinct audio-profile segments exist among the songs, and how do these segments differ in popularity, platform presence, and release characteristics?"
+
+Concretely: using the eight fully populated audio-feature variables bpm, danceability_%, valence_%, energy_%, acousticness_%, instrumentalness_%, liveness_%, and speechiness_%, standardize the features and apply unsupervised clustering (KMeans) to assign each song to an audio-profile segment. Select the number of clusters k using silhouette score over a documented reasonable candidate range (e.g., k = 2..10, or a similar documented range). For each segment, report segment size, centroid and median audio-feature values, numeric streams after conversion, the numeric platform playlist/chart indicators (in_spotify_playlists, in_spotify_charts, in_apple_playlists, in_apple_charts, in_deezer_charts), and release year/month summaries. Streams and platform indicators MUST NOT be used to form the clusters; use them only for post-cluster characterization.
+
+Profile evidence to verify (not to reproduce blindly): the dataset has 953 songs; the eight audio features are fully populated (0% missing); streams is stored as str and needs numeric conversion; the five platform indicators above are numeric and fully populated; released_year, released_month, released_day are fully populated. If actual data differs, report the discrepancy rather than forcing values.
+
+FILES AND OWNERSHIP
+- Create the responsibility package marker if absent: src/responsibilities/segmentation_archetype_analysis/__init__.py
+- Create the responsibility-local shared loader: src/responsibilities/segmentation_archetype_analysis/data_loader.py. It must read the raw Spotify songs CSV (data/raw/spotify-songs-2023.csv), normalize column names, coerce streams and the five platform indicators to numeric, and expose a single prepared DataFrame for all four tasks. Do not duplicate loading logic inside the task module.
+- Create the responsibility-local shared clustering helpers: src/responsibilities/segmentation_archetype_analysis/clustering_utils.py. Provide reusable helpers for feature standardization, silhouette-based cluster-count selection, KMeans fitting, and segment-size/centroid summarization, to be reused by T1, T2, and T3.
+- Create the T1 implementation file: src/responsibilities/segmentation_archetype_analysis/audio_profile_segmentation.py. It must define and use these owned functions: select_audio_feature_cluster_count, assign_audio_profile_segments, characterize_audio_profile_segments, run_audio_profile_segmentation.
+- Create or update the responsibility-level entry point: src/responsibilities/segmentation_archetype_analysis/pipeline.py. It must accept --run-id, --responsibility-id, and --task-id, import the responsibility modules and any src.common utilities, dispatch to the requested task, and for --task-id T1 execute only T1 and write this task's findings. A full responsibility run (no --task-id or explicit all-tasks mode) should be able to produce all four findings, but you only need to implement and verify T1 now; do not implement T2/T3/T4 logic.
+- If a genuinely reusable cross-responsibility utility is needed, place it under src/common/; otherwise keep helpers responsibility-local. Do not duplicate existing suitable utilities.
+
+IMPLEMENTATION STEPS
+1. Inspect only the specific existing files whose contents you need: the raw CSV header (data/raw/spotify-songs-2023.csv) to confirm exact column names, and any existing src/common utilities you intend to reuse. Do not perform a workspace-wide inventory.
+2. In data_loader.py, load the raw CSV, normalize column names, coerce streams (strip commas/whitespace, handle non-numeric as NaN) and the five platform indicators to numeric, and return a prepared DataFrame. Keep raw inputs unmodified.
+3. In clustering_utils.py, implement: standardization (e.g., StandardScaler or equivalent), silhouette-score evaluation over a candidate k range, KMeans fitting, and a segment summarization helper producing size and centroid/median values.
+4. In audio_profile_segmentation.py:
+   - select_audio_feature_cluster_count: standardize the eight audio features, evaluate silhouette score for each candidate k, return the selected k and the per-k scores.
+   - assign_audio_profile_segments: fit KMeans with the selected k on the standardized eight audio features only, assign segment_id to each song, and return the assignments plus the fitted model/centroids.
+   - characterize_audio_profile_segments: for each segment compute segment_size, centroid values for all eight audio features (bpm_centroid, danceability_pct_centroid, valence_pct_centroid, energy_pct_centroid, acousticness_pct_centroid, instrumentalness_pct_centroid, liveness_pct_centroid, speechiness_pct_centroid), median audio-feature values, streams_median (numeric), medians of the five platform indicators, and released_year_median and released_month_median. Do not use streams or platform indicators in cluster construction.
+   - run_audio_profile_segmentation: orchestrate the above, write the finding JSON and evidence artifacts, and return a structured result.
+5. In pipeline.py, wire --run-id, --responsibility-id, --task-id so that --task-id T1 runs only T1 and writes output/runs/spotify_plan_01/findings/R5_T1.json.
+
+OUTPUT PATHS AND EVIDENCE ARTIFACTS (all under warehouse-relative paths; do not write outside output/runs/spotify_plan_01/ or data/processed/)
+- Primary finding: output/runs/spotify_plan_01/findings/R5_T1.json. Keep it compact but complete: selected number of clusters, silhouette scores over the candidate k range, per-segment sizes summing to the number of songs with complete audio features, per-segment centroid/median audio-feature values, per-segment numeric streams and platform indicator summaries, release year/month summaries, an explicit statement that streams and platform indicators were excluded from cluster construction and used only for post-cluster characterization, plus checks, limitations, errors, and evidence artifact references.
+- R5_T1_E01 (required, csv): output/runs/spotify_plan_01/evidence/R5_T1/audio_segment_characterization.csv. Per-segment characterization covering every audio-profile segment. Required columns exactly: segment_id, segment_size, bpm_centroid, danceability_pct_centroid, valence_pct_centroid, energy_pct_centroid, acousticness_pct_centroid, instrumentalness_pct_centroid, liveness_pct_centroid, speechiness_pct_centroid, streams_median, in_spotify_playlists_median, in_spotify_charts_median, in_apple_playlists_median, in_apple_charts_median, in_deezer_charts_median, released_year_median, released_month_median. Supports the audio-profile segmentation conclusions.
+- R5_T1_E02 (required, csv): output/runs/spotify_plan_01/evidence/R5_T1/silhouette_scores.csv. Required columns exactly: k, silhouette_score. Documents the internal criterion used to select k.
+- R5_T1_E03 (optional, png): output/runs/spotify_plan_01/evidence/R5_T1/audio_segment_sizes.png. Bar chart of audio-profile segment sizes. Create only if plotting is available and it adds value; do not create an empty or redundant file.
+All evidence must be generated from actual execution results. Do not fabricate records, metadata, coverage, or counts. Do not truncate required evidence files or omit records within their declared scope; use deterministic ordering where practical and preserve column names and data types. If a required artifact cannot be generated, report the failure in errors and limitations, do not claim the file exists, and reflect the failure in status.
+
+CONSTRAINTS
+- Use workspace-relative paths only; never absolute paths or '..'.
+- Reuse data_loader.py for all raw-data loading and numeric coercion; do not duplicate loading logic per task.
+- Reuse clustering_utils.py for standardization, silhouette-based k selection, KMeans fitting, and segment summarization.
+- Do not use in_deezer_playlists or in_shazam_charts for clustering (string dtype and/or missingness).
+- Do not create unit-test files or test directories; verify through execution results and generated artifacts.
+- Do not add new third-party dependencies unless existing policy permits; prefer scikit-learn if available, otherwise implement silhouette and KMeans with available libraries.
+- Do not modify raw inputs under data/raw/. Any derived dataset goes to data/processed/ with a descriptive transformation-stating filename.
+- Keep changes minimal; preserve existing behavior of any shared files you touch.
+
+VALIDATION
+- Execute the pipeline with --run-id spotify_plan_01 --responsibility-id R5 --task-id T1 and inspect the actual exit status.
+- Confirm output/runs/spotify_plan_01/findings/R5_T1.json exists and contains the selected k, silhouette scores, per-segment sizes summing to the number of songs with complete audio features, and per-segment centroid/median audio-feature values.
+- Confirm the finding states that streams and platform indicators were excluded from cluster construction and used only for post-cluster characterization.
+- Confirm the finding reports per-segment numeric streams, numeric platform indicators, and release year/month summaries.
+- Confirm the required evidence artifacts exist under output/runs/spotify_plan_01/evidence/R5_T1/ with the required columns present.
+- Do not claim a check passed unless it actually ran and passed. If implementation, execution, or validation fails, report that honestly.
+
+RETURN VALUE
+Return a JSON object with at least: responsibility_id ("R5"), task_id ("T1"), status (completed|partial|blocked|failed), findings (object with actual calculated/observed results), evidence (array of source columns, counts, calculations, or output references), evidence_artifacts (array of references to detailed evidence files), checks (array of {name, passed, details}), execution (object with exit_code, files_created, files_modified, functions_added, functions_reused), artifacts (array of warehouse-relative paths), limitations (array), errors (array).

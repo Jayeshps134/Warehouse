@@ -1,0 +1,173 @@
+{
+  "responsibility_id": "R4",
+  "task_id": "T1",
+  "run_id": "spotify_plan_01",
+  "status": "completed",
+  "dataset": {
+    "path": "data/raw/spotify-songs-2023.csv",
+    "n_rows": 953,
+    "n_columns": 24
+  },
+  "converted_fields": [
+    "streams",
+    "in_deezer_playlists",
+    "in_shazam_charts"
+  ],
+  "conversion_summary": {
+    "streams": {
+      "dtype": "float64",
+      "missing_count": 1,
+      "failure_count": 1,
+      "distinct_failure_values": 1
+    },
+    "in_deezer_playlists": {
+      "dtype": "float64",
+      "missing_count": 0,
+      "failure_count": 0,
+      "distinct_failure_values": 0
+    },
+    "in_shazam_charts": {
+      "dtype": "float64",
+      "missing_count": 50,
+      "failure_count": 0,
+      "distinct_failure_values": 0
+    }
+  },
+  "conversion_failure_total": 1,
+  "candidate_engagement_variable_table": [
+    {
+      "variable": "streams",
+      "unit": "stream count (Spotify)",
+      "observed_min": 2762.0,
+      "observed_max": 3703895074.0,
+      "zero_count": 0,
+      "missing_count": 1,
+      "comparability_note": "Stream count on a much larger scale than playlist/chart counts; observed max=3703895074.0. Platform-specific measure retained separately (no composite). Scales differ sharply across platforms: in_spotify_playlists max=9974.0, in_apple_playlists max=98.0, in_deezer_charts max=9.0. Raw magnitudes are not directly comparable across platforms; compare within-field or after explicit normalization."
+    },
+    {
+      "variable": "in_spotify_playlists",
+      "unit": "playlist count (Spotify)",
+      "observed_min": 1003.0,
+      "observed_max": 9974.0,
+      "zero_count": 0,
+      "missing_count": 0,
+      "comparability_note": "Platform-specific measure retained separately (no composite). Scales differ sharply across platforms: in_spotify_playlists max=9974.0, in_apple_playlists max=98.0, in_deezer_charts max=9.0. Raw magnitudes are not directly comparable across platforms; compare within-field or after explicit normalization."
+    },
+    {
+      "variable": "in_spotify_charts",
+      "unit": "chart count (Spotify)",
+      "observed_min": 0.0,
+      "observed_max": 98.0,
+      "zero_count": 0,
+      "missing_count": 0,
+      "comparability_note": "Platform-specific measure retained separately (no composite). Scales differ sharply across platforms: in_spotify_playlists max=9974.0, in_apple_playlists max=98.0, in_deezer_charts max=9.0. Raw magnitudes are not directly comparable across platforms; compare within-field or after explicit normalization."
+    },
+    {
+      "variable": "in_apple_playlists",
+      "unit": "playlist count (Apple)",
+      "observed_min": 0.0,
+      "observed_max": 98.0,
+      "zero_count": 0,
+      "missing_count": 0,
+      "comparability_note": "Platform-specific measure retained separately (no composite). Scales differ sharply across platforms: in_spotify_playlists max=9974.0, in_apple_playlists max=98.0, in_deezer_charts max=9.0. Raw magnitudes are not directly comparable across platforms; compare within-field or after explicit normalization."
+    },
+    {
+      "variable": "in_apple_charts",
+      "unit": "chart count (Apple)",
+      "observed_min": 0.0,
+      "observed_max": 99.0,
+      "zero_count": 0,
+      "missing_count": 0,
+      "comparability_note": "Platform-specific measure retained separately (no composite). Scales differ sharply across platforms: in_spotify_playlists max=9974.0, in_apple_playlists max=98.0, in_deezer_charts max=9.0. Raw magnitudes are not directly comparable across platforms; compare within-field or after explicit normalization."
+    },
+    {
+      "variable": "in_deezer_playlists",
+      "unit": "playlist count (Deezer)",
+      "observed_min": 0.0,
+      "observed_max": 12367.0,
+      "zero_count": 24,
+      "missing_count": 0,
+      "comparability_note": "Platform-specific measure retained separately (no composite). Scales differ sharply across platforms: in_spotify_playlists max=9974.0, in_apple_playlists max=98.0, in_deezer_charts max=9.0. Raw magnitudes are not directly comparable across platforms; compare within-field or after explicit normalization."
+    },
+    {
+      "variable": "in_deezer_charts",
+      "unit": "chart count (Deezer)",
+      "observed_min": 0.0,
+      "observed_max": 9.0,
+      "zero_count": 0,
+      "missing_count": 0,
+      "comparability_note": "Platform-specific measure retained separately (no composite). Scales differ sharply across platforms: in_spotify_playlists max=9974.0, in_apple_playlists max=98.0, in_deezer_charts max=9.0. Raw magnitudes are not directly comparable across platforms; compare within-field or after explicit normalization."
+    },
+    {
+      "variable": "in_shazam_charts",
+      "unit": "chart count (Shazam)",
+      "observed_min": 0.0,
+      "observed_max": 1451.0,
+      "zero_count": 344,
+      "missing_count": 50,
+      "comparability_note": "Platform-specific measure retained separately (no composite). Scales differ sharply across platforms: in_spotify_playlists max=9974.0, in_apple_playlists max=98.0, in_deezer_charts max=9.0. Raw magnitudes are not directly comparable across platforms; compare within-field or after explicit normalization."
+    }
+  ],
+  "platform_scale_comparability": {
+    "conclusion": "Platform engagement fields are on very different scales and are NOT directly comparable in raw magnitude. Observed maxima: in_spotify_playlists=9974.0, in_apple_playlists=98.0, in_deezer_charts=9.0, in_shazam_charts=1451.0, streams=3703895074.0. Spotify playlist counts reach far higher than Apple playlist counts and Deezer chart counts. Each field must be modeled separately or normalized before cross-platform comparison; no composite is built.",
+    "observed_maxima": {
+      "in_spotify_playlists": 9974.0,
+      "in_apple_playlists": 98.0,
+      "in_deezer_charts": 9.0,
+      "in_shazam_charts": 1451.0,
+      "streams": 3703895074.0
+    },
+    "scale_ratios": {
+      "spotify_playlists_over_apple_playlists": 101.77551020408163,
+      "spotify_playlists_over_deezer_charts": 1108.2222222222222
+    },
+    "composite_built": false
+  },
+  "composite_built": false,
+  "processed_dataset": "data/processed/spotify_songs_platform_engagement_numeric.csv",
+  "exceptions": [
+    "streams: 1 distinct value(s) failed parsing"
+  ],
+  "evidence_artifacts": [
+    {
+      "artifact_id": "R4_T1_E01",
+      "path": "output/runs/spotify_plan_01/evidence/R4_T1/conversion_failures.csv",
+      "format": "csv",
+      "description": "Complete list of every value that failed numeric conversion for streams, in_deezer_playlists and in_shazam_charts.",
+      "columns": [
+        "column",
+        "raw_value",
+        "occurrence_count"
+      ],
+      "record_count": 1,
+      "purpose": "Detailed supporting evidence for the conversion-failure documentation in the task finding."
+    },
+    {
+      "artifact_id": "R4_T1_E02",
+      "path": "output/runs/spotify_plan_01/evidence/R4_T1/candidate_engagement_variable_table.csv",
+      "format": "csv",
+      "description": "Full candidate outcome/engagement variable table covering all eight platform fields with unit, observed min/max, zero count, missing count and comparability note.",
+      "columns": [
+        "variable",
+        "unit",
+        "observed_min",
+        "observed_max",
+        "zero_count",
+        "missing_count",
+        "comparability_note"
+      ],
+      "record_count": 8,
+      "purpose": "Detailed supporting evidence for the comparability assessment and variable table in the task finding."
+    },
+    {
+      "artifact_id": "R4_T1_E03",
+      "path": "output/runs/spotify_plan_01/evidence/R4_T1/platform_scale_comparison.png",
+      "format": "png",
+      "description": "Visual comparison of observed ranges across the eight platform engagement fields.",
+      "columns": [],
+      "purpose": "Visual evidence supporting the comparability note."
+    }
+  ],
+  "limitations": [],
+  "errors": []
+}

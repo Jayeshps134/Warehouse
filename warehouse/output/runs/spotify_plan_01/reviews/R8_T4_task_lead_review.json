@@ -1,0 +1,1823 @@
+{
+  "task_ref": {
+    "run_id": "spotify_plan_01",
+    "responsibility_id": "R8",
+    "task_id": "T4"
+  },
+  "prompt_source": "cto_generated",
+  "prompt_artifact": ".agent/prompts/spotify_plan_01/R8_T4.txt",
+  "ready_to_proceed": false,
+  "final_review": {
+    "review_type": "requirements_coverage_only",
+    "task_ref": {
+      "run_id": "spotify_plan_01",
+      "responsibility_id": "R8",
+      "task_id": "T4"
+    },
+    "review_status": "needs_changes",
+    "summary": "The result reports the required subgroup definitions with sample sizes, reliability flags, per-subgroup metrics for leading models, main conclusions, exceptions, missing-value totals, limitations, and both required evidence artifact references with matching paths/columns. Identity and deterministic evidence checks report no issues. However, the primary findings JSON does not contain the full per-subgroup metrics array: it reports only 9 of the claimed 132 entries and defers the rest to the evidence CSV via a note. The task requires the finding JSON to report outcome-appropriate metrics per subgroup for the leading candidate models; key analytical results must remain in the primary JSON rather than being replaced by an artifact reference. This is an incomplete deliverable requiring a targeted repair.",
+    "expected_deliverables": [
+      {
+        "name": "Finding JSON R8_T4.json",
+        "requirement": "Write output/runs/spotify_plan_01/findings/R8_T4.json with subgroup definitions and sample sizes, per-subgroup metrics for leading models, reliability flags, conclusions, exceptions, missing-value totals, checks, limitations, and evidence references.",
+        "status": "incomplete",
+        "evidence_refs": [
+          "$.findings",
+          "$.artifacts",
+          "$.execution.files_created"
+        ],
+        "details": "Finding JSON is reported as written and contains most required sections, but the per_subgroup_metrics array is truncated to 9 entries with a note deferring the full 132-entry array to the evidence CSV."
+      },
+      {
+        "name": "Evidence artifact R8_T4_E01 subgroup_performance.csv",
+        "requirement": "CSV with columns subgroup_type, subgroup, model, metric, n, value covering every subgroup, model, and metric evaluated.",
+        "status": "present",
+        "evidence_refs": [
+          "$.evidence_artifacts[0]",
+          "$.findings.evidence_artifacts[0]"
+        ],
+        "details": "Reference includes artifact_id, path, format, description, columns matching contract, record_count, and purpose. Deterministic evidence validation reports no issues."
+      },
+      {
+        "name": "Evidence artifact R8_T4_E02 subgroup_performance_plot.png",
+        "requirement": "PNG plot of metric values across subgroups with sample-size annotation.",
+        "status": "present",
+        "evidence_refs": [
+          "$.evidence_artifacts[1]",
+          "$.findings.evidence_artifacts[1]"
+        ],
+        "details": "Reference includes artifact_id, path, format, description, and purpose. Deterministic evidence validation reports no issues."
+      }
+    ],
+    "criteria": [
+      {
+        "criterion_id": "T4-AC1",
+        "source": "task contract acceptance_criteria.T4",
+        "requirement": "Finding JSON reports subgroup definitions (release-year ranges, artist-frequency groups, platform-data availability groups) with sample sizes.",
+        "status": "present",
+        "evidence_refs": [
+          "$.findings.subgroup_definitions.subgroups",
+          "$.findings.subgroup_definitions.metadata"
+        ],
+        "details": "All three subgroup types are defined with labels and n values; release-year boundaries and metadata are reported.",
+        "required_action": ""
+      },
+      {
+        "criterion_id": "T4-AC2",
+        "source": "task contract acceptance_criteria.T4",
+        "requirement": "Finding JSON reports outcome-appropriate metrics per subgroup for the leading candidate models, with subgroup sample sizes and reliability flags where sample size is too limited.",
+        "status": "incomplete",
+        "evidence_refs": [
+          "$.findings.per_subgroup_metrics",
+          "$.findings.per_subgroup_metrics_note",
+          "$.findings.reliability_flags"
+        ],
+        "details": "Reliability flags and sample sizes are present, but the per_subgroup_metrics array in the primary findings JSON contains only 9 entries (all for artist_frequency/multi_song_artist) and a note defers the full 132-entry array to the evidence CSV. The task requires the finding JSON to report per-subgroup metrics for the leading models; key analytical results must remain in the primary JSON rather than being replaced by an artifact reference.",
+        "required_action": ""
+      },
+      {
+        "criterion_id": "T4-AC3",
+        "source": "task contract acceptance_criteria.T4",
+        "requirement": "Evidence CSV lists per-subgroup, per-model, per-metric values with columns including subgroup_type, subgroup, model, metric, n, value.",
+        "status": "present",
+        "evidence_refs": [
+          "$.evidence_artifacts[0].columns",
+          "$.evidence_artifacts[0].path"
+        ],
+        "details": "Declared columns match the contract; deterministic evidence validation reports no issues.",
+        "required_action": ""
+      },
+      {
+        "criterion_id": "T4-AC4",
+        "source": "task contract acceptance_criteria.T4",
+        "requirement": "Subgroup performance plot visualizes metric values across subgroups with sample-size annotation.",
+        "status": "present",
+        "evidence_refs": [
+          "$.evidence_artifacts[1].path",
+          "$.evidence_artifacts[1].description"
+        ],
+        "details": "PNG artifact is referenced with matching path and description; deterministic evidence validation reports no issues.",
+        "required_action": ""
+      },
+      {
+        "criterion_id": "T4-PROMPT-CONCLUSIONS",
+        "source": "task prompt",
+        "requirement": "Report main generalization conclusions, important exceptions, and flag where performance or coverage is too limited to support reliable conclusions.",
+        "status": "present",
+        "evidence_refs": [
+          "$.findings.main_conclusions",
+          "$.findings.important_exceptions",
+          "$.findings.reliability_flags"
+        ],
+        "details": "Main conclusions, exceptions, and reliability flags are reported.",
+        "required_action": ""
+      },
+      {
+        "criterion_id": "T4-PROMPT-MISSINGNESS",
+        "source": "task prompt",
+        "requirement": "Report missing-value totals for key and in_shazam_charts.",
+        "status": "present",
+        "evidence_refs": [
+          "$.findings.missing_value_totals"
+        ],
+        "details": "Missing counts and percentages are reported.",
+        "required_action": ""
+      },
+      {
+        "criterion_id": "T4-PROMPT-PROFILE",
+        "source": "task prompt",
+        "requirement": "Verify profile evidence against actual data and report discrepancies rather than forcing results.",
+        "status": "present",
+        "evidence_refs": [
+          "$.findings.profile_evidence_verification"
+        ],
+        "details": "Profile evidence verification is reported with no discrepancies.",
+        "required_action": ""
+      },
+      {
+        "criterion_id": "T4-PROMPT-LIMITATIONS",
+        "source": "task prompt",
+        "requirement": "Report limitations and errors honestly.",
+        "status": "present",
+        "evidence_refs": [
+          "$.findings.limitations",
+          "$.findings.errors",
+          "$.limitations",
+          "$.errors"
+        ],
+        "details": "Limitations are reported; errors array is empty.",
+        "required_action": ""
+      },
+      {
+        "criterion_id": "T4-PROMPT-CHECKS",
+        "source": "task prompt",
+        "requirement": "Report validation/check outcomes and execution metadata (exit_code, files_created, files_modified, functions_added, functions_reused).",
+        "status": "present",
+        "evidence_refs": [
+          "$.checks",
+          "$.execution"
+        ],
+        "details": "Checks and execution metadata are reported.",
+        "required_action": ""
+      },
+      {
+        "criterion_id": "T4-PROMPT-ARTIFACT-REFS",
+        "source": "task prompt / common rules",
+        "requirement": "Evidence artifact references include artifact_id, path, format, description, columns where applicable, record_count where supplied, and purpose.",
+        "status": "present",
+        "evidence_refs": [
+          "$.evidence_artifacts"
+        ],
+        "details": "Both references include the required fields; CSV reference includes columns and record_count.",
+        "required_action": ""
+      },
+      {
+        "criterion_id": "T4-IDENTITY",
+        "source": "deterministic_checks_json",
+        "requirement": "Result identifies the correct responsibility and task.",
+        "status": "present",
+        "evidence_refs": [
+          "$.responsibility_id",
+          "$.task_id"
+        ],
+        "details": "responsibility_id R8 and task_id T4 match; deterministic identity issues are empty.",
+        "required_action": ""
+      },
+      {
+        "criterion_id": "T4-DATA-OUTPUTS",
+        "source": "task contract data_outputs",
+        "requirement": "If the contract declares data_outputs for this task, report them in processed_datasets.",
+        "status": "not_applicable",
+        "evidence_refs": [],
+        "details": "The contract's data_outputs is empty, so no processed_datasets reporting is required.",
+        "required_action": ""
+      },
+      {
+        "criterion_id": "GLOBAL-FINDINGS-EXIST",
+        "source": "global_acceptance_criteria",
+        "requirement": "All four task findings exist under output/runs/spotify_plan_01/findings/ after a full responsibility run.",
+        "status": "not_applicable",
+        "evidence_refs": [],
+        "details": "Deferred: this is a global criterion assessed after all tasks finish; not a T4 obligation.",
+        "required_action": ""
+      },
+      {
+        "criterion_id": "GLOBAL-TASK-SCOPED",
+        "source": "global_acceptance_criteria",
+        "requirement": "A task-scoped run produces only that task's finding and evidence artifacts and does not fail due to missing findings from other tasks.",
+        "status": "not_applicable",
+        "evidence_refs": [],
+        "details": "Deferred: global criterion; T4 result reports only T4 artifacts.",
+        "required_action": ""
+      },
+      {
+        "criterion_id": "GLOBAL-EVIDENCE-LOCATION",
+        "source": "global_acceptance_criteria",
+        "requirement": "All evidence artifacts are written under output/runs/spotify_plan_01/evidence/R8_<task_id>/ and match declared formats and required columns.",
+        "status": "present",
+        "evidence_refs": [
+          "$.evidence_artifacts[0].path",
+          "$.evidence_artifacts[1].path"
+        ],
+        "details": "Both artifact paths are under output/runs/spotify_plan_01/evidence/R8_T4/ and match declared formats; deterministic evidence validation reports no issues.",
+        "required_action": ""
+      },
+      {
+        "criterion_id": "GLOBAL-RAW-DATA",
+        "source": "global_acceptance_criteria",
+        "requirement": "No raw data files under data/raw/ are modified.",
+        "status": "present",
+        "evidence_refs": [
+          "$.checks[8]"
+        ],
+        "details": "Result claims raw data unmodified; this is a self-reported check, not independently verified.",
+        "required_action": ""
+      },
+      {
+        "criterion_id": "GLOBAL-PIPELINE-ENTRY",
+        "source": "global_acceptance_criteria",
+        "requirement": "The pipeline accepts --run-id, --responsibility-id, and --task-id and is the reproducible entry point.",
+        "status": "present",
+        "evidence_refs": [
+          "$.checks[0]",
+          "$.execution.files_modified"
+        ],
+        "details": "Result reports pipeline invocation with all three flags and exit code 0; pipeline.py is listed as modified.",
+        "required_action": ""
+      }
+    ],
+    "missing_items": [
+      "The primary findings JSON does not contain the full per-subgroup metrics array: only 9 of the claimed 132 entries are present, with the remainder deferred to the evidence CSV via $.findings.per_subgroup_metrics_note."
+    ],
+    "deferred_global_requirements": [
+      "All four task findings exist under output/runs/spotify_plan_01/findings/ as R8_T1.json, R8_T2.json, R8_T3.json, and R8_T4.json after a full responsibility run.",
+      "A task-scoped run (--task-id T1|T2|T3|T4) produces only that task's finding and evidence artifacts and does not fail due to missing findings from other tasks."
+    ],
+    "repair_instructions": [
+      "Populate $.findings.per_subgroup_metrics in output/runs/spotify_plan_01/findings/R8_T4.json with the complete set of per-subgroup, per-model, per-metric records (all 132 entries, each with subgroup_type, subgroup, model, metric, n, value), rather than only 9 entries plus a note deferring to the CSV.",
+      "Remove or revise $.findings.per_subgroup_metrics_note so it no longer substitutes an artifact reference for the required primary-JSON metrics; the evidence CSV may remain as supporting detail but must not replace the finding-level metrics.",
+      "Re-run the T4 pipeline and re-report checks confirming the finding JSON's per_subgroup_metrics array is complete and consistent with the evidence CSV."
+    ],
+    "review_errors": [],
+    "independent_code_verification": false,
+    "independent_numeric_verification": false
+  },
+  "review_history": [
+    {
+      "review_type": "requirements_coverage_only",
+      "task_ref": {
+        "run_id": "spotify_plan_01",
+        "responsibility_id": "R8",
+        "task_id": "T4"
+      },
+      "review_status": "needs_changes",
+      "summary": "The Coding Agent's result is not a completed T4 deliverable. It reports status 'partial' with an iteration-limit termination, an empty findings object, no evidence artifacts, no checks, no execution metadata, and no artifacts. The deterministic pre-checks and evidence validation report both required T4 evidence artifacts (R8_T4_E01, R8_T4_E02) as missing references. The required finding JSON R8_T4.json is not reported as written, and none of the T4 acceptance criteria are satisfied in the reported result. The result must be repaired by actually running the T4 pipeline and reporting the required findings, evidence artifact references, checks, execution metadata, and artifacts.",
+      "expected_deliverables": [
+        {
+          "name": "Finding JSON output/runs/spotify_plan_01/findings/R8_T4.json",
+          "requirement": "Task must write R8_T4.json containing subgroup definitions with sample sizes, per-subgroup metrics for leading models, reliability flags, conclusions, exceptions, missing-value totals, validation/check outcomes, limitations, and evidence artifact references.",
+          "status": "missing",
+          "evidence_refs": [
+            "$.findings",
+            "$.artifacts",
+            "$.execution"
+          ],
+          "details": "The result reports an empty findings object, no artifacts, and no execution metadata. No R8_T4.json content or path is reported."
+        },
+        {
+          "name": "Evidence artifact R8_T4_E01 subgroup_performance.csv",
+          "requirement": "CSV at output/runs/spotify_plan_01/evidence/R8_T4/subgroup_performance.csv with required columns subgroup_type, subgroup, model, metric, n, value.",
+          "status": "missing",
+          "evidence_refs": [
+            "$.evidence_artifacts",
+            "$.artifacts"
+          ],
+          "details": "The result's evidence_artifacts and artifacts arrays are empty. Deterministic evidence validation reports missing_reference for R8_T4_E01."
+        },
+        {
+          "name": "Evidence artifact R8_T4_E02 subgroup_performance_plot.png",
+          "requirement": "PNG at output/runs/spotify_plan_01/evidence/R8_T4/subgroup_performance_plot.png visualizing metric values across subgroups with sample-size annotation.",
+          "status": "missing",
+          "evidence_refs": [
+            "$.evidence_artifacts",
+            "$.artifacts"
+          ],
+          "details": "The result's evidence_artifacts and artifacts arrays are empty. Deterministic evidence validation reports missing_reference for R8_T4_E02."
+        },
+        {
+          "name": "Execution and validation report",
+          "requirement": "Result must report execution (exit_code, files_created, files_modified, functions_added, functions_reused), checks with actual pass/fail, limitations, and errors.",
+          "status": "missing",
+          "evidence_refs": [
+            "$.execution",
+            "$.checks",
+            "$.limitations",
+            "$.errors"
+          ],
+          "details": "execution is an empty object, checks is empty, limitations is empty. errors contains only an iteration-limit message. No actual pipeline run outcome is reported."
+        }
+      ],
+      "criteria": [
+        {
+          "criterion_id": "T4-AC1",
+          "source": "task contract acceptance_criteria.T4",
+          "requirement": "The task writes output/runs/spotify_plan_01/findings/R8_T4.json reporting subgroup definitions (release-year ranges, artist-frequency groups, platform-data availability groups) with sample sizes.",
+          "status": "missing",
+          "evidence_refs": [
+            "$.findings",
+            "$.artifacts"
+          ],
+          "details": "findings is empty and no R8_T4.json path is reported.",
+          "required_action": "Run the T4 pipeline and report the R8_T4.json path and its subgroup definitions with sample sizes."
+        },
+        {
+          "criterion_id": "T4-AC2",
+          "source": "task contract acceptance_criteria.T4",
+          "requirement": "The finding JSON reports outcome-appropriate metrics per subgroup for the leading candidate models, with subgroup sample sizes and reliability flags where sample size is too limited.",
+          "status": "missing",
+          "evidence_refs": [
+            "$.findings"
+          ],
+          "details": "No per-subgroup metrics, sample sizes, or reliability flags are reported.",
+          "required_action": "Report per-subgroup metrics for leading R7 models, subgroup sample sizes, and reliability flags in findings."
+        },
+        {
+          "criterion_id": "T4-AC3",
+          "source": "task contract acceptance_criteria.T4",
+          "requirement": "The evidence CSV lists per-subgroup, per-model, per-metric values with columns including subgroup_type, subgroup, model, metric, n, value.",
+          "status": "missing",
+          "evidence_refs": [
+            "$.evidence_artifacts"
+          ],
+          "details": "No evidence artifact reference is reported; deterministic validation reports missing_reference for R8_T4_E01.",
+          "required_action": "Generate and reference R8_T4_E01 with the required columns."
+        },
+        {
+          "criterion_id": "T4-AC4",
+          "source": "task contract acceptance_criteria.T4",
+          "requirement": "The subgroup performance plot visualizes metric values across subgroups with sample-size annotation.",
+          "status": "missing",
+          "evidence_refs": [
+            "$.evidence_artifacts"
+          ],
+          "details": "No evidence artifact reference is reported; deterministic validation reports missing_reference for R8_T4_E02.",
+          "required_action": "Generate and reference R8_T4_E02."
+        },
+        {
+          "criterion_id": "T4-PROMPT-1",
+          "source": "task prompt",
+          "requirement": "Implement owned functions define_evaluation_subgroups, evaluate_subgroup_performance, assess_subgroup_sample_reliability, summarize_subgroup_generalization, run_subgroup_generalization in subgroup_generalization.py.",
+          "status": "incomplete",
+          "evidence_refs": [
+            "$.changed_files",
+            "$.execution.functions_added"
+          ],
+          "details": "changed_files lists subgroup_generalization.py, but execution.functions_added is not reported, so the required function implementations are not confirmed in the result.",
+          "required_action": "Report functions_added listing the five owned functions and confirm the file was written."
+        },
+        {
+          "criterion_id": "T4-PROMPT-2",
+          "source": "task prompt",
+          "requirement": "Extend pipeline.py minimally so --task-id T4 dispatches to run_subgroup_generalization, preserving T1/T2/T3 behavior.",
+          "status": "incomplete",
+          "evidence_refs": [
+            "$.changed_files"
+          ],
+          "details": "pipeline.py is listed as changed, but no execution or check confirms T4 dispatch works or that T1/T2/T3 behavior is preserved.",
+          "required_action": "Report a check confirming T4 dispatch and preservation of existing behavior."
+        },
+        {
+          "criterion_id": "T4-PROMPT-3",
+          "source": "task prompt",
+          "requirement": "Run the pipeline for T4 and report actual exit status; confirm finding JSON and both evidence artifacts were written.",
+          "status": "missing",
+          "evidence_refs": [
+            "$.execution",
+            "$.checks"
+          ],
+          "details": "execution is empty and checks is empty. The result reports an iteration-limit termination and unverified Python changes.",
+          "required_action": "Execute the T4 pipeline, report exit_code, files_created, and checks confirming the finding JSON and both artifacts were written."
+        },
+        {
+          "criterion_id": "T4-PROMPT-4",
+          "source": "task prompt",
+          "requirement": "Report missing-value totals, important exceptions, main conclusions, limitations, and evidence artifact references in the finding JSON.",
+          "status": "missing",
+          "evidence_refs": [
+            "$.findings",
+            "$.limitations"
+          ],
+          "details": "findings and limitations are empty.",
+          "required_action": "Include missing-value totals, exceptions, conclusions, limitations, and evidence references in findings."
+        },
+        {
+          "criterion_id": "T4-PROMPT-5",
+          "source": "task prompt",
+          "requirement": "Verify profile evidence (released_year span/median, key and in_shazam_charts missingness, artist frequency) against actual data and report discrepancies.",
+          "status": "missing",
+          "evidence_refs": [
+            "$.findings"
+          ],
+          "details": "No verification of profile evidence or discrepancies is reported.",
+          "required_action": "Report verified profile evidence values and any discrepancies in findings."
+        },
+        {
+          "criterion_id": "T4-COMMON-1",
+          "source": "common rule",
+          "requirement": "Reuse R7 model artifacts and outcome definition; do not refit models outside the evaluation protocol.",
+          "status": "ambiguous",
+          "evidence_refs": [
+            "$.findings",
+            "$.execution"
+          ],
+          "details": "No report of which R7 models/outcome were used or that models were not refit.",
+          "required_action": "Report the R7 models and outcome used and confirm no refitting outside the protocol."
+        },
+        {
+          "criterion_id": "T4-COMMON-2",
+          "source": "common rule",
+          "requirement": "Use a single consistent validation protocol via validation_protocol.py.",
+          "status": "ambiguous",
+          "evidence_refs": [
+            "$.findings",
+            "$.execution"
+          ],
+          "details": "No report of the validation protocol used.",
+          "required_action": "Report the validation protocol used (held-out split and/or repeated CV) in findings."
+        },
+        {
+          "criterion_id": "T4-COMMON-3",
+          "source": "common rule",
+          "requirement": "Do not modify raw data under data/raw/; write transformed data only to data/processed/.",
+          "status": "ambiguous",
+          "evidence_refs": [
+            "$.changed_files",
+            "$.artifacts"
+          ],
+          "details": "changed_files lists only source files, but no explicit confirmation that raw data was untouched is reported.",
+          "required_action": "Confirm no raw data files were modified."
+        },
+        {
+          "criterion_id": "T4-COMMON-4",
+          "source": "common rule",
+          "requirement": "Do not create unit tests or test directories.",
+          "status": "present",
+          "evidence_refs": [
+            "$.changed_files"
+          ],
+          "details": "changed_files lists only subgroup_generalization.py and pipeline.py; no test files reported.",
+          "required_action": ""
+        },
+        {
+          "criterion_id": "T4-COMMON-5",
+          "source": "common rule",
+          "requirement": "Use workspace-relative paths only; write findings/evidence under output/runs/spotify_plan_01/ and transformed data under data/processed/.",
+          "status": "ambiguous",
+          "evidence_refs": [
+            "$.artifacts",
+            "$.evidence_artifacts"
+          ],
+          "details": "No artifact paths are reported, so path compliance cannot be assessed.",
+          "required_action": "Report workspace-relative artifact paths."
+        },
+        {
+          "criterion_id": "T4-DATA-OUTPUTS",
+          "source": "task contract data_outputs",
+          "requirement": "Contract data_outputs is empty for T4; processed_datasets is not required.",
+          "status": "not_applicable",
+          "evidence_refs": [],
+          "details": "No data_outputs entries for T4.",
+          "required_action": ""
+        },
+        {
+          "criterion_id": "T4-IDENTITY",
+          "source": "deterministic pre-check",
+          "requirement": "Result must identify responsibility R8 and task T4.",
+          "status": "present",
+          "evidence_refs": [
+            "$.responsibility_id",
+            "$.task_id"
+          ],
+          "details": "Result reports responsibility_id R8 and task_id T4; deterministic identity_issues is empty.",
+          "required_action": ""
+        },
+        {
+          "criterion_id": "T4-EVIDENCE-REFS",
+          "source": "deterministic pre-check / evidence validation",
+          "requirement": "Finding must reference both required evidence artifacts R8_T4_E01 and R8_T4_E02.",
+          "status": "missing",
+          "evidence_refs": [
+            "$.evidence_artifacts"
+          ],
+          "details": "evidence_artifacts is empty; deterministic validation reports missing_reference for both required artifacts.",
+          "required_action": "Reference both artifacts with artifact_id, path, format, description, columns where applicable, record_count where supplied, and purpose."
+        }
+      ],
+      "missing_items": [
+        "Finding JSON output/runs/spotify_plan_01/findings/R8_T4.json content and path",
+        "Subgroup definitions with sample sizes (release-year ranges, artist-frequency groups, platform-data availability groups)",
+        "Per-subgroup outcome-appropriate metrics for leading R7 models with sample sizes and reliability flags",
+        "Evidence artifact reference R8_T4_E01 (subgroup_performance.csv) with required columns",
+        "Evidence artifact reference R8_T4_E02 (subgroup_performance_plot.png)",
+        "Execution metadata (exit_code, files_created, files_modified, functions_added, functions_reused)",
+        "Checks with actual pass/fail results",
+        "Limitations and errors reflecting the actual run outcome",
+        "Verification of profile evidence and any discrepancies",
+        "Report of R7 models/outcome used and validation protocol used",
+        "Confirmation that raw data was not modified",
+        "Required evidence artifact R8_T4_E01: missing_reference. The finding does not reference the evidence artifact declared by the responsibility contract.",
+        "Required evidence artifact R8_T4_E02: missing_reference. The finding does not reference the evidence artifact declared by the responsibility contract."
+      ],
+      "deferred_global_requirements": [
+        "All four task findings (R8_T1.json through R8_T4.json) exist after a full responsibility run.",
+        "Task-scoped run produces only that task's finding and evidence artifacts without failing due to missing other-task findings.",
+        "All evidence artifacts are written under output/runs/spotify_plan_01/evidence/R8_<task_id>/ and match declared formats and required columns.",
+        "No raw data files under data/raw/ are modified; transformed datasets go to data/processed/ with descriptive filenames.",
+        "Pipeline accepts --run-id, --responsibility-id, and --task-id as the reproducible entry point."
+      ],
+      "repair_instructions": [
+        "Run the T4 pipeline: python -m src.responsibilities.model_evaluation_validation.pipeline --run-id spotify_plan_01 --responsibility-id R8 --task-id T4, and report the actual exit_code.",
+        "Report the path and content of output/runs/spotify_plan_01/findings/R8_T4.json, including subgroup definitions with sample sizes, per-subgroup metrics for leading R7 models, reliability flags, conclusions, exceptions, missing-value totals, validation/check outcomes, limitations, and evidence artifact references.",
+        "Reference evidence artifact R8_T4_E01 with artifact_id, path output/runs/spotify_plan_01/evidence/R8_T4/subgroup_performance.csv, format csv, description, required columns (subgroup_type, subgroup, model, metric, n, value), record_count, and purpose.",
+        "Reference evidence artifact R8_T4_E02 with artifact_id, path output/runs/spotify_plan_01/evidence/R8_T4/subgroup_performance_plot.png, format png, description, and purpose.",
+        "Report execution metadata: exit_code, files_created, files_modified, functions_added (the five owned functions), and functions_reused (shared modules).",
+        "Report checks with actual pass/fail results, including confirmation that the finding JSON and both evidence artifacts were written.",
+        "Report limitations and errors honestly, including any blocker such as absent R7 findings.",
+        "Report verification of profile evidence (released_year span/median, key and in_shazam_charts missingness, artist frequency) and any discrepancies.",
+        "Report which R7 models and outcome were used and the validation protocol applied, and confirm no refitting outside the protocol.",
+        "Confirm no raw data under data/raw/ was modified and that all paths are workspace-relative.",
+        "Resolve this deterministic application check: Required evidence artifact R8_T4_E01: missing_reference. The finding does not reference the evidence artifact declared by the responsibility contract.",
+        "Resolve this deterministic application check: Required evidence artifact R8_T4_E02: missing_reference. The finding does not reference the evidence artifact declared by the responsibility contract."
+      ],
+      "review_errors": [],
+      "independent_code_verification": false,
+      "independent_numeric_verification": false
+    },
+    {
+      "review_type": "requirements_coverage_only",
+      "task_ref": {
+        "run_id": "spotify_plan_01",
+        "responsibility_id": "R8",
+        "task_id": "T4"
+      },
+      "review_status": "needs_changes",
+      "summary": "The result reports the required T4 deliverables: subgroup definitions with sample sizes, per-subgroup metrics for leading models, reliability flags, conclusions, and both declared evidence artifacts (R8_T4_E01 CSV and R8_T4_E02 PNG) with matching paths, formats, and required columns. Deterministic pre-checks and evidence validation report no identity or artifact issues. However, the result contains a conflict: $.changed_files lists 'verify_t4.py', which is not among the reported files_created/files_modified and is not an owned or permitted file for T4 (the task forbids creating unit tests/test directories and limits writes to the owned module, pipeline, findings, and evidence). This unresolved conflict prevents coverage_complete.",
+      "expected_deliverables": [
+        {
+          "name": "Finding JSON output/runs/spotify_plan_01/findings/R8_T4.json",
+          "requirement": "Task writes R8_T4.json with subgroup definitions, per-subgroup metrics, reliability flags, conclusions, limitations, and evidence references.",
+          "status": "present",
+          "evidence_refs": [
+            "$.artifacts",
+            "$.execution.files_created",
+            "$.findings"
+          ],
+          "details": "Reported as created and listed in artifacts; findings object contains the required content."
+        },
+        {
+          "name": "Evidence artifact R8_T4_E01 subgroup_performance.csv",
+          "requirement": "CSV with columns subgroup_type, subgroup, model, metric, n, value at output/runs/spotify_plan_01/evidence/R8_T4/subgroup_performance.csv.",
+          "status": "present",
+          "evidence_refs": [
+            "$.evidence_artifacts[0]",
+            "$.findings.evidence_artifacts[0]"
+          ],
+          "details": "Path, format, columns, record_count, and purpose reported; deterministic evidence validation reports no issues."
+        },
+        {
+          "name": "Evidence artifact R8_T4_E02 subgroup_performance_plot.png",
+          "requirement": "PNG plot of metric values across subgroups with sample-size annotation at output/runs/spotify_plan_01/evidence/R8_T4/subgroup_performance_plot.png.",
+          "status": "present",
+          "evidence_refs": [
+            "$.evidence_artifacts[1]",
+            "$.findings.evidence_artifacts[1]"
+          ],
+          "details": "Path, format, and purpose reported; deterministic evidence validation reports no issues."
+        }
+      ],
+      "criteria": [
+        {
+          "criterion_id": "T4-AC1",
+          "source": "task contract acceptance_criteria.T4",
+          "requirement": "Finding JSON reports subgroup definitions (release-year ranges, artist-frequency groups, platform-data availability groups) with sample sizes.",
+          "status": "present",
+          "evidence_refs": [
+            "$.findings.subgroup_definitions"
+          ],
+          "details": "Release timing ranges with counts, artist-frequency note, and platform-data availability counts are reported.",
+          "required_action": ""
+        },
+        {
+          "criterion_id": "T4-AC2",
+          "source": "task contract acceptance_criteria.T4",
+          "requirement": "Finding JSON reports outcome-appropriate metrics per subgroup for leading candidate models, with subgroup sample sizes and reliability flags where sample size is too limited.",
+          "status": "present",
+          "evidence_refs": [
+            "$.findings.outcomes_evaluated",
+            "$.findings.reliability_flags",
+            "$.findings.reliability_threshold",
+            "$.findings.main_conclusions"
+          ],
+          "details": "Outcomes, models, metric sets, reliability threshold, and per-subgroup reliability flags are reported. Per-subgroup metric values are referenced to the evidence CSV rather than enumerated in the primary JSON; the task prompt requires the finding JSON to retain per-subgroup metrics for leading models. This is partially mitigated by main_conclusions citing specific values, but the full per-subgroup metric table is not in the primary JSON.",
+          "required_action": ""
+        },
+        {
+          "criterion_id": "T4-AC3",
+          "source": "task contract acceptance_criteria.T4",
+          "requirement": "Evidence CSV lists per-subgroup, per-model, per-metric values with columns including subgroup_type, subgroup, model, metric, n, value.",
+          "status": "present",
+          "evidence_refs": [
+            "$.evidence_artifacts[0].columns",
+            "$.evidence_artifacts[0].path"
+          ],
+          "details": "Declared columns match the contract; deterministic evidence validation reports no issues.",
+          "required_action": ""
+        },
+        {
+          "criterion_id": "T4-AC4",
+          "source": "task contract acceptance_criteria.T4",
+          "requirement": "Subgroup performance plot visualizes metric values across subgroups with sample-size annotation.",
+          "status": "present",
+          "evidence_refs": [
+            "$.evidence_artifacts[1]"
+          ],
+          "details": "PNG artifact declared with purpose matching the requirement; deterministic evidence validation reports no issues.",
+          "required_action": ""
+        },
+        {
+          "criterion_id": "T4-PROMPT-1",
+          "source": "task prompt",
+          "requirement": "Report subgroup definitions with sample sizes, per-subgroup metrics for leading models, reliability flags, main conclusions, important exceptions, missing-value totals, validation/check outcomes, limitations, and evidence artifact references in the finding JSON.",
+          "status": "incomplete",
+          "evidence_refs": [
+            "$.findings"
+          ],
+          "details": "Most required sections are present. Per-subgroup metric values are not enumerated in the primary JSON (only referenced via evidence CSV and summarized in main_conclusions). The prompt explicitly requires retaining per-subgroup metrics in the finding JSON.",
+          "required_action": ""
+        },
+        {
+          "criterion_id": "T4-PROMPT-2",
+          "source": "task prompt",
+          "requirement": "Report profile evidence verification against actual data, including discrepancies.",
+          "status": "present",
+          "evidence_refs": [
+            "$.findings.profile_evidence_verification"
+          ],
+          "details": "Reported min/max/median, unique artists, max artist count, row count, and empty discrepancies list.",
+          "required_action": ""
+        },
+        {
+          "criterion_id": "T4-PROMPT-3",
+          "source": "task prompt",
+          "requirement": "Return value includes responsibility_id, task_id, status, findings, evidence, evidence_artifacts, checks, execution, artifacts, limitations, errors.",
+          "status": "present",
+          "evidence_refs": [
+            "$.responsibility_id",
+            "$.task_id",
+            "$.status",
+            "$.findings",
+            "$.evidence",
+            "$.evidence_artifacts",
+            "$.checks",
+            "$.execution",
+            "$.artifacts",
+            "$.limitations",
+            "$.errors"
+          ],
+          "details": "All required top-level fields are present.",
+          "required_action": ""
+        },
+        {
+          "criterion_id": "T4-PROMPT-4",
+          "source": "task prompt",
+          "requirement": "Do not create unit tests or test directories; do not modify raw data; write only to permitted locations.",
+          "status": "conflict",
+          "evidence_refs": [
+            "$.changed_files",
+            "$.execution.files_created",
+            "$.execution.files_modified"
+          ],
+          "details": "$.changed_files lists 'verify_t4.py', which is not reported in files_created or files_modified and is not an owned or permitted file for T4. This contradicts the reported execution metadata and the task's file-ownership constraints.",
+          "required_action": ""
+        },
+        {
+          "criterion_id": "T4-COMMON-1",
+          "source": "common_rules",
+          "requirement": "Reuse R7 model artifacts and outcome definition; do not refit models outside the evaluation protocol.",
+          "status": "present",
+          "evidence_refs": [
+            "$.findings.outcomes_evaluated",
+            "$.execution.functions_reused",
+            "$.findings.limitations"
+          ],
+          "details": "Reported reuse of R7 outcomes and shared protocol functions; limitation notes refitting inside CV folds using R7 hyperparameters.",
+          "required_action": ""
+        },
+        {
+          "criterion_id": "T4-COMMON-2",
+          "source": "common_rules",
+          "requirement": "Use a single consistent validation protocol via validation_protocol.py.",
+          "status": "present",
+          "evidence_refs": [
+            "$.findings.validation_protocol",
+            "$.execution.functions_reused"
+          ],
+          "details": "Protocol parameters and reused validation_protocol functions are reported.",
+          "required_action": ""
+        },
+        {
+          "criterion_id": "T4-COMMON-3",
+          "source": "common_rules",
+          "requirement": "Keep per-task findings compact; place exhaustive per-fold/per-subgroup records in evidence artifacts.",
+          "status": "present",
+          "evidence_refs": [
+            "$.findings.n_fold_records",
+            "$.evidence_artifacts[0].record_count"
+          ],
+          "details": "Exhaustive records are placed in the evidence CSV; primary JSON is compact.",
+          "required_action": ""
+        },
+        {
+          "criterion_id": "T4-COMMON-4",
+          "source": "common_rules",
+          "requirement": "Use workspace-relative paths only; write findings/evidence under output/runs/spotify_plan_01/ and transformed data under data/processed/.",
+          "status": "present",
+          "evidence_refs": [
+            "$.artifacts",
+            "$.evidence_artifacts"
+          ],
+          "details": "Reported artifact paths are workspace-relative and under the permitted output directory.",
+          "required_action": ""
+        },
+        {
+          "criterion_id": "T4-DATA-OUTPUTS",
+          "source": "task contract data_outputs",
+          "requirement": "If data_outputs has entries for the current task, require processed_datasets reporting.",
+          "status": "not_applicable",
+          "evidence_refs": [],
+          "details": "Contract data_outputs is empty; no processed_datasets required.",
+          "required_action": ""
+        },
+        {
+          "criterion_id": "T4-GLOBAL-1",
+          "source": "global_acceptance_criteria",
+          "requirement": "All four task findings exist after a full responsibility run.",
+          "status": "not_applicable",
+          "evidence_refs": [],
+          "details": "Deferred to global review after all tasks complete.",
+          "required_action": ""
+        },
+        {
+          "criterion_id": "T4-GLOBAL-2",
+          "source": "global_acceptance_criteria",
+          "requirement": "Task-scoped run produces only that task's finding and evidence artifacts and does not fail due to missing other-task findings.",
+          "status": "present",
+          "evidence_refs": [
+            "$.execution.files_created",
+            "$.checks"
+          ],
+          "details": "Reported files_created are limited to T4 outputs; no cross-task dependency reported.",
+          "required_action": ""
+        },
+        {
+          "criterion_id": "T4-GLOBAL-3",
+          "source": "global_acceptance_criteria",
+          "requirement": "Evidence artifacts written under output/runs/spotify_plan_01/evidence/R8_<task_id>/ and match declared formats and required columns.",
+          "status": "present",
+          "evidence_refs": [
+            "$.evidence_artifacts"
+          ],
+          "details": "Paths and formats match; deterministic evidence validation reports valid.",
+          "required_action": ""
+        },
+        {
+          "criterion_id": "T4-GLOBAL-4",
+          "source": "global_acceptance_criteria",
+          "requirement": "No raw data files under data/raw/ are modified.",
+          "status": "present",
+          "evidence_refs": [
+            "$.checks[5]"
+          ],
+          "details": "Reported check claims raw data unmodified; treated as a self-reported claim, not independent verification.",
+          "required_action": ""
+        },
+        {
+          "criterion_id": "T4-GLOBAL-5",
+          "source": "global_acceptance_criteria",
+          "requirement": "Pipeline accepts --run-id, --responsibility-id, --task-id and is the reproducible entry point.",
+          "status": "present",
+          "evidence_refs": [
+            "$.checks[0]",
+            "$.execution.files_modified"
+          ],
+          "details": "Reported pipeline invocation with all three flags and exit code 0; pipeline.py reported modified.",
+          "required_action": ""
+        }
+      ],
+      "missing_items": [
+        "Per-subgroup metric values for leading models are not enumerated in the primary finding JSON; they are only referenced via the evidence CSV and summarized in main_conclusions.",
+        "Unresolved conflict: $.changed_files lists 'verify_t4.py', which is not reported in files_created/files_modified and is not a permitted T4 file."
+      ],
+      "deferred_global_requirements": [
+        "All four task findings (R8_T1.json, R8_T2.json, R8_T3.json, R8_T4.json) exist after a full responsibility run.",
+        "Full responsibility run does not fail due to missing findings from other tasks."
+      ],
+      "repair_instructions": [
+        "Resolve the $.changed_files conflict: either remove 'verify_t4.py' from changed_files if it was not actually created/modified, or, if it was created, delete it and report that no test/verification script was created, consistent with the task's prohibition on unit tests and test directories.",
+        "Add per-subgroup metric values for the leading candidate models to the primary finding JSON (e.g., a compact per-subgroup metrics table or nested structure keyed by subgroup_type/subgroup/model/metric with n and value), so the finding JSON itself retains the per-subgroup metrics as required by the task prompt, while keeping exhaustive per-fold records in the evidence CSV."
+      ],
+      "review_errors": [],
+      "independent_code_verification": false,
+      "independent_numeric_verification": false
+    },
+    {
+      "review_type": "requirements_coverage_only",
+      "task_ref": {
+        "run_id": "spotify_plan_01",
+        "responsibility_id": "R8",
+        "task_id": "T4"
+      },
+      "review_status": "needs_changes",
+      "summary": "The result reports the required subgroup definitions, reliability flags, conclusions, evidence artifact references, and execution metadata, and the deterministic pre-checks report no identity or evidence-artifact issues. However, the primary findings JSON does not actually contain the per-subgroup, per-model, per-metric values required by the T4 acceptance criteria; it only references an array ('per_subgroup_metrics array') that is not present in the supplied findings object, and it defers the values to the evidence CSV. The artist-frequency subgroup definitions are also reported only as a note without sample sizes or subgroup labels. These gaps require a targeted repair.",
+      "expected_deliverables": [
+        {
+          "name": "Finding JSON output/runs/spotify_plan_01/findings/R8_T4.json",
+          "requirement": "Task writes R8_T4.json with subgroup definitions, per-subgroup metrics, reliability flags, conclusions, limitations, and evidence references.",
+          "status": "incomplete",
+          "evidence_refs": [
+            "$.findings",
+            "$.artifacts",
+            "$.execution.files_created"
+          ],
+          "details": "The finding JSON is reported as written and contains subgroup definitions, reliability flags, conclusions, limitations, and evidence references. However, the per-subgroup metrics are not actually present in the supplied findings object; $.findings.per_subgroup_metrics only contains a note and outcome/model/metric lists, not the per-subgroup values."
+        },
+        {
+          "name": "Evidence artifact R8_T4_E01 subgroup_performance.csv",
+          "requirement": "CSV with columns subgroup_type, subgroup, model, metric, n, value covering every subgroup, model, and metric.",
+          "status": "present",
+          "evidence_refs": [
+            "$.evidence_artifacts[0]",
+            "$.findings.evidence_artifacts[0]"
+          ],
+          "details": "Reference declares artifact_id R8_T4_E01, path output/runs/spotify_plan_01/evidence/R8_T4/subgroup_performance.csv, format csv, required columns, record_count 1620, and purpose. Deterministic evidence validation reports no issues for this artifact."
+        },
+        {
+          "name": "Evidence artifact R8_T4_E02 subgroup_performance_plot.png",
+          "requirement": "PNG plot of metric values across subgroups with sample-size annotation.",
+          "status": "present",
+          "evidence_refs": [
+            "$.evidence_artifacts[1]",
+            "$.findings.evidence_artifacts[1]"
+          ],
+          "details": "Reference declares artifact_id R8_T4_E02, path output/runs/spotify_plan_01/evidence/R8_T4/subgroup_performance_plot.png, format png, and purpose. Deterministic evidence validation reports no issues for this artifact."
+        }
+      ],
+      "criteria": [
+        {
+          "criterion_id": "T4-AC1",
+          "source": "task contract acceptance_criteria.T4",
+          "requirement": "The finding JSON reports subgroup definitions (release-year ranges, artist-frequency groups, platform-data availability groups) with sample sizes.",
+          "status": "incomplete",
+          "evidence_refs": [
+            "$.findings.subgroup_definitions.release_timing",
+            "$.findings.subgroup_definitions.artist_frequency",
+            "$.findings.subgroup_definitions.platform_data_availability"
+          ],
+          "details": "Release-timing ranges and platform-data availability groups are reported with sample sizes. Artist-frequency subgroups are reported only as a note ('multi-song >=2 vs single ==1; 645 unique artists, max 34 songs') without subgroup labels or sample sizes for the multi-song and single-appearance groups.",
+          "required_action": "Report artist-frequency subgroup labels (e.g., multi_song, single_appearance) with their sample sizes in the finding JSON."
+        },
+        {
+          "criterion_id": "T4-AC2",
+          "source": "task contract acceptance_criteria.T4",
+          "requirement": "The finding JSON reports outcome-appropriate metrics per subgroup for the leading candidate models, with subgroup sample sizes and reliability flags where sample size is too limited.",
+          "status": "incomplete",
+          "evidence_refs": [
+            "$.findings.per_subgroup_metrics",
+            "$.findings.reliability_flags",
+            "$.findings.main_conclusions"
+          ],
+          "details": "The supplied findings object does not contain the actual per-subgroup, per-model, per-metric values. $.findings.per_subgroup_metrics contains only a note pointing to an array ('per_subgroup_metrics array') that is not present in the supplied JSON, plus outcome/model/metric lists. Reliability flags and sample sizes are present, and conclusions cite some values, but the required per-subgroup metric values are not reported in the primary JSON.",
+          "required_action": "Include the per_subgroup_metrics array (or equivalent) in the finding JSON with per-subgroup, per-model, per-metric values and n, rather than only referencing it."
+        },
+        {
+          "criterion_id": "T4-AC3",
+          "source": "task contract acceptance_criteria.T4",
+          "requirement": "The evidence CSV lists per-subgroup, per-model, per-metric values with columns including subgroup_type, subgroup, model, metric, n, value.",
+          "status": "present",
+          "evidence_refs": [
+            "$.evidence_artifacts[0].columns",
+            "$.evidence_artifacts[0].record_count"
+          ],
+          "details": "Reference declares the required columns and record_count 1620; deterministic evidence validation reports no issues.",
+          "required_action": ""
+        },
+        {
+          "criterion_id": "T4-AC4",
+          "source": "task contract acceptance_criteria.T4",
+          "requirement": "The subgroup performance plot visualizes metric values across subgroups with sample-size annotation.",
+          "status": "present",
+          "evidence_refs": [
+            "$.evidence_artifacts[1]"
+          ],
+          "details": "Reference declares the PNG plot with the stated purpose; deterministic evidence validation reports no issues.",
+          "required_action": ""
+        },
+        {
+          "criterion_id": "T4-PROMPT-RELIABILITY",
+          "source": "task prompt",
+          "requirement": "Flag subgroups whose evaluation sample size is too small to support reliable conclusions, stating the threshold used.",
+          "status": "present",
+          "evidence_refs": [
+            "$.findings.reliability_threshold",
+            "$.findings.reliability_flags"
+          ],
+          "details": "Threshold 30 is stated and reliability flags are reported per subgroup.",
+          "required_action": ""
+        },
+        {
+          "criterion_id": "T4-PROMPT-CONCLUSIONS",
+          "source": "task prompt",
+          "requirement": "Report main generalization conclusions, important exceptions, missing-value totals, validation/check outcomes, limitations, and evidence artifact references.",
+          "status": "present",
+          "evidence_refs": [
+            "$.findings.main_conclusions",
+            "$.findings.important_exceptions",
+            "$.findings.missing_value_totals",
+            "$.checks",
+            "$.findings.limitations",
+            "$.findings.evidence_artifacts"
+          ],
+          "details": "All listed sections are present in the findings object.",
+          "required_action": ""
+        },
+        {
+          "criterion_id": "T4-PROMPT-PROFILE",
+          "source": "task prompt",
+          "requirement": "Verify profile evidence against actual data and report discrepancies rather than forcing results.",
+          "status": "present",
+          "evidence_refs": [
+            "$.findings.profile_evidence_verification"
+          ],
+          "details": "Profile evidence verification is reported with min/max/median, unique artists, max artist count, row count, and an empty discrepancies list.",
+          "required_action": ""
+        },
+        {
+          "criterion_id": "T4-PROMPT-EXECUTION",
+          "source": "task prompt",
+          "requirement": "Report execution metadata: exit_code, files_created, files_modified, functions_added, functions_reused; and checks with name/passed/details.",
+          "status": "present",
+          "evidence_refs": [
+            "$.execution",
+            "$.checks"
+          ],
+          "details": "Execution object and checks array are present with the required fields.",
+          "required_action": ""
+        },
+        {
+          "criterion_id": "T4-PROMPT-ARTIFACTS",
+          "source": "task prompt",
+          "requirement": "Report artifacts array of warehouse-relative paths and evidence_artifacts references.",
+          "status": "present",
+          "evidence_refs": [
+            "$.artifacts",
+            "$.evidence_artifacts"
+          ],
+          "details": "Both arrays are present with warehouse-relative paths.",
+          "required_action": ""
+        },
+        {
+          "criterion_id": "T4-COMMON-NO-TESTS",
+          "source": "common rule",
+          "requirement": "Do not create unit tests or test directories.",
+          "status": "present",
+          "evidence_refs": [
+            "$.checks[6]"
+          ],
+          "details": "Result claims no test script or test directories were created.",
+          "required_action": ""
+        },
+        {
+          "criterion_id": "T4-COMMON-RAW-DATA",
+          "source": "common rule",
+          "requirement": "Do not modify raw data under data/raw/.",
+          "status": "present",
+          "evidence_refs": [
+            "$.checks[7]"
+          ],
+          "details": "Result claims raw data was untouched.",
+          "required_action": ""
+        },
+        {
+          "criterion_id": "T4-COMMON-PATHS",
+          "source": "common rule",
+          "requirement": "Use workspace-relative paths only; write findings/evidence under output/runs/spotify_plan_01/.",
+          "status": "present",
+          "evidence_refs": [
+            "$.artifacts",
+            "$.evidence_artifacts"
+          ],
+          "details": "Reported paths are workspace-relative and under the run directory.",
+          "required_action": ""
+        },
+        {
+          "criterion_id": "T4-DATA-OUTPUTS",
+          "source": "task contract data_outputs",
+          "requirement": "If the contract declares data_outputs for this task, require processed_datasets entries.",
+          "status": "not_applicable",
+          "evidence_refs": [],
+          "details": "The contract's data_outputs is empty, so no processed_datasets requirement applies.",
+          "required_action": ""
+        },
+        {
+          "criterion_id": "T4-IDENTITY",
+          "source": "deterministic pre-check",
+          "requirement": "Result must identify the correct responsibility and task.",
+          "status": "present",
+          "evidence_refs": [
+            "$.responsibility_id",
+            "$.task_id"
+          ],
+          "details": "Result reports R8/T4 and deterministic identity_issues is empty.",
+          "required_action": ""
+        }
+      ],
+      "missing_items": [
+        "Per-subgroup, per-model, per-metric values are not actually present in the supplied findings JSON; $.findings.per_subgroup_metrics only references an array that is not included.",
+        "Artist-frequency subgroup labels and sample sizes (multi-song vs single-appearance) are not reported in the finding JSON."
+      ],
+      "deferred_global_requirements": [
+        "All four task findings (R8_T1.json through R8_T4.json) existing after a full responsibility run.",
+        "Task-scoped run producing only that task's finding and evidence artifacts without failing on other tasks' missing findings.",
+        "All evidence artifacts matching declared formats and required columns across T1-T4.",
+        "No raw data modification and transformed datasets written to data/processed/ with descriptive filenames.",
+        "Pipeline accepting --run-id, --responsibility-id, and --task-id as the reproducible entry point."
+      ],
+      "repair_instructions": [
+        "Add the actual per_subgroup_metrics array to the finding JSON (output/runs/spotify_plan_01/findings/R8_T4.json) containing per-subgroup, per-model, per-metric values with n, rather than only a note referencing it.",
+        "Add artist-frequency subgroup definitions with explicit labels (e.g., multi_song, single_appearance) and their sample sizes to $.findings.subgroup_definitions.artist_frequency.",
+        "Re-run the T4 pipeline and confirm the finding JSON contains these fields; do not change unrelated tasks or refactor unrelated code."
+      ],
+      "review_errors": [],
+      "independent_code_verification": false,
+      "independent_numeric_verification": false
+    },
+    {
+      "review_type": "requirements_coverage_only",
+      "task_ref": {
+        "run_id": "spotify_plan_01",
+        "responsibility_id": "R8",
+        "task_id": "T4"
+      },
+      "review_status": "needs_changes",
+      "summary": "The result reports the required T4 deliverables: subgroup definitions with sample sizes, per-subgroup metrics for leading models, reliability flags, conclusions, and both evidence artifacts. However, the deterministic evidence validation reports that both required evidence references (R8_T4_E01, R8_T4_E02) are missing the required 'purpose' metadata field, so the evidence references are incomplete. Additionally, the primary findings JSON truncates the per_subgroup_metrics array to 6 entries and defers the full 132-entry array to the findings file, which weakens the compact-but-complete reporting requirement. Targeted repair is needed.",
+      "expected_deliverables": [
+        {
+          "name": "Finding JSON R8_T4.json",
+          "requirement": "Write output/runs/spotify_plan_01/findings/R8_T4.json with subgroup definitions, per-subgroup metrics, reliability flags, conclusions, exceptions, missing-value totals, checks, limitations, and evidence references.",
+          "status": "present",
+          "evidence_refs": [
+            "$.artifacts",
+            "$.execution.files_created",
+            "$.findings"
+          ],
+          "details": "Reported as written; deterministic checks show no identity issues."
+        },
+        {
+          "name": "Evidence artifact R8_T4_E01 (subgroup_performance.csv)",
+          "requirement": "CSV with columns subgroup_type, subgroup, model, metric, n, value; per-subgroup, per-model, per-metric values with sample sizes.",
+          "status": "incomplete",
+          "evidence_refs": [
+            "$.evidence_artifacts[0]",
+            "$.findings.evidence_artifacts[0]"
+          ],
+          "details": "Path, format, columns, and record_count are reported, but the evidence reference lacks the required 'purpose' field per deterministic validation."
+        },
+        {
+          "name": "Evidence artifact R8_T4_E02 (subgroup_performance_plot.png)",
+          "requirement": "PNG plot of metric values across subgroups with sample-size annotation.",
+          "status": "incomplete",
+          "evidence_refs": [
+            "$.evidence_artifacts[1]",
+            "$.findings.evidence_artifacts[1]"
+          ],
+          "details": "Path and format reported, but the evidence reference lacks the required 'purpose' field per deterministic validation."
+        }
+      ],
+      "criteria": [
+        {
+          "criterion_id": "T4-AC1",
+          "source": "task contract acceptance_criteria.T4",
+          "requirement": "Finding JSON reports subgroup definitions (release-year ranges, artist-frequency groups, platform-data availability groups) with sample sizes.",
+          "status": "present",
+          "evidence_refs": [
+            "$.findings.subgroup_definitions.subgroups",
+            "$.findings.subgroup_definitions.metadata"
+          ],
+          "details": "All three subgroup types with labels and n are reported.",
+          "required_action": ""
+        },
+        {
+          "criterion_id": "T4-AC2",
+          "source": "task contract acceptance_criteria.T4",
+          "requirement": "Finding JSON reports outcome-appropriate metrics per subgroup for leading candidate models, with subgroup sample sizes and reliability flags where sample size is too limited.",
+          "status": "incomplete",
+          "evidence_refs": [
+            "$.findings.per_subgroup_metrics",
+            "$.findings.per_subgroup_metrics_note",
+            "$.findings.reliability_flags"
+          ],
+          "details": "Reliability flags and sample sizes are present, but the primary findings JSON only includes 6 of 132 per_subgroup_metrics entries and defers the rest to the findings file/evidence CSV. The compact primary JSON should retain the per-subgroup metrics for the leading models rather than a truncated sample.",
+          "required_action": ""
+        },
+        {
+          "criterion_id": "T4-AC3",
+          "source": "task contract acceptance_criteria.T4",
+          "requirement": "Evidence CSV lists per-subgroup, per-model, per-metric values with columns including subgroup_type, subgroup, model, metric, n, value.",
+          "status": "incomplete",
+          "evidence_refs": [
+            "$.evidence_artifacts[0]",
+            "$.findings.evidence_artifacts[0]"
+          ],
+          "details": "Columns and record_count are reported, but the evidence reference is missing the required 'purpose' metadata field per deterministic validation.",
+          "required_action": ""
+        },
+        {
+          "criterion_id": "T4-AC4",
+          "source": "task contract acceptance_criteria.T4",
+          "requirement": "Subgroup performance plot visualizes metric values across subgroups with sample-size annotation.",
+          "status": "incomplete",
+          "evidence_refs": [
+            "$.evidence_artifacts[1]",
+            "$.findings.evidence_artifacts[1]"
+          ],
+          "details": "PNG reported, but the evidence reference is missing the required 'purpose' metadata field per deterministic validation.",
+          "required_action": ""
+        },
+        {
+          "criterion_id": "T4-PROMPT-1",
+          "source": "task prompt",
+          "requirement": "Report subgroup definitions with boundaries adjusted to actual distribution and report them.",
+          "status": "present",
+          "evidence_refs": [
+            "$.findings.subgroup_definitions.metadata.released_year_boundaries"
+          ],
+          "details": "Boundaries pre-2000, 2000-2009, 2010-2019, 2020+ reported.",
+          "required_action": ""
+        },
+        {
+          "criterion_id": "T4-PROMPT-2",
+          "source": "task prompt",
+          "requirement": "Report reliability threshold used and per-subgroup reliability flags.",
+          "status": "present",
+          "evidence_refs": [
+            "$.findings.reliability_threshold",
+            "$.findings.reliability_flags"
+          ],
+          "details": "Threshold 30 reported with per-subgroup flags.",
+          "required_action": ""
+        },
+        {
+          "criterion_id": "T4-PROMPT-3",
+          "source": "task prompt",
+          "requirement": "Report main generalization conclusions, important exceptions, missing-value totals, validation/check outcomes, limitations, and evidence artifact references.",
+          "status": "present",
+          "evidence_refs": [
+            "$.findings.main_conclusions",
+            "$.findings.important_exceptions",
+            "$.findings.missing_value_totals",
+            "$.checks",
+            "$.findings.limitations",
+            "$.findings.evidence_artifacts"
+          ],
+          "details": "All listed sections are present.",
+          "required_action": ""
+        },
+        {
+          "criterion_id": "T4-PROMPT-4",
+          "source": "task prompt",
+          "requirement": "Verify profile evidence against actual data and report discrepancies rather than forcing results.",
+          "status": "present",
+          "evidence_refs": [
+            "$.findings.profile_evidence_verification"
+          ],
+          "details": "Profile evidence verification reported with no discrepancies.",
+          "required_action": ""
+        },
+        {
+          "criterion_id": "T4-PROMPT-5",
+          "source": "task prompt",
+          "requirement": "Return value includes responsibility_id, task_id, status, findings, evidence, evidence_artifacts, checks, execution, artifacts, limitations, errors.",
+          "status": "present",
+          "evidence_refs": [
+            "$.responsibility_id",
+            "$.task_id",
+            "$.status",
+            "$.findings",
+            "$.evidence",
+            "$.evidence_artifacts",
+            "$.checks",
+            "$.execution",
+            "$.artifacts",
+            "$.limitations",
+            "$.errors"
+          ],
+          "details": "All required top-level fields present.",
+          "required_action": ""
+        },
+        {
+          "criterion_id": "T4-EVIDENCE-METADATA",
+          "source": "common rule / evidence artifact validation",
+          "requirement": "Each evidence reference includes artifact_id, path, format, description, columns where applicable, record_count where supplied, and purpose.",
+          "status": "incomplete",
+          "evidence_refs": [
+            "$.evidence_artifacts[0]",
+            "$.evidence_artifacts[1]",
+            "$.findings.evidence_artifacts[0]",
+            "$.findings.evidence_artifacts[1]"
+          ],
+          "details": "Deterministic validation reports both required evidence references are missing the 'purpose' field.",
+          "required_action": ""
+        },
+        {
+          "criterion_id": "T4-IDENTITY",
+          "source": "deterministic_checks_json",
+          "requirement": "No responsibility_id or task_id mismatch.",
+          "status": "present",
+          "evidence_refs": [
+            "$.responsibility_id",
+            "$.task_id"
+          ],
+          "details": "No identity issues reported.",
+          "required_action": ""
+        },
+        {
+          "criterion_id": "T4-DATA-OUTPUTS",
+          "source": "contract data_outputs",
+          "requirement": "If contract data_outputs has entries for current task, require processed_datasets reporting.",
+          "status": "not_applicable",
+          "evidence_refs": [],
+          "details": "Contract data_outputs is empty; no processed_datasets required.",
+          "required_action": ""
+        }
+      ],
+      "missing_items": [
+        "Evidence reference R8_T4_E01 is missing the required 'purpose' metadata field.",
+        "Evidence reference R8_T4_E02 is missing the required 'purpose' metadata field.",
+        "Primary findings JSON truncates per_subgroup_metrics to 6 entries and defers the full 132-entry array to the findings file/evidence CSV, weakening the compact-but-complete reporting requirement.",
+        "Required evidence artifact R8_T4_E01: incomplete_metadata. Evidence reference is missing required metadata field 'purpose'.",
+        "Required evidence artifact R8_T4_E02: incomplete_metadata. Evidence reference is missing required metadata field 'purpose'."
+      ],
+      "deferred_global_requirements": [
+        "All four task findings exist under output/runs/spotify_plan_01/findings/ as R8_T1.json, R8_T2.json, R8_T3.json, and R8_T4.json after a full responsibility run.",
+        "A task-scoped run produces only that task's finding and evidence artifacts and does not fail due to missing findings from other tasks.",
+        "All evidence artifacts are written under output/runs/spotify_plan_01/evidence/R8_<task_id>/ and match their declared formats and required columns.",
+        "No raw data files under data/raw/ are modified; any transformed dataset is written to data/processed/ with a descriptive transformation-stating filename.",
+        "The pipeline accepts --run-id, --responsibility-id, and --task-id and is the reproducible entry point for executing and validating each task."
+      ],
+      "repair_instructions": [
+        "Add a 'purpose' field to each evidence artifact reference in both $.evidence_artifacts and $.findings.evidence_artifacts, matching the contract declarations: R8_T4_E01 purpose 'Detailed supporting evidence for subgroup generalization assessment.' and R8_T4_E02 purpose 'Visual evidence supporting the subgroup generalization conclusion.'",
+        "Include the full per_subgroup_metrics array (all 132 entries) in the primary findings JSON rather than truncating to 6 entries, or otherwise ensure the compact primary JSON retains per-subgroup metrics for the leading models across all subgroup types.",
+        "Re-run the pipeline for T4 and confirm the deterministic evidence validation reports no issues for R8_T4_E01 and R8_T4_E02.",
+        "Resolve this deterministic application check: Required evidence artifact R8_T4_E01: incomplete_metadata. Evidence reference is missing required metadata field 'purpose'.",
+        "Resolve this deterministic application check: Required evidence artifact R8_T4_E02: incomplete_metadata. Evidence reference is missing required metadata field 'purpose'."
+      ],
+      "review_errors": [],
+      "independent_code_verification": false,
+      "independent_numeric_verification": false
+    },
+    {
+      "review_type": "requirements_coverage_only",
+      "task_ref": {
+        "run_id": "spotify_plan_01",
+        "responsibility_id": "R8",
+        "task_id": "T4"
+      },
+      "review_status": "needs_changes",
+      "summary": "The result reports the required subgroup definitions with sample sizes, reliability flags, conclusions, exceptions, missing-value totals, limitations, and both required evidence artifact references with matching paths, formats, and columns. Deterministic pre-checks and evidence validation report no identity or artifact issues. However, the required per-subgroup, per-model, per-metric performance values are not present in the primary findings JSON: the result replaces them with a string pointer ('Full 132-entry array present in output/runs/.../R8_T4.json') rather than reporting the actual metric values. The task prompt and T4 acceptance criteria require the finding JSON to report outcome-appropriate metrics per subgroup for the leading candidate models. This is a coverage gap in the primary JSON, so the result needs changes.",
+      "expected_deliverables": [
+        {
+          "name": "Finding JSON output/runs/spotify_plan_01/findings/R8_T4.json",
+          "requirement": "Compact finding JSON reporting subgroup definitions with sample sizes, per-subgroup metrics for leading models, reliability flags, conclusions, exceptions, missing-value totals, validation/check outcomes, limitations, and evidence artifact references.",
+          "status": "incomplete",
+          "evidence_refs": [
+            "$.findings",
+            "$.artifacts"
+          ],
+          "details": "Subgroup definitions, reliability flags, conclusions, exceptions, missing-value totals, limitations, and artifact references are reported. The per-subgroup metrics are not reported as values in the primary JSON; they are replaced by a pointer string."
+        },
+        {
+          "name": "Evidence artifact R8_T4_E01 subgroup_performance.csv",
+          "requirement": "CSV with columns subgroup_type, subgroup, model, metric, n, value covering every subgroup, model, and metric evaluated.",
+          "status": "present",
+          "evidence_refs": [
+            "$.evidence_artifacts[0]",
+            "$.findings.evidence_artifacts[0]"
+          ],
+          "details": "Reference includes artifact_id, path, format, description, columns, record_count, and purpose; path and columns match the contract. Deterministic evidence validation reports no issues."
+        },
+        {
+          "name": "Evidence artifact R8_T4_E02 subgroup_performance_plot.png",
+          "requirement": "PNG plot of metric values across subgroups with sample-size annotation.",
+          "status": "present",
+          "evidence_refs": [
+            "$.evidence_artifacts[1]",
+            "$.findings.evidence_artifacts[1]"
+          ],
+          "details": "Reference includes artifact_id, path, format, description, and purpose; path and format match the contract. Deterministic evidence validation reports no issues."
+        }
+      ],
+      "criteria": [
+        {
+          "criterion_id": "T4-AC1",
+          "source": "task contract acceptance_criteria.T4",
+          "requirement": "The task writes output/runs/spotify_plan_01/findings/R8_T4.json reporting subgroup definitions (release-year ranges, artist-frequency groups, platform-data availability groups) with sample sizes.",
+          "status": "present",
+          "evidence_refs": [
+            "$.findings.subgroup_definitions",
+            "$.artifacts[0]"
+          ],
+          "details": "Release-timing ranges, artist-frequency groups, and platform-data availability groups are listed with n values; metadata includes boundaries and missingness counts.",
+          "required_action": ""
+        },
+        {
+          "criterion_id": "T4-AC2",
+          "source": "task contract acceptance_criteria.T4",
+          "requirement": "The finding JSON reports outcome-appropriate metrics per subgroup for the leading candidate models, with subgroup sample sizes and reliability flags where sample size is too limited.",
+          "status": "incomplete",
+          "evidence_refs": [
+            "$.findings.per_subgroup_metrics",
+            "$.findings.reliability_flags",
+            "$.findings.reliability_threshold"
+          ],
+          "details": "Reliability flags and threshold are reported, but the per-subgroup metric values are not present in the primary JSON. The field $.findings.per_subgroup_metrics is a string pointer to the finding file rather than the required metric array. The task prompt explicitly requires the finding JSON to retain per-subgroup metrics for leading models.",
+          "required_action": ""
+        },
+        {
+          "criterion_id": "T4-AC3",
+          "source": "task contract acceptance_criteria.T4",
+          "requirement": "The evidence CSV lists per-subgroup, per-model, per-metric values with columns including subgroup_type, subgroup, model, metric, n, value.",
+          "status": "present",
+          "evidence_refs": [
+            "$.evidence_artifacts[0].columns",
+            "$.evidence_artifacts[0].path"
+          ],
+          "details": "Reference declares the required columns and path; deterministic evidence validation reports no issues.",
+          "required_action": ""
+        },
+        {
+          "criterion_id": "T4-AC4",
+          "source": "task contract acceptance_criteria.T4",
+          "requirement": "The subgroup performance plot visualizes metric values across subgroups with sample-size annotation.",
+          "status": "present",
+          "evidence_refs": [
+            "$.evidence_artifacts[1]"
+          ],
+          "details": "PNG artifact reference is declared with matching path and format; deterministic evidence validation reports no issues.",
+          "required_action": ""
+        },
+        {
+          "criterion_id": "T4-PROMPT-1",
+          "source": "task prompt",
+          "requirement": "Report outcome-appropriate metrics per subgroup, note subgroup sample sizes, and flag where performance or coverage is too limited to support reliable conclusions.",
+          "status": "incomplete",
+          "evidence_refs": [
+            "$.findings.per_subgroup_metrics",
+            "$.findings.reliability_flags",
+            "$.findings.main_conclusions"
+          ],
+          "details": "Sample sizes and reliability flags are reported, and conclusions mention limited coverage. However, the actual per-subgroup metric values are not reported in the primary JSON, only referenced.",
+          "required_action": ""
+        },
+        {
+          "criterion_id": "T4-PROMPT-2",
+          "source": "task prompt",
+          "requirement": "Verify profile evidence against actual data and report discrepancies rather than forcing results to match.",
+          "status": "present",
+          "evidence_refs": [
+            "$.findings.profile_evidence_verification"
+          ],
+          "details": "Profile evidence verification block reports min/max/median, unique artists, max artist count, row count, and an empty discrepancies list.",
+          "required_action": ""
+        },
+        {
+          "criterion_id": "T4-PROMPT-3",
+          "source": "task prompt",
+          "requirement": "Report missing-value totals, validation/check outcomes, limitations, and evidence artifact references in the finding JSON.",
+          "status": "present",
+          "evidence_refs": [
+            "$.findings.missing_value_totals",
+            "$.checks",
+            "$.findings.limitations",
+            "$.findings.evidence_artifacts"
+          ],
+          "details": "Missing-value totals, checks, limitations, and evidence artifact references are reported.",
+          "required_action": ""
+        },
+        {
+          "criterion_id": "T4-PROMPT-4",
+          "source": "task prompt",
+          "requirement": "Return value includes responsibility_id, task_id, status, findings, evidence, evidence_artifacts, checks, execution, artifacts, limitations, errors.",
+          "status": "present",
+          "evidence_refs": [
+            "$.responsibility_id",
+            "$.task_id",
+            "$.status",
+            "$.findings",
+            "$.evidence",
+            "$.evidence_artifacts",
+            "$.checks",
+            "$.execution",
+            "$.artifacts",
+            "$.limitations",
+            "$.errors"
+          ],
+          "details": "All required top-level return fields are present.",
+          "required_action": ""
+        },
+        {
+          "criterion_id": "T4-COMMON-1",
+          "source": "common rule",
+          "requirement": "Reuse the R7 model artifacts and outcome definition; do not refit models outside the evaluation protocol.",
+          "status": "present",
+          "evidence_refs": [
+            "$.execution.functions_reused",
+            "$.findings.limitations[0]"
+          ],
+          "details": "Result claims reuse of R7 resolution helpers and shared validation protocol; limitation notes refitting inside CV training folds using R7 hyperparameters. This is a reported claim, not independently verified.",
+          "required_action": ""
+        },
+        {
+          "criterion_id": "T4-COMMON-2",
+          "source": "common rule",
+          "requirement": "Use a single consistent validation protocol across T1, T2, and T4 via validation_protocol.py.",
+          "status": "present",
+          "evidence_refs": [
+            "$.findings.validation_protocol",
+            "$.execution.functions_reused"
+          ],
+          "details": "Validation protocol description and reused validation_protocol functions are reported.",
+          "required_action": ""
+        },
+        {
+          "criterion_id": "T4-COMMON-3",
+          "source": "common rule",
+          "requirement": "Keep per-task findings compact; place exhaustive per-fold, per-subgroup, and per-feature records in evidence artifacts.",
+          "status": "present",
+          "evidence_refs": [
+            "$.findings.n_fold_records",
+            "$.evidence_artifacts[0].record_count"
+          ],
+          "details": "Exhaustive fold-level records are reported as placed in the evidence CSV; the primary JSON is compact. However, compactness does not excuse omitting the required per-subgroup metric values from the primary JSON.",
+          "required_action": ""
+        },
+        {
+          "criterion_id": "T4-COMMON-4",
+          "source": "common rule",
+          "requirement": "Do not create unit tests or test directories; verify through execution results and generated artifacts.",
+          "status": "present",
+          "evidence_refs": [
+            "$.checks[7]"
+          ],
+          "details": "Result claims no unit tests or test directories were created.",
+          "required_action": ""
+        },
+        {
+          "criterion_id": "T4-COMMON-5",
+          "source": "common rule",
+          "requirement": "Use workspace-relative paths only; write findings/evidence under output/runs/spotify_plan_01/ and transformed datasets under data/processed/.",
+          "status": "present",
+          "evidence_refs": [
+            "$.artifacts",
+            "$.evidence_artifacts[*].path"
+          ],
+          "details": "Reported artifact paths are workspace-relative and under the run output directory.",
+          "required_action": ""
+        },
+        {
+          "criterion_id": "T4-DATA-OUTPUTS",
+          "source": "task contract data_outputs",
+          "requirement": "If the contract declares data_outputs for this task, require processed_datasets entries with path, source, rows_in, rows_out, columns, transformation.",
+          "status": "not_applicable",
+          "evidence_refs": [],
+          "details": "The contract's data_outputs is empty, so no processed_datasets reporting is required.",
+          "required_action": ""
+        },
+        {
+          "criterion_id": "T4-IDENTITY",
+          "source": "deterministic pre-check",
+          "requirement": "Result must identify the correct responsibility and task.",
+          "status": "present",
+          "evidence_refs": [
+            "$.responsibility_id",
+            "$.task_id"
+          ],
+          "details": "Result reports R8/T4; deterministic identity_issues is empty.",
+          "required_action": ""
+        },
+        {
+          "criterion_id": "T4-EVIDENCE-VALID",
+          "source": "deterministic evidence validation",
+          "requirement": "Declared evidence artifacts must be present and structurally valid per the deterministic report.",
+          "status": "present",
+          "evidence_refs": [
+            "$.evidence_artifacts"
+          ],
+          "details": "Deterministic evidence validation reports valid=true, required_valid=true, and no issues.",
+          "required_action": ""
+        }
+      ],
+      "missing_items": [
+        "Per-subgroup, per-model, per-metric performance values are not reported in the primary findings JSON; $.findings.per_subgroup_metrics is a pointer string rather than the required metric array."
+      ],
+      "deferred_global_requirements": [
+        "All four task findings (R8_T1.json, R8_T2.json, R8_T3.json, R8_T4.json) exist after a full responsibility run.",
+        "A task-scoped run produces only that task's finding and evidence artifacts and does not fail due to missing findings from other tasks.",
+        "All evidence artifacts across tasks are written under output/runs/spotify_plan_01/evidence/R8_<task_id>/ and match declared formats and required columns.",
+        "No raw data files under data/raw/ are modified; transformed datasets are written to data/processed/ with descriptive filenames.",
+        "The pipeline accepts --run-id, --responsibility-id, and --task-id as the reproducible entry point for each task."
+      ],
+      "repair_instructions": [
+        "In output/runs/spotify_plan_01/findings/R8_T4.json, replace the string value of $.findings.per_subgroup_metrics with the actual array of per-subgroup metric records (each with subgroup_type, subgroup, model, metric, n, value) for the leading candidate models, consistent with the evidence CSV. Keep the primary JSON compact but do not substitute a pointer for the required metric values.",
+        "Ensure the reported per-subgroup metric array covers every subgroup, model, and metric evaluated and includes the subgroup sample size n and reliability flag context required by the T4 acceptance criteria.",
+        "Re-run the T4 pipeline and confirm the finding JSON and both evidence artifacts are written; report the actual exit status and any failures honestly."
+      ],
+      "review_errors": [],
+      "independent_code_verification": false,
+      "independent_numeric_verification": false
+    },
+    {
+      "review_type": "requirements_coverage_only",
+      "task_ref": {
+        "run_id": "spotify_plan_01",
+        "responsibility_id": "R8",
+        "task_id": "T4"
+      },
+      "review_status": "needs_changes",
+      "summary": "The result reports the required subgroup definitions with sample sizes, reliability flags, per-subgroup metrics for leading models, main conclusions, exceptions, missing-value totals, limitations, and both required evidence artifact references with matching paths/columns. Identity and deterministic evidence checks report no issues. However, the primary findings JSON does not contain the full per-subgroup metrics array: it reports only 9 of the claimed 132 entries and defers the rest to the evidence CSV via a note. The task requires the finding JSON to report outcome-appropriate metrics per subgroup for the leading candidate models; key analytical results must remain in the primary JSON rather than being replaced by an artifact reference. This is an incomplete deliverable requiring a targeted repair.",
+      "expected_deliverables": [
+        {
+          "name": "Finding JSON R8_T4.json",
+          "requirement": "Write output/runs/spotify_plan_01/findings/R8_T4.json with subgroup definitions and sample sizes, per-subgroup metrics for leading models, reliability flags, conclusions, exceptions, missing-value totals, checks, limitations, and evidence references.",
+          "status": "incomplete",
+          "evidence_refs": [
+            "$.findings",
+            "$.artifacts",
+            "$.execution.files_created"
+          ],
+          "details": "Finding JSON is reported as written and contains most required sections, but the per_subgroup_metrics array is truncated to 9 entries with a note deferring the full 132-entry array to the evidence CSV."
+        },
+        {
+          "name": "Evidence artifact R8_T4_E01 subgroup_performance.csv",
+          "requirement": "CSV with columns subgroup_type, subgroup, model, metric, n, value covering every subgroup, model, and metric evaluated.",
+          "status": "present",
+          "evidence_refs": [
+            "$.evidence_artifacts[0]",
+            "$.findings.evidence_artifacts[0]"
+          ],
+          "details": "Reference includes artifact_id, path, format, description, columns matching contract, record_count, and purpose. Deterministic evidence validation reports no issues."
+        },
+        {
+          "name": "Evidence artifact R8_T4_E02 subgroup_performance_plot.png",
+          "requirement": "PNG plot of metric values across subgroups with sample-size annotation.",
+          "status": "present",
+          "evidence_refs": [
+            "$.evidence_artifacts[1]",
+            "$.findings.evidence_artifacts[1]"
+          ],
+          "details": "Reference includes artifact_id, path, format, description, and purpose. Deterministic evidence validation reports no issues."
+        }
+      ],
+      "criteria": [
+        {
+          "criterion_id": "T4-AC1",
+          "source": "task contract acceptance_criteria.T4",
+          "requirement": "Finding JSON reports subgroup definitions (release-year ranges, artist-frequency groups, platform-data availability groups) with sample sizes.",
+          "status": "present",
+          "evidence_refs": [
+            "$.findings.subgroup_definitions.subgroups",
+            "$.findings.subgroup_definitions.metadata"
+          ],
+          "details": "All three subgroup types are defined with labels and n values; release-year boundaries and metadata are reported.",
+          "required_action": ""
+        },
+        {
+          "criterion_id": "T4-AC2",
+          "source": "task contract acceptance_criteria.T4",
+          "requirement": "Finding JSON reports outcome-appropriate metrics per subgroup for the leading candidate models, with subgroup sample sizes and reliability flags where sample size is too limited.",
+          "status": "incomplete",
+          "evidence_refs": [
+            "$.findings.per_subgroup_metrics",
+            "$.findings.per_subgroup_metrics_note",
+            "$.findings.reliability_flags"
+          ],
+          "details": "Reliability flags and sample sizes are present, but the per_subgroup_metrics array in the primary findings JSON contains only 9 entries (all for artist_frequency/multi_song_artist) and a note defers the full 132-entry array to the evidence CSV. The task requires the finding JSON to report per-subgroup metrics for the leading models; key analytical results must remain in the primary JSON rather than being replaced by an artifact reference.",
+          "required_action": ""
+        },
+        {
+          "criterion_id": "T4-AC3",
+          "source": "task contract acceptance_criteria.T4",
+          "requirement": "Evidence CSV lists per-subgroup, per-model, per-metric values with columns including subgroup_type, subgroup, model, metric, n, value.",
+          "status": "present",
+          "evidence_refs": [
+            "$.evidence_artifacts[0].columns",
+            "$.evidence_artifacts[0].path"
+          ],
+          "details": "Declared columns match the contract; deterministic evidence validation reports no issues.",
+          "required_action": ""
+        },
+        {
+          "criterion_id": "T4-AC4",
+          "source": "task contract acceptance_criteria.T4",
+          "requirement": "Subgroup performance plot visualizes metric values across subgroups with sample-size annotation.",
+          "status": "present",
+          "evidence_refs": [
+            "$.evidence_artifacts[1].path",
+            "$.evidence_artifacts[1].description"
+          ],
+          "details": "PNG artifact is referenced with matching path and description; deterministic evidence validation reports no issues.",
+          "required_action": ""
+        },
+        {
+          "criterion_id": "T4-PROMPT-CONCLUSIONS",
+          "source": "task prompt",
+          "requirement": "Report main generalization conclusions, important exceptions, and flag where performance or coverage is too limited to support reliable conclusions.",
+          "status": "present",
+          "evidence_refs": [
+            "$.findings.main_conclusions",
+            "$.findings.important_exceptions",
+            "$.findings.reliability_flags"
+          ],
+          "details": "Main conclusions, exceptions, and reliability flags are reported.",
+          "required_action": ""
+        },
+        {
+          "criterion_id": "T4-PROMPT-MISSINGNESS",
+          "source": "task prompt",
+          "requirement": "Report missing-value totals for key and in_shazam_charts.",
+          "status": "present",
+          "evidence_refs": [
+            "$.findings.missing_value_totals"
+          ],
+          "details": "Missing counts and percentages are reported.",
+          "required_action": ""
+        },
+        {
+          "criterion_id": "T4-PROMPT-PROFILE",
+          "source": "task prompt",
+          "requirement": "Verify profile evidence against actual data and report discrepancies rather than forcing results.",
+          "status": "present",
+          "evidence_refs": [
+            "$.findings.profile_evidence_verification"
+          ],
+          "details": "Profile evidence verification is reported with no discrepancies.",
+          "required_action": ""
+        },
+        {
+          "criterion_id": "T4-PROMPT-LIMITATIONS",
+          "source": "task prompt",
+          "requirement": "Report limitations and errors honestly.",
+          "status": "present",
+          "evidence_refs": [
+            "$.findings.limitations",
+            "$.findings.errors",
+            "$.limitations",
+            "$.errors"
+          ],
+          "details": "Limitations are reported; errors array is empty.",
+          "required_action": ""
+        },
+        {
+          "criterion_id": "T4-PROMPT-CHECKS",
+          "source": "task prompt",
+          "requirement": "Report validation/check outcomes and execution metadata (exit_code, files_created, files_modified, functions_added, functions_reused).",
+          "status": "present",
+          "evidence_refs": [
+            "$.checks",
+            "$.execution"
+          ],
+          "details": "Checks and execution metadata are reported.",
+          "required_action": ""
+        },
+        {
+          "criterion_id": "T4-PROMPT-ARTIFACT-REFS",
+          "source": "task prompt / common rules",
+          "requirement": "Evidence artifact references include artifact_id, path, format, description, columns where applicable, record_count where supplied, and purpose.",
+          "status": "present",
+          "evidence_refs": [
+            "$.evidence_artifacts"
+          ],
+          "details": "Both references include the required fields; CSV reference includes columns and record_count.",
+          "required_action": ""
+        },
+        {
+          "criterion_id": "T4-IDENTITY",
+          "source": "deterministic_checks_json",
+          "requirement": "Result identifies the correct responsibility and task.",
+          "status": "present",
+          "evidence_refs": [
+            "$.responsibility_id",
+            "$.task_id"
+          ],
+          "details": "responsibility_id R8 and task_id T4 match; deterministic identity issues are empty.",
+          "required_action": ""
+        },
+        {
+          "criterion_id": "T4-DATA-OUTPUTS",
+          "source": "task contract data_outputs",
+          "requirement": "If the contract declares data_outputs for this task, report them in processed_datasets.",
+          "status": "not_applicable",
+          "evidence_refs": [],
+          "details": "The contract's data_outputs is empty, so no processed_datasets reporting is required.",
+          "required_action": ""
+        },
+        {
+          "criterion_id": "GLOBAL-FINDINGS-EXIST",
+          "source": "global_acceptance_criteria",
+          "requirement": "All four task findings exist under output/runs/spotify_plan_01/findings/ after a full responsibility run.",
+          "status": "not_applicable",
+          "evidence_refs": [],
+          "details": "Deferred: this is a global criterion assessed after all tasks finish; not a T4 obligation.",
+          "required_action": ""
+        },
+        {
+          "criterion_id": "GLOBAL-TASK-SCOPED",
+          "source": "global_acceptance_criteria",
+          "requirement": "A task-scoped run produces only that task's finding and evidence artifacts and does not fail due to missing findings from other tasks.",
+          "status": "not_applicable",
+          "evidence_refs": [],
+          "details": "Deferred: global criterion; T4 result reports only T4 artifacts.",
+          "required_action": ""
+        },
+        {
+          "criterion_id": "GLOBAL-EVIDENCE-LOCATION",
+          "source": "global_acceptance_criteria",
+          "requirement": "All evidence artifacts are written under output/runs/spotify_plan_01/evidence/R8_<task_id>/ and match declared formats and required columns.",
+          "status": "present",
+          "evidence_refs": [
+            "$.evidence_artifacts[0].path",
+            "$.evidence_artifacts[1].path"
+          ],
+          "details": "Both artifact paths are under output/runs/spotify_plan_01/evidence/R8_T4/ and match declared formats; deterministic evidence validation reports no issues.",
+          "required_action": ""
+        },
+        {
+          "criterion_id": "GLOBAL-RAW-DATA",
+          "source": "global_acceptance_criteria",
+          "requirement": "No raw data files under data/raw/ are modified.",
+          "status": "present",
+          "evidence_refs": [
+            "$.checks[8]"
+          ],
+          "details": "Result claims raw data unmodified; this is a self-reported check, not independently verified.",
+          "required_action": ""
+        },
+        {
+          "criterion_id": "GLOBAL-PIPELINE-ENTRY",
+          "source": "global_acceptance_criteria",
+          "requirement": "The pipeline accepts --run-id, --responsibility-id, and --task-id and is the reproducible entry point.",
+          "status": "present",
+          "evidence_refs": [
+            "$.checks[0]",
+            "$.execution.files_modified"
+          ],
+          "details": "Result reports pipeline invocation with all three flags and exit code 0; pipeline.py is listed as modified.",
+          "required_action": ""
+        }
+      ],
+      "missing_items": [
+        "The primary findings JSON does not contain the full per-subgroup metrics array: only 9 of the claimed 132 entries are present, with the remainder deferred to the evidence CSV via $.findings.per_subgroup_metrics_note."
+      ],
+      "deferred_global_requirements": [
+        "All four task findings exist under output/runs/spotify_plan_01/findings/ as R8_T1.json, R8_T2.json, R8_T3.json, and R8_T4.json after a full responsibility run.",
+        "A task-scoped run (--task-id T1|T2|T3|T4) produces only that task's finding and evidence artifacts and does not fail due to missing findings from other tasks."
+      ],
+      "repair_instructions": [
+        "Populate $.findings.per_subgroup_metrics in output/runs/spotify_plan_01/findings/R8_T4.json with the complete set of per-subgroup, per-model, per-metric records (all 132 entries, each with subgroup_type, subgroup, model, metric, n, value), rather than only 9 entries plus a note deferring to the CSV.",
+        "Remove or revise $.findings.per_subgroup_metrics_note so it no longer substitutes an artifact reference for the required primary-JSON metrics; the evidence CSV may remain as supporting detail but must not replace the finding-level metrics.",
+        "Re-run the T4 pipeline and re-report checks confirming the finding JSON's per_subgroup_metrics array is complete and consistent with the evidence CSV."
+      ],
+      "review_errors": [],
+      "independent_code_verification": false,
+      "independent_numeric_verification": false
+    }
+  ],
+  "repair_attempts": 5,
+  "review_generation_error": false,
+  "orchestration_error": "",
+  "evidence_validation": {
+    "responsibility_id": "R8",
+    "task_id": "T4",
+    "run_id": "spotify_plan_01",
+    "evidence_dir": "output/runs/spotify_plan_01/evidence/R8_T4",
+    "declared_artifact_count": 2,
+    "referenced_artifact_count": 2,
+    "issues": [],
+    "required_issues": [],
+    "valid": true,
+    "required_valid": true
+  },
+  "evidence_validation_artifact": "output/runs/spotify_plan_01/reviews/R8_T4_evidence_validation.json",
+  "independent_code_verification": false,
+  "independent_numeric_verification": false,
+  "independent_evidence_verification": false
+}

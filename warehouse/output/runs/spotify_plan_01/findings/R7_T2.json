@@ -1,0 +1,302 @@
+{
+  "responsibility_id": "R7",
+  "task_id": "T2",
+  "run_id": "spotify_plan_01",
+  "supported_outcome_types": [
+    {
+      "outcome_type": "continuous_streaming_outcome",
+      "supported": true,
+      "outcome_fields": [
+        "streams"
+      ],
+      "measurement_scale": "continuous non-negative magnitude",
+      "notes": "streams has a numeric analysis-ready representation in the processed platform-engagement CSV; supported as the primary continuous outcome."
+    },
+    {
+      "outcome_type": "count_rank_platform_outcome",
+      "supported": true,
+      "outcome_fields": [
+        "in_spotify_playlists",
+        "in_spotify_charts"
+      ],
+      "measurement_scale": "non-negative integer count / bounded rank-like",
+      "notes": "in_spotify_playlists (wide count) and in_spotify_charts (bounded count) are available as count/rank/ordinal alternatives per T1."
+    },
+    {
+      "outcome_type": "binary_chart_indicator",
+      "supported": false,
+      "outcome_fields": [],
+      "measurement_scale": "binary 0/1",
+      "notes": "No pre-existing binary chart indicator is available in the data; this outcome type is NOT supported and no derived binary target is constructed."
+    }
+  ],
+  "model_families": [
+    {
+      "outcome_type": "continuous_streaming_outcome",
+      "model_family": "regularized_linear_regression",
+      "role": "interpretable_baseline",
+      "justification_summary": "With n=953 rows and mixed numeric/categorical predictors, a regularized linear regression (ridge/lasso) provides an interpretable baseline, handles collinearity among audio features, and is robust to moderate predictor count. Streams is a continuous non-negative magnitude; a log transform addresses skew. Missingness in key/in_shazam_charts is handled by imputation/exclusion rather than dropping rows.",
+      "required_preprocessing": "numeric coercion of streams (already numeric in processed CSV); log1p transform of streams; one-hot encode key with explicit missing category; encode mode; standardize numeric predictors; median/mode imputation for missing predictors; exclude all platform engagement fields from predictors (leakage).",
+      "key_assumptions": "linearity in transformed predictors; additive effects; homoscedastic residuals after log transform; predictors measured without error."
+    },
+    {
+      "outcome_type": "continuous_streaming_outcome",
+      "model_family": "tree_based_ensemble",
+      "role": "flexible_alternative",
+      "justification_summary": "Gradient-boosted trees / random forest capture nonlinearity and interactions among audio features, release timing, and artist_count without manual specification. With n~953 and mixed predictors this is feasible; tree models tolerate missingness and mixed scales and serve as a flexible alternative to the linear baseline.",
+      "required_preprocessing": "numeric coercion of streams; optional log1p transform; native handling of categorical key/mode (or one-hot); no scaling required; missing values handled natively or via imputation; exclude platform engagement fields from predictors.",
+      "key_assumptions": "no strong distributional assumption; requires sufficient data per split; risk of overfitting mitigated by regularization/early stopping."
+    },
+    {
+      "outcome_type": "count_rank_platform_outcome",
+      "model_family": "regularized_count_regression",
+      "role": "interpretable_baseline",
+      "justification_summary": "Playlist/chart counts are non-negative integers; a regularized Poisson/negative-binomial regression (or log-link linear model) respects the count scale and provides an interpretable baseline. Negative-binomial handles overdispersion typical of playlist counts. Mixed predictors encoded as in the continuous case; missingness handled by imputation.",
+      "required_preprocessing": "ensure integer count outcome; one-hot encode key with missing category; encode mode; standardize numeric predictors; impute missing predictors; exclude other platform engagement fields from predictors (leakage).",
+      "key_assumptions": "count outcome with Poisson/negative-binomial mean-variance structure; log-linear relationship; independence of observations."
+    },
+    {
+      "outcome_type": "count_rank_platform_outcome",
+      "model_family": "ordinal_rank_model",
+      "role": "flexible_alternative",
+      "justification_summary": "If the chart/playlist field is interpreted as an ordered rank-like measure, an ordinal (cumulative-link) model respects the ordering. Appropriate when order is meaningful; interpretable thresholds; handles bounded ranges such as in_spotify_charts.",
+      "required_preprocessing": "discretize/confirm ordinal levels of the outcome; one-hot encode key with missing category; encode mode; standardize numeric predictors; impute missing predictors; exclude other platform engagement fields.",
+      "key_assumptions": "proportional-odds (parallel-lines) assumption; ordered outcome levels; independence of observations."
+    }
+  ],
+  "preprocessing_and_assumptions": {
+    "numeric_coercion": "streams and platform count fields must be in numeric analysis-ready form (supplied by the processed platform-engagement CSV); raw string fields are not used directly.",
+    "categorical_encoding": "key is one-hot encoded with an explicit missing category; mode is encoded as a binary indicator; artist_count may be treated as numeric or grouped.",
+    "scaling": "numeric predictors standardized for linear/count/ordinal/logistic models; tree-based models do not require scaling.",
+    "missing_value_handling": "missing predictors (e.g. key, in_shazam_charts when used as a predictor) are imputed (median/mode) or handled natively by tree models; rows are not dropped wholesale to preserve the small n~953 sample.",
+    "leakage_control": "all platform engagement fields are excluded from predictors when any of them is the target.",
+    "outcome_transformation": "log1p transform for the continuous streams outcome to address skew; count outcomes modeled on their native count scale via log link.",
+    "key_assumptions": [
+      "Observations are independent songs.",
+      "Predictors are measured without material error.",
+      "Linear/count/ordinal/logistic families assume the specified link structure; tree ensembles relax linearity.",
+      "No causal interpretation is implied."
+    ]
+  },
+  "outcome_type_to_model_family_map": {
+    "outcome_type": "continuous_streaming_outcome",
+    "supported": true,
+    "model_families": [
+      "regularized_linear_regression",
+      "tree_based_ensemble"
+    ],
+    "notes": "streams has a numeric analysis-ready representation in the processed platform-engagement CSV; supported as the primary continuous outcome.",
+    "outcome_types": [
+      {
+        "outcome_type": "continuous_streaming_outcome",
+        "supported": true,
+        "outcome_fields": [
+          "streams"
+        ],
+        "model_families": [
+          "regularized_linear_regression",
+          "tree_based_ensemble"
+        ],
+        "notes": "streams has a numeric analysis-ready representation in the processed platform-engagement CSV; supported as the primary continuous outcome."
+      },
+      {
+        "outcome_type": "count_rank_platform_outcome",
+        "supported": true,
+        "outcome_fields": [
+          "in_spotify_playlists",
+          "in_spotify_charts"
+        ],
+        "model_families": [
+          "regularized_count_regression",
+          "ordinal_rank_model"
+        ],
+        "notes": "in_spotify_playlists (wide count) and in_spotify_charts (bounded count) are available as count/rank/ordinal alternatives per T1."
+      },
+      {
+        "outcome_type": "binary_chart_indicator",
+        "supported": false,
+        "outcome_fields": [],
+        "model_families": [],
+        "notes": "No pre-existing binary chart indicator is available in the data; this outcome type is NOT supported and no derived binary target is constructed."
+      }
+    ],
+    "t1_consistency": {
+      "primary_outcome": "streams",
+      "primary_modeling_type": "continuous",
+      "alternative_outcomes": [
+        {
+          "outcome": "in_spotify_playlists",
+          "modeling_type": "count/rank/ordinal",
+          "justification": "Full coverage, wide non-negative integer range, and interpretable as playlist reach; suitable as a count/ordinal alternative target. Note it is a platform engagement field and must be excluded from predictors when used as a target."
+        },
+        {
+          "outcome": "in_spotify_charts",
+          "modeling_type": "count/rank/ordinal",
+          "justification": "Full coverage and interpretable as chart presence/count; a bounded count/ordinal alternative. Definition ambiguity (appearances vs. rank) is a limitation."
+        }
+      ]
+    }
+  },
+  "observed_dataset": {
+    "n_rows": 953,
+    "n_columns": 65,
+    "dtypes": {
+      "track_name": "str",
+      "artist_name": "str",
+      "artist_count": "int64",
+      "released_year": "int64",
+      "released_month": "int64",
+      "released_day": "int64",
+      "in_spotify_playlists": "float64",
+      "in_spotify_charts": "float64",
+      "streams": "float64",
+      "in_apple_playlists": "float64",
+      "in_apple_charts": "float64",
+      "in_deezer_playlists": "float64",
+      "in_deezer_charts": "float64",
+      "in_shazam_charts": "float64",
+      "bpm": "int64",
+      "key": "str",
+      "mode": "str",
+      "danceability_pct": "int64",
+      "valence_pct": "int64",
+      "energy_pct": "int64",
+      "acousticness_pct": "int64",
+      "instrumentalness_pct": "int64",
+      "liveness_pct": "int64",
+      "speechiness_pct": "int64",
+      "bpm_zscore": "float64",
+      "danceability_pct_zscore": "float64",
+      "valence_pct_zscore": "float64",
+      "energy_pct_zscore": "float64",
+      "acousticness_pct_zscore": "float64",
+      "instrumentalness_pct_zscore": "float64",
+      "instrumentalness_pct_log1p": "float64",
+      "liveness_pct_zscore": "float64",
+      "liveness_pct_log1p": "float64",
+      "speechiness_pct_zscore": "float64",
+      "speechiness_pct_log1p": "float64",
+      "key_a": "int64",
+      "key_b": "int64",
+      "key_c": "int64",
+      "key_d": "int64",
+      "key_e": "int64",
+      "key_f": "int64",
+      "key_g": "int64",
+      "key_missing": "int64",
+      "mode_is_major": "int64",
+      "artist_count_is_group": "int64",
+      "release_year": "int64",
+      "release_month": "int64",
+      "release_day": "int64",
+      "quarter": "str",
+      "season": "str",
+      "release_age": "int64",
+      "month_sin": "float64",
+      "month_cos": "float64"
+    },
+    "missingness": {
+      "key": {
+        "missing_count": 95,
+        "missing_pct": 9.9685,
+        "dtype": "str"
+      },
+      "in_shazam_charts": {
+        "missing_count": 50,
+        "missing_pct": 5.2466,
+        "dtype": "float64"
+      },
+      "streams": {
+        "missing_count": 1,
+        "missing_pct": 0.1049,
+        "dtype": "float64"
+      },
+      "in_spotify_playlists": {
+        "missing_count": 0,
+        "missing_pct": 0.0,
+        "dtype": "float64"
+      },
+      "in_spotify_charts": {
+        "missing_count": 0,
+        "missing_pct": 0.0,
+        "dtype": "float64"
+      }
+    }
+  },
+  "no_models_fitted": true,
+  "no_performance_claims": true,
+  "t1_consistency": {
+    "primary_outcome": "streams",
+    "primary_modeling_type": "continuous",
+    "alternative_outcomes": [
+      {
+        "outcome": "in_spotify_playlists",
+        "modeling_type": "count/rank/ordinal",
+        "justification": "Full coverage, wide non-negative integer range, and interpretable as playlist reach; suitable as a count/ordinal alternative target. Note it is a platform engagement field and must be excluded from predictors when used as a target."
+      },
+      {
+        "outcome": "in_spotify_charts",
+        "modeling_type": "count/rank/ordinal",
+        "justification": "Full coverage and interpretable as chart presence/count; a bounded count/ordinal alternative. Definition ambiguity (appearances vs. rank) is a limitation."
+      }
+    ],
+    "consistent": true
+  },
+  "evidence_artifacts": [
+    {
+      "artifact_id": "R7_T2_E01",
+      "path": "output/runs/spotify_plan_01/evidence/R7_T2/model_family_specification.csv",
+      "format": "csv",
+      "columns": [
+        "outcome_type",
+        "model_family",
+        "role",
+        "justification_summary",
+        "required_preprocessing",
+        "key_assumptions",
+        "development_status"
+      ],
+      "record_count": 4,
+      "description": "One row per (outcome_type, model_family) with role, justification, preprocessing, assumptions, and specified-only status.",
+      "purpose": "Detailed supporting evidence for model-family selection and assumptions."
+    },
+    {
+      "artifact_id": "R7_T2_E02",
+      "path": "output/runs/spotify_plan_01/evidence/R7_T2/outcome_type_to_model_family_map.json",
+      "format": "json",
+      "columns": [
+        "outcome_type",
+        "supported",
+        "model_families",
+        "notes"
+      ],
+      "description": "Structured outcome_type -> model_families mapping consistent with the T1 recommendation.",
+      "purpose": "Machine-readable mapping supporting the task conclusion and downstream T3/T4 development."
+    }
+  ],
+  "checks": [
+    {
+      "name": "no_models_fitted",
+      "passed": true
+    },
+    {
+      "name": "no_performance_claims",
+      "passed": true
+    },
+    {
+      "name": "t1_consistent",
+      "passed": true
+    },
+    {
+      "name": "all_supported_outcome_types_covered",
+      "passed": true
+    }
+  ],
+  "limitations": [
+    "Chart/playlist field definitions (appearances vs. rank vs. inclusion) are ambiguous.",
+    "Platform engagement fields overlap with the predictor space and must be excluded from predictors when used as targets.",
+    "in_shazam_charts has missing values; key has missing values requiring an explicit missing category.",
+    "No binary chart indicator exists in the data, so that outcome type is not supported."
+  ],
+  "errors": []
+}

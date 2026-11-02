@@ -1,0 +1,52 @@
+You are implementing task T3 within responsibility R5 (segmentation_archetype_analysis) in the warehouse workspace. Work only on T3. Do not implement T1, T2, or T4.
+
+OBJECTIVE
+Answer: "What artist-level success and style archetypes emerge when songs are aggregated by artist, and how do these artist segments differ in output, streaming, platform presence, and musical attributes?"
+
+Concretely: aggregate songs at the artist level using the full artist(s)_name string as the grouping key (treat each full artist-name string as one group; do NOT split multi-artist strings). For each artist group compute: song count, mean/median of the numeric platform playlist/chart indicators (in_spotify_playlists, in_spotify_charts, in_apple_playlists, in_apple_charts, in_deezer_charts), and mean/median of the audio features (bpm, danceability_%, valence_%, energy_%, acousticness_%, instrumentalness_%, liveness_%, speechiness_%). Standardize these artist-level features and apply unsupervised clustering (KMeans) to assign each artist group to an archetype. Select the number of clusters using silhouette score over a documented candidate k range. Streams must be EXCLUDED from cluster construction and used only for post-cluster characterization. Characterize each archetype by: size, representative artists, output volume (song count), median/mean numeric streams (after converting the str streams column to numeric), platform performance, and audio-feature profile.
+
+Profile evidence to verify (not to force): artist(s)_name has ~645 unique values with 0% missingness; top artists include Taylor Swift (34 songs), The Weeknd (22), Bad Bunny (19), SZA (19), Harry Styles (17); artist_count ranges 1-8; dataset has 953 songs; streams is stored as str and needs numeric conversion. Report actual observed values rather than reproducing these numbers if they differ.
+
+FILES AND OWNERSHIP
+- Owned file (create if absent; the snapshot shows it does NOT yet exist): src/responsibilities/segmentation_archetype_analysis/artist_archetype_segmentation.py
+- Owned functions to implement in that file: aggregate_songs_by_artist, select_artist_cluster_count, assign_artist_archetypes, characterize_artist_archetypes, run_artist_archetype_segmentation.
+- Reuse (do not duplicate) existing shared modules:
+  - src/responsibilities/segmentation_archetype_analysis/data_loader.py (load_prepared_songs, get_complete_audio_feature_frame, _coerce_numeric) for loading and numeric coercion.
+  - src/responsibilities/segmentation_archetype_analysis/clustering_utils.py (standardize_features, evaluate_silhouette_scores, select_best_k, fit_kmeans, summarize_segments) for standardization, silhouette-based k selection, KMeans fitting, and segment summarization.
+- You must also update src/responsibilities/segmentation_archetype_analysis/pipeline.py to add T3 dispatch: it currently has _run_t1 and _run_t2 and a main() that accepts --run-id, --responsibility-id, --task-id. Add a _run_t3 that calls run_artist_archetype_segmentation and wire it into main() so that --task-id T3 executes only T3. Preserve existing T1/T2 behavior.
+- Do NOT modify data_loader.py or clustering_utils.py unless a genuine bug blocks T3; if you must, preserve existing behavior for T1/T2 and note it.
+
+BEFORE EDITING
+Read the actual contents of these existing files to match conventions and reuse signatures: src/responsibilities/segmentation_archetype_analysis/data_loader.py, src/responsibilities/segmentation_archetype_analysis/clustering_utils.py, src/responsibilities/segmentation_archetype_analysis/pipeline.py, and src/responsibilities/segmentation_archetype_analysis/audio_profile_segmentation.py (as a style reference for how T1 structures its run function, findings JSON, and evidence writing). Do not perform a workspace-wide inventory.
+
+IMPLEMENTATION STEPS
+1. aggregate_songs_by_artist(df): group by the full artist(s)_name string; produce one row per artist group with: artist_name, song_count, mean and median of each of the five numeric platform indicators, and mean and median of each of the eight audio features. Coerce streams to numeric (strip commas/whitespace) and compute per-artist median/mean streams for characterization only (not for clustering). Return the aggregated frame.
+2. select_artist_cluster_count(features): standardize the clustering feature matrix (song_count + platform indicator means + audio feature means; exclude streams) and evaluate silhouette scores over a documented candidate k range (e.g., 2..10, bounded by number of artist groups) using clustering_utils; return the silhouette table and the selected k (best silhouette).
+3. assign_artist_archetypes(features, k): fit KMeans on the standardized clustering features and attach an archetype_id to each artist group.
+4. characterize_artist_archetypes(assignments): for each archetype compute size, representative artists (e.g., top artists by song_count or by streams within the archetype), song_count median, streams median/mean, platform indicator medians, and audio-feature medians. Return a characterization table.
+5. run_artist_archetype_segmentation(run_id, responsibility_id, task_id): orchestrate the above, write the findings JSON and the three required evidence CSVs, and return a result dict.
+
+OUTPUTS (run id spotify_plan_01)
+- Findings JSON (compact, essential conclusions only): output/runs/spotify_plan_01/findings/R5_T3.json. Must contain: number of artist groups formed from artist(s)_name, selected number of archetypes, the silhouette scores evaluated over the candidate k range, per-archetype sizes summing to the number of artist groups, per-archetype representative artists, output volume, median/mean numeric streams, platform performance, audio-feature profile, and an explicit statement that streams were excluded from cluster construction and used only for post-cluster characterization.
+- Required evidence artifacts (generate from actual execution; do not fabricate; do not truncate; deterministic ordering; preserve column names):
+  - R5_T3_E01: output/runs/spotify_plan_01/evidence/R5_T3/artist_archetype_characterization.csv (CSV). Per-archetype characterization covering every archetype. Required columns: archetype_id, archetype_size, representative_artists, song_count_median, streams_median, in_spotify_playlists_median, in_spotify_charts_median, in_apple_playlists_median, in_apple_charts_median, in_deezer_charts_median, bpm_median, danceability_pct_median, valence_pct_median, energy_pct_median, acousticness_pct_median, instrumentalness_pct_median, liveness_pct_median, speechiness_pct_median. Supports per-archetype characterization conclusions.
+  - R5_T3_E02: output/runs/spotify_plan_01/evidence/R5_T3/silhouette_scores.csv (CSV). Required columns: k, silhouette_score. Documents the internal criterion used to select the number of archetypes.
+  - R5_T3_E03: output/runs/spotify_plan_01/evidence/R5_T3/artist_group_assignments.csv (CSV). Full mapping of every artist group to its archetype. Required columns: artist_name, archetype_id, song_count, in_spotify_playlists_mean, in_spotify_charts_mean, in_apple_playlists_mean, in_apple_charts_mean, in_deezer_charts_mean, bpm_mean, danceability_pct_mean, valence_pct_mean, energy_pct_mean, acousticness_pct_mean, instrumentalness_pct_mean, liveness_pct_mean, speechiness_pct_mean. Exhaustive artist-to-archetype assignment evidence.
+- Do not write outside output/runs/spotify_plan_01/ or data/processed/. Never modify data/raw/. Do not overwrite other tasks' findings or evidence.
+
+CONSTRAINTS
+- Standardize features before clustering; select k via silhouette over a documented candidate range.
+- Exclude streams (and do not use streams) in cluster construction; use only for post-cluster characterization.
+- Treat each full artist(s)_name string as one group; do not split multi-artist strings.
+- Reuse data_loader.py and clustering_utils.py; do not duplicate loading or clustering logic.
+- Do not create unit-test files or test directories. Do not install packages unless workspace policy permits; prefer scikit-learn if available, otherwise implement silhouette/KMeans with available libraries.
+- Keep the primary findings JSON compact; put exhaustive per-artist records in E03 and per-archetype detail in E01.
+
+VALIDATION (run and inspect actual results)
+- Execute the pipeline for T3, e.g.: python -m src.responsibilities.segmentation_archetype_analysis.pipeline --run-id spotify_plan_01 --responsibility-id R5 --task-id T3 (or the project's established invocation). Inspect exit status.
+- Confirm output/runs/spotify_plan_01/findings/R5_T3.json exists and contains the required fields; confirm per-archetype sizes sum to the number of artist groups.
+- Confirm all three evidence CSVs exist with the required columns and full coverage (E03 has one row per artist group; E01 has one row per archetype; E02 has one row per candidate k).
+- Confirm the finding states streams were excluded from clustering.
+- Do not claim a check passed unless it actually ran and passed. If any required artifact cannot be generated, record it in errors and limitations and set status accordingly (partial/failed), and do not claim the file exists.
+
+RETURN (strict JSON object) with at least: responsibility_id ("R5"), task_id ("T3"), status (completed|partial|blocked|failed), findings (object with actual calculated/observed results), evidence (array of source columns, counts, calculations, or output references), evidence_artifacts (array of references to the three evidence files), checks (array of {name, passed, details}), execution (object with exit_code, files_created, files_modified, functions_added, functions_reused), artifacts (array of warehouse-relative paths), limitations (array), errors (array). Report the real execution result honestly.

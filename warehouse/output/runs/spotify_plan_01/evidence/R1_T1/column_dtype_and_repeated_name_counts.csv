@@ -1,0 +1,55 @@
+column,dtype,non_null_count,unique_count,top_value,top_count
+track_name,str,953,943,Flowers,2
+artist(s)_name,str,953,645,Taylor Swift,34
+artist_count,str,953,8,1,587
+released_year,str,953,50,2022,402
+released_month,str,953,12,1,134
+released_day,str,953,31,1,95
+in_spotify_playlists,str,953,879,1150,3
+in_spotify_charts,str,953,82,0,405
+streams,str,953,949,156338624,2
+in_apple_playlists,str,953,234,0,23
+in_apple_charts,str,953,172,0,100
+in_deezer_playlists,str,953,348,0,24
+in_deezer_charts,str,953,34,0,558
+in_shazam_charts,str,903,198,0,344
+bpm,str,953,124,120,39
+key,str,858,11,C#,120
+mode,str,953,2,Major,550
+danceability_%,str,953,72,70,43
+valence_%,str,953,94,24,21
+energy_%,str,953,80,74,29
+acousticness_%,str,953,98,0,60
+instrumentalness_%,str,953,39,0,866
+liveness_%,str,953,68,11,102
+speechiness_%,str,953,48,4,175
+track_name (repeated),object,,,Flowers,2
+track_name (repeated),object,,,Daylight,2
+track_name (repeated),object,,,Die For You,2
+track_name (repeated),object,,,SNAP,2
+track_name (repeated),object,,,Numb,2
+track_name (repeated),object,,,Miss You,2
+track_name (repeated),object,,,SPIT IN MY FACE!,2
+track_name (repeated),object,,,About Damn Time,2
+track_name (repeated),object,,,Let It Snow! Let It Snow! Let It Snow!,2
+track_name (repeated),object,,,Take My Breath,2
+artist(s)_name (repeated),object,,,Taylor Swift,34
+artist(s)_name (repeated),object,,,The Weeknd,22
+artist(s)_name (repeated),object,,,Bad Bunny,19
+artist(s)_name (repeated),object,,,SZA,19
+artist(s)_name (repeated),object,,,Harry Styles,17
+artist(s)_name (repeated),object,,,Kendrick Lamar,12
+artist(s)_name (repeated),object,,,Morgan Wallen,11
+artist(s)_name (repeated),object,,,Ed Sheeran,9
+artist(s)_name (repeated),object,,,BTS,8
+artist(s)_name (repeated),object,,,Feid,8
+artist(s)_name (repeated),object,,,"Drake, 21 Savage",8
+artist(s)_name (repeated),object,,,Olivia Rodrigo,7
+artist(s)_name (repeated),object,,,Labrinth,7
+artist(s)_name (repeated),object,,,NewJeans,6
+artist(s)_name (repeated),object,,,Doja Cat,6
+artist(s)_name (repeated),object,,,Billie Eilish,5
+artist(s)_name (repeated),object,,,Quevedo,4
+artist(s)_name (repeated),object,,,Arctic Monkeys,4
+artist(s)_name (repeated),object,,,Karol G,4
+artist(s)_name (repeated),object,,,Eminem,4

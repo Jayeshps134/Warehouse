@@ -1,0 +1,53 @@
+You are implementing task T1 of responsibility R2 in the warehouse workspace. Do not implement or answer any other task (T2, T3, T4). Do not perform formal inference, modeling, or causal claims.
+
+TASK ID: T1
+RESPONSIBILITY ID: R2
+RUN ID: spotify_plan_01
+
+ANALYTICAL OBJECTIVE
+Produce descriptive distribution summaries for the available popularity and engagement metrics in data/raw/spotify-songs-2023.csv: Spotify streams, Spotify playlists/charts, Apple playlists/charts, Deezer playlists/charts, and Shazam charts. For each metric report: count, missingness in the metric used, min, quartiles (q1/median/q3), mean, max, dispersion (std), zero or low-end prevalence, and skew/tail indicators. Where meaningful, report concentration among top songs (e.g., share of total metric held by top-k songs). Compare distributions across platforms while explicitly accounting for differing metric scales. For string-typed numeric fields (streams, in_deezer_playlists, in_shazam_charts), apply a documented temporary numeric conversion for exploratory summaries only, record conversion failures, and do not treat this as final cleaning or persist a cleaned dataset.
+
+Profile evidence to verify against actual data (do not force results to match): dataset has 953 rows and 24 columns; streams is dtype 'str' with 949 unique values; in_deezer_playlists is dtype 'str' with 348 unique values; in_shazam_charts is dtype 'str' with 50 missing values (~5.25%); platform metrics have strongly differing scales (e.g., in_spotify_playlists mean ~5200 vs in_apple_playlists mean ~68 vs in_deezer_charts mean ~2.67). Report any discrepancies rather than manipulating results.
+
+FILES AND OWNERSHIP
+- Create the responsibility package marker at src/responsibilities/descriptive_distribution_analysis/__init__.py (does not exist yet; create directly with write_file).
+- Create src/responsibilities/descriptive_distribution_analysis/data_loader.py: a responsibility-local loader that reads data/raw/spotify-songs-2023.csv by reusing the existing loader function load_spotify_songs in src/responsibilities/dataset_quality_profiling/data_loader.py (read that file first to confirm its signature and return type). Expose a documented temporary numeric coercion helper for string-typed numeric fields (streams, in_deezer_playlists, in_shazam_charts) that tracks conversion failures (counts of successful conversions, failure counts, and example failing values). Do not persist a cleaned dataset.
+- Create src/responsibilities/descriptive_distribution_analysis/distribution_summary.py implementing exactly these owned functions: summarize_platform_metric_distributions, assess_zero_and_low_end_prevalence, compute_skew_and_tail_indicators, compute_top_song_concentration, compare_cross_platform_scales, run_distribution_summary.
+- Create src/responsibilities/descriptive_distribution_analysis/pipeline.py: responsibility-level entry point accepting --run-id, --responsibility-id, and --task-id; when --task-id T1 it dispatches to run_distribution_summary and writes output/runs/spotify_plan_01/findings/R2_T1.json plus the declared evidence artifacts. It must not execute other tasks when --task-id T1 is given.
+- Do not create unit-test files or test directories. Do not modify data/raw/. Do not write transformed datasets to output/ or src/.
+- Reuse existing utilities where suitable (e.g., numeric coercion patterns in src/responsibilities/dataset_quality_profiling/scale_reliability.py and type_format_audit.py) rather than duplicating logic; read those files only if needed to match conventions. Keep responsibility-only helpers inside the responsibility package.
+
+IMPLEMENTATION STEPS
+1. Read src/responsibilities/dataset_quality_profiling/data_loader.py to confirm load_spotify_songs signature and return type; reuse it in the new data_loader.py.
+2. Implement the temporary numeric coercion helper with failure tracking for streams, in_deezer_playlists, in_shazam_charts.
+3. Implement summarize_platform_metric_distributions over the eight metrics: streams, in_spotify_playlists, in_spotify_charts, in_apple_playlists, in_apple_charts, in_deezer_playlists, in_deezer_charts, in_shazam_charts. Compute count, missing, min, q1, median, q3, mean, max, std.
+4. Implement assess_zero_and_low_end_prevalence (zero_count and low_end_count per metric; document the low-end threshold used).
+5. Implement compute_skew_and_tail_indicators (e.g., skewness and tail indicators such as max/median ratio or top-decile share; document the indicator definitions).
+6. Implement compute_top_song_concentration for at least streams and in_spotify_playlists (top-k cumulative share of total metric; document k values used).
+7. Implement compare_cross_platform_scales producing a scale-aware comparison that explicitly notes differing metric scales and does not rank platforms on raw magnitudes without scale caveats.
+8. Implement run_distribution_summary to orchestrate the above, write the compact finding JSON, and write the four declared evidence artifacts.
+9. Implement pipeline.py with argparse for --run-id, --responsibility-id, --task-id; dispatch only T1.
+
+EVIDENCE ARTIFACTS (all mandatory; generate from actual execution; do not fabricate or truncate; deterministic ordering; preserve column names)
+- R2_T1_E01: output/runs/spotify_plan_01/evidence/R2_T1/platform_metric_distribution_table.csv (csv). Full per-metric distribution summary for the eight metrics. Required columns: metric, count, missing, min, q1, median, q3, mean, max, std, zero_count, low_end_count, skew_indicator. Supports T1 distribution conclusions.
+- R2_T1_E02: output/runs/spotify_plan_01/evidence/R2_T1/numeric_conversion_failures.csv (csv). Temporary numeric conversion outcomes for streams, in_deezer_playlists, in_shazam_charts. Required columns: field, total_rows, converted_count, failure_count, example_failures. Supports documented conversion-failure requirement.
+- R2_T1_E03: output/runs/spotify_plan_01/evidence/R2_T1/top_song_concentration.csv (csv). Top-k concentration for streams and in_spotify_playlists. Required columns: metric, k, top_k_sum, total_sum, share. Supports tail/concentration conclusions.
+- R2_T1_E04: output/runs/spotify_plan_01/evidence/R2_T1/platform_metric_distributions.png (png). Visual comparison of the eight platform metric distributions using scale-aware panels. Supports cross-platform scale comparison.
+If any required artifact cannot be generated, report the failure in errors and limitations, do not claim the file exists, and reflect it in status.
+
+FINDINGS OUTPUT
+Write output/runs/spotify_plan_01/findings/R2_T1.json. Keep it compact but retain essential conclusions: per-metric count, missingness, min, quartiles, median, mean, max, dispersion, zero/low-end prevalence, skew/tail indicators for all eight metrics; documented temporary numeric conversion outcomes (converted counts and failure counts) for streams, in_deezer_playlists, in_shazam_charts; cross-platform scale comparison section explicitly noting differing metric scales and not ranking platforms on raw magnitudes without scale caveats; top-song concentration results for at least streams and in_spotify_playlists; important exceptions, missing-value totals, validation/check outcomes, limitations, and evidence artifact references. Do not overwrite other tasks' findings or prior runs.
+
+ACCEPTANCE CRITERIA (verify by actual execution)
+- Running pipeline.py with --task-id T1 writes output/runs/spotify_plan_01/findings/R2_T1.json containing per-metric count, missingness, min, quartiles, median, mean, max, dispersion, zero/low-end prevalence, and skew/tail indicators for all eight metrics.
+- The finding records documented temporary numeric conversion outcomes for streams, in_deezer_playlists, in_shazam_charts, including conversion failure counts and successfully coerced counts.
+- The finding includes a cross-platform scale comparison section that explicitly notes differing metric scales and does not rank platforms on raw magnitudes without scale caveats.
+- The finding includes top-song concentration results for at least streams and in_spotify_playlists.
+- All four declared evidence artifacts exist at their declared paths and are non-empty.
+- No unit-test files or test directories created; data/raw/ unmodified; no transformed datasets written to output/ or src/.
+
+VALIDATION
+Execute the actual pipeline (e.g., python -m src.responsibilities.descriptive_distribution_analysis.pipeline --run-id spotify_plan_01 --responsibility-id R2 --task-id T1) and inspect exit status, the finding JSON, and each evidence artifact for existence and non-emptiness. Do not create or run unit tests. Do not claim a check passed unless it actually ran and passed.
+
+RETURN VALUE
+Return a JSON object with at least: responsibility_id, task_id, status (completed|partial|blocked|failed), findings (object with actual calculated/observed results), evidence (array of source columns, counts, calculations, or output references), evidence_artifacts (array of references to detailed evidence files), checks (array of {name, passed, details}), execution (object with exit_code, files_created, files_modified, functions_added, functions_reused), artifacts (array of warehouse-relative paths), limitations (array), errors (array). Report the real result honestly; if implementation, execution, or validation fails, report that rather than claiming completion.

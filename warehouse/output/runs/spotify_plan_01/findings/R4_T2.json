@@ -1,0 +1,111 @@
+{
+  "responsibility_id": "R4",
+  "task_id": "T2",
+  "status": "completed",
+  "derived_features": [
+    "release_year",
+    "release_month",
+    "release_day",
+    "quarter",
+    "season",
+    "release_age",
+    "month_sin",
+    "month_cos"
+  ],
+  "max_observed_release_year": 2023,
+  "max_year_matches_expected_2023": true,
+  "row_count": 953,
+  "source_field_diagnostics": {
+    "released_year": {
+      "missing_count": 0,
+      "out_of_range_count": 0,
+      "out_of_range_values": [],
+      "min": 1930.0,
+      "max": 2023.0
+    },
+    "released_month": {
+      "missing_count": 0,
+      "out_of_range_count": 0,
+      "out_of_range_values": [],
+      "min": 1.0,
+      "max": 12.0
+    },
+    "released_day": {
+      "missing_count": 0,
+      "out_of_range_count": 0,
+      "out_of_range_values": [],
+      "min": 1.0,
+      "max": 31.0
+    }
+  },
+  "derived_feature_missing_counts": {
+    "release_year": 0,
+    "release_month": 0,
+    "release_day": 0,
+    "quarter": 0,
+    "season": 0,
+    "release_age": 0,
+    "month_sin": 0,
+    "month_cos": 0
+  },
+  "consistency_checks": [
+    {
+      "check_name": "quarter_matches_month",
+      "rows_checked": 953,
+      "rows_failing": 0
+    },
+    {
+      "check_name": "season_matches_month",
+      "rows_checked": 953,
+      "rows_failing": 0
+    },
+    {
+      "check_name": "release_age_equals_max_year_minus_year",
+      "rows_checked": 953,
+      "rows_failing": 0
+    }
+  ],
+  "processed_dataset_path": "data/processed/spotify_songs_release_timing_features.csv",
+  "evidence_artifacts": [
+    {
+      "artifact_id": "R4_T2_E01",
+      "path": "output/runs/spotify_plan_01/evidence/R4_T2/release_timing_feature_specification.csv",
+      "format": "csv",
+      "description": "Full release-timing feature specification listing each derived feature, its definition, dtype, and intended modeling use.",
+      "columns": [
+        "feature",
+        "definition",
+        "dtype",
+        "intended_use"
+      ],
+      "record_count": 8,
+      "purpose": "Detailed supporting evidence for the release-timing feature specification in the task finding."
+    },
+    {
+      "artifact_id": "R4_T2_E02",
+      "path": "output/runs/spotify_plan_01/evidence/R4_T2/consistency_validation.csv",
+      "format": "csv",
+      "description": "Internal-consistency validation results per derived feature, including check name, rows checked, rows failing, and example failing rows.",
+      "columns": [
+        "check_name",
+        "rows_checked",
+        "rows_failing",
+        "example_failing_rows"
+      ],
+      "record_count": 3,
+      "purpose": "Detailed supporting evidence for the consistency validation outcome in the task finding."
+    }
+  ],
+  "evidence_artifact_ids": [
+    "R4_T2_E01",
+    "R4_T2_E02"
+  ],
+  "evidence_artifact_paths": [
+    "output/runs/spotify_plan_01/evidence/R4_T2/release_timing_feature_specification.csv",
+    "output/runs/spotify_plan_01/evidence/R4_T2/consistency_validation.csv"
+  ],
+  "season_mapping": "Winter=Dec/Jan/Feb, Spring=Mar/Apr/May, Summer=Jun/Jul/Aug, Autumn=Sep/Oct/Nov",
+  "quarter_mapping": "Q1=1-3, Q2=4-6, Q3=7-9, Q4=10-12",
+  "limitations": [],
+  "errors": []
+}

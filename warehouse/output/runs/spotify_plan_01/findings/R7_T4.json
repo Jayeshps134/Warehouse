@@ -1,0 +1,289 @@
+{
+  "responsibility_id": "R7",
+  "task_id": "T4",
+  "run_id": "spotify_plan_01",
+  "selected_outcome": "in_spotify_playlists",
+  "target_semantics": "count (non-negative integer playlist inclusion count)",
+  "selection_rationale": "Selected in_spotify_playlists: aligned with T1's alternative recommendation, full coverage (no missing), wide non-negative integer count range, and interpretable as playlist reach. Native count semantics retained (no derived target).",
+  "candidate_profiles": [
+    {
+      "outcome_field": "in_spotify_charts",
+      "present": true,
+      "observed_dtype": "float64",
+      "non_missing_count": 953,
+      "missing_count": 0,
+      "missing_pct": 0.0,
+      "unique_count": 82,
+      "observed_min": 0.0,
+      "observed_max": 147.0,
+      "native_semantics": "count/rank (bounded non-negative integer chart appearances)"
+    },
+    {
+      "outcome_field": "in_apple_charts",
+      "present": true,
+      "observed_dtype": "float64",
+      "non_missing_count": 953,
+      "missing_count": 0,
+      "missing_pct": 0.0,
+      "unique_count": 172,
+      "observed_min": 0.0,
+      "observed_max": 275.0,
+      "native_semantics": "count/rank (bounded non-negative integer chart appearances)"
+    },
+    {
+      "outcome_field": "in_deezer_charts",
+      "present": true,
+      "observed_dtype": "float64",
+      "non_missing_count": 953,
+      "missing_count": 0,
+      "missing_pct": 0.0,
+      "unique_count": 34,
+      "observed_min": 0.0,
+      "observed_max": 58.0,
+      "native_semantics": "count/rank (bounded non-negative integer chart appearances)"
+    },
+    {
+      "outcome_field": "in_shazam_charts",
+      "present": true,
+      "observed_dtype": "float64",
+      "non_missing_count": 903,
+      "missing_count": 50,
+      "missing_pct": 5.2466,
+      "unique_count": 198,
+      "observed_min": 0.0,
+      "observed_max": 1451.0,
+      "native_semantics": "count/rank (non-negative integer chart appearances)"
+    },
+    {
+      "outcome_field": "in_spotify_playlists",
+      "present": true,
+      "observed_dtype": "float64",
+      "non_missing_count": 953,
+      "missing_count": 0,
+      "missing_pct": 0.0,
+      "unique_count": 879,
+      "observed_min": 31.0,
+      "observed_max": 52898.0,
+      "native_semantics": "count (non-negative integer playlist inclusion count)"
+    },
+    {
+      "outcome_field": "in_apple_playlists",
+      "present": true,
+      "observed_dtype": "float64",
+      "non_missing_count": 953,
+      "missing_count": 0,
+      "missing_pct": 0.0,
+      "unique_count": 234,
+      "observed_min": 0.0,
+      "observed_max": 672.0,
+      "native_semantics": "count (non-negative integer playlist inclusion count)"
+    },
+    {
+      "outcome_field": "in_deezer_playlists",
+      "present": true,
+      "observed_dtype": "float64",
+      "non_missing_count": 953,
+      "missing_count": 0,
+      "missing_pct": 0.0,
+      "unique_count": 348,
+      "observed_min": 0.0,
+      "observed_max": 12367.0,
+      "native_semantics": "count (non-negative integer playlist inclusion count)"
+    }
+  ],
+  "fitted_models": [
+    {
+      "model_id": "platform_outcome_poisson_baseline",
+      "model_family": "regularized_count_regression_poisson_glm",
+      "role": "interpretable_baseline",
+      "chosen_hyperparameters": {
+        "alpha": 0.0
+      },
+      "artifact_path": "output/runs/spotify_plan_01/evidence/R7_T4/platform_outcome_poisson_baseline.joblib"
+    },
+    {
+      "model_id": "platform_outcome_random_forest_alternative",
+      "model_family": "tree_based_ensemble_random_forest",
+      "role": "flexible_alternative",
+      "chosen_hyperparameters": {
+        "max_depth": 12,
+        "min_samples_leaf": 2,
+        "n_estimators": 200
+      },
+      "artifact_path": "output/runs/spotify_plan_01/evidence/R7_T4/platform_outcome_random_forest_alternative.joblib"
+    }
+  ],
+  "model_assumptions": [
+    "Count outcome modeled on native non-negative integer scale via log link (Poisson GLM baseline).",
+    "Poisson mean-variance structure; overdispersion may be present (noted as limitation).",
+    "Tree ensemble relaxes linearity and distributional assumptions.",
+    "Observations are independent songs; predictors measured without material error.",
+    "No causal interpretation implied."
+  ],
+  "predictor_set": {
+    "grouped_by_source": {
+      "track/artist metadata": [
+        "artist_count_is_group"
+      ],
+      "artist_count": [
+        "artist_count"
+      ],
+      "release timing": [
+        "released_year",
+        "released_month",
+        "released_day",
+        "quarter",
+        "season",
+        "release_age",
+        "month_sin",
+        "month_cos"
+      ],
+      "audio features": [
+        "bpm",
+        "key",
+        "mode",
+        "danceability_pct",
+        "valence_pct",
+        "energy_pct",
+        "acousticness_pct",
+        "instrumentalness_pct",
+        "liveness_pct",
+        "speechiness_pct",
+        "bpm_zscore",
+        "danceability_pct_zscore",
+        "valence_pct_zscore",
+        "energy_pct_zscore",
+        "acousticness_pct_zscore",
+        "instrumentalness_pct_zscore",
+        "liveness_pct_zscore",
+        "speechiness_pct_zscore",
+        "instrumentalness_pct_log1p",
+        "liveness_pct_log1p",
+        "speechiness_pct_log1p",
+        "mode_is_major",
+        "key_a",
+        "key_b",
+        "key_c",
+        "key_d",
+        "key_e",
+        "key_f",
+        "key_g",
+        "key_missing"
+      ],
+      "non-leaking platform indicators": []
+    },
+    "n_predictors": 40,
+    "selected_outcome_excluded": true
+  },
+  "leakage_handling": {
+    "excluded_leakage_fields": [
+      "in_spotify_charts",
+      "in_apple_charts",
+      "in_deezer_charts",
+      "in_shazam_charts",
+      "in_spotify_playlists",
+      "in_apple_playlists",
+      "in_deezer_playlists"
+    ],
+    "rationale": "All platform engagement fields are direct components or contemporaneous proxies of the selected platform outcome and are excluded from predictors.",
+    "retained_platform_indicators": []
+  },
+  "train_validation_and_selection": {
+    "split": {
+      "test_size": 0.2,
+      "random_state": 42,
+      "n_train": 762,
+      "n_val": 191
+    },
+    "poisson_grid": [
+      0.0,
+      0.001,
+      0.01,
+      0.1
+    ],
+    "best_poisson_alpha": 0.0,
+    "rf_grid": [
+      {
+        "n_estimators": 200,
+        "max_depth": null,
+        "min_samples_leaf": 1
+      },
+      {
+        "n_estimators": 200,
+        "max_depth": 12,
+        "min_samples_leaf": 2
+      }
+    ],
+    "best_rf_params": {
+      "max_depth": 12,
+      "min_samples_leaf": 2,
+      "n_estimators": 200
+    },
+    "note": "Validation metrics used only for hyperparameter selection; not reported as final performance."
+  },
+  "final_performance_deferred": true,
+  "deferral_statement": "Final performance, robustness, overfitting, and generalization assessment are DEFERRED to the evaluation responsibility.",
+  "observed_counts": {
+    "n_rows": 953,
+    "selected_outcome_missing_count": 0,
+    "selected_outcome_unique_count": 879,
+    "selected_outcome_observed_min": 31.0,
+    "selected_outcome_observed_max": 52898.0,
+    "in_shazam_charts_missing_count": 50
+  },
+  "profile_discrepancy_notes": [
+    "Observed values reported from actual loaded analysis frame; chart fields differ in ranges/cardinality as expected."
+  ],
+  "dependency_findings": {
+    "T1": {
+      "path": "output/runs/spotify_plan_01/findings/R7_T1.json",
+      "status": "read"
+    },
+    "T2": {
+      "path": "output/runs/spotify_plan_01/findings/R7_T2.json",
+      "status": "read"
+    }
+  },
+  "evidence_artifacts": [
+    {
+      "artifact_id": "R7_T4_E01",
+      "path": "output/runs/spotify_plan_01/evidence/R7_T4/platform_outcome_predictor_set.csv",
+      "format": "csv",
+      "description": "Full predictor list with role/source_group/rationale including excluded-leakage platform fields.",
+      "columns": [
+        "predictor",
+        "source_group",
+        "role",
+        "rationale"
+      ],
+      "purpose": "Detailed supporting evidence for leakage-aware predictor use."
+    },
+    {
+      "artifact_id": "R7_T4_E02",
+      "path": "output/runs/spotify_plan_01/evidence/R7_T4/platform_outcome_model_artifacts.json",
+      "format": "json",
+      "description": "Manifest of fitted model artifacts with selection procedure and split.",
+      "columns": [
+        "selected_outcome",
+        "target_semantics",
+        "model_id",
+        "model_family",
+        "artifact_path",
+        "final_performance_deferred"
+      ],
+      "purpose": "Machine-readable manifest supporting model artifact documentation and reproducibility."
+    }
+  ],
+  "model_artifact_paths": {
+    "platform_outcome_poisson_baseline": "output/runs/spotify_plan_01/evidence/R7_T4/platform_outcome_poisson_baseline.joblib",
+    "platform_outcome_random_forest_alternative": "output/runs/spotify_plan_01/evidence/R7_T4/platform_outcome_random_forest_alternative.joblib"
+  },
+  "limitations": [
+    "Analysis frame contains duplicate one-hot key columns; deduplicated in predictor set.",
+    "No non-leaking platform indicators remain after excluding all platform engagement fields.",
+    "Poisson GLM assumes mean-variance equality; overdispersion may be present.",
+    "Final performance/robustness/generalization not assessed here (deferred to evaluation).",
+    "Dependency findings status: R7_T1.json read; R7_T2.json read."
+  ],
+  "errors": []
+}

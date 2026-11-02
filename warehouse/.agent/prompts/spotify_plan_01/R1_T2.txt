@@ -1,0 +1,56 @@
+You are implementing task T2 of responsibility R1 (dataset quality profiling) in the warehouse workspace. Work only on T2; do not implement or answer T1, T3, or T4.
+
+TASK OBJECTIVE
+Audit data types and value formats for all columns of data/raw/spotify-songs-2023.csv, with particular attention to:
+- streams, in_deezer_playlists, and in_shazam_charts, which are profiled as text (str) despite representing numeric quantities;
+- released_year, released_month, and released_day, which are separate int64 fields with no datetime column.
+Determine which text fields can be reliably parsed as numbers, identify non-numeric tokens, missing markers, and formatting inconsistencies, and assess whether the three release fields can be combined into valid dates. Report each field requiring conversion or cleaning and the comparability risk for each. Also report observed dtypes for audio-feature percentage fields, bpm, key, and mode, and flag any typing inconsistencies relative to the profile evidence.
+
+PROFILE EVIDENCE TO VERIFY (do not force results to match; report discrepancies honestly)
+- streams is dtype str with 949 unique values and numeric-looking top categories such as '156338624' and '1223481149'.
+- in_deezer_playlists is dtype str with 348 unique values; in_shazam_charts is dtype str with 198 unique values and 50 missing values (5.25%).
+- No datetime_columns are reported; released_year, released_month, released_day are int64 with ranges 1930-2023, 1-12, and 1-31 respectively.
+- Audio-feature percentage fields and bpm are profiled as int64; key and mode are string categorical fields.
+
+FILES AND OWNERSHIP
+- Create the new file src/responsibilities/dataset_quality_profiling/type_format_audit.py (it does not exist yet in the snapshot; create it directly with write_file at this exact path).
+- Implement these owned functions in that file: audit_column_dtypes, parse_numeric_text_fields, assess_release_date_coherence, audit_audio_feature_typing, run_type_format_audit.
+- Reuse the existing loader src/responsibilities/dataset_quality_profiling/data_loader.py (function load_spotify_songs) to read data/raw/spotify-songs-2023.csv. Do not read the raw CSV directly elsewhere.
+- The existing pipeline.py at src/responsibilities/dataset_quality_profiling/pipeline.py already has _dispatch and main; inspect it before editing so you can wire T2 dispatch without breaking T1. Preserve existing T1 behavior. If pipeline.py already dispatches T2 to a module path, ensure it imports run_type_format_audit from type_format_audit.py; if not, add a minimal T2 branch that calls run_type_format_audit. Do not refactor unrelated code.
+- Do not modify data/raw/ files. Do not create unit tests or test directories. Do not add third-party dependencies beyond pandas and the standard library.
+- Use workspace-relative paths only; no absolute paths and no '..'.
+
+IMPLEMENTATION STEPS
+1. Inspect src/responsibilities/dataset_quality_profiling/data_loader.py and pipeline.py to confirm the loader signature and existing dispatch pattern. Do not perform a workspace-wide inventory.
+2. Implement audit_column_dtypes(df): return per-column observed dtype, non-null count, unique count, and a requires_conversion flag (True for text-typed columns that represent numeric quantities, and for any column whose observed dtype conflicts with the profile evidence).
+3. Implement parse_numeric_text_fields(df): for streams, in_deezer_playlists, and in_shazam_charts, count values that parse as numeric (after stripping whitespace and common thousands separators if present), count non-numeric tokens, count missing markers (NaN/empty/whitespace-only), and collect example non-numeric tokens with occurrence counts. Also apply the same parseability check to any other text-typed column that appears numeric.
+4. Implement assess_release_date_coherence(df): attempt to combine released_year, released_month, released_day into dates; count valid combinations, count invalid combinations (e.g., day out of range for month, month out of range, year out of range), report observed year range, and list invalid combinations with occurrence counts.
+5. Implement audit_audio_feature_typing(df): report observed dtypes for the audio-feature percentage fields, bpm, key, and mode; flag any typing inconsistencies relative to the profile evidence (percentage fields and bpm expected int64; key and mode expected string categorical).
+6. Implement run_type_format_audit(run_id, responsibility_id, task_id): load the data via load_spotify_songs, run the four audits, assemble the compact finding JSON, write the two evidence CSVs, and return the structured result object described below.
+
+EVIDENCE ARTIFACTS (mandatory; generate from actual execution; do not truncate or sample)
+- R1_T2_E01: output/runs/spotify_plan_01/evidence/R1_T2/column_type_parseability_audit.csv
+  Format: CSV. Description: complete per-column dtype and parseability audit for all 24 columns, including numeric-parse counts for text-typed numeric fields. Required columns: column, observed_dtype, numeric_parse_count, non_numeric_count, missing_marker_count, requires_conversion. Coverage: every column in the dataset, one row per column, deterministic ordering (e.g., by column name or original column order). Supports the type/format consistency conclusions.
+- R1_T2_E02: output/runs/spotify_plan_01/evidence/R1_T2/non_numeric_tokens_and_invalid_dates.csv
+  Format: CSV. Description: complete list of non-numeric tokens observed in text-typed numeric fields and complete list of invalid released_year/month/day combinations. Required columns: column, token_or_combination, occurrence_count, issue_type. Coverage: every distinct non-numeric token and every distinct invalid date combination observed, with occurrence counts; deterministic ordering. Supports the parseability and release-date coherence conclusions.
+Create parent directories as needed. Do not create empty or redundant evidence files; if a required artifact cannot be generated, record the failure in errors and limitations and do not claim the file exists.
+
+FINDING JSON
+Write the compact structured finding to output/runs/spotify_plan_01/findings/R1_T2.json. Do not overwrite other tasks' findings. The finding must include at minimum:
+- responsibility_id, task_id, status;
+- for streams, in_deezer_playlists, in_shazam_charts: numeric_parse_count, non_numeric_count, missing_marker_count, and example non-numeric tokens;
+- release-date coherence: whether the three fields can be combined into valid dates, count of invalid combinations, observed year range, and examples of invalid combinations;
+- observed dtypes for audio-feature percentage fields, bpm, key, mode, and any typing inconsistencies vs profile evidence;
+- a list of fields requiring conversion or cleaning, each with its comparability risk;
+- evidence_artifacts references to R1_T2_E01 and R1_T2_E02;
+- checks, execution, artifacts, limitations, errors as described below.
+Keep the primary JSON compact; put exhaustive token and invalid-combination listings in R1_T2_E02.
+
+EXECUTION AND VALIDATION
+- Run the task via the responsibility pipeline, e.g. python -m src.responsibilities.dataset_quality_profiling.pipeline --run-id spotify_plan_01 --responsibility-id R1 --task-id T2 (or the equivalent entry point already used by pipeline.py). Confirm the actual exit status.
+- After execution, confirm that output/runs/spotify_plan_01/findings/R1_T2.json and both evidence CSVs exist and are non-empty, and that the CSVs contain the required columns and cover all 24 columns (E01) and all observed non-numeric tokens and invalid date combinations (E02).
+- Do not create unit tests or invoke test frameworks. Do not claim a check passed unless it actually ran and passed.
+- Report discrepancies from profile_evidence honestly rather than adjusting results to match.
+
+RETURN VALUE
+Return a JSON object with at least: responsibility_id, task_id, status (completed|partial|blocked|failed), findings (object with actual calculated/observed results), evidence (array of source columns, counts, calculations, or output references), evidence_artifacts (array of references to the two evidence files), checks (array of {name, passed, details}), execution (object with exit_code, files_created, files_modified, functions_added, functions_reused), artifacts (array of warehouse-relative paths), limitations (array), errors (array). If implementation, execution, or validation fails, report that honestly and set status accordingly.

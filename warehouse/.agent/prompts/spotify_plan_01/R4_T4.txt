@@ -1,0 +1,48 @@
+You are implementing task T4 of responsibility R4 (feature_engineering_modeling_readiness) in the warehouse workspace. Run ID is spotify_plan_01. Do not implement or answer any other task (T1, T2, T3) in this responsibility; those are already implemented and their outputs exist.
+
+ANALYTICAL OBJECTIVE
+Answer: "Which variables should be treated as outcomes, explanatory variables, or exclusions in each modeling scenario to avoid leakage and comparability problems?" Concretely, define candidate target outcomes and feature sets for later modeling; explicitly classify streams and each platform playlist/chart field as potential outcomes versus leakage-prone predictors when predicting a given popularity measure; document same-platform versus cross-platform feature restrictions, excluded variables, and comparability assumptions; and produce a leakage-safe modeling dataset specification. Coverage: (a) outcome and explanatory variable selection, (b) leakage risk assessment and prevention, (c) comparability constraints across platform metrics before modeling.
+
+Profile evidence to verify against actual data (do not force reproduction): no target column is defined in the dataset profile, so outcome selection must be specified explicitly; streams, in_spotify_playlists, in_spotify_charts, in_apple_playlists, in_apple_charts, in_deezer_playlists, in_deezer_charts, and in_shazam_charts are all available platform popularity/engagement indicators; the analysis objective includes predictive modeling of music performance, so leakage-safe feature and outcome definitions are necessary; platform playlist/chart/streaming fields may overlap conceptually with popularity outcomes, creating leakage risk if used indiscriminately as predictors for the same or closely related outcome.
+
+DEPENDENCIES AND INPUTS (already produced by T1, T2, T3; read them, do not regenerate)
+- data/processed/spotify_songs_platform_engagement_numeric.csv (T1 output: numeric-converted engagement fields)
+- data/processed/spotify_songs_release_timing_features.csv (T2 output: derived release-timing features)
+- data/processed/spotify_songs_audio_attribute_features.csv (T3 output: encoded audio-attribute features)
+- Raw input (read-only): data/raw/spotify-songs-2023.csv
+- T1/T2/T3 findings at output/runs/spotify_plan_01/findings/R4_T1.json, R4_T2.json, R4_T3.json and their evidence under output/runs/spotify_plan_01/evidence/R4_T1/, R4_T2/, R4_T3/ — read these to obtain the exact column names, encodings, and feature specifications produced by each task so your specification references real columns.
+
+FILES TO CREATE OR MODIFY
+- Create src/responsibilities/feature_engineering_modeling_readiness/modeling_variable_specification.py (does not yet exist in the snapshot; create it directly with write_file). It must implement exactly these owned functions: classify_candidate_outcomes_and_explanatory_variables, assess_leakage_risk_for_platform_fields, define_same_platform_and_cross_platform_feature_restrictions, build_leakage_safe_modeling_dataset_specification, run_modeling_variable_specification.
+- Update src/responsibilities/feature_engineering_modeling_readiness/pipeline.py (exists) to dispatch task T4 to run_modeling_variable_specification when --task-id T4 is passed, preserving existing T1/T2/T3 dispatch behavior. It must accept --run-id, --responsibility-id, --task-id, execute only the requested task, and write that task's finding to output/runs/<run_id>/findings/R4_<task_id>.json.
+- Reuse src/responsibilities/feature_engineering_modeling_readiness/data_loader.py (exists; provides normalize_column_names, load_songs, load_processed). Do not duplicate loading logic and do not place responsibility-specific helpers in src/common/.
+- Do not modify T1/T2/T3 modules or their outputs. Do not write to data/raw/. Do not create unit-test files or test directories.
+
+IMPLEMENTATION STEPS
+1. Inspect the existing data_loader.py, pipeline.py, and the three processed CSVs' headers (read only the header/columns, not the full large files) to confirm actual column names. Read the T1/T2/T3 finding JSONs to capture the feature specifications you must reference.
+2. classify_candidate_outcomes_and_explanatory_variables: define at least one modeling scenario (recommend several, e.g., predict streams; predict in_spotify_playlists; predict in_apple_playlists; predict in_deezer_playlists; predict in_shazam_charts) and for each scenario classify every candidate variable as outcome, explanatory, or excluded, with a leakage rationale. Explicitly label streams and each of the eight platform playlist/chart fields as outcome or leakage-prone predictor per scenario.
+3. assess_leakage_risk_for_platform_fields: for each platform popularity/engagement field, document whether it is excluded from predictors when predicting a given popularity measure, and the rationale (e.g., same-platform or cross-platform conceptual overlap with the target).
+4. define_same_platform_and_cross_platform_feature_restrictions: document same-platform versus cross-platform feature restrictions, excluded variables, and comparability assumptions (referencing the scale differences observed in T1, e.g., in_spotify_playlists max vs in_apple_playlists max vs in_deezer_charts max).
+5. build_leakage_safe_modeling_dataset_specification: produce a per-scenario specification that references the processed datasets from T1, T2, and T3 and states which columns are outcomes, predictors, and exclusions, and the source processed dataset(s).
+6. run_modeling_variable_specification: orchestrate the above, write the two required evidence CSVs, and write the compact finding JSON.
+
+EVIDENCE ARTIFACTS (generate from actual execution; do not fabricate; do not truncate; deterministic ordering; preserve column names and dtypes)
+- R4_T4_E01 (required): output/runs/spotify_plan_01/evidence/R4_T4/outcome_explanatory_classification.csv — format csv. Full classification of every candidate variable as outcome, explanatory, or excluded, per modeling scenario, with leakage rationale. Required columns: variable, scenario, role, leakage_rationale. Supports the outcome/explanatory/exclusion classification conclusion.
+- R4_T4_E02 (required): output/runs/spotify_plan_01/evidence/R4_T4/leakage_safe_modeling_dataset_specification.csv — format csv. Leakage-safe modeling dataset specification per scenario, listing outcome columns, predictor columns, excluded columns, and source processed dataset. Required columns: scenario, outcome_columns, predictor_columns, excluded_columns, source_processed_dataset. Supports the leakage-safe modeling dataset specification conclusion.
+Do not create empty or redundant evidence files. If a required artifact cannot be generated, report the failure in errors and limitations, do not claim the file exists, and reflect the failure in status.
+
+FINDING JSON
+Write a compact finding to output/runs/spotify_plan_01/findings/R4_T4.json. Keep key analytical results, scenario definitions, per-field outcome/predictor/exclusion decisions, leakage rationale summaries, comparability assumptions, validation/check outcomes, limitations, and references to the two evidence artifacts. Do not overwrite other tasks' findings or prior runs.
+
+ACCEPTANCE CRITERIA (verify each against actual results)
+- Candidate target outcomes and feature sets are explicitly classified for at least one modeling scenario, with streams and each platform playlist/chart field labeled as outcome or leakage-prone predictor as appropriate.
+- Leakage-risk assessment documents, for each platform popularity/engagement field, whether it is excluded from predictors when predicting a given popularity measure, and the rationale.
+- Same-platform versus cross-platform feature restrictions are documented, including excluded variables and comparability assumptions.
+- A leakage-safe modeling dataset specification is produced that references the processed datasets from T1, T2, and T3 and states which columns are outcomes, predictors, and exclusions per scenario.
+- The task finding JSON at output/runs/spotify_plan_01/findings/R4_T4.json is compact and references the detailed evidence artifacts.
+
+VALIDATION AND EXECUTION
+- Run the actual task via the pipeline entry point, e.g. python -m src.responsibilities.feature_engineering_modeling_readiness.pipeline --run-id spotify_plan_01 --responsibility-id R4 --task-id T4 (or the equivalent invocation consistent with the existing pipeline). Inspect the real exit status and confirm the finding JSON and both evidence CSVs were written at the exact paths above. Do not create unit tests or invoke test frameworks. Do not claim a check passed unless it actually ran and passed. Report discrepancies from profile_evidence honestly rather than manipulating results.
+
+RETURN VALUE
+Return a JSON object with at least: responsibility_id ("R4"), task_id ("T4"), status (completed|partial|blocked|failed), findings (object with actual calculated/observed results), evidence (array of source columns, counts, calculations, or output references), evidence_artifacts (array of references to the two evidence files), checks (array of {name, passed, details}), execution (object with exit_code, files_created, files_modified, functions_added, functions_reused), artifacts (array of warehouse-relative paths), limitations (array), errors (array).

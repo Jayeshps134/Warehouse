@@ -1,0 +1,12 @@
+{
+  "responsibility_id": "R1",
+  "task_id": "T3",
+  "run_id": "spotify_plan_01",
+  "evidence_dir": "output/runs/spotify_plan_01/evidence/R1_T3",
+  "declared_artifact_count": 2,
+  "referenced_artifact_count": 2,
+  "issues": [],
+  "required_issues": [],
+  "valid": true,
+  "required_valid": true
+}

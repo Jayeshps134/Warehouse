@@ -1,0 +1,48 @@
+predictor,source_group,role,rationale
+in_apple_charts,non-leaking platform indicators,excluded-leakage,Platform engagement field; direct component/contemporaneous proxy of the selected platform outcome (leakage risk).
+in_apple_playlists,non-leaking platform indicators,excluded-leakage,Platform engagement field; direct component/contemporaneous proxy of the selected platform outcome (leakage risk).
+in_deezer_charts,non-leaking platform indicators,excluded-leakage,Platform engagement field; direct component/contemporaneous proxy of the selected platform outcome (leakage risk).
+in_deezer_playlists,non-leaking platform indicators,excluded-leakage,Platform engagement field; direct component/contemporaneous proxy of the selected platform outcome (leakage risk).
+in_shazam_charts,non-leaking platform indicators,excluded-leakage,Platform engagement field; direct component/contemporaneous proxy of the selected platform outcome (leakage risk).
+in_spotify_charts,non-leaking platform indicators,excluded-leakage,Platform engagement field; direct component/contemporaneous proxy of the selected platform outcome (leakage risk).
+in_spotify_playlists,non-leaking platform indicators,excluded-leakage,Selected target outcome; must never be used as a predictor.
+artist_count,artist_count,predictor,Leakage-safe predictor available prior to/independent of the platform outcome.
+acousticness_pct,audio features,predictor,Leakage-safe predictor available prior to/independent of the platform outcome.
+acousticness_pct_zscore,audio features,predictor,Leakage-safe predictor available prior to/independent of the platform outcome.
+bpm,audio features,predictor,Leakage-safe predictor available prior to/independent of the platform outcome.
+bpm_zscore,audio features,predictor,Leakage-safe predictor available prior to/independent of the platform outcome.
+danceability_pct,audio features,predictor,Leakage-safe predictor available prior to/independent of the platform outcome.
+danceability_pct_zscore,audio features,predictor,Leakage-safe predictor available prior to/independent of the platform outcome.
+energy_pct,audio features,predictor,Leakage-safe predictor available prior to/independent of the platform outcome.
+energy_pct_zscore,audio features,predictor,Leakage-safe predictor available prior to/independent of the platform outcome.
+instrumentalness_pct,audio features,predictor,Leakage-safe predictor available prior to/independent of the platform outcome.
+instrumentalness_pct_log1p,audio features,predictor,Leakage-safe predictor available prior to/independent of the platform outcome.
+instrumentalness_pct_zscore,audio features,predictor,Leakage-safe predictor available prior to/independent of the platform outcome.
+key,audio features,predictor,Leakage-safe predictor available prior to/independent of the platform outcome.
+key_a,audio features,predictor,Leakage-safe predictor available prior to/independent of the platform outcome.
+key_b,audio features,predictor,Leakage-safe predictor available prior to/independent of the platform outcome.
+key_c,audio features,predictor,Leakage-safe predictor available prior to/independent of the platform outcome.
+key_d,audio features,predictor,Leakage-safe predictor available prior to/independent of the platform outcome.
+key_e,audio features,predictor,Leakage-safe predictor available prior to/independent of the platform outcome.
+key_f,audio features,predictor,Leakage-safe predictor available prior to/independent of the platform outcome.
+key_g,audio features,predictor,Leakage-safe predictor available prior to/independent of the platform outcome.
+key_missing,audio features,predictor,Leakage-safe predictor available prior to/independent of the platform outcome.
+liveness_pct,audio features,predictor,Leakage-safe predictor available prior to/independent of the platform outcome.
+liveness_pct_log1p,audio features,predictor,Leakage-safe predictor available prior to/independent of the platform outcome.
+liveness_pct_zscore,audio features,predictor,Leakage-safe predictor available prior to/independent of the platform outcome.
+mode,audio features,predictor,Leakage-safe predictor available prior to/independent of the platform outcome.
+mode_is_major,audio features,predictor,Leakage-safe predictor available prior to/independent of the platform outcome.
+speechiness_pct,audio features,predictor,Leakage-safe predictor available prior to/independent of the platform outcome.
+speechiness_pct_log1p,audio features,predictor,Leakage-safe predictor available prior to/independent of the platform outcome.
+speechiness_pct_zscore,audio features,predictor,Leakage-safe predictor available prior to/independent of the platform outcome.
+valence_pct,audio features,predictor,Leakage-safe predictor available prior to/independent of the platform outcome.
+valence_pct_zscore,audio features,predictor,Leakage-safe predictor available prior to/independent of the platform outcome.
+month_cos,release timing,predictor,Leakage-safe predictor available prior to/independent of the platform outcome.
+month_sin,release timing,predictor,Leakage-safe predictor available prior to/independent of the platform outcome.
+quarter,release timing,predictor,Leakage-safe predictor available prior to/independent of the platform outcome.
+release_age,release timing,predictor,Leakage-safe predictor available prior to/independent of the platform outcome.
+released_day,release timing,predictor,Leakage-safe predictor available prior to/independent of the platform outcome.
+released_month,release timing,predictor,Leakage-safe predictor available prior to/independent of the platform outcome.
+released_year,release timing,predictor,Leakage-safe predictor available prior to/independent of the platform outcome.
+season,release timing,predictor,Leakage-safe predictor available prior to/independent of the platform outcome.
+artist_count_is_group,track/artist metadata,predictor,Leakage-safe predictor available prior to/independent of the platform outcome.

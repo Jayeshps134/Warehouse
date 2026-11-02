@@ -1,0 +1,930 @@
+{
+  "task_ref": {
+    "run_id": "spotify_plan_01",
+    "responsibility_id": "R4",
+    "task_id": "T4"
+  },
+  "prompt_source": "cto_generated",
+  "prompt_artifact": ".agent/prompts/spotify_plan_01/R4_T4.txt",
+  "ready_to_proceed": true,
+  "final_review": {
+    "review_type": "requirements_coverage_only",
+    "task_ref": {
+      "run_id": "spotify_plan_01",
+      "responsibility_id": "R4",
+      "task_id": "T4"
+    },
+    "review_status": "coverage_complete",
+    "summary": "The T4 result reports all required deliverables: five modeling scenarios with outcome/explanatory/exclusion classification, per-field leakage-risk assessment, same-platform vs cross-platform restrictions with comparability assumptions, a leakage-safe dataset specification referencing T1/T2/T3 processed datasets, and both required evidence artifacts (R4_T4_E01, R4_T4_E02) with matching paths, formats, and required columns. Deterministic pre-checks report no identity or evidence issues, and the evidence validation report is valid. No missing, incomplete, ambiguous, or conflicting items were found for the current task.",
+    "expected_deliverables": [
+      {
+        "name": "Outcome/explanatory/exclusion classification per scenario",
+        "requirement": "Classify candidate target outcomes and feature sets for at least one modeling scenario, labeling streams and each platform playlist/chart field as outcome or leakage-prone predictor.",
+        "status": "present",
+        "evidence_refs": [
+          "$.findings.scenarios",
+          "$.findings.platform_fields",
+          "$.findings.n_classification_rows",
+          "$.evidence_artifacts[0]"
+        ],
+        "details": "Five scenarios defined; eight platform fields enumerated; 220 classification rows reported; E01 declared with required columns variable, scenario, role, leakage_rationale."
+      },
+      {
+        "name": "Leakage-risk assessment per platform field",
+        "requirement": "Document for each platform popularity/engagement field whether it is excluded from predictors when predicting a given popularity measure, with rationale.",
+        "status": "present",
+        "evidence_refs": [
+          "$.findings.n_leakage_rows",
+          "$.findings.same_platform_restriction",
+          "$.findings.cross_platform_restriction",
+          "$.checks[1]"
+        ],
+        "details": "40 field-scenario leakage rows reported; same-platform and cross-platform exclusion rationale stated."
+      },
+      {
+        "name": "Same-platform vs cross-platform restrictions and comparability assumptions",
+        "requirement": "Document same-platform versus cross-platform feature restrictions, excluded variables, and comparability assumptions.",
+        "status": "present",
+        "evidence_refs": [
+          "$.findings.same_platform_restriction",
+          "$.findings.cross_platform_restriction",
+          "$.findings.comparability_assumptions",
+          "$.findings.observed_scale_summary"
+        ],
+        "details": "Restrictions and comparability assumptions reported, with observed scale summary across platform fields."
+      },
+      {
+        "name": "Leakage-safe modeling dataset specification",
+        "requirement": "Produce a per-scenario specification referencing T1, T2, T3 processed datasets and stating outcome, predictor, and excluded columns.",
+        "status": "present",
+        "evidence_refs": [
+          "$.findings.dataset_specification",
+          "$.findings.predictor_columns",
+          "$.evidence_artifacts[1]"
+        ],
+        "details": "Five scenario rows each list outcome_columns, predictor_columns, excluded_columns, and source_processed_dataset referencing all three T1/T2/T3 processed datasets; E02 declared with required columns."
+      },
+      {
+        "name": "Compact finding JSON referencing evidence artifacts",
+        "requirement": "Task finding JSON at output/runs/spotify_plan_01/findings/R4_T4.json is compact and references the detailed evidence artifacts.",
+        "status": "present",
+        "evidence_refs": [
+          "$.evidence_artifacts",
+          "$.execution.files_created",
+          "$.artifacts"
+        ],
+        "details": "Finding JSON path reported in files_created and artifacts; both evidence artifacts referenced with artifact_id, path, format, description, columns, record_count, and purpose."
+      }
+    ],
+    "criteria": [
+      {
+        "criterion_id": "T4-AC1",
+        "source": "task contract acceptance_criteria.T4",
+        "requirement": "Candidate target outcomes and feature sets are explicitly classified for at least one modeling scenario, with streams and each platform playlist/chart field labeled as outcome or leakage-prone predictor as appropriate.",
+        "status": "present",
+        "evidence_refs": [
+          "$.findings.scenarios",
+          "$.findings.platform_fields",
+          "$.findings.n_classification_rows",
+          "$.evidence_artifacts[0]"
+        ],
+        "details": "Five scenarios and all eight platform fields reported; 220 classification rows; E01 declared with required columns.",
+        "required_action": ""
+      },
+      {
+        "criterion_id": "T4-AC2",
+        "source": "task contract acceptance_criteria.T4",
+        "requirement": "Leakage-risk assessment documents, for each platform popularity/engagement field, whether it is excluded from predictors when predicting a given popularity measure, and the rationale.",
+        "status": "present",
+        "evidence_refs": [
+          "$.findings.n_leakage_rows",
+          "$.findings.same_platform_restriction",
+          "$.findings.cross_platform_restriction",
+          "$.checks[1]"
+        ],
+        "details": "40 field-scenario leakage rows reported; exclusion rationale stated for same-platform and cross-platform fields.",
+        "required_action": ""
+      },
+      {
+        "criterion_id": "T4-AC3",
+        "source": "task contract acceptance_criteria.T4",
+        "requirement": "Same-platform versus cross-platform feature restrictions are documented, including excluded variables and any comparability assumptions.",
+        "status": "present",
+        "evidence_refs": [
+          "$.findings.same_platform_restriction",
+          "$.findings.cross_platform_restriction",
+          "$.findings.comparability_assumptions",
+          "$.findings.observed_scale_summary"
+        ],
+        "details": "Restrictions, excluded variables, and comparability assumptions reported with observed scale summary.",
+        "required_action": ""
+      },
+      {
+        "criterion_id": "T4-AC4",
+        "source": "task contract acceptance_criteria.T4",
+        "requirement": "A leakage-safe modeling dataset specification is produced that references the processed datasets from T1, T2, and T3 and states which columns are outcomes, predictors, and exclusions per scenario.",
+        "status": "present",
+        "evidence_refs": [
+          "$.findings.dataset_specification",
+          "$.evidence_artifacts[1]"
+        ],
+        "details": "Five scenario rows reference spotify_songs_platform_engagement_numeric.csv, spotify_songs_release_timing_features.csv, and spotify_songs_audio_attribute_features.csv with outcome/predictor/excluded columns.",
+        "required_action": ""
+      },
+      {
+        "criterion_id": "T4-AC5",
+        "source": "task contract acceptance_criteria.T4",
+        "requirement": "The task finding JSON at output/runs/spotify_plan_01/findings/R4_T4.json is compact and references the detailed evidence artifacts.",
+        "status": "present",
+        "evidence_refs": [
+          "$.evidence_artifacts",
+          "$.execution.files_created",
+          "$.artifacts"
+        ],
+        "details": "Finding path reported; both evidence artifacts referenced with full metadata.",
+        "required_action": ""
+      },
+      {
+        "criterion_id": "T4-EV-E01",
+        "source": "task contract evidence_artifacts.T4",
+        "requirement": "R4_T4_E01 at output/runs/spotify_plan_01/evidence/R4_T4/outcome_explanatory_classification.csv with required columns variable, scenario, role, leakage_rationale.",
+        "status": "present",
+        "evidence_refs": [
+          "$.evidence_artifacts[0]"
+        ],
+        "details": "Declared with matching path, csv format, required columns, record_count 220, and purpose; deterministic evidence validation reports no issues.",
+        "required_action": ""
+      },
+      {
+        "criterion_id": "T4-EV-E02",
+        "source": "task contract evidence_artifacts.T4",
+        "requirement": "R4_T4_E02 at output/runs/spotify_plan_01/evidence/R4_T4/leakage_safe_modeling_dataset_specification.csv with required columns scenario, outcome_columns, predictor_columns, excluded_columns, source_processed_dataset.",
+        "status": "present",
+        "evidence_refs": [
+          "$.evidence_artifacts[1]"
+        ],
+        "details": "Declared with matching path, csv format, required columns, record_count 5, and purpose; deterministic evidence validation reports no issues.",
+        "required_action": ""
+      },
+      {
+        "criterion_id": "T4-EXEC",
+        "source": "task prompt RETURN VALUE / execution",
+        "requirement": "Result reports execution metadata including exit_code, files_created, files_modified, functions_added, functions_reused, artifacts, limitations, errors.",
+        "status": "present",
+        "evidence_refs": [
+          "$.execution",
+          "$.artifacts",
+          "$.limitations",
+          "$.errors"
+        ],
+        "details": "Execution object reports exit_code 0, files created/modified, five owned functions added, load_processed reused; artifacts, limitations, and empty errors reported.",
+        "required_action": ""
+      },
+      {
+        "criterion_id": "T4-PIPE",
+        "source": "task prompt FILES TO CREATE OR MODIFY",
+        "requirement": "pipeline.py updated to dispatch T4 to run_modeling_variable_specification while preserving T1/T2/T3 dispatch; accepts --run-id, --responsibility-id, --task-id.",
+        "status": "present",
+        "evidence_refs": [
+          "$.execution.files_modified",
+          "$.checks[6]"
+        ],
+        "details": "pipeline.py reported as modified; pipeline exit-zero check reported as passed. This is a report claim, not independently verified.",
+        "required_action": ""
+      },
+      {
+        "criterion_id": "T4-NO-TESTS",
+        "source": "task prompt / common rules",
+        "requirement": "No unit-test files or test directories created.",
+        "status": "present",
+        "evidence_refs": [
+          "$.checks[7]"
+        ],
+        "details": "Check reported as passed; self-reported, not independently verified.",
+        "required_action": ""
+      },
+      {
+        "criterion_id": "T4-DATA-OUTPUTS",
+        "source": "task contract data_outputs",
+        "requirement": "If contract data_outputs has entries for T4, require processed_datasets reporting.",
+        "status": "not_applicable",
+        "evidence_refs": [],
+        "details": "Contract data_outputs is empty; no processed dataset is required for T4.",
+        "required_action": ""
+      },
+      {
+        "criterion_id": "T4-IDENTITY",
+        "source": "deterministic_checks_json",
+        "requirement": "No responsibility_id or task_id mismatch.",
+        "status": "present",
+        "evidence_refs": [
+          "$.responsibility_id",
+          "$.task_id"
+        ],
+        "details": "Result reports R4/T4; deterministic identity_issues is empty.",
+        "required_action": ""
+      }
+    ],
+    "missing_items": [],
+    "deferred_global_requirements": [
+      "All four task findings exist at output/runs/spotify_plan_01/findings/R4_T1.json through R4_T4.json after a full responsibility run, each compact with evidence references.",
+      "Every declared evidence artifact exists at its declared path with declared format and required columns, and none is written outside output/runs/spotify_plan_01/evidence/R4_<task_id>/.",
+      "Every processed dataset is written under data/processed/ with a transformation-descriptive filename and no code writes to data/raw/.",
+      "pipeline.py accepts --run-id, --responsibility-id, --task-id, executes only the requested task for a task-scoped run, and writes that task's finding to output/runs/<run_id>/findings/R4_<task_id>.json.",
+      "No unit-test files or test directories are created, and no source file is named with an opaque responsibility or task ID.",
+      "The responsibility-local data_loader.py is the single shared loader used by all four task modules, and no responsibility-specific helper is placed in src/common/."
+    ],
+    "repair_instructions": [],
+    "review_errors": [],
+    "independent_code_verification": false,
+    "independent_numeric_verification": false
+  },
+  "review_history": [
+    {
+      "review_type": "requirements_coverage_only",
+      "task_ref": {
+        "run_id": "spotify_plan_01",
+        "responsibility_id": "R4",
+        "task_id": "T4"
+      },
+      "review_status": "needs_changes",
+      "summary": "The T4 result reports the analytical content required by the task (scenario definitions, platform-field classification, leakage rationale, same/cross-platform restrictions, comparability assumptions, and a dataset specification referencing T1/T2/T3). However, the evidence_artifacts array is malformed: it contains bare path strings instead of JSON objects with artifact_id, path, format, description, columns, record_count, and purpose. The deterministic evidence validation confirms both required artifacts (R4_T4_E01, R4_T4_E02) are unreferenced and the entries are invalid_reference. The result also does not report the required columns for each artifact or the per-scenario outcome/predictor/excluded column lists in the primary JSON. Repair is limited to the evidence_artifacts reporting structure and adding the required per-artifact metadata; the analytical content already reported need not be regenerated.",
+      "expected_deliverables": [
+        {
+          "name": "R4_T4_E01 outcome_explanatory_classification.csv reference",
+          "requirement": "Finding must reference the required evidence artifact R4_T4_E01 at output/runs/spotify_plan_01/evidence/R4_T4/outcome_explanatory_classification.csv with artifact_id, path, format, description, required columns (variable, scenario, role, leakage_rationale), record_count, and purpose.",
+          "status": "missing",
+          "evidence_refs": [
+            "$.evidence_artifacts[0]",
+            "$.evidence_artifacts[1]"
+          ],
+          "details": "evidence_artifacts contains bare path strings, not objects. Deterministic validation reports invalid_reference and missing_reference for R4_T4_E01."
+        },
+        {
+          "name": "R4_T4_E02 leakage_safe_modeling_dataset_specification.csv reference",
+          "requirement": "Finding must reference the required evidence artifact R4_T4_E02 at output/runs/spotify_plan_01/evidence/R4_T4/leakage_safe_modeling_dataset_specification.csv with artifact_id, path, format, description, required columns (scenario, outcome_columns, predictor_columns, excluded_columns, source_processed_dataset), record_count, and purpose.",
+          "status": "missing",
+          "evidence_refs": [
+            "$.evidence_artifacts[0]",
+            "$.evidence_artifacts[1]"
+          ],
+          "details": "evidence_artifacts contains bare path strings, not objects. Deterministic validation reports invalid_reference and missing_reference for R4_T4_E02."
+        },
+        {
+          "name": "Compact finding JSON at output/runs/spotify_plan_01/findings/R4_T4.json",
+          "requirement": "Task finding JSON is compact and references the detailed evidence artifacts.",
+          "status": "incomplete",
+          "evidence_refs": [
+            "$.findings",
+            "$.artifacts"
+          ],
+          "details": "The finding content is compact and analytical, but the evidence_artifacts references are malformed, so the required reference linkage is not satisfied."
+        }
+      ],
+      "criteria": [
+        {
+          "criterion_id": "T4-AC1",
+          "source": "task contract acceptance_criteria.T4[0]",
+          "requirement": "Candidate target outcomes and feature sets are explicitly classified for at least one modeling scenario, with streams and each platform playlist/chart field labeled as outcome or leakage-prone predictor as appropriate.",
+          "status": "present",
+          "evidence_refs": [
+            "$.findings.scenarios",
+            "$.findings.platform_fields",
+            "$.findings.n_scenarios",
+            "$.findings.n_classification_rows",
+            "$.checks[0]"
+          ],
+          "details": "Five scenarios are defined and all eight platform fields are listed; the classification CSV is reported as 220 rows with columns variable,scenario,role,leakage_rationale. Per-field role assignments are not enumerated in the primary JSON but are reported as captured in E01.",
+          "required_action": ""
+        },
+        {
+          "criterion_id": "T4-AC2",
+          "source": "task contract acceptance_criteria.T4[1]",
+          "requirement": "Leakage-risk assessment documents, for each platform popularity/engagement field, whether it is excluded from predictors when predicting a given popularity measure, and the rationale.",
+          "status": "present",
+          "evidence_refs": [
+            "$.findings.platform_fields",
+            "$.findings.n_leakage_rows",
+            "$.findings.same_platform_restriction",
+            "$.findings.cross_platform_restriction",
+            "$.checks[1]"
+          ],
+          "details": "Reports 40 field-scenario leakage rows and states same-platform and cross-platform exclusion rationale. Per-field exclusion decisions are reported as captured in E01.",
+          "required_action": ""
+        },
+        {
+          "criterion_id": "T4-AC3",
+          "source": "task contract acceptance_criteria.T4[2]",
+          "requirement": "Same-platform versus cross-platform feature restrictions are documented, including excluded variables and any comparability assumptions.",
+          "status": "present",
+          "evidence_refs": [
+            "$.findings.same_platform_restriction",
+            "$.findings.cross_platform_restriction",
+            "$.findings.comparability_assumptions",
+            "$.findings.observed_scale_summary",
+            "$.checks[2]"
+          ],
+          "details": "Same-platform and cross-platform restrictions plus comparability assumptions and observed scale summary are reported.",
+          "required_action": ""
+        },
+        {
+          "criterion_id": "T4-AC4",
+          "source": "task contract acceptance_criteria.T4[3]",
+          "requirement": "A leakage-safe modeling dataset specification is produced that references the processed datasets from T1, T2, and T3 and states which columns are outcomes, predictors, and exclusions per scenario.",
+          "status": "incomplete",
+          "evidence_refs": [
+            "$.findings.n_predictor_columns",
+            "$.checks[3]",
+            "$.evidence_artifacts[1]"
+          ],
+          "details": "The result claims every scenario spec references T1, T2, and T3 processed datasets and reports 34 predictor columns, but the primary JSON does not enumerate per-scenario outcome_columns, predictor_columns, excluded_columns, or source_processed_dataset values, and the E02 reference is malformed. The specification content is reported as captured in E02, but the required reference object is missing.",
+          "required_action": ""
+        },
+        {
+          "criterion_id": "T4-AC5",
+          "source": "task contract acceptance_criteria.T4[4]",
+          "requirement": "The task finding JSON at output/runs/spotify_plan_01/findings/R4_T4.json is compact and references the detailed evidence artifacts.",
+          "status": "incomplete",
+          "evidence_refs": [
+            "$.evidence_artifacts",
+            "$.artifacts"
+          ],
+          "details": "Finding is compact, but evidence_artifacts entries are bare strings rather than objects with artifact_id, path, format, description, columns, record_count, and purpose. Deterministic validation flags invalid_reference and missing_reference for both required artifacts.",
+          "required_action": ""
+        },
+        {
+          "criterion_id": "T4-EVID-REFS",
+          "source": "task contract evidence_artifacts.T4 + common rules",
+          "requirement": "Each required evidence artifact (R4_T4_E01, R4_T4_E02) must be referenced in the finding with artifact_id, path, format, description, required columns, record_count where supplied, and purpose, matching the contract declaration.",
+          "status": "missing",
+          "evidence_refs": [
+            "$.evidence_artifacts[0]",
+            "$.evidence_artifacts[1]"
+          ],
+          "details": "Deterministic evidence validation reports required_valid=false with invalid_reference and missing_reference for both R4_T4_E01 and R4_T4_E02.",
+          "required_action": ""
+        },
+        {
+          "criterion_id": "T4-IDENTITY",
+          "source": "deterministic_checks_json",
+          "requirement": "Result must identify responsibility R4 and task T4 with no identity mismatch.",
+          "status": "present",
+          "evidence_refs": [
+            "$.responsibility_id",
+            "$.task_id"
+          ],
+          "details": "identity_issues is empty; result reports R4/T4.",
+          "required_action": ""
+        },
+        {
+          "criterion_id": "T4-DATA-OUTPUTS",
+          "source": "task contract data_outputs",
+          "requirement": "If the contract declares data_outputs for T4, require processed_datasets entries with path, source, rows_in, rows_out, columns, transformation.",
+          "status": "not_applicable",
+          "evidence_refs": [],
+          "details": "Contract data_outputs is empty; T4 produces no processed dataset.",
+          "required_action": ""
+        },
+        {
+          "criterion_id": "T4-EXEC-META",
+          "source": "task prompt RETURN VALUE",
+          "requirement": "Result reports execution metadata: exit_code, files_created, files_modified, functions_added, functions_reused, artifacts, limitations, errors.",
+          "status": "present",
+          "evidence_refs": [
+            "$.execution",
+            "$.artifacts",
+            "$.limitations",
+            "$.errors"
+          ],
+          "details": "Execution block, artifacts, limitations, and errors are reported. These are self-reported claims, not independently verified.",
+          "required_action": ""
+        },
+        {
+          "criterion_id": "T4-PIPELINE-DISPATCH",
+          "source": "task prompt FILES TO CREATE OR MODIFY + global_acceptance_criteria",
+          "requirement": "pipeline.py updated to dispatch T4 to run_modeling_variable_specification while preserving T1/T2/T3 dispatch, accepting --run-id, --responsibility-id, --task-id.",
+          "status": "present",
+          "evidence_refs": [
+            "$.execution.files_modified",
+            "$.execution.functions_added",
+            "$.checks[5]"
+          ],
+          "details": "Reported as modified with exit code 0; self-reported, not independently verified.",
+          "required_action": ""
+        }
+      ],
+      "missing_items": [
+        "evidence_artifacts entries for R4_T4_E01 and R4_T4_E02 are bare path strings, not JSON objects with artifact_id, path, format, description, columns, record_count, and purpose.",
+        "Deterministic evidence validation reports required_valid=false: invalid_reference for both entries and missing_reference for R4_T4_E01 and R4_T4_E02.",
+        "Per-scenario outcome_columns, predictor_columns, excluded_columns, and source_processed_dataset values are not enumerated in the primary JSON (only reported as captured in E02).",
+        "Required evidence artifact <unknown>: invalid_reference. Each evidence_artifacts entry must be a JSON object.",
+        "Required evidence artifact R4_T4_E01: missing_reference. The finding does not reference the evidence artifact declared by the responsibility contract.",
+        "Required evidence artifact R4_T4_E02: missing_reference. The finding does not reference the evidence artifact declared by the responsibility contract."
+      ],
+      "deferred_global_requirements": [
+        "All four task findings exist at output/runs/spotify_plan_01/findings/R4_T1.json through R4_T4.json after a full responsibility run, each compact with evidence references.",
+        "Every declared evidence artifact exists at its declared path with declared format and required columns, and no evidence artifact is written outside output/runs/spotify_plan_01/evidence/R4_<task_id>/.",
+        "Every processed dataset is written under data/processed/ with a transformation-descriptive filename; no code writes to data/raw/.",
+        "pipeline.py entry point accepts --run-id, --responsibility-id, --task-id, executes only the requested task, and writes that task's finding to output/runs/<run_id>/findings/R4_<task_id>.json.",
+        "No unit-test files or test directories are created; no source file is named with an opaque responsibility or task ID.",
+        "The responsibility-local data_loader.py is the single shared loader used by all four task modules; no responsibility-specific helper is placed in src/common/."
+      ],
+      "repair_instructions": [
+        "Replace the evidence_artifacts array with JSON objects. For R4_T4_E01 include: artifact_id=\"R4_T4_E01\", path=\"output/runs/spotify_plan_01/evidence/R4_T4/outcome_explanatory_classification.csv\", format=\"csv\", description matching the contract, columns=[\"variable\",\"scenario\",\"role\",\"leakage_rationale\"], record_count (e.g., 220 as reported), and purpose.",
+        "For R4_T4_E02 include: artifact_id=\"R4_T4_E02\", path=\"output/runs/spotify_plan_01/evidence/R4_T4/leakage_safe_modeling_dataset_specification.csv\", format=\"csv\", description matching the contract, columns=[\"scenario\",\"outcome_columns\",\"predictor_columns\",\"excluded_columns\",\"source_processed_dataset\"], record_count (number of scenario rows), and purpose.",
+        "Ensure the finding JSON's evidence_artifacts entries are objects (not strings) so the deterministic evidence validator reports referenced_artifact_count=2 and no invalid_reference/missing_reference issues.",
+        "Optionally add a compact per-scenario summary in findings (scenario -> outcome_columns, predictor_columns, excluded_columns, source_processed_dataset) so the dataset specification is visible in the primary JSON, while keeping exhaustive tables in E02.",
+        "Do not regenerate analytical content or evidence files unless the underlying data changed; this repair is limited to the finding JSON's evidence_artifacts reporting structure and the optional per-scenario summary.",
+        "Resolve this deterministic application check: Required evidence artifact <unknown>: invalid_reference. Each evidence_artifacts entry must be a JSON object.",
+        "Resolve this deterministic application check: Required evidence artifact R4_T4_E01: missing_reference. The finding does not reference the evidence artifact declared by the responsibility contract.",
+        "Resolve this deterministic application check: Required evidence artifact R4_T4_E02: missing_reference. The finding does not reference the evidence artifact declared by the responsibility contract."
+      ],
+      "review_errors": [],
+      "independent_code_verification": false,
+      "independent_numeric_verification": false
+    },
+    {
+      "review_type": "requirements_coverage_only",
+      "task_ref": {
+        "run_id": "spotify_plan_01",
+        "responsibility_id": "R4",
+        "task_id": "T4"
+      },
+      "review_status": "needs_changes",
+      "summary": "The result reports the core T4 analytical content: five modeling scenarios, per-scenario outcome/predictor/exclusion classification, leakage rationale, same/cross-platform restrictions, comparability assumptions, and a leakage-safe dataset specification referencing T1/T2/T3 processed datasets. Both required evidence artifacts are declared with matching paths, formats, required columns, and record counts, and the deterministic evidence validation reports no issues. However, the result contains a self-contradictory changed_files entry ('verify_t4_counts.py') that is not among files_created/artifacts and suggests an undeclared helper script, and the result does not clearly report the required finding JSON path as a produced artifact in a consistent way (it appears in files_created/artifacts but not in changed_files, which instead lists an unexplained file). These inconsistencies must be resolved before coverage can be accepted.",
+      "expected_deliverables": [
+        {
+          "name": "modeling_variable_specification.py",
+          "requirement": "Create src/responsibilities/feature_engineering_modeling_readiness/modeling_variable_specification.py implementing the five owned T4 functions.",
+          "status": "present",
+          "evidence_refs": [
+            "$.execution.files_created",
+            "$.execution.functions_added",
+            "$.artifacts"
+          ],
+          "details": "Reported as created with all five owned functions listed in functions_added."
+        },
+        {
+          "name": "pipeline.py T4 dispatch",
+          "requirement": "Update pipeline.py to dispatch T4 to run_modeling_variable_specification while preserving T1/T2/T3 dispatch.",
+          "status": "present",
+          "evidence_refs": [
+            "$.execution.files_modified",
+            "$.artifacts"
+          ],
+          "details": "Reported as modified; dispatch behavior claimed via pipeline_exit_zero check."
+        },
+        {
+          "name": "R4_T4_E01 outcome_explanatory_classification.csv",
+          "requirement": "Required CSV with columns variable, scenario, role, leakage_rationale at the declared path.",
+          "status": "present",
+          "evidence_refs": [
+            "$.evidence_artifacts[0]",
+            "$.n_classification_rows"
+          ],
+          "details": "Declared with matching path, format, required columns, and record_count 220; deterministic evidence validation reports no issues."
+        },
+        {
+          "name": "R4_T4_E02 leakage_safe_modeling_dataset_specification.csv",
+          "requirement": "Required CSV with columns scenario, outcome_columns, predictor_columns, excluded_columns, source_processed_dataset at the declared path.",
+          "status": "present",
+          "evidence_refs": [
+            "$.evidence_artifacts[1]",
+            "$.dataset_specification"
+          ],
+          "details": "Declared with matching path, format, required columns, and record_count 5; deterministic evidence validation reports no issues."
+        },
+        {
+          "name": "R4_T4.json finding",
+          "requirement": "Compact finding JSON at output/runs/spotify_plan_01/findings/R4_T4.json referencing the two evidence artifacts.",
+          "status": "present",
+          "evidence_refs": [
+            "$.execution.files_created",
+            "$.artifacts"
+          ],
+          "details": "Reported as created and listed in artifacts; the supplied result itself is the finding content."
+        }
+      ],
+      "criteria": [
+        {
+          "criterion_id": "T4-AC1",
+          "source": "task contract acceptance_criteria.T4",
+          "requirement": "Candidate target outcomes and feature sets are explicitly classified for at least one modeling scenario, with streams and each platform playlist/chart field labeled as outcome or leakage-prone predictor as appropriate.",
+          "status": "present",
+          "evidence_refs": [
+            "$.scenarios",
+            "$.platform_fields",
+            "$.n_classification_rows",
+            "$.evidence_artifacts[0]"
+          ],
+          "details": "Five scenarios defined; all eight platform fields enumerated; 220 classification rows reported in E01.",
+          "required_action": ""
+        },
+        {
+          "criterion_id": "T4-AC2",
+          "source": "task contract acceptance_criteria.T4",
+          "requirement": "Leakage-risk assessment documents, for each platform popularity/engagement field, whether it is excluded from predictors when predicting a given popularity measure, and the rationale.",
+          "status": "present",
+          "evidence_refs": [
+            "$.n_leakage_rows",
+            "$.same_platform_restriction",
+            "$.cross_platform_restriction",
+            "$.checks[1]"
+          ],
+          "details": "40 field-scenario leakage rows reported; same- and cross-platform exclusion rationale stated.",
+          "required_action": ""
+        },
+        {
+          "criterion_id": "T4-AC3",
+          "source": "task contract acceptance_criteria.T4",
+          "requirement": "Same-platform versus cross-platform feature restrictions are documented, including excluded variables and any comparability assumptions.",
+          "status": "present",
+          "evidence_refs": [
+            "$.same_platform_restriction",
+            "$.cross_platform_restriction",
+            "$.comparability_assumptions",
+            "$.observed_scale_summary"
+          ],
+          "details": "Restrictions and comparability assumptions reported, with observed scale summary referencing T1-style scale differences.",
+          "required_action": ""
+        },
+        {
+          "criterion_id": "T4-AC4",
+          "source": "task contract acceptance_criteria.T4",
+          "requirement": "A leakage-safe modeling dataset specification is produced that references the processed datasets from T1, T2, and T3 and states which columns are outcomes, predictors, and exclusions per scenario.",
+          "status": "present",
+          "evidence_refs": [
+            "$.dataset_specification",
+            "$.evidence_artifacts[1]"
+          ],
+          "details": "Five scenario rows each list outcome_columns, predictor_columns, excluded_columns, and source_processed_dataset referencing all three T1/T2/T3 processed datasets.",
+          "required_action": ""
+        },
+        {
+          "criterion_id": "T4-AC5",
+          "source": "task contract acceptance_criteria.T4",
+          "requirement": "The task finding JSON at output/runs/spotify_plan_01/findings/R4_T4.json is compact and references the detailed evidence artifacts.",
+          "status": "present",
+          "evidence_refs": [
+            "$.evidence_artifacts",
+            "$.execution.files_created",
+            "$.artifacts"
+          ],
+          "details": "Finding references both evidence artifacts with paths, formats, columns, record counts, and purposes.",
+          "required_action": ""
+        },
+        {
+          "criterion_id": "T4-EVID-REFS",
+          "source": "task prompt evidence artifacts + common rules",
+          "requirement": "Each evidence reference includes artifact_id, path, format, description, columns, record_count, and purpose, and matches the contract declaration.",
+          "status": "present",
+          "evidence_refs": [
+            "$.evidence_artifacts[0]",
+            "$.evidence_artifacts[1]"
+          ],
+          "details": "Both references include all required fields and match contract paths, formats, and required columns.",
+          "required_action": ""
+        },
+        {
+          "criterion_id": "T4-EVID-VALID",
+          "source": "deterministic evidence validation report",
+          "requirement": "Required evidence artifacts are structurally valid per deterministic validation.",
+          "status": "present",
+          "evidence_refs": [
+            "evidence_validation_json.valid",
+            "evidence_validation_json.required_valid"
+          ],
+          "details": "Deterministic report states valid=true and required_valid=true with no issues.",
+          "required_action": ""
+        },
+        {
+          "criterion_id": "T4-IDENTITY",
+          "source": "deterministic application pre-checks",
+          "requirement": "No responsibility_id or task_id mismatch.",
+          "status": "present",
+          "evidence_refs": [
+            "deterministic_checks_json.identity_issues"
+          ],
+          "details": "No identity issues reported.",
+          "required_action": ""
+        },
+        {
+          "criterion_id": "T4-EXEC-CONSISTENCY",
+          "source": "task prompt RETURN VALUE + common rules",
+          "requirement": "Reported execution metadata (files_created, files_modified, artifacts, changed_files) must be internally consistent and must not reference undeclared or out-of-scope files.",
+          "status": "conflict",
+          "evidence_refs": [
+            "$.execution.files_created",
+            "$.execution.files_modified",
+            "$.artifacts",
+            "$.changed_files"
+          ],
+          "details": "changed_files lists 'verify_t4_counts.py', which is not in files_created, files_modified, or artifacts, and is not an expected T4 deliverable. This is an unexplained/undeclared file that conflicts with the reported file set and may violate the no-test-files and no-opaque-helper rules. Also, the finding JSON appears in files_created/artifacts but not in changed_files, while changed_files lists a different file instead.",
+          "required_action": "Remove or explain 'verify_t4_counts.py' in changed_files; ensure changed_files, files_created, files_modified, and artifacts are mutually consistent and contain only in-scope T4 files."
+        },
+        {
+          "criterion_id": "T4-NO-TESTS",
+          "source": "task prompt + common rules",
+          "requirement": "Do not create unit-test files or test directories.",
+          "status": "ambiguous",
+          "evidence_refs": [
+            "$.changed_files"
+          ],
+          "details": "The unexplained 'verify_t4_counts.py' entry could be a verification/test helper. The result does not clarify whether it is a test file, a temporary script, or an artifact. This must be resolved.",
+          "required_action": "Confirm no test files or test directories were created; remove 'verify_t4_counts.py' from changed_files or document it as a non-test, in-scope file (or delete it if it was a temporary helper)."
+        },
+        {
+          "criterion_id": "T4-DATA-OUTPUTS",
+          "source": "contract data_outputs",
+          "requirement": "If the contract declares data_outputs for T4, require processed_datasets entries.",
+          "status": "not_applicable",
+          "evidence_refs": [
+            "contract.data_outputs"
+          ],
+          "details": "Contract data_outputs is empty; T4 produces no processed dataset, only evidence CSVs and the finding.",
+          "required_action": ""
+        },
+        {
+          "criterion_id": "T4-GLOBAL-DEFERRED",
+          "source": "global_acceptance_criteria",
+          "requirement": "Global criteria spanning all tasks (all four findings exist, no writes to data/raw, single shared loader, etc.) are assessed after full responsibility run.",
+          "status": "not_applicable",
+          "evidence_refs": [],
+          "details": "Deferred to global review; not failed here.",
+          "required_action": ""
+        }
+      ],
+      "missing_items": [
+        "Consistent, in-scope file accounting: 'verify_t4_counts.py' appears in changed_files but is not declared in files_created, files_modified, or artifacts, and is not an expected T4 deliverable.",
+        "Clarification that no unit-test files or test directories were created (the unexplained verify_t4_counts.py entry raises this ambiguity)."
+      ],
+      "deferred_global_requirements": [
+        "All four task findings exist at output/runs/spotify_plan_01/findings/R4_T1.json through R4_T4.json after a full responsibility run.",
+        "Every declared evidence artifact exists at its declared path with declared format and required columns, and none is written outside output/runs/spotify_plan_01/evidence/R4_<task_id>/.",
+        "No code writes to data/raw/; processed datasets use transformation-descriptive filenames under data/processed/.",
+        "pipeline.py accepts --run-id, --responsibility-id, --task-id and executes only the requested task.",
+        "No unit-test files or test directories are created; no source file is named with an opaque responsibility or task ID.",
+        "data_loader.py is the single shared loader used by all four task modules; no responsibility-specific helper in src/common/."
+      ],
+      "repair_instructions": [
+        "Reconcile the file accounting in the result: remove 'verify_t4_counts.py' from changed_files, or if it was a temporary verification helper, delete it and confirm it is not part of the deliverable set. Ensure changed_files, files_created, files_modified, and artifacts are mutually consistent and list only in-scope T4 files (modeling_variable_specification.py, pipeline.py, the two evidence CSVs, and the R4_T4.json finding).",
+        "Explicitly state in the result that no unit-test files or test directories were created, consistent with the task prompt and common rules.",
+        "No changes to the analytical content are required: the five scenarios, per-field classification, leakage rationale, same/cross-platform restrictions, comparability assumptions, and the T1/T2/T3-referencing dataset specification are all reported and the deterministic evidence validation reports both required artifacts valid."
+      ],
+      "review_errors": [],
+      "independent_code_verification": false,
+      "independent_numeric_verification": false
+    },
+    {
+      "review_type": "requirements_coverage_only",
+      "task_ref": {
+        "run_id": "spotify_plan_01",
+        "responsibility_id": "R4",
+        "task_id": "T4"
+      },
+      "review_status": "coverage_complete",
+      "summary": "The T4 result reports all required deliverables: five modeling scenarios with outcome/explanatory/exclusion classification, per-field leakage-risk assessment, same-platform vs cross-platform restrictions with comparability assumptions, a leakage-safe dataset specification referencing T1/T2/T3 processed datasets, and both required evidence artifacts (R4_T4_E01, R4_T4_E02) with matching paths, formats, and required columns. Deterministic pre-checks report no identity or evidence issues, and the evidence validation report is valid. No missing, incomplete, ambiguous, or conflicting items were found for the current task.",
+      "expected_deliverables": [
+        {
+          "name": "Outcome/explanatory/exclusion classification per scenario",
+          "requirement": "Classify candidate target outcomes and feature sets for at least one modeling scenario, labeling streams and each platform playlist/chart field as outcome or leakage-prone predictor.",
+          "status": "present",
+          "evidence_refs": [
+            "$.findings.scenarios",
+            "$.findings.platform_fields",
+            "$.findings.n_classification_rows",
+            "$.evidence_artifacts[0]"
+          ],
+          "details": "Five scenarios defined; eight platform fields enumerated; 220 classification rows reported; E01 declared with required columns variable, scenario, role, leakage_rationale."
+        },
+        {
+          "name": "Leakage-risk assessment per platform field",
+          "requirement": "Document for each platform popularity/engagement field whether it is excluded from predictors when predicting a given popularity measure, with rationale.",
+          "status": "present",
+          "evidence_refs": [
+            "$.findings.n_leakage_rows",
+            "$.findings.same_platform_restriction",
+            "$.findings.cross_platform_restriction",
+            "$.checks[1]"
+          ],
+          "details": "40 field-scenario leakage rows reported; same-platform and cross-platform exclusion rationale stated."
+        },
+        {
+          "name": "Same-platform vs cross-platform restrictions and comparability assumptions",
+          "requirement": "Document same-platform versus cross-platform feature restrictions, excluded variables, and comparability assumptions.",
+          "status": "present",
+          "evidence_refs": [
+            "$.findings.same_platform_restriction",
+            "$.findings.cross_platform_restriction",
+            "$.findings.comparability_assumptions",
+            "$.findings.observed_scale_summary"
+          ],
+          "details": "Restrictions and comparability assumptions reported, with observed scale summary across platform fields."
+        },
+        {
+          "name": "Leakage-safe modeling dataset specification",
+          "requirement": "Produce a per-scenario specification referencing T1, T2, T3 processed datasets and stating outcome, predictor, and excluded columns.",
+          "status": "present",
+          "evidence_refs": [
+            "$.findings.dataset_specification",
+            "$.findings.predictor_columns",
+            "$.evidence_artifacts[1]"
+          ],
+          "details": "Five scenario rows each list outcome_columns, predictor_columns, excluded_columns, and source_processed_dataset referencing all three T1/T2/T3 processed datasets; E02 declared with required columns."
+        },
+        {
+          "name": "Compact finding JSON referencing evidence artifacts",
+          "requirement": "Task finding JSON at output/runs/spotify_plan_01/findings/R4_T4.json is compact and references the detailed evidence artifacts.",
+          "status": "present",
+          "evidence_refs": [
+            "$.evidence_artifacts",
+            "$.execution.files_created",
+            "$.artifacts"
+          ],
+          "details": "Finding JSON path reported in files_created and artifacts; both evidence artifacts referenced with artifact_id, path, format, description, columns, record_count, and purpose."
+        }
+      ],
+      "criteria": [
+        {
+          "criterion_id": "T4-AC1",
+          "source": "task contract acceptance_criteria.T4",
+          "requirement": "Candidate target outcomes and feature sets are explicitly classified for at least one modeling scenario, with streams and each platform playlist/chart field labeled as outcome or leakage-prone predictor as appropriate.",
+          "status": "present",
+          "evidence_refs": [
+            "$.findings.scenarios",
+            "$.findings.platform_fields",
+            "$.findings.n_classification_rows",
+            "$.evidence_artifacts[0]"
+          ],
+          "details": "Five scenarios and all eight platform fields reported; 220 classification rows; E01 declared with required columns.",
+          "required_action": ""
+        },
+        {
+          "criterion_id": "T4-AC2",
+          "source": "task contract acceptance_criteria.T4",
+          "requirement": "Leakage-risk assessment documents, for each platform popularity/engagement field, whether it is excluded from predictors when predicting a given popularity measure, and the rationale.",
+          "status": "present",
+          "evidence_refs": [
+            "$.findings.n_leakage_rows",
+            "$.findings.same_platform_restriction",
+            "$.findings.cross_platform_restriction",
+            "$.checks[1]"
+          ],
+          "details": "40 field-scenario leakage rows reported; exclusion rationale stated for same-platform and cross-platform fields.",
+          "required_action": ""
+        },
+        {
+          "criterion_id": "T4-AC3",
+          "source": "task contract acceptance_criteria.T4",
+          "requirement": "Same-platform versus cross-platform feature restrictions are documented, including excluded variables and any comparability assumptions.",
+          "status": "present",
+          "evidence_refs": [
+            "$.findings.same_platform_restriction",
+            "$.findings.cross_platform_restriction",
+            "$.findings.comparability_assumptions",
+            "$.findings.observed_scale_summary"
+          ],
+          "details": "Restrictions, excluded variables, and comparability assumptions reported with observed scale summary.",
+          "required_action": ""
+        },
+        {
+          "criterion_id": "T4-AC4",
+          "source": "task contract acceptance_criteria.T4",
+          "requirement": "A leakage-safe modeling dataset specification is produced that references the processed datasets from T1, T2, and T3 and states which columns are outcomes, predictors, and exclusions per scenario.",
+          "status": "present",
+          "evidence_refs": [
+            "$.findings.dataset_specification",
+            "$.evidence_artifacts[1]"
+          ],
+          "details": "Five scenario rows reference spotify_songs_platform_engagement_numeric.csv, spotify_songs_release_timing_features.csv, and spotify_songs_audio_attribute_features.csv with outcome/predictor/excluded columns.",
+          "required_action": ""
+        },
+        {
+          "criterion_id": "T4-AC5",
+          "source": "task contract acceptance_criteria.T4",
+          "requirement": "The task finding JSON at output/runs/spotify_plan_01/findings/R4_T4.json is compact and references the detailed evidence artifacts.",
+          "status": "present",
+          "evidence_refs": [
+            "$.evidence_artifacts",
+            "$.execution.files_created",
+            "$.artifacts"
+          ],
+          "details": "Finding path reported; both evidence artifacts referenced with full metadata.",
+          "required_action": ""
+        },
+        {
+          "criterion_id": "T4-EV-E01",
+          "source": "task contract evidence_artifacts.T4",
+          "requirement": "R4_T4_E01 at output/runs/spotify_plan_01/evidence/R4_T4/outcome_explanatory_classification.csv with required columns variable, scenario, role, leakage_rationale.",
+          "status": "present",
+          "evidence_refs": [
+            "$.evidence_artifacts[0]"
+          ],
+          "details": "Declared with matching path, csv format, required columns, record_count 220, and purpose; deterministic evidence validation reports no issues.",
+          "required_action": ""
+        },
+        {
+          "criterion_id": "T4-EV-E02",
+          "source": "task contract evidence_artifacts.T4",
+          "requirement": "R4_T4_E02 at output/runs/spotify_plan_01/evidence/R4_T4/leakage_safe_modeling_dataset_specification.csv with required columns scenario, outcome_columns, predictor_columns, excluded_columns, source_processed_dataset.",
+          "status": "present",
+          "evidence_refs": [
+            "$.evidence_artifacts[1]"
+          ],
+          "details": "Declared with matching path, csv format, required columns, record_count 5, and purpose; deterministic evidence validation reports no issues.",
+          "required_action": ""
+        },
+        {
+          "criterion_id": "T4-EXEC",
+          "source": "task prompt RETURN VALUE / execution",
+          "requirement": "Result reports execution metadata including exit_code, files_created, files_modified, functions_added, functions_reused, artifacts, limitations, errors.",
+          "status": "present",
+          "evidence_refs": [
+            "$.execution",
+            "$.artifacts",
+            "$.limitations",
+            "$.errors"
+          ],
+          "details": "Execution object reports exit_code 0, files created/modified, five owned functions added, load_processed reused; artifacts, limitations, and empty errors reported.",
+          "required_action": ""
+        },
+        {
+          "criterion_id": "T4-PIPE",
+          "source": "task prompt FILES TO CREATE OR MODIFY",
+          "requirement": "pipeline.py updated to dispatch T4 to run_modeling_variable_specification while preserving T1/T2/T3 dispatch; accepts --run-id, --responsibility-id, --task-id.",
+          "status": "present",
+          "evidence_refs": [
+            "$.execution.files_modified",
+            "$.checks[6]"
+          ],
+          "details": "pipeline.py reported as modified; pipeline exit-zero check reported as passed. This is a report claim, not independently verified.",
+          "required_action": ""
+        },
+        {
+          "criterion_id": "T4-NO-TESTS",
+          "source": "task prompt / common rules",
+          "requirement": "No unit-test files or test directories created.",
+          "status": "present",
+          "evidence_refs": [
+            "$.checks[7]"
+          ],
+          "details": "Check reported as passed; self-reported, not independently verified.",
+          "required_action": ""
+        },
+        {
+          "criterion_id": "T4-DATA-OUTPUTS",
+          "source": "task contract data_outputs",
+          "requirement": "If contract data_outputs has entries for T4, require processed_datasets reporting.",
+          "status": "not_applicable",
+          "evidence_refs": [],
+          "details": "Contract data_outputs is empty; no processed dataset is required for T4.",
+          "required_action": ""
+        },
+        {
+          "criterion_id": "T4-IDENTITY",
+          "source": "deterministic_checks_json",
+          "requirement": "No responsibility_id or task_id mismatch.",
+          "status": "present",
+          "evidence_refs": [
+            "$.responsibility_id",
+            "$.task_id"
+          ],
+          "details": "Result reports R4/T4; deterministic identity_issues is empty.",
+          "required_action": ""
+        }
+      ],
+      "missing_items": [],
+      "deferred_global_requirements": [
+        "All four task findings exist at output/runs/spotify_plan_01/findings/R4_T1.json through R4_T4.json after a full responsibility run, each compact with evidence references.",
+        "Every declared evidence artifact exists at its declared path with declared format and required columns, and none is written outside output/runs/spotify_plan_01/evidence/R4_<task_id>/.",
+        "Every processed dataset is written under data/processed/ with a transformation-descriptive filename and no code writes to data/raw/.",
+        "pipeline.py accepts --run-id, --responsibility-id, --task-id, executes only the requested task for a task-scoped run, and writes that task's finding to output/runs/<run_id>/findings/R4_<task_id>.json.",
+        "No unit-test files or test directories are created, and no source file is named with an opaque responsibility or task ID.",
+        "The responsibility-local data_loader.py is the single shared loader used by all four task modules, and no responsibility-specific helper is placed in src/common/."
+      ],
+      "repair_instructions": [],
+      "review_errors": [],
+      "independent_code_verification": false,
+      "independent_numeric_verification": false
+    }
+  ],
+  "repair_attempts": 2,
+  "review_generation_error": false,
+  "orchestration_error": "",
+  "evidence_validation": {
+    "responsibility_id": "R4",
+    "task_id": "T4",
+    "run_id": "spotify_plan_01",
+    "evidence_dir": "output/runs/spotify_plan_01/evidence/R4_T4",
+    "declared_artifact_count": 2,
+    "referenced_artifact_count": 2,
+    "issues": [],
+    "required_issues": [],
+    "valid": true,
+    "required_valid": true
+  },
+  "evidence_validation_artifact": "output/runs/spotify_plan_01/reviews/R4_T4_evidence_validation.json",
+  "independent_code_verification": false,
+  "independent_numeric_verification": false,
+  "independent_evidence_verification": false
+}

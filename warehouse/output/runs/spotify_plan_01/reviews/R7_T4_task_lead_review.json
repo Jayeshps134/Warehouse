@@ -1,0 +1,836 @@
+{
+  "task_ref": {
+    "run_id": "spotify_plan_01",
+    "responsibility_id": "R7",
+    "task_id": "T4"
+  },
+  "prompt_source": "cto_generated",
+  "prompt_artifact": ".agent/prompts/spotify_plan_01/R7_T4.txt",
+  "ready_to_proceed": true,
+  "final_review": {
+    "review_type": "requirements_coverage_only",
+    "task_ref": {
+      "run_id": "spotify_plan_01",
+      "responsibility_id": "R7",
+      "task_id": "T4"
+    },
+    "review_status": "coverage_complete",
+    "summary": "The T4 result reports all required deliverables: a selected non-stream platform outcome (in_spotify_playlists) with native count semantics, candidate outcome profiles, an interpretable Poisson GLM baseline and a flexible RandomForest alternative with documented split and hyperparameter selection, model assumptions, a grouped predictor list with leakage exclusions, fitted model artifact references, explicit deferral of final performance/robustness/generalization assessment, and both declared evidence artifacts (R7_T4_E01, R7_T4_E02) with required columns. Deterministic pre-checks report no identity or evidence issues, and the evidence validation report is valid. No missing, incomplete, ambiguous, or conflicting items were found for the current task.",
+    "expected_deliverables": [
+      {
+        "name": "Finding JSON R7_T4.json",
+        "requirement": "Finding JSON at output/runs/spotify_plan_01/findings/R7_T4.json reporting selected non-stream outcome, fitted baseline and flexible alternative, target semantics, assumptions, predictor list, artifact references, and deferral statement.",
+        "status": "present",
+        "evidence_refs": [
+          "$.findings.selected_outcome",
+          "$.findings.target_semantics",
+          "$.findings.fitted_models",
+          "$.findings.model_assumptions",
+          "$.findings.predictor_set_summary",
+          "$.findings.deferral_statement",
+          "$.execution.files_created"
+        ],
+        "details": "Result reports the finding JSON path in execution.files_created and includes all required content fields."
+      },
+      {
+        "name": "Evidence artifact R7_T4_E01 (predictor set CSV)",
+        "requirement": "CSV at output/runs/spotify_plan_01/evidence/R7_T4/platform_outcome_predictor_set.csv with columns predictor, source_group, role, rationale.",
+        "status": "present",
+        "evidence_refs": [
+          "$.evidence_artifacts[0]"
+        ],
+        "details": "Reference includes artifact_id, path, format, description, columns matching contract, record_count, and purpose. Deterministic evidence validation reports no issues."
+      },
+      {
+        "name": "Evidence artifact R7_T4_E02 (model artifacts manifest JSON)",
+        "requirement": "JSON at output/runs/spotify_plan_01/evidence/R7_T4/platform_outcome_model_artifacts.json with fields selected_outcome, target_semantics, model_id, model_family, artifact_path, final_performance_deferred.",
+        "status": "present",
+        "evidence_refs": [
+          "$.evidence_artifacts[1]"
+        ],
+        "details": "Reference includes artifact_id, path, format, description, columns matching contract, record_count, and purpose. Deterministic evidence validation reports no issues."
+      },
+      {
+        "name": "Fitted model artifact files",
+        "requirement": "Persisted fitted model artifacts under output/runs/spotify_plan_01/evidence/R7_T4/ referenced in E02 and the finding JSON.",
+        "status": "present",
+        "evidence_refs": [
+          "$.findings.fitted_models[0].artifact_path",
+          "$.findings.fitted_models[1].artifact_path",
+          "$.evidence_artifacts[2]",
+          "$.evidence_artifacts[3]"
+        ],
+        "details": "Two joblib artifact paths are reported and referenced; deterministic validation reports no issues."
+      }
+    ],
+    "criteria": [
+      {
+        "criterion_id": "T4-AC1",
+        "source": "task contract acceptance_criteria.T4",
+        "requirement": "Finding JSON reports a selected non-stream platform chart/engagement outcome with native count/rank/presence/order semantics documented.",
+        "status": "present",
+        "evidence_refs": [
+          "$.findings.selected_outcome",
+          "$.findings.target_semantics",
+          "$.findings.selection_rationale",
+          "$.findings.candidate_profiles"
+        ],
+        "details": "Selected outcome in_spotify_playlists with target_semantics 'count (non-negative integer playlist inclusion count)' and candidate profiles documenting native semantics.",
+        "required_action": ""
+      },
+      {
+        "criterion_id": "T4-AC2",
+        "source": "task contract acceptance_criteria.T4",
+        "requirement": "Finding JSON reports one fitted interpretable baseline and one fitted flexible alternative using an outcome-appropriate model family.",
+        "status": "present",
+        "evidence_refs": [
+          "$.findings.fitted_models[0]",
+          "$.findings.fitted_models[1]"
+        ],
+        "details": "Baseline reported as regularized Poisson count regression (interpretable); alternative as RandomForest (flexible). Both appropriate for a count outcome.",
+        "required_action": ""
+      },
+      {
+        "criterion_id": "T4-AC3",
+        "source": "task contract acceptance_criteria.T4",
+        "requirement": "Finding JSON documents target semantics, model assumptions, predictor list (track/artist metadata, release features, audio features, non-leaking platform indicators), and fitted model artifact references.",
+        "status": "present",
+        "evidence_refs": [
+          "$.findings.target_semantics",
+          "$.findings.model_assumptions",
+          "$.findings.predictor_set_summary",
+          "$.findings.leakage_handling",
+          "$.findings.fitted_models"
+        ],
+        "details": "All required documentation fields are present; predictor list grouped by source with leakage exclusions and rationale.",
+        "required_action": ""
+      },
+      {
+        "criterion_id": "T4-AC4",
+        "source": "task contract acceptance_criteria.T4",
+        "requirement": "Finding JSON explicitly defers final performance, robustness, and generalization assessment to the evaluation responsibility.",
+        "status": "present",
+        "evidence_refs": [
+          "$.findings.final_performance_deferred",
+          "$.findings.deferral_statement"
+        ],
+        "details": "Explicit deferral statement present.",
+        "required_action": ""
+      },
+      {
+        "criterion_id": "T4-AC5",
+        "source": "task contract acceptance_criteria.T4",
+        "requirement": "Fitted model artifacts are persisted under output/runs/spotify_plan_01/evidence/R7_T4/ and referenced in the finding JSON.",
+        "status": "present",
+        "evidence_refs": [
+          "$.findings.fitted_models[0].artifact_path",
+          "$.findings.fitted_models[1].artifact_path",
+          "$.evidence_artifacts[2]",
+          "$.evidence_artifacts[3]"
+        ],
+        "details": "Both artifact paths are under the required directory and referenced in findings and evidence_artifacts.",
+        "required_action": ""
+      },
+      {
+        "criterion_id": "T4-AC6",
+        "source": "task contract acceptance_criteria.T4",
+        "requirement": "Evidence CSV lists the predictor set with role and source group for the selected alternative outcome.",
+        "status": "present",
+        "evidence_refs": [
+          "$.evidence_artifacts[0]"
+        ],
+        "details": "E01 reference declares required columns predictor, source_group, role, rationale; deterministic validation reports no issues.",
+        "required_action": ""
+      },
+      {
+        "criterion_id": "T4-PROMPT-1",
+        "source": "task prompt",
+        "requirement": "Report observed dtype, non-missing count, missing count/pct, unique count, observed min/max, and native semantics for candidate platform fields.",
+        "status": "present",
+        "evidence_refs": [
+          "$.findings.candidate_profiles"
+        ],
+        "details": "Candidate profiles include all required observed fields for each candidate outcome.",
+        "required_action": ""
+      },
+      {
+        "criterion_id": "T4-PROMPT-2",
+        "source": "task prompt",
+        "requirement": "Document train/validation split and hyperparameter selection procedure without making final performance claims.",
+        "status": "present",
+        "evidence_refs": [
+          "$.findings.train_validation_and_selection"
+        ],
+        "details": "Split (test_size 0.2, random_state 42, n_train 762, n_val 191) and grids/best params reported; note states validation metrics used only for selection.",
+        "required_action": ""
+      },
+      {
+        "criterion_id": "T4-PROMPT-3",
+        "source": "task prompt",
+        "requirement": "Document leakage-risk exclusions with rationale.",
+        "status": "present",
+        "evidence_refs": [
+          "$.findings.leakage_handling"
+        ],
+        "details": "Excluded platform fields and rationale reported.",
+        "required_action": ""
+      },
+      {
+        "criterion_id": "T4-PROMPT-4",
+        "source": "task prompt",
+        "requirement": "Report dependency findings read status (T1, T2) or record limitation if missing.",
+        "status": "present",
+        "evidence_refs": [
+          "$.findings.dependency_findings"
+        ],
+        "details": "T1 and T2 dependency findings reported as read.",
+        "required_action": ""
+      },
+      {
+        "criterion_id": "T4-PROMPT-5",
+        "source": "task prompt",
+        "requirement": "Return structured result with responsibility_id, task_id, status, findings, evidence, evidence_artifacts, checks, execution, artifacts, limitations, errors.",
+        "status": "present",
+        "evidence_refs": [
+          "$.responsibility_id",
+          "$.task_id",
+          "$.status",
+          "$.findings",
+          "$.evidence",
+          "$.evidence_artifacts",
+          "$.checks",
+          "$.execution",
+          "$.artifacts",
+          "$.limitations",
+          "$.errors"
+        ],
+        "details": "All required top-level fields present.",
+        "required_action": ""
+      },
+      {
+        "criterion_id": "T4-EVIDENCE-REFS",
+        "source": "task prompt / common rules",
+        "requirement": "Evidence artifact references include artifact_id, path, format, description, columns where applicable, record_count where supplied, and purpose.",
+        "status": "present",
+        "evidence_refs": [
+          "$.evidence_artifacts[0]",
+          "$.evidence_artifacts[1]",
+          "$.evidence_artifacts[2]",
+          "$.evidence_artifacts[3]"
+        ],
+        "details": "E01 and E02 include columns and record_count; model artifact references include artifact_id, path, format, description, purpose.",
+        "required_action": ""
+      },
+      {
+        "criterion_id": "T4-DATA-OUTPUTS",
+        "source": "task contract data_outputs",
+        "requirement": "No data_outputs declared for T4; processed_datasets not required.",
+        "status": "not_applicable",
+        "evidence_refs": [],
+        "details": "Contract data_outputs is empty; no processed_datasets obligation.",
+        "required_action": ""
+      },
+      {
+        "criterion_id": "T4-IDENTITY",
+        "source": "deterministic_checks_json",
+        "requirement": "No responsibility_id or task_id mismatch.",
+        "status": "present",
+        "evidence_refs": [
+          "$.responsibility_id",
+          "$.task_id"
+        ],
+        "details": "Deterministic pre-checks report no identity issues; result identifies R7/T4.",
+        "required_action": ""
+      },
+      {
+        "criterion_id": "T4-EVIDENCE-VALID",
+        "source": "evidence_validation_json",
+        "requirement": "Declared evidence artifacts present and structurally valid.",
+        "status": "present",
+        "evidence_refs": [
+          "$.evidence_artifacts"
+        ],
+        "details": "Evidence validation report valid=true, required_valid=true, no issues.",
+        "required_action": ""
+      }
+    ],
+    "missing_items": [],
+    "deferred_global_requirements": [
+      "Full responsibility run producing all four task findings R7_T1.json through R7_T4.json and all declared evidence artifacts (assessed after all tasks complete).",
+      "Global no-derived-targets and no-writes-to-data/raw or top-level findings/reports checks across all tasks (assessed at responsibility completion).",
+      "No new third-party dependencies introduced across the responsibility (assessed at responsibility completion)."
+    ],
+    "repair_instructions": [],
+    "review_errors": [],
+    "independent_code_verification": false,
+    "independent_numeric_verification": false
+  },
+  "review_history": [
+    {
+      "review_type": "requirements_coverage_only",
+      "task_ref": {
+        "run_id": "spotify_plan_01",
+        "responsibility_id": "R7",
+        "task_id": "T4"
+      },
+      "review_status": "needs_changes",
+      "summary": "The result reports the substantive T4 content (selected non-stream outcome with native count semantics, candidate profiles, interpretable baseline and flexible alternative with outcome-appropriate families, target semantics, assumptions, predictor set grouped by source, leakage exclusions, train/validation and hyperparameter selection, deferral statement, and artifact paths). However, the evidence_artifacts array is a list of bare strings rather than structured reference objects, so the deterministic validation reports invalid_reference for all entries and missing_reference for the contract-declared R7_T4_E01 and R7_T4_E02. Required artifact reference fields (artifact_id, path, format, description, columns, purpose) are therefore absent. This is a report-format gap, not a claim that the underlying work was not done.",
+      "expected_deliverables": [
+        {
+          "name": "Finding JSON R7_T4.json",
+          "requirement": "Finding JSON at output/runs/spotify_plan_01/findings/R7_T4.json reporting selected non-stream outcome, native semantics, fitted baseline and flexible alternative, target semantics, assumptions, predictor list, artifact references, and deferral statement.",
+          "status": "present",
+          "evidence_refs": [
+            "$.findings.selected_outcome",
+            "$.findings.target_semantics",
+            "$.findings.fitted_models",
+            "$.findings.model_assumptions",
+            "$.findings.predictor_set_summary",
+            "$.findings.leakage_handling",
+            "$.findings.final_performance_deferred",
+            "$.findings.deferral_statement"
+          ],
+          "details": "All required narrative content is reported in the findings object."
+        },
+        {
+          "name": "R7_T4_E01 predictor set CSV reference",
+          "requirement": "Evidence CSV output/runs/spotify_plan_01/evidence/R7_T4/platform_outcome_predictor_set.csv with columns predictor, source_group, role, rationale, referenced as a structured evidence artifact object.",
+          "status": "incomplete",
+          "evidence_refs": [
+            "$.evidence_artifacts[0]",
+            "$.findings.predictor_set_summary",
+            "$.findings.leakage_handling"
+          ],
+          "details": "The path is listed as a bare string in evidence_artifacts; no structured reference object with artifact_id, path, format, description, columns, record_count, and purpose. Deterministic validation reports missing_reference for R7_T4_E01."
+        },
+        {
+          "name": "R7_T4_E02 model artifacts manifest reference",
+          "requirement": "Evidence JSON output/runs/spotify_plan_01/evidence/R7_T4/platform_outcome_model_artifacts.json with fields selected_outcome, target_semantics, model_id, model_family, artifact_path, final_performance_deferred, referenced as a structured evidence artifact object.",
+          "status": "incomplete",
+          "evidence_refs": [
+            "$.evidence_artifacts[1]",
+            "$.findings.fitted_models"
+          ],
+          "details": "The path is listed as a bare string in evidence_artifacts; no structured reference object. Deterministic validation reports missing_reference for R7_T4_E02."
+        },
+        {
+          "name": "Fitted model artifact files",
+          "requirement": "Fitted model artifact files persisted under output/runs/spotify_plan_01/evidence/R7_T4/ and referenced in the finding JSON and R7_T4_E02.",
+          "status": "incomplete",
+          "evidence_refs": [
+            "$.findings.fitted_models[0].artifact_path",
+            "$.findings.fitted_models[1].artifact_path",
+            "$.evidence_artifacts[2]",
+            "$.evidence_artifacts[3]"
+          ],
+          "details": "Artifact paths are reported in findings.fitted_models and listed as bare strings in evidence_artifacts, but not as structured references. Deterministic validation flags the bare-string entries as invalid_reference."
+        }
+      ],
+      "criteria": [
+        {
+          "criterion_id": "T4-AC1",
+          "source": "task contract acceptance_criteria.T4",
+          "requirement": "Finding JSON reports a selected non-stream platform chart/engagement outcome with its native count/rank/presence/order semantics documented.",
+          "status": "present",
+          "evidence_refs": [
+            "$.findings.selected_outcome",
+            "$.findings.target_semantics",
+            "$.findings.selection_rationale",
+            "$.findings.candidate_profiles"
+          ],
+          "details": "Selected outcome in_spotify_playlists with target_semantics 'count (non-negative integer playlist inclusion count)' and per-candidate native_semantics reported.",
+          "required_action": ""
+        },
+        {
+          "criterion_id": "T4-AC2",
+          "source": "task contract acceptance_criteria.T4",
+          "requirement": "Finding JSON reports one fitted interpretable baseline and one fitted flexible alternative using an outcome-appropriate model family.",
+          "status": "present",
+          "evidence_refs": [
+            "$.findings.fitted_models[0]",
+            "$.findings.fitted_models[1]"
+          ],
+          "details": "Baseline reported as regularized_count_regression_poisson_glm; flexible alternative as tree_based_ensemble_random_forest. Both are outcome-appropriate for a count outcome.",
+          "required_action": ""
+        },
+        {
+          "criterion_id": "T4-AC3",
+          "source": "task contract acceptance_criteria.T4",
+          "requirement": "Finding JSON documents target semantics, model assumptions, predictor list (track/artist metadata, release features, audio features, non-leaking platform indicators), and fitted model artifact references.",
+          "status": "present",
+          "evidence_refs": [
+            "$.findings.target_semantics",
+            "$.findings.model_assumptions",
+            "$.findings.predictor_set_summary",
+            "$.findings.leakage_handling",
+            "$.findings.fitted_models"
+          ],
+          "details": "All four elements are reported. Non-leaking platform indicators group is reported as empty with rationale in leakage_handling.",
+          "required_action": ""
+        },
+        {
+          "criterion_id": "T4-AC4",
+          "source": "task contract acceptance_criteria.T4",
+          "requirement": "Finding JSON explicitly defers final performance, robustness, and generalization assessment to the evaluation responsibility.",
+          "status": "present",
+          "evidence_refs": [
+            "$.findings.final_performance_deferred",
+            "$.findings.deferral_statement"
+          ],
+          "details": "final_performance_deferred is true and deferral_statement names performance, robustness, overfitting, and generalization.",
+          "required_action": ""
+        },
+        {
+          "criterion_id": "T4-AC5",
+          "source": "task contract acceptance_criteria.T4",
+          "requirement": "Fitted model artifacts are persisted under output/runs/spotify_plan_01/evidence/R7_T4/ and referenced in the finding JSON.",
+          "status": "incomplete",
+          "evidence_refs": [
+            "$.findings.fitted_models[0].artifact_path",
+            "$.findings.fitted_models[1].artifact_path",
+            "$.evidence_artifacts"
+          ],
+          "details": "Paths are reported under the correct directory and referenced in findings.fitted_models, but the evidence_artifacts references are bare strings, which the deterministic validation rejects as invalid_reference. Structured references are required.",
+          "required_action": ""
+        },
+        {
+          "criterion_id": "T4-AC6",
+          "source": "task contract acceptance_criteria.T4",
+          "requirement": "Evidence CSV lists the predictor set with role and source group for the selected alternative outcome.",
+          "status": "incomplete",
+          "evidence_refs": [
+            "$.evidence_artifacts[0]",
+            "$.findings.predictor_set_summary"
+          ],
+          "details": "The predictor set content is summarized in findings, but the required structured evidence reference to R7_T4_E01 (with artifact_id, path, format, columns, purpose) is absent; deterministic validation reports missing_reference.",
+          "required_action": ""
+        },
+        {
+          "criterion_id": "T4-EV-E01",
+          "source": "task contract evidence_artifacts.T4",
+          "requirement": "R7_T4_E01 platform_outcome_predictor_set.csv is referenced as a structured evidence artifact with artifact_id, path, format, description, columns (predictor, source_group, role, rationale), record_count where supplied, and purpose.",
+          "status": "missing",
+          "evidence_refs": [
+            "$.evidence_artifacts[0]"
+          ],
+          "details": "Only a bare path string is present. Deterministic validation reports missing_reference for R7_T4_E01.",
+          "required_action": ""
+        },
+        {
+          "criterion_id": "T4-EV-E02",
+          "source": "task contract evidence_artifacts.T4",
+          "requirement": "R7_T4_E02 platform_outcome_model_artifacts.json is referenced as a structured evidence artifact with artifact_id, path, format, description, required fields (selected_outcome, target_semantics, model_id, model_family, artifact_path, final_performance_deferred), and purpose.",
+          "status": "missing",
+          "evidence_refs": [
+            "$.evidence_artifacts[1]"
+          ],
+          "details": "Only a bare path string is present. Deterministic validation reports missing_reference for R7_T4_E02.",
+          "required_action": ""
+        },
+        {
+          "criterion_id": "T4-EV-STRUCT",
+          "source": "deterministic_checks_json / evidence_validation_json",
+          "requirement": "Each evidence_artifacts entry must be a JSON object (structured reference), not a bare string.",
+          "status": "missing",
+          "evidence_refs": [
+            "$.evidence_artifacts"
+          ],
+          "details": "All five evidence_artifacts entries are strings; deterministic validation reports invalid_reference for each.",
+          "required_action": ""
+        },
+        {
+          "criterion_id": "T4-DEP",
+          "source": "task prompt CONTEXT AND DEPENDENCIES",
+          "requirement": "Read T1 and T2 dependency findings and align selection with T1 recommendation and T2 specification; record limitation if missing/unreadable.",
+          "status": "present",
+          "evidence_refs": [
+            "$.findings.dependency_findings",
+            "$.findings.selection_rationale"
+          ],
+          "details": "Dependency findings reported as read; selection rationale cites alignment with T1 alternative recommendation.",
+          "required_action": ""
+        },
+        {
+          "criterion_id": "T4-PROFILE",
+          "source": "task prompt CONTEXT AND DEPENDENCIES",
+          "requirement": "Report observed values from actual data for candidate chart fields (dtype, non-missing, missing count/pct, unique, min/max, native semantics).",
+          "status": "present",
+          "evidence_refs": [
+            "$.findings.candidate_profiles",
+            "$.findings.observed_counts"
+          ],
+          "details": "Per-candidate profiles reported with observed counts; in_shazam_charts missingness reported as 50 (5.2466%).",
+          "required_action": ""
+        },
+        {
+          "criterion_id": "T4-SPLIT",
+          "source": "task prompt IMPLEMENTATION STEPS 4-5",
+          "requirement": "Documented train/validation split and hyperparameter selection procedure for both models.",
+          "status": "present",
+          "evidence_refs": [
+            "$.findings.train_validation_and_selection"
+          ],
+          "details": "Split (test_size 0.2, random_state 42, n_train 762, n_val 191) and grids/best params reported.",
+          "required_action": ""
+        },
+        {
+          "criterion_id": "T4-EXEC",
+          "source": "task prompt RETURN VALUE / VALIDATION",
+          "requirement": "Return object includes responsibility_id, task_id, status, findings, evidence, evidence_artifacts, checks, execution, artifacts, limitations, errors.",
+          "status": "present",
+          "evidence_refs": [
+            "$.responsibility_id",
+            "$.task_id",
+            "$.status",
+            "$.findings",
+            "$.evidence",
+            "$.evidence_artifacts",
+            "$.checks",
+            "$.execution",
+            "$.artifacts",
+            "$.limitations",
+            "$.errors"
+          ],
+          "details": "All top-level fields present. evidence_artifacts content is structurally deficient (see T4-EV-STRUCT).",
+          "required_action": ""
+        },
+        {
+          "criterion_id": "T4-NODERIVED",
+          "source": "task prompt / common_rules",
+          "requirement": "No new derived target variables constructed; existing fields only.",
+          "status": "present",
+          "evidence_refs": [
+            "$.findings.selection_rationale",
+            "$.findings.target_semantics"
+          ],
+          "details": "Selection rationale states native count semantics retained and no derived target constructed.",
+          "required_action": ""
+        },
+        {
+          "criterion_id": "T4-DATAOUT",
+          "source": "task contract data_outputs",
+          "requirement": "If data_outputs has entries for T4, require processed_datasets reporting.",
+          "status": "not_applicable",
+          "evidence_refs": [],
+          "details": "data_outputs is empty; no processed_datasets required.",
+          "required_action": ""
+        },
+        {
+          "criterion_id": "T4-GLOBAL-SCOPE",
+          "source": "global_acceptance_criteria",
+          "requirement": "Task-scoped run produces only that task's finding JSON and declared evidence artifacts; no writes to data/raw/ or top-level findings/reports.",
+          "status": "present",
+          "evidence_refs": [
+            "$.execution.files_created",
+            "$.artifacts"
+          ],
+          "details": "Reported files are confined to src/responsibilities/predictive_modeling/ and output/runs/spotify_plan_01/. No data/raw writes claimed.",
+          "required_action": ""
+        }
+      ],
+      "missing_items": [
+        "Structured evidence_artifacts entries: all five entries are bare strings instead of JSON objects with artifact_id, path, format, description, columns, record_count (where applicable), and purpose.",
+        "Structured reference to R7_T4_E01 (platform_outcome_predictor_set.csv) with required columns predictor, source_group, role, rationale.",
+        "Structured reference to R7_T4_E02 (platform_outcome_model_artifacts.json) with required fields selected_outcome, target_semantics, model_id, model_family, artifact_path, final_performance_deferred.",
+        "Structured references to the two fitted model artifact files (poisson baseline and random forest alternative) with artifact_id, path, format, description, and purpose.",
+        "Required evidence artifact <unknown>: invalid_reference. Each evidence_artifacts entry must be a JSON object.",
+        "Required evidence artifact R7_T4_E01: missing_reference. The finding does not reference the evidence artifact declared by the responsibility contract.",
+        "Required evidence artifact R7_T4_E02: missing_reference. The finding does not reference the evidence artifact declared by the responsibility contract."
+      ],
+      "deferred_global_requirements": [
+        "Full responsibility run producing all four task findings R7_T1.json through R7_T4.json and all declared evidence artifacts (assessed after all tasks complete).",
+        "Consolidated cross-task consistency of outcome selection and model-family mapping (assessed after T1-T4 complete)."
+      ],
+      "repair_instructions": [
+        "Replace the evidence_artifacts array of bare strings with an array of structured JSON objects. Each object must include at minimum: artifact_id, path, format, description, purpose, and columns (for CSV/JSON artifacts) or the relevant required fields; include record_count where supplied.",
+        "Add a structured reference object for R7_T4_E01 with artifact_id 'R7_T4_E01', path 'output/runs/spotify_plan_01/evidence/R7_T4/platform_outcome_predictor_set.csv', format 'csv', description, columns ['predictor','source_group','role','rationale'], and purpose.",
+        "Add a structured reference object for R7_T4_E02 with artifact_id 'R7_T4_E02', path 'output/runs/spotify_plan_01/evidence/R7_T4/platform_outcome_model_artifacts.json', format 'json', description, required fields ['selected_outcome','target_semantics','model_id','model_family','artifact_path','final_performance_deferred'], and purpose.",
+        "Add structured reference objects for the two fitted model artifact files (platform_outcome_poisson_baseline.joblib and platform_outcome_random_forest_alternative.joblib) with artifact_id, path, format, description, and purpose, and ensure they are also referenced from R7_T4_E02.",
+        "Re-run the pipeline for T4 and re-submit so the deterministic evidence validation can confirm the structured references resolve to the declared artifacts.",
+        "Resolve this deterministic application check: Required evidence artifact <unknown>: invalid_reference. Each evidence_artifacts entry must be a JSON object.",
+        "Resolve this deterministic application check: Required evidence artifact R7_T4_E01: missing_reference. The finding does not reference the evidence artifact declared by the responsibility contract.",
+        "Resolve this deterministic application check: Required evidence artifact R7_T4_E02: missing_reference. The finding does not reference the evidence artifact declared by the responsibility contract."
+      ],
+      "review_errors": [],
+      "independent_code_verification": false,
+      "independent_numeric_verification": false
+    },
+    {
+      "review_type": "requirements_coverage_only",
+      "task_ref": {
+        "run_id": "spotify_plan_01",
+        "responsibility_id": "R7",
+        "task_id": "T4"
+      },
+      "review_status": "coverage_complete",
+      "summary": "The T4 result reports all required deliverables: a selected non-stream platform outcome (in_spotify_playlists) with native count semantics, candidate outcome profiles, an interpretable Poisson GLM baseline and a flexible RandomForest alternative with documented split and hyperparameter selection, model assumptions, a grouped predictor list with leakage exclusions, fitted model artifact references, explicit deferral of final performance/robustness/generalization assessment, and both declared evidence artifacts (R7_T4_E01, R7_T4_E02) with required columns. Deterministic pre-checks report no identity or evidence issues, and the evidence validation report is valid. No missing, incomplete, ambiguous, or conflicting items were found for the current task.",
+      "expected_deliverables": [
+        {
+          "name": "Finding JSON R7_T4.json",
+          "requirement": "Finding JSON at output/runs/spotify_plan_01/findings/R7_T4.json reporting selected non-stream outcome, fitted baseline and flexible alternative, target semantics, assumptions, predictor list, artifact references, and deferral statement.",
+          "status": "present",
+          "evidence_refs": [
+            "$.findings.selected_outcome",
+            "$.findings.target_semantics",
+            "$.findings.fitted_models",
+            "$.findings.model_assumptions",
+            "$.findings.predictor_set_summary",
+            "$.findings.deferral_statement",
+            "$.execution.files_created"
+          ],
+          "details": "Result reports the finding JSON path in execution.files_created and includes all required content fields."
+        },
+        {
+          "name": "Evidence artifact R7_T4_E01 (predictor set CSV)",
+          "requirement": "CSV at output/runs/spotify_plan_01/evidence/R7_T4/platform_outcome_predictor_set.csv with columns predictor, source_group, role, rationale.",
+          "status": "present",
+          "evidence_refs": [
+            "$.evidence_artifacts[0]"
+          ],
+          "details": "Reference includes artifact_id, path, format, description, columns matching contract, record_count, and purpose. Deterministic evidence validation reports no issues."
+        },
+        {
+          "name": "Evidence artifact R7_T4_E02 (model artifacts manifest JSON)",
+          "requirement": "JSON at output/runs/spotify_plan_01/evidence/R7_T4/platform_outcome_model_artifacts.json with fields selected_outcome, target_semantics, model_id, model_family, artifact_path, final_performance_deferred.",
+          "status": "present",
+          "evidence_refs": [
+            "$.evidence_artifacts[1]"
+          ],
+          "details": "Reference includes artifact_id, path, format, description, columns matching contract, record_count, and purpose. Deterministic evidence validation reports no issues."
+        },
+        {
+          "name": "Fitted model artifact files",
+          "requirement": "Persisted fitted model artifacts under output/runs/spotify_plan_01/evidence/R7_T4/ referenced in E02 and the finding JSON.",
+          "status": "present",
+          "evidence_refs": [
+            "$.findings.fitted_models[0].artifact_path",
+            "$.findings.fitted_models[1].artifact_path",
+            "$.evidence_artifacts[2]",
+            "$.evidence_artifacts[3]"
+          ],
+          "details": "Two joblib artifact paths are reported and referenced; deterministic validation reports no issues."
+        }
+      ],
+      "criteria": [
+        {
+          "criterion_id": "T4-AC1",
+          "source": "task contract acceptance_criteria.T4",
+          "requirement": "Finding JSON reports a selected non-stream platform chart/engagement outcome with native count/rank/presence/order semantics documented.",
+          "status": "present",
+          "evidence_refs": [
+            "$.findings.selected_outcome",
+            "$.findings.target_semantics",
+            "$.findings.selection_rationale",
+            "$.findings.candidate_profiles"
+          ],
+          "details": "Selected outcome in_spotify_playlists with target_semantics 'count (non-negative integer playlist inclusion count)' and candidate profiles documenting native semantics.",
+          "required_action": ""
+        },
+        {
+          "criterion_id": "T4-AC2",
+          "source": "task contract acceptance_criteria.T4",
+          "requirement": "Finding JSON reports one fitted interpretable baseline and one fitted flexible alternative using an outcome-appropriate model family.",
+          "status": "present",
+          "evidence_refs": [
+            "$.findings.fitted_models[0]",
+            "$.findings.fitted_models[1]"
+          ],
+          "details": "Baseline reported as regularized Poisson count regression (interpretable); alternative as RandomForest (flexible). Both appropriate for a count outcome.",
+          "required_action": ""
+        },
+        {
+          "criterion_id": "T4-AC3",
+          "source": "task contract acceptance_criteria.T4",
+          "requirement": "Finding JSON documents target semantics, model assumptions, predictor list (track/artist metadata, release features, audio features, non-leaking platform indicators), and fitted model artifact references.",
+          "status": "present",
+          "evidence_refs": [
+            "$.findings.target_semantics",
+            "$.findings.model_assumptions",
+            "$.findings.predictor_set_summary",
+            "$.findings.leakage_handling",
+            "$.findings.fitted_models"
+          ],
+          "details": "All required documentation fields are present; predictor list grouped by source with leakage exclusions and rationale.",
+          "required_action": ""
+        },
+        {
+          "criterion_id": "T4-AC4",
+          "source": "task contract acceptance_criteria.T4",
+          "requirement": "Finding JSON explicitly defers final performance, robustness, and generalization assessment to the evaluation responsibility.",
+          "status": "present",
+          "evidence_refs": [
+            "$.findings.final_performance_deferred",
+            "$.findings.deferral_statement"
+          ],
+          "details": "Explicit deferral statement present.",
+          "required_action": ""
+        },
+        {
+          "criterion_id": "T4-AC5",
+          "source": "task contract acceptance_criteria.T4",
+          "requirement": "Fitted model artifacts are persisted under output/runs/spotify_plan_01/evidence/R7_T4/ and referenced in the finding JSON.",
+          "status": "present",
+          "evidence_refs": [
+            "$.findings.fitted_models[0].artifact_path",
+            "$.findings.fitted_models[1].artifact_path",
+            "$.evidence_artifacts[2]",
+            "$.evidence_artifacts[3]"
+          ],
+          "details": "Both artifact paths are under the required directory and referenced in findings and evidence_artifacts.",
+          "required_action": ""
+        },
+        {
+          "criterion_id": "T4-AC6",
+          "source": "task contract acceptance_criteria.T4",
+          "requirement": "Evidence CSV lists the predictor set with role and source group for the selected alternative outcome.",
+          "status": "present",
+          "evidence_refs": [
+            "$.evidence_artifacts[0]"
+          ],
+          "details": "E01 reference declares required columns predictor, source_group, role, rationale; deterministic validation reports no issues.",
+          "required_action": ""
+        },
+        {
+          "criterion_id": "T4-PROMPT-1",
+          "source": "task prompt",
+          "requirement": "Report observed dtype, non-missing count, missing count/pct, unique count, observed min/max, and native semantics for candidate platform fields.",
+          "status": "present",
+          "evidence_refs": [
+            "$.findings.candidate_profiles"
+          ],
+          "details": "Candidate profiles include all required observed fields for each candidate outcome.",
+          "required_action": ""
+        },
+        {
+          "criterion_id": "T4-PROMPT-2",
+          "source": "task prompt",
+          "requirement": "Document train/validation split and hyperparameter selection procedure without making final performance claims.",
+          "status": "present",
+          "evidence_refs": [
+            "$.findings.train_validation_and_selection"
+          ],
+          "details": "Split (test_size 0.2, random_state 42, n_train 762, n_val 191) and grids/best params reported; note states validation metrics used only for selection.",
+          "required_action": ""
+        },
+        {
+          "criterion_id": "T4-PROMPT-3",
+          "source": "task prompt",
+          "requirement": "Document leakage-risk exclusions with rationale.",
+          "status": "present",
+          "evidence_refs": [
+            "$.findings.leakage_handling"
+          ],
+          "details": "Excluded platform fields and rationale reported.",
+          "required_action": ""
+        },
+        {
+          "criterion_id": "T4-PROMPT-4",
+          "source": "task prompt",
+          "requirement": "Report dependency findings read status (T1, T2) or record limitation if missing.",
+          "status": "present",
+          "evidence_refs": [
+            "$.findings.dependency_findings"
+          ],
+          "details": "T1 and T2 dependency findings reported as read.",
+          "required_action": ""
+        },
+        {
+          "criterion_id": "T4-PROMPT-5",
+          "source": "task prompt",
+          "requirement": "Return structured result with responsibility_id, task_id, status, findings, evidence, evidence_artifacts, checks, execution, artifacts, limitations, errors.",
+          "status": "present",
+          "evidence_refs": [
+            "$.responsibility_id",
+            "$.task_id",
+            "$.status",
+            "$.findings",
+            "$.evidence",
+            "$.evidence_artifacts",
+            "$.checks",
+            "$.execution",
+            "$.artifacts",
+            "$.limitations",
+            "$.errors"
+          ],
+          "details": "All required top-level fields present.",
+          "required_action": ""
+        },
+        {
+          "criterion_id": "T4-EVIDENCE-REFS",
+          "source": "task prompt / common rules",
+          "requirement": "Evidence artifact references include artifact_id, path, format, description, columns where applicable, record_count where supplied, and purpose.",
+          "status": "present",
+          "evidence_refs": [
+            "$.evidence_artifacts[0]",
+            "$.evidence_artifacts[1]",
+            "$.evidence_artifacts[2]",
+            "$.evidence_artifacts[3]"
+          ],
+          "details": "E01 and E02 include columns and record_count; model artifact references include artifact_id, path, format, description, purpose.",
+          "required_action": ""
+        },
+        {
+          "criterion_id": "T4-DATA-OUTPUTS",
+          "source": "task contract data_outputs",
+          "requirement": "No data_outputs declared for T4; processed_datasets not required.",
+          "status": "not_applicable",
+          "evidence_refs": [],
+          "details": "Contract data_outputs is empty; no processed_datasets obligation.",
+          "required_action": ""
+        },
+        {
+          "criterion_id": "T4-IDENTITY",
+          "source": "deterministic_checks_json",
+          "requirement": "No responsibility_id or task_id mismatch.",
+          "status": "present",
+          "evidence_refs": [
+            "$.responsibility_id",
+            "$.task_id"
+          ],
+          "details": "Deterministic pre-checks report no identity issues; result identifies R7/T4.",
+          "required_action": ""
+        },
+        {
+          "criterion_id": "T4-EVIDENCE-VALID",
+          "source": "evidence_validation_json",
+          "requirement": "Declared evidence artifacts present and structurally valid.",
+          "status": "present",
+          "evidence_refs": [
+            "$.evidence_artifacts"
+          ],
+          "details": "Evidence validation report valid=true, required_valid=true, no issues.",
+          "required_action": ""
+        }
+      ],
+      "missing_items": [],
+      "deferred_global_requirements": [
+        "Full responsibility run producing all four task findings R7_T1.json through R7_T4.json and all declared evidence artifacts (assessed after all tasks complete).",
+        "Global no-derived-targets and no-writes-to-data/raw or top-level findings/reports checks across all tasks (assessed at responsibility completion).",
+        "No new third-party dependencies introduced across the responsibility (assessed at responsibility completion)."
+      ],
+      "repair_instructions": [],
+      "review_errors": [],
+      "independent_code_verification": false,
+      "independent_numeric_verification": false
+    }
+  ],
+  "repair_attempts": 1,
+  "review_generation_error": false,
+  "orchestration_error": "",
+  "evidence_validation": {
+    "responsibility_id": "R7",
+    "task_id": "T4",
+    "run_id": "spotify_plan_01",
+    "evidence_dir": "output/runs/spotify_plan_01/evidence/R7_T4",
+    "declared_artifact_count": 2,
+    "referenced_artifact_count": 4,
+    "issues": [],
+    "required_issues": [],
+    "valid": true,
+    "required_valid": true
+  },
+  "evidence_validation_artifact": "output/runs/spotify_plan_01/reviews/R7_T4_evidence_validation.json",
+  "independent_code_verification": false,
+  "independent_numeric_verification": false,
+  "independent_evidence_verification": false
+}

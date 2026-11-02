@@ -1,0 +1,954 @@
+track_name,artist,anomaly_score,anomaly_flag,key_missing,mode_missing,audio_features_used
+Alien Blues,Vundabar,57.65421220437967,True,False,False,True
+METAMORPHOSIS,INTERWORLD,57.07238119342529,True,False,False,True
+Poland,Lil Yachty,52.53272839798505,True,False,False,True
+Forever,Labrinth,45.944376009181354,True,False,False,True
+Static,Steve Lacy,40.21935239295549,True,False,False,True
+Freaks,Surf Curse,40.21391950044525,True,False,False,True
+WHERE SHE GOES,Bad Bunny,39.90310713036209,True,False,False,True
+B.O.T.A. (Baddest Of Them All) - Edit,"Interplanetary Criminal, Eliza Rose",38.660568874112876,True,True,False,True
+"Link Up (Metro Boomin & Don Toliver, Wizkid feat. BEAM & Toian) - Spider-Verse Remix (Spider-Man: Across the Spider-Verse )","WizKid, Toian, Metro Boomin, Don Toliver, Beam",32.614363840714226,True,False,False,True
+Makeba,Jain,32.480966306810586,True,False,False,True
+I Know - PR1SVX Edit,"Kanii, PR1ISVX",30.16437295494496,True,False,False,True
+Apocalypse,Cigarettes After Sex,29.44921522878119,True,False,False,True
+Cartï¿½ï¿½o B,"MC Caverinha, KayBlack",29.162800451485747,True,False,False,True
+Master of Puppets (Remastered),Metallica,28.029898297229472,True,False,False,True
+On BS,"Drake, 21 Savage",27.59442141254294,True,False,False,True
+Something In The Way - Remastered 2021,Nirvana,27.354400557685096,True,False,False,True
+After Dark,Mr.Kitty,26.161605496624883,True,False,False,True
+Vai Lï¿½ï¿½ Em Casa ,"Marï¿½ï¿½lia Mendonï¿½ï¿½a, George Henrique &",24.264034646659926,True,False,False,True
+Heart To Heart,Mac DeMarco,23.025702272175963,True,False,False,True
+Area Codes,"Kaliii, Kaliii",21.75601280038513,True,False,False,True
+The Night We Met,Lord Huron,21.686544721669275,True,False,False,True
+Con La Brisa,"Ludwig Goransson, Foudeqush",21.18192183753993,True,False,False,True
+Slut Me Out,NLE Choppa,20.898663697760878,True,False,False,True
+Savior,"Kendrick Lamar, Sam Dew, Baby Keem",20.78197282618763,True,False,False,True
+Limbo,Freddie Dredd,20.5340622079639,True,False,False,True
+Bombonzinho - Ao Vivo,"Israel & Rodolffo, Ana Castela",20.281205682284053,True,False,False,True
+California Breeze,Lil Baby,20.196556036038945,True,False,False,True
+Love Yourself,Justin Bieber,20.08620234830005,True,False,False,True
+Seu Brilho Sumiu - Ao Vivo,"Israel & Rodolffo, Mari Fernandez",20.004574756232476,True,False,False,True
+Baile no Morro,"Mc Vitin Da Igrejinha, MC Tairon, DJ Win",19.8049098190321,True,False,False,True
+Mal Feito - Ao Vivo,"Marï¿½ï¿½lia Mendonï¿½ï¿½a, Hugo & G",19.737587265640517,True,True,False,True
+Phantom Regret by Jim,The Weeknd,19.63928475982182,True,False,False,True
+Caile,Luar La L,19.55066403209116,True,True,False,True
+Casei Com a Putaria,"MC Ryan SP, Love Funk, Mc Paiva ZS",19.22071273312293,True,False,False,True
+Auntie Diaries,Kendrick Lamar,19.208659071329066,True,False,False,True
+United In Grief,Kendrick Lamar,18.7747372721215,True,False,False,True
+Still Don't Know My Name,Labrinth,18.09454605116895,True,False,False,True
+Toxic,BoyWithUke,18.071373552461363,True,False,False,True
+Still With You,Jung Kook,18.02108171603933,True,False,False,True
+MANIAC,Stray Kids,17.650323281056483,True,False,False,True
+"Residente: Bzrp Music Sessions, Vol. 49","Residente, Bizarrap",17.42393917753919,True,False,False,True
+MIENTRAS ME CURO DEL CORA,Karol G,17.390086989029722,True,True,False,True
+Erro Gostoso - Ao Vivo,Simone Mendes,17.28559778639351,True,False,False,True
+GIVENCHY,Duki,17.279686343915348,True,False,False,True
+Oi Balde - Ao Vivo,Zï¿½ï¿½ Neto & Crist,17.25005755725855,True,False,False,True
+Flowers,Lauren Spencer Smith,17.24259183389476,True,False,False,True
+Do We Have A Problem?,"Nicki Minaj, Lil Baby",17.221424914895874,True,False,False,True
+Worst Day,Future,17.100413736922636,True,False,False,True
+Vigilante Shit,Taylor Swift,17.049849424730887,True,False,False,True
+City of Gods,"Kanye West, Alicia Keys, Fivio Foreign",17.000623678478746,True,False,False,True
+LET GO,Central Cee,16.921682678480938,True,False,False,True
+GATï¿½ï¿½,"Maldy, Karol G",16.83190583435579,True,False,False,True
+Happy Xmas (War Is Over),"John Lennon, The Harlem Community Choir, The Plastic Ono Band, Yoko Ono",16.800267676664422,True,False,False,True
+Demasiadas Mujeres,C. Tangana,16.614105889857,True,False,False,True
+Andrea,"Buscabulla, Bad Bunny",16.533500509313296,True,False,False,True
+Smoking on my Ex Pack,SZA,16.486461191438803,True,False,False,True
+Gatita,Bellakath,16.326662779348105,True,False,False,True
+Pope Is a Rockstar,SALES,16.097200650024163,True,False,False,True
+Jordan,Ryan Castro,15.854943552566064,True,False,False,True
+In Da Club,50 Cent,15.84397169367282,True,False,False,True
+Worldwide Steppers,Kendrick Lamar,15.832300909140223,True,False,False,True
+Mother I Sober (feat. Beth Gibbons of Portishead),"Kendrick Lamar, Beth Gibbons",15.560660074855072,True,False,False,True
+I Tried to Tell Y'all,"Ugly Dray, Tesla Jnr",15.395721009544662,True,False,False,True
+Shorty Party,"Cartel De Santa, La Kelly",15.361591692730771,True,False,False,True
+Eu Gosto Assim - Ao Vivo,"Gustavo Mioto, Mari Fernandez",15.276670901840136,True,True,False,True
+Tubarï¿½ï¿½o Te,"Dj LK da Escï¿½ï¿½cia, Tchakabum, mc jhenny, M",15.226803625901091,True,False,False,True
+Good Days,SZA,15.212238212818031,True,False,False,True
+Bamba (feat. Aitch & BIA),"Luciano, Aitch, Bï¿½",15.20603464979588,True,False,False,True
+La Bebe,Yng Lvcas,15.148671048435327,True,False,False,True
+The Family Madrigal,"Olga Merediz, Stephanie Beatriz, Encanto - Cast",15.147566852667143,True,False,False,True
+Haegeum,Agust D,15.14427125081521,True,False,False,True
+Labyrinth,Taylor Swift,15.113600182878535,True,True,False,True
+We Cry Together,"Kendrick Lamar, Taylour Paige",15.078448234114216,True,False,False,True
+Rumble,"Skrillex, Flowdan, Fred again..",14.988998232618448,True,False,False,True
+Contection,"GODZZ__-, Zakaria",14.952073867619765,True,False,False,True
+BackOutsideBoyz,Drake,14.93326495705557,True,False,False,True
+Die Young (feat. 347aidan),"Sleepy hallow, 347aidan",14.89682177226336,True,False,False,True
+Father Time (feat. Sampha),"Kendrick Lamar, Sampha",14.683382103330267,True,False,False,True
+TO THE MOON,Jnr Choi,14.60544081070811,True,False,False,True
+Mr. Morale,"Kendrick Lamar, Tanna Leone",14.462050907514115,True,False,False,True
+Sem Alianï¿½ï¿½a no ,"MC Xenon, Os Gemeos da Putaria",14.42832287263768,True,False,False,True
+WAIT FOR U (feat. Drake & Tems),"Drake, Future, Tems",14.4120199598371,True,False,False,True
+Right On,Lil Baby,14.300100192403528,True,False,False,True
+The Heart Part 5,Kendrick Lamar,14.271432711455965,True,False,False,True
+Trance (with Travis Scott & Young Thug),"Travis Scott, Young Thug, Metro Boomin",14.135685768784553,True,False,False,True
+NEW MAGIC WAND,"Tyler, The Creator",14.046888210706774,True,False,False,True
+family ties (with Kendrick Lamar),"Kendrick Lamar, Baby Keem",13.98163149555577,True,False,False,True
+Medallo,"Justin Quiles, Lenny Tavï¿½ï¿½rez, BL",13.981129946662435,True,False,False,True
+Doja,Central Cee,13.968191283303701,True,False,False,True
+True Love,"Kanye West, XXXTENTACION",13.884208868795413,True,False,False,True
+La Bebe - Remix,"Peso Pluma, Yng Lvcas",13.874209762073182,True,False,False,True
+S-Class,Stray Kids,13.80080215568832,True,False,False,True
+All My Life (feat. J. Cole),"J. Cole, Lil Durk",13.778828821973699,True,False,False,True
+Cooped Up (with Roddy Ricch),"Post Malone, Roddy Ricch",13.71964956757309,True,True,False,True
+No Role Modelz,J. Cole,13.695087894597501,True,False,False,True
+DOGTOOTH,"Tyler, The Creator",13.662332454519376,True,False,False,True
+Talk,YEAT,13.64546756004555,True,False,False,True
+Tarot,"Bad Bunny, Jhay Cortez",13.636753403870314,True,False,False,True
+Enemy (with JID) - from the series Arcane League of Legends,"Imagine Dragons, League of Legends, JID, Arcane",13.518940507256511,True,False,False,True
+Callaita,"Bad Bunny, Tainy",13.517392948481877,True,False,False,True
+Numb,Linkin Park,13.42093680697174,True,False,False,True
+Me Arrepentï¿,"Ak4:20, Cris Mj, Pailita",13.414192160966529,True,True,False,True
+Major Distribution,"Drake, 21 Savage",13.413639504034366,True,False,False,True
+"Tiago PZK: Bzrp Music Sessions, Vol. 48","Bizarrap, Tiago pzk",13.341817382002514,True,False,False,True
+Te Felicito,"Shakira, Rauw Alejandro",13.289779019722273,True,False,False,True
+LA CANCIï¿½,"J Balvin, Bad Bunny",13.28556134282037,True,False,False,True
+Typa Girl,BLACKPINK,13.144841027510846,True,False,False,True
+Light Switch,Charlie Puth,13.058518703963582,True,False,False,True
+Surface Pressure,Jessica Darrow,13.054829855137601,True,False,False,True
+Despuï¿½ï¿½s de la P,Bad Bunny,13.042229566850203,True,False,False,True
+CAIRO,"Karol G, Ovy On The Drums",12.94726595654073,True,False,False,True
+2055,Sleepy hallow,12.887071418963908,True,False,False,True
+SPIT IN MY FACE!,ThxSoMch,12.880196688538394,True,False,False,True
+"Villano Antillano: Bzrp Music Sessions, Vol. 51","Bizarrap, Villano Antillano",12.875965511075783,True,False,False,True
+PUFFIN ON ZOOTIEZ,Future,12.730442063823125,True,False,False,True
+golden hour,JVKE,12.697472788893476,True,False,False,True
+O.O,NMIXX,12.681825195442077,True,False,False,True
+El Apagï¿½,Bad Bunny,12.580918373345781,True,False,False,True
+Knife Talk (with 21 Savage ft. Project Pat),"Drake, Project Pat, 21 Savage",12.562673375447453,True,False,False,True
+"Here We Goï¿½ï¿½ï¿½ Again (feat. Tyler, the Cr","The Weeknd, Tyler, The Creator",12.553795843857674,True,False,False,True
+"Cayï¿½ï¿½ La Noche (feat. Cruz Cafunï¿½ï¿½, Abhir Hathi, Bejo, EL IMA)","Quevedo, La Pantera, Juseph, Cruz Cafunï¿½ï¿½, Bï¿½ï¿½jo, Abhir Hathi",12.530140977584209,True,False,False,True
+(It Goes Like) Nanana - Edit,Peggy Gou,12.478811098767244,True,False,False,True
+You Proof,Morgan Wallen,12.476683607443112,True,False,False,True
+"Arcï¿½ï¿½ngel: Bzrp Music Sessions, Vol","Arcangel, Bizarrap",12.406816584445194,True,False,False,True
+Blessed-Cursed,ENHYPEN,12.217218333956957,True,False,False,True
+Lose Yourself - Soundtrack Version,Eminem,12.202994499102813,True,False,False,True
+Every Angel is Terrifying,The Weeknd,12.173142588033297,True,True,False,True
+Niagara Falls (Foot or 2) [with Travis Scott & 21 Savage],"Travis Scott, 21 Savage, Metro Boomin",11.957977369992967,True,False,False,True
+we fell in love in october,girl in red,11.93821905830148,True,False,False,True
+Karma (feat. Ice Spice),"Taylor Swift, Ice Spice",11.875737043212652,True,False,False,True
+Seek & Destroy,SZA,11.871904782403474,True,False,False,True
+TQG,"Karol G, Shakira",11.855654493010565,True,False,False,True
+Hey Mor,"Ozuna, Feid",11.841663916799877,True,False,False,True
+PERO Tï¿,"Karol G, Quevedo",11.830268772603604,True,False,False,True
+Purple Hearts,"Kendrick Lamar, Ghostface Killah, Summer Walker",11.738742873979538,True,False,False,True
+When You're Gone,Shawn Mendes,11.701661919077736,True,False,False,True
+Starlight,Dave,11.652398855323673,True,False,False,True
+Revenge,XXXTENTACION,11.4861362395731,True,False,False,True
+"Angel Pt 1 (feat. Jimin of BTS, JVKE & Muni Long)","Kodak Black, NLE Choppa, Muni Long, JVKE, Jimin",11.448282976006675,True,False,False,True
+Starboy,"The Weeknd, Daft Punk",11.446490062642727,True,False,False,True
+Stan,"Eminem, Dido",11.41319093291554,True,False,False,True
+Enemy - from the series Arcane League of Legends,"Imagine Dragons, League of Legends, Arcane",11.399254755430942,True,False,False,True
+25k jacket (feat. Lil Baby),"Gunna, Lil Baby",11.315356131914623,True,False,False,True
+Broke Boys,"Drake, 21 Savage",11.311717645576229,True,False,False,True
+Mockingbird,Eminem,11.257137443248375,True,False,False,True
+Gangsta's Paradise,"Coolio, L.V.",11.226779705228598,True,False,False,True
+MOJABI GHOST,"Tainy, Bad Bunny",11.187151726741584,True,False,False,True
+Lucid Dreams,Juice WRLD,11.14783503901081,True,False,False,True
+Nxde,(G)I-DLE,11.109659277341056,True,False,False,True
+Rich Flex,"Drake, 21 Savage",11.106241237177263,True,False,False,True
+Dawn FM,The Weeknd,11.08661996951064,True,False,False,True
+sentaDONA (Remix) s2,"Luï¿½ï¿½sa Sonza, MC Frog, Dj Gabriel do Borel, Davi K",11.030403365222305,True,False,False,True
+Kill Bill,SZA,11.018796213123325,True,False,False,True
+LLYLM,ROSALï¿½,10.98589129898516,True,False,False,True
+Super Freaky Girl,Nicki Minaj,10.926791600801442,True,False,False,True
+Fair Trade (with Travis Scott),"Drake, Travis Scott",10.765586192676494,True,False,False,True
+Die Hard,"Kendrick Lamar, Blxst, Amanda Reifer",10.758678077640587,True,False,False,True
+Malvadï¿½ï¿,"Xamï¿½ï¿½, Gustah, Neo B",10.699097606071097,True,False,False,True
+Ojitos Lindos,"Bomba Estï¿½ï¿½reo, Bad B",10.58946663882088,True,False,False,True
+White Christmas,"Bing Crosby, John Scott Trotter & His Orchestra, Ken Darby Singers",10.584037708388946,True,False,False,True
+BILLIE EILISH.,Armani White,10.467264371486543,True,False,False,True
+"Sex, Drugs, Etc.",Beach Weather,10.373920161967112,True,False,False,True
+Vegas (From the Original Motion Picture Soundtrack ELVIS),Doja Cat,10.347405375141152,True,False,False,True
+Barbie World (with Aqua) [From Barbie The Album],"Nicki Minaj, Aqua, Ice Spice",10.335852000416754,True,True,False,True
+Ai Preto,"L7nnon, DJ Biel do Furduncinho, Bianca",10.32486022018413,True,False,False,True
+Evoque Prata,"DJ Escobar, MC MENOR SG, MC MENOR HR",10.245794625019013,True,False,False,True
+The Next Episode,"Dr. Dre, Snoop Dogg",10.190903991830286,True,False,False,True
+Bye Bye,"Marshmello, Juice WRLD",10.165130501378826,True,False,False,True
+Red Ruby Da Sleeze,Nicki Minaj,10.154459339848932,True,False,False,True
+Prohibidox,Feid,10.13254244213198,True,False,False,True
+Mount Everest,Labrinth,10.107822125813389,True,True,False,True
+X SI VOLVEMOS,"Karol G, Romeo Santos",10.04755486616398,True,False,False,True
+Hype Boy,NewJeans,10.006814429485635,True,False,False,True
+Double Fantasy (with Future),"The Weeknd, Future",9.99112228103129,True,False,False,True
+"Gol Bolinha, Gol Quadrado 2","Mc Pedrinho, DJ 900",9.98519048758259,True,False,False,True
+Ain't Shit,Doja Cat,9.970207252766183,True,False,False,True
+Best Friends,The Weeknd,9.964417581945066,True,False,False,True
+Agosto,Bad Bunny,9.961434823643888,True,False,False,True
+Die For You,Joji,9.955842808398195,True,False,False,True
+Grapejuice,Harry Styles,9.949403072030515,True,False,False,True
+Daddy Issues,The Neighbourhood,9.948080544350871,True,False,False,True
+Gospel (with Eminem),"Eminem, Dr. Dre",9.932623862308263,True,False,False,True
+Danza Kuduro,"Don Omar, Lucenzo",9.880203143601383,True,True,False,True
+SORRY NOT SORRY,"Tyler, The Creator",9.86938325658779,True,False,False,True
+Cupido,Tini,9.86842853562194,True,False,False,True
+TUS Lï¿½ï¿½GR,"Sech, Mora",9.847103564768299,True,False,False,True
+Peaches (feat. Daniel Caesar & Giveon),"Justin Bieber, Daniel Caesar, Giveon",9.82882364324241,True,True,False,True
+On Time (with John Legend),"John Legend, Metro Boomin",9.801182595590639,True,False,False,True
+Save Your Tears,The Weeknd,9.783811733116606,True,True,False,True
+Titi Me Preguntï¿,Bad Bunny,9.710198452443791,True,False,False,True
+When Iï¿½ï¿½ï¿½m Gone (with Katy ,"Katy Perry, Alesso",9.664031425929892,True,True,False,True
+Popular (with Playboi Carti & Madonna) - The Idol Vol. 1 (Music from the HBO Original Series),"The Weeknd, Madonna, Playboi Carti",9.594770780036525,True,False,False,True
+Sprinter,"Dave, Central Cee",9.448237246460732,True,False,False,True
+RAPSTAR,Polo G,9.443381973475683,True,False,False,True
+Rockin' Around The Christmas Tree,Brenda Lee,9.442882631538561,True,False,False,True
+Karma,Taylor Swift,9.43316155412252,True,False,False,True
+Vista Al Mar,Quevedo,9.431177795523244,True,True,False,True
+Shake It Off,Taylor Swift,9.415231420442387,True,False,False,True
+Yo Voy (feat. Daddy Yankee),Zion & Lennox,9.385459718009484,True,False,False,True
+Still D.R.E.,"Dr. Dre, Snoop Dogg",9.353013317118059,True,False,False,True
+SOS,SZA,9.313038247848857,True,False,False,True
+Keep Driving,Harry Styles,9.29055596752638,True,False,False,True
+Si Quieren Frontear,"De La Ghetto, Duki, Quevedo",9.173195814484192,True,False,False,True
+Ginseng Strip 2002,Yung Lean,9.16802184207179,True,False,False,True
+When I R.I.P.,Labrinth,9.165627997967839,True,False,False,True
+deja vu,Olivia Rodrigo,9.149354238037617,True,False,False,True
+Yet To Come,BTS,9.096468293932332,True,False,False,True
+Ensï¿½ï¿½ï¿½ï¿½ame ,Bad Bunny,9.090304208278953,True,False,False,True
+Hot Shit (feat. Ye & Lil Durk),"Kanye West, Lil Durk, Cardi B",9.016875600412073,True,False,False,True
+Pink + White,Frank Ocean,8.929462426632863,True,False,False,True
+The Business,Tiï¿½ï¿,8.922219984271086,True,False,False,True
+Last Christmas,Wham!,8.912804109854898,True,False,False,True
+favorite crime,Olivia Rodrigo,8.870520837407739,True,False,False,True
+Layla,"Schï¿½ï¿½rze, DJ R",8.81646453285001,True,False,False,True
+Down Under (feat. Colin Hay),"Luude, Colin Hay",8.761808887398931,True,False,False,True
+cï¿½ï¿½mo dormi,Rels B,8.750402992495664,True,False,False,True
+MONEY,Lisa,8.744817305997056,True,False,False,True
+Nosso Quadro,"Ana Castela, AgroPlay",8.744260918636702,True,False,False,True
+Space Song,Beach House,8.74283193865365,True,True,False,True
+SNAP,Rosa Linn,8.700302873067265,True,True,False,True
+69,"Nicky Jam, Feid",8.692232206901103,True,False,False,True
+SNAP,Rosa Linn,8.686402036079723,True,True,False,True
+Die For You - Remix,"Ariana Grande, The Weeknd",8.643479461610578,True,False,False,True
+MONTERO (Call Me By Your Name),Lil Nas X,8.643027238930257,True,False,False,True
+Sobrio,Maluma,8.586624936168075,True,False,False,True
+THATS WHAT I WANT,Lil Nas X,8.580069811699135,True,False,False,True
+Lost,Frank Ocean,8.461457424008328,True,False,False,True
+Savior - Interlude,Kendrick Lamar,8.443523220275369,True,False,False,True
+I Heard You're Married (feat. Lil Wayne),"The Weeknd, Lil Wayne",8.43703365692943,True,False,False,True
+It's Beginning To Look A Lot Like Christmas,Michael Bublï¿,8.40494759319303,True,False,False,True
+Reminder,The Weeknd,8.403553724633047,True,False,False,True
+La Corriente,"Tony Dize, Bad Bunny",8.337599074977204,True,False,False,True
+Super Gremlin,Kodak Black,8.33048021050918,True,False,False,True
+Dreamers [Music from the FIFA World Cup Qatar 2022 Official Soundtrack],"BTS, Jung Kook, FIFA Sound",8.324726755790284,True,True,False,True
+Too Late,SZA,8.316882238142314,True,False,False,True
+Rara Vez,"Taiu, Milo j",8.278604771781035,True,False,False,True
+La Jumpa,"Arcangel, Bad Bunny",8.257476338320194,True,False,False,True
+BABY HELLO,"Rauw Alejandro, Bizarrap",8.2359486110319,True,False,False,True
+Gato de Noche,"Nengo Flow, Bad Bunny",8.181351598555311,True,False,False,True
+Sweetest Pie,"Dua Lipa, Megan Thee Stallion",8.159528578559563,True,False,False,True
+"What Was I Made For? [From The Motion Picture ""Barbie""]",Billie Eilish,8.144782841272402,True,True,False,True
+Rich Spirit,Kendrick Lamar,8.132518243536323,True,False,False,True
+Let It Snow! Let It Snow! Let It Snow!,"Frank Sinatra, B. Swanson Quartet",8.084331328257385,True,False,False,True
+'Till I Collapse,"Eminem, Nate Dogg",8.082707848108571,True,False,False,True
+Sweet Nothing,Taylor Swift,8.0690081154228,True,True,False,True
+Lift Me Up - From Black Panther: Wakanda Forever - Music From and Inspired By,Rihanna,8.0016140357801,True,False,False,True
+Hold My Hand,Lady Gaga,7.938025392239853,True,False,False,True
+Sky,Playboi Carti,7.92622661826502,True,False,False,True
+Santa Tell Me,Ariana Grande,7.917778858730899,True,False,False,True
+LADY GAGA,"Gabito Ballesteros, Junior H, Peso Pluma",7.895199640331774,True,False,False,True
+ULTRA SOLO,"Polima WestCoast, Pailita",7.883288267712103,True,False,False,True
+Say Yes To Heaven,Lana Del Rey,7.878150816744404,True,False,False,True
+"I'm Tired - From ""Euphoria"" An Original HBO Series",Labrinth,7.836397454717944,True,True,False,True
+Superhero (Heroes & Villains) [with Future & Chris Brown],"Future, Chris Brown, Metro Boomin",7.803037425241338,True,False,False,True
+Cupid,Fifty Fifty,7.751253383033199,True,False,False,True
+Bad Habit,Steve Lacy,7.74173731930541,True,False,False,True
+Sweet Child O' Mine,Guns N' Roses,7.730084205467279,True,False,False,True
+I'm Not Here To Make Friends,"Sam Smith, Calvin Harris, Jessie Reyez",7.724972336268954,True,True,False,True
+Tom's Diner,"AnnenMayKantereit, Giant Rooks",7.717411632105509,True,False,False,True
+Never Felt So Alone,Labrinth,7.711303655816609,True,False,False,True
+Novidade na ï¿½ï¿,"Mc Livinho, DJ Matt D",7.651252471959798,True,False,False,True
+Zona De Perigo,Leo Santana,7.637978663697456,True,False,False,True
+Privileged Rappers,"Drake, 21 Savage",7.609752798335406,True,False,False,True
+Escapism. - Sped Up,"RAYE, 070 Shake",7.606848347163734,True,False,False,True
+Question...?,Taylor Swift,7.577217109981037,True,False,False,True
+Shoong! (feat. LISA of BLACKPINK),"TAEYANG, Lisa",7.513569984491213,True,False,False,True
+Thinking with My Dick,"Kevin Gates, Juicy J",7.5088136906946765,True,True,False,True
+Hati-Hati di Jalan,Tulus,7.496474100650551,True,False,False,True
+ýýýýýýýýýýýý,YOASOBI,7.484863355835634,True,False,False,True
+The Joker And The Queen (feat. Taylor Swift),"Ed Sheeran, Taylor Swift",7.426033626227933,True,True,False,True
+REMIX EXCLUSIVO,Feid,7.417371771004643,True,False,False,True
+S91,Karol G,7.332059666527828,True,True,False,True
+Miserable Man,David Kushner,7.329974131560213,True,False,False,True
+It's the Most Wonderful Time of the Year,Andy Williams,7.319833609487135,True,False,False,True
+Ghost,Justin Bieber,7.271233768061359,True,False,False,True
+pushin P (feat. Young Thug),"Young Thug, Future, Gunna",7.269159222946583,True,False,False,True
+The Christmas Song (Merry Christmas To You) - Remastered 1999,Nat King Cole,7.241500795190711,True,False,False,True
+lovely - Bonus Track,"Billie Eilish, Khalid",7.235670601399237,True,False,False,True
+Volvï¿,"Aventura, Bad Bunny",7.217439529429488,True,False,False,True
+295,Sidhu Moose Wala,7.211866160319556,True,False,False,True
+Sparks,Coldplay,7.188678016999979,True,False,False,True
+Entre Nosotros (Remix) [con Nicki Nicole],"Lit Killah, Maria Becerra, Tiago pzk, NICKI NICOLE",7.162832887685987,True,False,False,True
+Happier Than Ever,Billie Eilish,7.149143687408965,True,True,False,True
+California Love - Original Version (Explicit),"Dr. Dre, 2Pac, Roger",7.125891622633354,True,False,False,True
+Like Crazy (English Version),Jimin,7.084434488238323,True,False,False,True
+Princess Diana (with Nicki Minaj),"Nicki Minaj, Ice Spice",7.080065259204715,True,False,False,True
+Crown,Kendrick Lamar,7.062126638357735,True,False,False,True
+Hrs and Hrs,Muni Long,7.053933222924671,True,False,False,True
+Boyfriends,Harry Styles,7.052550157129041,True,True,False,True
+Tormenta (feat. Bad Bunny),"Gorillaz, Bad Bunny",7.041250506054714,True,True,False,True
+Don't ever say love me (feat. RM of BTS),"RM, Colde",7.028170995780659,True,False,False,True
+Raindrops (Insane) [with Travis Scott],"Travis Scott, Metro Boomin",6.988826880830486,True,False,False,True
+happier,Olivia Rodrigo,6.9857181802574395,True,False,False,True
+Bigger Than The Whole Sky,Taylor Swift,6.976560948377135,True,False,False,True
+Cigarettes,Juice WRLD,6.975988247738648,True,False,False,True
+Praise God,Kanye West,6.953287364817543,True,False,False,True
+Take Two,BTS,6.943182162902346,True,False,False,True
+Heather,Conan Gray,6.938851577263987,True,False,False,True
+All For Us - from the HBO Original Series Euphoria,"Labrinth, Zendaya",6.9277678776906395,True,False,False,True
+Dua Lipa,Jack Harlow,6.916754144609983,True,False,False,True
+Open Arms (feat. Travis Scott),"SZA, Travis Scott",6.914924425456906,True,False,False,True
+Those Eyes,New West,6.911021177146627,True,False,False,True
+Watch This - ARIZONATEARS Pluggnb Remix,"sped up nightcore, ARIZONATEARS, Lil Uzi Vert",6.902507759079746,True,False,False,True
+Feliz Navidad,Josï¿½ï¿½ Felic,6.9020312272977895,True,False,False,True
+POLARIS - Remix,"Feid, Mora, Saiko, Quevedo",6.833182046835533,True,False,False,True
+Let It Snow! Let It Snow! Let It Snow!,Dean Martin,6.822702620464446,True,False,False,True
+TV,Billie Eilish,6.805657532515839,True,False,False,True
+traitor,"Juan Cruz Toledo, Huilen Toledo",6.782058532690653,True,False,False,True
+All of Me,John Legend,6.778728744225778,True,False,False,True
+Without Me,Eminem,6.772947271581699,True,False,False,True
+Streets,Doja Cat,6.770671863049355,True,False,False,True
+Nobody Gets Me,SZA,6.747084684439392,True,False,False,True
+Blind,SZA,6.737967799317185,True,False,False,True
+Until I Found You,Stephen Sanchez,6.735920664444726,True,False,False,True
+Way 2 Sexy (with Future & Young Thug),"Drake, Future, Young Thug",6.7311002820371355,True,False,False,True
+RUMBATï¿½,Daddy Yankee,6.692455005098193,True,False,False,True
+Bad Habits,Ed Sheeran,6.683942382462187,True,False,False,True
+Glimpse of Us,Joji,6.6499800400980655,True,False,False,True
+I'm Good (Blue),"Bebe Rexha, David Guetta",6.623932168859723,True,False,False,True
+Born With A Beer In My Hand,Morgan Wallen,6.618434909089173,True,True,False,True
+MONTAGEM - FR PUNK,"Ayparia, unxbected",6.612402429690142,True,False,False,True
+Talk that Talk,TWICE,6.605720781587917,True,False,False,True
+good 4 u,Olivia Rodrigo,6.602221989282004,True,False,False,True
+Pussy & Millions (feat. Travis Scott),"Drake, Travis Scott, 21 Savage",6.574723611330434,True,False,False,True
+Run BTS,BTS,6.530358200841093,True,False,False,True
+Ainï¿½ï¿½ï¿½t Tha,Morgan Wallen,6.481531638845046,True,False,False,True
+Polaroid Love,ENHYPEN,6.476083227936734,True,False,False,True
+Smokin Out The Window,"Bruno Mars, Anderson .Paak, Silk Sonic",6.46721012256675,True,False,False,True
+Ya No Somos Ni Seremos,Christian Nodal,6.459586578904217,True,False,False,True
+Bohemian Rhapsody - Remastered 2011,Queen,6.421458077194137,True,True,False,True
+ýýýabcdefu,Gayle,6.417876931275488,True,False,False,True
+PUNTO 40,"Baby Rasta, Rauw Alejandro",6.403472107438808,True,True,False,True
+Friday (feat. Mufasa & Hypeman) - Dopamine Re-Edit,"Riton, Nightcrawlers, Mufasa & Hypeman, Dopamine",6.371101349547304,True,False,False,True
+Forget Me,Lewis Capaldi,6.33755829929416,True,False,False,True
+Falling,Harry Styles,6.3292017426988405,True,False,False,True
+Love Nwantiti - Remix,"Ckay, AX'EL, Dj Yo!",6.3290943079950805,True,False,False,True
+Arcade,Duncan Laurence,6.310067888376867,True,False,False,True
+When I Was Your Man,Bruno Mars,6.30690247892341,True,True,False,True
+Like Crazy,Jimin,6.3060141174544535,True,False,False,True
+One Dance,"Drake, WizKid, Kyla",6.286138873799348,True,False,False,True
+Aguacero,Bad Bunny,6.283198685278277,True,False,False,True
+LA FAMA (with The Weeknd),"The Weeknd, ROSALï¿½",6.282982178411746,True,True,False,True
+Love Language,SZA,6.2705784950810735,True,False,False,True
+Special,SZA,6.2646106244595305,True,True,False,True
+It'll Be Okay,Shawn Mendes,6.23614572789057,True,False,False,True
+Jimmy Cooks (feat. 21 Savage),"Drake, 21 Savage",6.232545587466337,True,True,False,True
+Overdrive,Post Malone,6.194860985527328,True,False,False,True
+Beggin,Mï¿½ï¿½ne,6.190535315740498,True,False,False,True
+Call Out My Name,The Weeknd,6.180447881920089,True,False,False,True
+Cupid - Twin Ver.,Fifty Fifty,6.1775096170147625,True,False,False,True
+Players,Coi Leray,6.1724622342081545,True,False,False,True
+Pipoco,"Melody, Ana Castela, Dj Chris No Beat",6.162957133380493,True,False,False,True
+I Hate U,SZA,6.159257484039269,True,False,False,True
+Starry Eyes,The Weeknd,6.147492713835996,True,False,False,True
+Demons,Imagine Dragons,6.145157196483374,True,False,False,True
+Sleigh Ride,The Ronettes,6.14207121954491,True,False,False,True
+Matilda,Harry Styles,6.127556407109979,True,False,False,True
+CHORRITO PA LAS ANIMAS,Feid,6.101759098207847,True,False,False,True
+Only Love Can Hurt Like This,Paloma Faith,6.1010637212117045,True,False,False,True
+Bored,Billie Eilish,6.090722497182503,True,False,False,True
+Until I Found You (with Em Beihold) - Em Beihold Version,"Em Beihold, Stephen Sanchez",6.080257352979235,True,False,False,True
+Rich - Interlude,Kendrick Lamar,6.079554304156067,True,False,False,True
+F2F,SZA,6.069423703786035,True,False,False,True
+Curtains,Ed Sheeran,6.069104826228498,True,False,False,True
+Thunder,"Prezioso, Gabry Ponte, LUM!X",6.044188078961451,True,False,False,True
+Romantic Homicide,d4vd,6.029644377907358,True,False,False,True
+Bam Bam (feat. Ed Sheeran),"Camila Cabello, Ed Sheeran",6.025438507880874,True,False,False,True
+Jingle Bells - Remastered 1999,Frank Sinatra,6.0024731661228135,True,False,False,True
+Watermelon Sugar,Harry Styles,5.99999247282313,True,True,False,True
+Used (feat. Don Toliver),"SZA, Don Toliver",5.994331252433396,True,False,False,True
+Un Finde | CROSSOVER #2,"Big One, FMK, Ke personajes",5.985143603760769,True,False,False,True
+JGL,"Luis R Conriquez, La Adictiva",5.958510114420454,True,False,False,True
+Get Into It (Yuh),Doja Cat,5.9457872264254235,True,False,False,True
+Heaven,Niall Horan,5.932310318695472,True,False,False,True
+Fingers Crossed,"Lauren Spencer Smith, Lauren Spencer Smith, Lauren Spencer Smith",5.929598847546395,True,False,False,True
+About Damn Time,Lizzo,5.918363468842821,True,False,False,True
+About Damn Time,Lizzo,5.918363468842821,True,False,False,True
+Betty (Get Money),Yung Gravy,5.879308986582527,True,False,False,True
+AM Remix,"J Balvin, Nio Garcia, Bad Bunny",5.876859885500574,True,False,False,True
+Search & Rescue,Drake,5.876099204321992,True,False,False,True
+San Lucas,Kevin Kaarl,5.8588572654234525,True,False,False,True
+Kahani Suno 2.0,Kaifi Khalil,5.842840484923018,True,False,False,True
+Bar,"Tini, L-Gante",5.837784370137476,True,False,False,True
+As It Was,Harry Styles,5.824383123223279,True,False,False,True
+Dance The Night (From Barbie The Album),Dua Lipa,5.813001739305884,True,False,False,True
+BESO,"Rauw Alejandro, ROSALï¿½",5.806204931498684,True,False,False,True
+Mastermind,Taylor Swift,5.8034938870348745,True,False,False,True
+Permission to Dance,BTS,5.793798957171008,True,False,False,True
+I AM WOMAN,Emmy Meli,5.779545048397081,True,False,False,True
+Hummingbird (Metro Boomin & James Blake),"James Blake, Metro Boomin",5.771158598137591,True,False,False,True
+Tak Ingin Usai,Keisya Levronka,5.760842484011316,True,True,False,True
+In The End,Linkin Park,5.758482731246075,True,False,False,True
+Acrï¿½ï¿½s,Shakira,5.755752579767393,True,False,False,True
+Lover,Taylor Swift,5.753249423294623,True,False,False,True
+Jingle Bell Rock,Bobby Helms,5.654974682019347,True,False,False,True
+Deck The Hall - Remastered 1999,Nat King Cole,5.651890190634716,True,False,False,True
+Memories,Maroon 5,5.616312921802909,True,False,False,True
+Sial,Mahalini,5.606458150271662,True,False,False,True
+Heartless,Kanye West,5.604749058496601,True,False,False,True
+Leï¿½,Marï¿½ï¿½lia Mendo,5.604276815231589,True,False,False,True
+Pass The Dutchie,Musical Youth,5.591760216252648,True,False,False,True
+Jhoome Jo Pathaan,"Arijit Singh, Vishal Dadlani, Sukriti Kakar, Vishal-Shekhar, Shekhar Ravjiani, Kumaar",5.580955815136302,True,False,False,True
+Dos Oruguitas,Sebastian Yatra,5.567853595887809,True,True,False,True
+ZOOM,Jessi,5.559334179738323,True,False,False,True
+Out of Time,The Weeknd,5.536630029514169,True,True,False,True
+Normal,Feid,5.5036156586883465,True,False,False,True
+Dream On,Aerosmith,5.502480629320608,True,False,False,True
+LOVE DIVE,IVE,5.498313379782827,True,False,False,True
+People Pt.2 (feat. IU),"IU, Agust D",5.490011797516902,True,False,False,True
+No Lie,"Sean Paul, Dua Lipa",5.48571228904874,True,False,False,True
+"All The Way Live (Spider-Man: Across the Spider-Verse) (Metro Boomin & Future, Lil Uzi Vert)","Future, Lil Uzi Vert, Metro Boomin",5.467183569575934,True,False,False,True
+Muï¿½ï¿½,"Steve Aoki, Tini, La Joaqui",5.4554389860083194,True,False,False,True
+Daylight,David Kushner,5.448629401810757,True,False,False,True
+Classy 101,"Feid, Young Miko",5.447040699806578,True,False,False,True
+Circo Loco,"Drake, 21 Savage",5.421804176750284,True,False,False,True
+Malas Decisiones,Kenia OS,5.377707939613039,True,False,False,True
+La Llevo Al Cielo (Ft. ï¿½ï¿½engo F,"Nengo Flow, Anuel Aa, Chris Jedi, Chencho Corleone",5.367889980611747,True,False,False,True
+vampire,Olivia Rodrigo,5.351250727983271,True,False,False,True
+you broke me first,Tate McRae,5.346292862847167,True,False,False,True
+Christmas Tree,V,5.33512292251905,True,False,False,True
+Miï¿½ï¿½n,"Tini, Maria Becerra",5.334211933503082,True,False,False,True
+Holly Jolly Christmas,Michael Bublï¿,5.332003448139831,True,False,False,True
+Cruel Summer,Taylor Swift,5.321696749556891,True,False,False,True
+Sticky,Drake,5.314303996495429,True,False,False,True
+Levitating,Dua Lipa,5.303085186819575,True,False,False,True
+"Nobody Like U - From ""Turning Red""","Jordan Fisher, Josh Levi, Finneas O'Connell, 4*TOWN (From Disney and Pixarï¿½ï¿½ï¿½s Turning Red), Topher Ngo, Grayson Vill",5.2853410674175905,True,False,False,True
+Afraid To Feel,LF System,5.283201745465259,True,False,False,True
+die first,Nessa Barrett,5.281761977051431,True,False,False,True
+Peaches (from The Super Mario Bros. Movie),Jack Black,5.269607197024231,True,False,False,True
+A Tale By Quincy,The Weeknd,5.267789363324231,True,False,False,True
+Ghost in the Machine (feat. Phoebe Bridgers),"SZA, Phoebe Bridgers",5.258216714487209,True,False,False,True
+Un Verano Sin Ti,Bad Bunny,5.234875777897939,True,False,False,True
+Tak Segampang Itu,Anggi Marito,5.202404846820837,True,False,False,True
+The Rumbling (TV Size),SiM,5.195206429794618,True,False,False,True
+One Thing At A Time,Morgan Wallen,5.15526793416876,True,False,False,True
+Run Rudolph Run - Single Version,Chuck Berry,5.155085922406536,True,False,False,True
+ceilings,Lizzy McAlpine,5.152778773780785,True,False,False,True
+Bad Decisions (with BTS & Snoop Dogg),"Snoop Dogg, BTS, Benny Blanco",5.150429982825086,True,True,False,True
+The Scientist,Coldplay,5.14474138396577,True,False,False,True
+Fuera del mercado,Danny Ocean,5.118901532658117,True,False,False,True
+People,Libianca,5.112428202907706,True,False,False,True
+Snow On The Beach (feat. More Lana Del Rey),"Lana Del Rey, Taylor Swift",5.100129494598937,True,False,False,True
+We Don't Talk About Bruno,"Adassa, Mauro Castillo, Stephanie Beatriz, Encanto - Cast, Rhenzy Feliz, Diane Guerrero, Carolina Gaitan",5.098508120185888,True,True,False,True
+It's Beginning to Look a Lot Like Christmas (with Mitchell Ayres & His Orchestra),"Perry Como, The Fontane Sisters, Mitchell Ayres & His Orchestra",5.0831211134146335,True,False,False,True
+Yellow,Chris Molitor,5.060572421732076,True,False,False,True
+"Stay With Me (with Justin Timberlake, Halsey, & Pharrell)","Calvin Harris, Halsey, Pharrell Williams, Justin Timberlake",5.055413728224211,True,False,False,True
+Someone You Loved,Lewis Capaldi,5.007681817637887,True,False,False,True
+"Apna Bana Le (From ""Bhediya"")","Arijit Singh, Sachin-Jigar",5.0067638435820845,True,False,False,True
+Shallow,"Lady Gaga, Bradley Cooper",5.005103638338808,True,False,False,True
+Notion,The Rare Occasions,5.000947423131448,True,False,False,True
+Boyfriend,Dove Cameron,4.997238378430428,True,False,False,True
+Hits Different,Taylor Swift,4.985939697123312,True,False,False,True
+Niï¿½ï¿½a Bo,"Sean Paul, Feid",4.966960158057044,True,False,False,True
+Happier Than Ever - Edit,Billie Eilish,4.951180878386685,True,True,False,True
+Another Love,Tom Odell,4.934505859005778,True,False,False,True
+Feliz Cumpleaï¿½ï¿½os Fe,Feid,4.930499470896034,True,False,False,True
+on the street (with J. Cole),"j-hope, J. Cole",4.918420299136277,True,False,False,True
+That That (prod. & feat. SUGA of BTS),"PSY, Suga",4.900847521947268,True,False,False,True
+CORAZï¿½ï¿½N VA,Maria Becerra,4.8957468941698306,True,False,False,True
+Chale,Eden Muï¿½ï,4.890126255399884,True,False,False,True
+MIDDLE OF THE NIGHT,Elley Duhï¿,4.885520888083462,True,False,False,True
+drivers license,Olivia Rodrigo,4.880301578768136,True,False,False,True
+Snow On The Beach (feat. Lana Del Rey),"Taylor Swift, Lana Del Rey",4.8773680701751685,True,False,False,True
+Pink Venom,BLACKPINK,4.874417846345394,True,True,False,True
+Punto G,Quevedo,4.8706850678647005,True,False,False,True
+Stargirl Interlude,"The Weeknd, Lana Del Rey",4.869021243632181,True,False,False,True
+With you,"HA SUNG WOON, Jimin",4.863108964574681,True,False,False,True
+STAYING ALIVE (feat. Drake & Lil Baby),"Drake, DJ Khaled, Lil Baby",4.858585135979226,True,False,False,True
+fukumean,Gunna,4.857409234323946,True,False,False,True
+Last Night,Morgan Wallen,4.856831013950195,True,False,False,True
+Night Changes,One Direction,4.8259371992722855,True,False,False,True
+Midnight Rain,Taylor Swift,4.809936837496011,True,True,False,True
+Born Singer,BTS,4.804786521558922,True,False,False,True
+Mr. Brightside,The Killers,4.794262383955143,True,False,False,True
+Do They Know It's Christmas? - 1984 Version,Band Aid,4.793538033176154,True,True,False,True
+Mujeriego,Ryan Castro,4.7915980830639295,True,False,False,True
+IDGAF (with blackbear),"Blackbear, BoyWithUke",4.777261003265866,True,False,False,True
+Peru,"Ed Sheeran, Fireboy DML",4.774018558368385,True,False,False,True
+Say You Won't Let Go,James Arthur,4.761740554153327,True,False,False,True
+Danger (Spider) (Offset & JID),"Offset, JID",4.735630154196025,True,False,False,True
+cardigan,Taylor Swift,4.735624846911611,True,True,False,True
+Unholy (feat. Kim Petras),"Sam Smith, Kim Petras",4.731811158554497,True,False,False,True
+Abcdario,"Junior H, Eden Muï¿½ï",4.729229594655597,True,False,False,True
+Belly Dancer,"BYOR, Imanbek",4.727605674769121,True,False,False,True
+"Would've, Could've, Should've",Taylor Swift,4.706262582712565,True,False,False,True
+MERCHO,"Migrantes, LiL CaKe, Nico Valdi",4.699849460271588,True,False,False,True
+Locked Out Of Heaven,Bruno Mars,4.685155845561907,True,False,False,True
+A Holly Jolly Christmas - Single Version,Burl Ives,4.671039856498401,True,True,False,True
+AMG,"Natanael Cano, Gabito Ballesteros, Peso Pluma",4.665268160756143,True,False,False,True
+Formula,Labrinth,4.663490146152336,True,False,False,True
+Infinity,Jaymes Young,4.619738315234217,True,False,False,True
+I Was Never There,"The Weeknd, Gesaffelstein",4.618590990025925,True,False,False,True
+this is what falling in love feels like,JVKE,4.614995904366179,True,False,False,True
+Payphone,"Maroon 5, Wiz Khalifa",4.600988876258644,True,False,False,True
+BREAK MY SOUL,Beyoncï¿,4.60042199978594,True,False,False,True
+Easy On Me,Adele,4.590630554606729,True,False,False,True
+Dance Monkey,Tones and I,4.589635607644793,True,False,False,True
+Evergreen (You Didnï¿½ï¿½ï¿½t Deserve Me A,Omar Apollo,4.580450983415028,True,False,False,True
+Where Did You Go?,"MNEK, Jax Jones",4.560664143511956,True,False,False,True
+FEARLESS,LE SSERAFIM,4.543934015692539,True,False,False,True
+If We Ever Broke Up,Mae Stephens,4.536885478736964,True,False,False,True
+Love Again,The Kid Laroi,4.532737607509261,True,False,False,True
+N95,Kendrick Lamar,4.520538004358018,True,False,False,True
+Atlantis,Seafret,4.519368650393499,True,False,False,True
+SLOW DANCING IN THE DARK,Joji,4.516611195752195,True,False,False,True
+Lï¿½ï¿½ï¿,Stromae,4.498037799901911,True,False,False,True
+Bite Me,ENHYPEN,4.493879196848237,True,False,False,True
+Queencard,(G)I-DLE,4.48225666813492,True,False,False,True
+Car's Outside,James Arthur,4.478222372295849,True,False,False,True
+Ch y la Pizza,"Fuerza Regida, Natanael Cano",4.468904223114531,True,False,False,True
+Numb Little Bug,Em Beihold,4.468433162929093,True,False,False,True
+Brividi,"Mahmood, Blanco",4.464965338938014,True,False,False,True
+La Bachata,Manuel Turizo,4.458406232557684,True,False,False,True
+Driving Home for Christmas - 2019 Remaster,Chris Rea,4.456219943130797,True,False,False,True
+CUFF IT,Beyoncï¿,4.4559945925117175,True,False,False,True
+ýýý98 Braves,Morgan Wallen,4.451552497366658,True,False,False,True
+Iris,The Goo Goo Dolls,4.44199933703144,True,False,False,True
+"jealousy, jealousy",Olivia Rodrigo,4.441589968650192,True,False,False,True
+Gone Girl,SZA,4.424366318567112,True,False,False,True
+Do It To It,"Cherish, ACRAZE",4.424351329777414,True,False,False,True
+Cinema,Harry Styles,4.422205828634911,True,False,False,True
+un x100to,"Bad Bunny, Grupo Frontera",4.411036114781537,True,False,False,True
+Running Up That Hill (A Deal With God),Kate Bush,4.410844317579362,True,False,False,True
+Lilith (feat. SUGA of BTS) (Diablo IV Anthem),"Halsey, Suga",4.409981977993174,True,False,False,True
+El Rescate,"Grupo Marca Registrada, Junior H",4.406004078014203,True,False,False,True
+212,"Mainstreet, Chefin",4.390484103919199,True,False,False,True
+Quï¿½ï¿½ Ago,"Yuridia, Angela Aguilar",4.381160580297368,True,False,False,True
+No Se Va,Grupo Frontera,4.378942487712677,True,True,False,True
+Mood (feat. Iann Dior),"24kgoldn, Iann Dior",4.3778681314881895,True,False,False,True
+My Mind & Me,Selena Gomez,4.370519084385541,True,False,False,True
+In The Stars,Benson Boone,4.3522555290503755,True,False,False,True
+Count Me Out,Kendrick Lamar,4.350497795167771,True,False,False,True
+Let Me Down Slowly,Alec Benjamin,4.341860396267972,True,False,False,True
+Before You Go,Lewis Capaldi,4.311929796082105,True,False,False,True
+Love Of My Life,Harry Styles,4.306224464176509,True,False,False,True
+Primera Cita,Carin Leon,4.3034057088946875,True,False,False,True
+Butter,BTS,4.297019480667217,True,False,False,True
+Little Freak,Harry Styles,4.270266977063807,True,False,False,True
+HUMBLE.,Kendrick Lamar,4.268946733066599,True,False,False,True
+Hope,XXXTENTACION,4.262541083699142,True,False,False,True
+WANDA,Quevedo,4.26047021949048,True,False,False,True
+Creep,Radiohead,4.2515739947583615,True,False,False,True
+Yonaguni,Bad Bunny,4.240347509012938,True,False,False,True
+Just Wanna Rock,Lil Uzi Vert,4.23133532202552,True,False,False,True
+All Of The Girls You Loved Before,Taylor Swift,4.230402168160996,True,False,False,True
+Photograph,Ed Sheeran,4.2246292190400085,True,False,False,True
+That's Hilarious,Charlie Puth,4.222431784313076,True,False,False,True
+Believer,Imagine Dragons,4.22199789808904,True,False,False,True
+Thousand Miles,The Kid Laroi,4.221690156244066,True,False,False,True
+The Hills,The Weeknd,4.217345193427332,True,True,False,True
+Cheques,Shubh,4.208545053162774,True,False,False,True
+All I Want for Christmas Is You,Mariah Carey,4.20681758357117,True,False,False,True
+For Youth,BTS,4.199973711646628,True,False,False,True
+La Zona,Bad Bunny,4.192555891770849,True,False,False,True
+Antes de Perderte,Duki,4.192254266930141,True,False,False,True
+Left and Right (Feat. Jung Kook of BTS),"Charlie Puth, BTS, Jung Kook",4.182805081387336,True,False,False,True
+Radio,Lana Del Rey,4.182027871467581,True,False,False,True
+Quï¿½ï¿½ Mï¿½ï¿,"J Balvin, Maria Becerra",4.157096108989,True,False,False,True
+Good Looking,Suki Waterhouse,4.146563183454818,True,False,False,True
+Obsessed,"Abhijay Sharma, Riar Saab",4.141925808101266,True,False,False,True
+Music For a Sushi Restaurant,Harry Styles,4.141415122607789,True,False,False,True
+KICK BACK,Kenshi Yonezu,4.131132867671951,True,False,False,True
+Party,"Bad Bunny, Rauw Alejandro",4.130294501304764,True,False,False,True
+Talking To The Moon,Bruno Mars,4.122647881838613,True,False,False,True
+Shape of You,Ed Sheeran,4.11633522789921,True,False,False,True
+Christmas (Baby Please Come Home),Darlene Love,4.113426194923923,True,False,False,True
+After LIKE,IVE,4.113065761354161,True,True,False,True
+The Nights,Avicii,4.109097256416158,True,False,False,True
+Somewhere Only We Know,Keane,4.097040869537306,True,False,False,True
+I Love You So,The Walters,4.093691614481778,True,False,False,True
+VAGABUNDO,"Sebastian Yatra, Manuel Turizo, Beï¿½ï",4.088054330438476,True,False,False,True
+This Love (Taylorï¿½ï¿½ï¿½s Ve,Taylor Swift,4.076004938733054,True,False,False,True
+La Loto,"Anitta, Tini, Becky G",4.075557274788446,True,False,False,True
+Conexï¿½ï¿½es de Mï¿½ï¿½fia (feat. Rich ,"Rich The Kid, Matuï¿",4.059338930021799,True,False,False,True
+Sunflower - Spider-Man: Into the Spider-Verse,"Post Malone, Swae Lee",4.056050919769396,True,False,False,True
+Snooze,SZA,4.050961185272223,True,False,False,True
+Boy's a liar Pt. 2,"PinkPantheress, Ice Spice",4.040131209574349,True,False,False,True
+Thinking Out Loud,Ed Sheeran,4.0306341746429855,True,False,False,True
+Take My Breath,The Weeknd,4.01171577962104,True,False,False,True
+Nonsense,Sabrina Carpenter,4.00787046596435,True,False,False,True
+VIBE (feat. Jimin of BTS),"TAEYANG, Jimin",4.004988425308804,True,True,False,True
+Self Love (Spider-Man: Across the Spider-Verse) (Metro Boomin & Coi Leray),"Metro Boomin, Coi Leray",4.0032815812245195,True,False,False,True
+2 Be Loved (Am I Ready),Lizzo,3.996819391822254,True,False,False,True
+positions,Ariana Grande,3.9888432833187704,True,True,False,True
+Underneath the Tree,Kelly Clarkson,3.9876668011563465,True,False,False,True
+PROVENZA,Karol G,3.9738339271613032,True,False,False,True
+Enchanted,Taylor Swift,3.9721140342952572,True,False,False,True
+Every Breath You Take - Remastered 2003,The Police,3.962575097174181,True,False,False,True
+Di Que Si,"Grupo Marca Registrada, Grupo Frontera",3.935988292001757,True,False,False,True
+Me and Your Mama,Childish Gambino,3.916834716030118,True,False,False,True
+Novo Balanï¿½,"Veigh, Bvga Beatz, Supernova Ent, Prod Malax",3.91468176742923,True,False,False,True
+Chemical,Post Malone,3.909908020981195,True,False,False,True
+"Hey, Mickey!",Baby Tate,3.9095535692065324,True,False,False,True
+Unstoppable,Sia,3.9080634791780757,True,False,False,True
+Tï¿½ï¿,"dennis, MC Kevin o Chris",3.9069780094826556,True,False,False,True
+Shut up My Moms Calling,Hotel Ugly,3.8921740781378924,True,False,False,True
+"Am I Dreaming (Metro Boomin & A$AP Rocky, Roisee)","A$AP Rocky, Metro Boomin, Roisee",3.8854035239879123,True,False,False,True
+Notice Me,SZA,3.884982933781873,True,False,False,True
+"Quevedo: Bzrp Music Sessions, Vol. 52","Bizarrap, Quevedo",3.8847834293431482,True,False,False,True
+Mistletoe,Justin Bieber,3.8789863560642974,True,False,False,True
+Better Than Revenge (Taylor's Version),Taylor Swift,3.8616688031782376,True,False,False,True
+Do I Wanna Know?,Arctic Monkeys,3.847233785080077,True,False,False,True
+Miracle (with Ellie Goulding),"Calvin Harris, Ellie Goulding",3.845473482083143,True,False,False,True
+Silent Hill,"Kendrick Lamar, Kodak Black",3.830787011890675,True,False,False,True
+The Real Slim Shady,Eminem,3.7993051180319006,True,False,False,True
+Murder In My Mind,Kordhell,3.7963859288725446,True,False,False,True
+Bound 2,Kanye West,3.7903512832068387,True,False,False,True
+Piï¿½ï¿½man Deï¿,"Semicenk, Doï¿½ï¿½u ",3.785145311940623,True,False,False,True
+Enchanted (Taylor's Version),Taylor Swift,3.7801025166771556,True,False,False,True
+Far,SZA,3.7726660307022875,True,False,False,True
+Monotonï¿½,"Ozuna, Shakira",3.7629825125610825,True,True,False,True
+How Do I Say Goodbye,Dean Lewis,3.760073049340068,True,False,False,True
+Don't Be Shy,"Tiï¿½ï¿½sto, Kar",3.752819801507266,True,False,False,True
+august,Taylor Swift,3.7515424306347596,True,False,False,True
+Shivers,Ed Sheeran,3.7471724756376132,True,False,False,True
+"Rauw Alejandro: Bzrp Music Sessions, Vol. 56","Rauw Alejandro, Bizarrap",3.726900229219929,True,False,False,True
+Take On Me,a-ha,3.7266523809384835,True,False,False,True
+QUEMA,"Sog, Ryan Castro, Peso Pluma",3.726574079029246,True,True,False,True
+I'm Not The Only One,Sam Smith,3.726455674922412,True,False,False,True
+Something in the Orange,Zach Bryan,3.722695361008564,True,False,False,True
+DESPECHï¿,ROSALï¿½,3.7221197135793895,True,False,False,True
+Donï¿½ï¿½ï¿½t Break My,The Weeknd,3.6845939586161123,True,False,False,True
+En El Radio Un Cochinero,Victor Cibrian,3.666029526458601,True,False,False,True
+Blinding Lights,The Weeknd,3.6552276804318566,True,False,False,True
+Nostï¿½ï¿½l,"Chris Brown, Rvssian, Rauw Alejandro",3.6531236093857538,True,False,False,True
+I Wanna Be Yours,Arctic Monkeys,3.6141814545699176,True,True,False,True
+Somebody That I Used To Know,"Gotye, Kimbra",3.605801394239623,True,True,False,True
+Shirt,SZA,3.6056558780670818,True,False,False,True
+Plan A,Paulo Londra,3.601308393568862,True,True,False,True
+Can't Hold Us (feat. Ray Dalton),"Ray Dalton, Ryan Lewis, Macklemore",3.5891471587835073,True,False,False,True
+Escapism.,"RAYE, 070 Shake",3.5871806886371886,True,False,False,True
+Una Noche en Medellï¿½,Cris Mj,3.583272104814551,True,False,False,True
+"Kesariya (From ""Brahmastra"")","Pritam, Arijit Singh, Amitabh Bhattacharya",3.5806836353567957,True,True,False,True
+Dark Red,Steve Lacy,3.580577517797763,True,False,False,True
+Money Trees,"Kendrick Lamar, Jay Rock",3.5730059700815366,True,False,False,True
+SABOR FRESA,Fuerza Regida,3.5697856419838447,True,False,False,True
+Boy With Luv (feat. Halsey),"Halsey, BTS",3.562609330346312,True,False,False,True
+Perfect,Ed Sheeran,3.5620041637895197,True,False,False,True
+You Make It Feel Like Christmas (feat. Blake Shelton),"Gwen Stefani, Blake Shelton",3.5594606229218377,True,False,False,True
+Don't You Worry,"David Guetta, Shakira, Black Eyed Peas",3.5590512272981436,True,False,False,True
+Se Le Ve,"Arcangel, De La Ghetto, Justin Quiles, Lenny Tavï¿½ï¿½rez, Sech, Dalex, Dimelo Flow, Rich Music",3.542626933387267,True,False,False,True
+Where Are You Now,"Lost Frequencies, Calum Scott",3.535443040781979,True,False,False,True
+Malvada,Zï¿½ï¿½ Fe,3.5341194094144583,True,False,False,True
+Ella Baila Sola,"Eslabon Armado, Peso Pluma",3.531865054880657,True,False,False,True
+TULUM,"Peso Pluma, Grupo Frontera",3.526040592724874,True,False,False,True
+ELEVEN,IVE,3.5259510305779176,True,False,False,True
+Ditto,NewJeans,3.516762464404052,True,False,False,True
+Maroon,Taylor Swift,3.5123749760667886,True,False,False,True
+See You Again,"Tyler, The Creator, Kali Uchis",3.491006009864642,False,False,False,True
+Sacrifice,The Weeknd,3.4900589749739437,False,False,False,True
+Soy El Unico,Yahritza Y Su Esencia,3.4868611037409676,False,False,False,True
+Here With Me,d4vd,3.482966464865931,False,False,False,True
+505,Arctic Monkeys,3.4828276457856306,False,True,False,True
+Daylight,Harry Styles,3.482617625701924,False,True,False,True
+There's Nothing Holdin' Me Back,Shawn Mendes,3.4810019433609343,False,False,False,True
+POP!,Nayeon,3.478617546659797,False,False,False,True
+One Kiss (with Dua Lipa),"Calvin Harris, Dua Lipa",3.4780141418219896,False,False,False,True
+House Of Memories,Panic! At The Disco,3.474130818339139,False,False,False,True
+SPACE MAN,Sam Ryder,3.4722100675034273,False,False,False,True
+First Class,Jack Harlow,3.4700704443698096,False,False,False,True
+Sure Thing,Miguel,3.4569665769041213,False,False,False,True
+Mary On A Cross,Ghost,3.432626625042415,False,False,False,True
+VOID,Melanie Martinez,3.431529252631254,False,False,False,True
+Lavender Haze,Taylor Swift,3.430479223057036,False,False,False,True
+Yo No Soy Celoso,Bad Bunny,3.423981427376616,False,True,False,True
+Selfish,PnB Rock,3.423154313713212,False,False,False,True
+What It Is (Solo Version),Doechii,3.4225291185285895,False,False,False,True
+The Feels,TWICE,3.421809063782929,False,False,False,True
+Sugar Rush Ride,TOMORROW X TOGETHER,3.4180991547418262,False,False,False,True
+love nwantiti (ah ah ah),Ckay,3.414588359633311,False,False,False,True
+Moonlight,Kali Uchis,3.3948847747053468,False,False,False,True
+Otro Atardecer,"Bad Bunny, The Marï¿½ï",3.3942823093254226,False,False,False,True
+Lo Siento BB:/ (with Bad Bunny & Julieta Venegas),"Julieta Venegas, Bad Bunny, Tainy",3.3941566438319515,False,False,False,True
+In My Head,Lil Tjay,3.3900692522040172,False,False,False,True
+Massive,Drake,3.3893485910838335,False,False,False,True
+I Really Want to Stay at Your House,"Rosa Walton, Hallie Coggins",3.38869084213694,False,False,False,True
+DANCE CRIP,Trueno,3.3815595176006523,False,True,False,True
+KU LO SA - A COLORS SHOW,Oxlade,3.3705539665229303,False,False,False,True
+El Gordo Trae El Mando,Chino Pacas,3.3692170452447816,False,False,False,True
+I WANNA BE YOUR SLAVE,Mï¿½ï¿½ne,3.3405927626552274,False,False,False,True
+Every Summertime,NIKI,3.335569540765174,False,False,False,True
+Baby Don't Hurt Me,"David Guetta, Anne-Marie, Coi Leray",3.3351362852578395,False,False,False,True
+Heat Waves,Glass Animals,3.3346294849349793,False,False,False,True
+Take Me To Church,Hozier,3.333486617162666,False,False,False,True
+Oh My God,Adele,3.329637647330368,False,False,False,True
+psychofreak (feat. WILLOW),"Camila Cabello, Willow",3.328844031120486,False,False,False,True
+Made You Look,Meghan Trainor,3.3251198131568382,False,False,False,True
+Shut up My Moms Calling - (Sped Up),Hotel Ugly,3.313623358775191,False,False,False,True
+Tacones Rojos,Sebastian Yatra,3.313264117121451,False,False,False,True
+Wild Flower (with youjeen),RM,3.3069577714000946,False,False,False,True
+Que Vuelvas,"Carin Leon, Grupo Frontera",3.30543555180851,False,False,False,True
+Las Morras,"BLESSD, Peso Pluma",3.3035493219033336,False,False,False,True
+Beautiful Girl,Luciano,3.3029098573331983,False,False,False,True
+Fim de Semana no Rio,teto,3.3018513040082826,False,False,False,True
+Merry Christmas Everyone,Shakin' Stevens,3.2977679653908463,False,False,False,True
+Back To December (Taylor's Version),Taylor Swift,3.291545546353273,False,False,False,True
+Golden,Harry Styles,3.2868937131574105,False,False,False,True
+ULTRA SOLO REMIX,"De La Ghetto, Feid, Polima WestCoast, Paloma Mami, Pailita",3.2808358627056213,False,False,False,True
+Sigue,"Ed Sheeran, J Balvin",3.2768982227940016,False,False,False,True
+Cï¿½ï¿½,Rauw Alejandro,3.2674159751212692,False,False,False,True
+Cold Heart - PNAU Remix,"Dua Lipa, Elton John, Pnau",3.2642642754404414,False,False,False,True
+Bye,Peso Pluma,3.261099135827696,False,True,False,True
+Nail Tech,Jack Harlow,3.260921171523687,False,False,False,True
+Daydreaming,Harry Styles,3.2542507111783365,False,False,False,True
+Hold Me Closer,"Elton John, Britney Spears",3.237024131879334,False,True,False,True
+HEARTBREAK ANNIVERSARY,Giveon,3.235809881724883,False,True,False,True
+INDUSTRY BABY (feat. Jack Harlow),"Jack Harlow, Lil Nas X",3.235493527631749,False,False,False,True
+Boy's a liar,PinkPantheress,3.226791339898121,False,False,False,True
+Smells Like Teen Spirit - Remastered 2021,Nirvana,3.218661084756012,False,False,False,True
+WORTH NOTHING,"Twisted, Oliver Tree",3.2158857694112046,False,False,False,True
+Everything I Love,Morgan Wallen,3.2134685140560864,False,False,False,True
+Komang,Raim Laode,3.2083874637854515,False,False,False,True
+Thought You Should Know,Morgan Wallen,3.203250899715883,False,False,False,True
+Levitating (feat. DaBaby),"Dua Lipa, DaBaby",3.2023573288642804,False,False,False,True
+Igualito a Mi Apï¿,"Fuerza Regida, Peso Pluma",3.192601882888111,False,False,False,True
+Cash In Cash Out,"Pharrell Williams, Tyler, The Creator, 21 Savage",3.190796791307158,False,False,False,True
+TRUSTFALL,P!nk,3.170324094172799,False,False,False,True
+A Tu Merced,Bad Bunny,3.1682148023790315,False,True,False,True
+THE LONELIEST,Mï¿½ï¿½ne,3.1675012314291537,False,False,False,True
+Seven (feat. Latto) (Explicit Ver.),"Latto, Jung Kook",3.162963283804268,False,False,False,True
+Still Life,BIGBANG,3.1620701500554422,False,False,False,True
+Agudo Mï¿½ï¿½gi,"Styrx, utku INC, Thezth",3.1619601996834215,False,False,False,True
+"Phir Aur Kya Chahiye (From ""Zara Hatke Zara Bachke"")","Arijit Singh, Sachin-Jigar, Amitabha Bhattacharya",3.160032049621047,False,False,False,True
+Snowman,Sia,3.1532532076287354,False,False,False,True
+DARARI,Treasure,3.1519019224482316,False,True,False,True
+Riptide,Vance Joy,3.1483201461996266,False,False,False,True
+OUT OUT (feat. Charli XCX & Saweetie),"Charli XCX, Jax Jones, Joel Corry, Saweetie",3.145223536316243,False,False,False,True
+FLOWER,JISOO,3.140629269364125,False,False,False,True
+THE SHADE,Rex Orange County,3.1365566781588363,False,False,False,True
+MAMIII,"Karol G, Becky G",3.13647393333547,False,False,False,True
+Forgot About Dre,"Eminem, Dr. Dre",3.1284457338017355,False,False,False,True
+"Paulo Londra: Bzrp Music Sessions, Vol. 23","Bizarrap, Paulo Londra",3.126501453361006,False,True,False,True
+ANTIFRAGILE,LE SSERAFIM,3.117788364091532,False,False,False,True
+Calm Down (with Selena Gomez),"Rï¿½ï¿½ma, Selena G",3.115346400455201,False,False,False,True
+TQM,Fuerza Regida,3.094372942315008,False,False,False,True
+Less Than Zero,The Weeknd,3.086079529621336,False,True,False,True
+Antidepresan,"Mabel Matiz, Mert Demir",3.0833078784105616,False,False,False,True
+Bebe Dame,"Fuerza Regida, Grupo Frontera",3.080071975983693,False,False,False,True
+Efecto,Bad Bunny,3.066333763426032,False,False,False,True
+The Astronaut,Jin,3.041441354486297,False,False,False,True
+All Too Well (10 Minute Version) (Taylor's Version) (From The Vault),Taylor Swift,3.0412017568022516,False,True,False,True
+So Good,Halsey,3.0343564162870567,False,False,False,True
+Woman,Doja Cat,3.0281856228451374,False,False,False,True
+Gasolina,Daddy Yankee,3.02220426715678,False,True,False,True
+Super,SEVENTEEN,3.020104142134881,False,False,False,True
+10 Things I Hate About You,Leah Kate,3.0149073455659208,False,False,False,True
+ALIEN SUPERSTAR,Beyoncï¿,3.010281951750741,False,False,False,True
+"Tere Vaaste (From ""Zara Hatke Zara Bachke"")","Sachin-Jigar, Shadab Faridi, Altamash Faridi, Amitabh Bhattacharya, Varun Jain",3.009552427005243,False,False,False,True
+Me Porto Bonito,"Chencho Corleone, Bad Bunny",3.0034023886467027,False,False,False,True
+"Calling (Spider-Man: Across the Spider-Verse) (Metro Boomin & Swae Lee, NAV, feat. A Boogie Wit da Hoodie)","Swae Lee, A Boogie Wit da Hoodie, Metro Boomin, NAV",2.9987794913847052,False,True,False,True
+10:35,"Tiï¿½ï¿½sto, Tate M",2.9956061928406132,False,False,False,True
+Meet Me At Our Spot,"THE ANXIETY, Willow, Tyler Cole",2.994208091669313,False,False,False,True
+Love Grows (Where My Rosemary Goes),Edison Lighthouse,2.9736714785005,False,False,False,True
+Satellite,Harry Styles,2.9711427792415757,False,True,False,True
+Mi Bello Angel,Natanael Cano,2.949852493299504,False,False,False,True
+Dynamite,BTS,2.9366149380795856,False,False,False,True
+Conceited,SZA,2.936153017918558,False,False,False,True
+Por las Noches,Peso Pluma,2.925667882096012,False,True,False,True
+STAY (with Justin Bieber),"Justin Bieber, The Kid Laroi",2.9214603793175837,False,False,False,True
+Coco Chanel,"Bad Bunny, Eladio Carrion",2.919730946735782,False,False,False,True
+Swim,Chase Atlantic,2.919614911286391,False,False,False,True
+Lovers Rock,TV Girl,2.919354230891745,False,False,False,True
+I Can See You (Taylorï¿½ï¿½ï¿½s Version) (From The ,Taylor Swift,2.9164301124362417,False,False,False,True
+Desesperados,"Chencho Corleone, Rauw Alejandro",2.9127544218480668,False,False,False,True
+Donï¿½ï¿½ï¿½t Bl,Taylor Swift,2.9117276774235687,False,False,False,True
+Closer,"The Chainsmokers, Halsey",2.895815271238422,False,False,False,True
+Man Made A Bar (feat. Eric Church),"Morgan Wallen, Eric Church",2.894578726057423,False,False,False,True
+Get Lucky - Radio Edit,"Pharrell Williams, Nile Rodgers, Daft Punk",2.8862307867434587,False,False,False,True
+Calm Down,Rï¿½ï,2.8851814646080873,False,False,False,True
+Thinkinï¿½ï¿½ï¿½ B,Morgan Wallen,2.8812210915553673,False,False,False,True
+Sad Girlz Luv Money Remix (feat. Kali Uchis),"Kali Uchis, Amaarae, Moliy",2.878593154150075,False,False,False,True
+Sin Seï¿½ï,"Ovy On The Drums, Quevedo",2.8766869385229237,False,False,False,True
+Marisola - Remix,"Duki, NICKI NICOLE, Cris Mj, Standly, Stars Music Chile",2.876444143597785,False,False,False,True
+Un Coco,Bad Bunny,2.8717611814380217,False,False,False,True
+Merry Christmas,"Ed Sheeran, Elton John",2.8618057737829616,False,True,False,True
+Devil Donï¿½ï¿½ï¿½,Morgan Wallen,2.861216342207646,False,True,False,True
+Mejor Que Yo,"Mambo Kingz, DJ Luian, Anuel Aa",2.8594753043762835,False,False,False,True
+Gasoline,The Weeknd,2.83918814924277,False,False,False,True
+Wonderful Christmastime - Edited Version / Remastered 2011,Paul McCartney,2.838168110640627,False,False,False,True
+My Only Wish (This Year),Britney Spears,2.8350187280239094,False,True,False,True
+PRC,"Natanael Cano, Peso Pluma",2.8296144060763524,False,False,False,True
+I Wrote The Book,Morgan Wallen,2.82287293058219,False,False,False,True
+Ferrari,"James Hype, Miggy Dela Rosa",2.8188163515175595,False,False,False,True
+ýýýýýýýýýýýýýýýýýýýýý,Fujii Kaze,2.8157534270624724,False,False,False,True
+Seï¿½ï¿½o,"Shawn Mendes, Camila Cabello",2.807326054922346,False,False,False,True
+"You're On Your Own, Kid",Taylor Swift,2.795274358664802,False,False,False,True
+BABY OTAKU,"Fran C, Polima WestCoast, Nickoog Clk, Pablito Pesadilla",2.794546570372206,False,False,False,True
+Ley Seca,"Anuel Aa, Jhay Cortez",2.793416793584473,False,False,False,True
+I Ain't Worried,OneRepublic,2.7930130224512046,False,True,False,True
+Last Last,Burna Boy,2.78913331346809,False,False,False,True
+Si Te La Encuentras Por Ahï¿,Feid,2.7864234612994916,False,False,False,True
+Softcore,The Neighbourhood,2.779277869898275,False,False,False,True
+Superman,"Eminem, Dina Rae",2.7738132121560217,False,False,False,True
+Viva La Vida,Coldplay,2.7682696112551954,False,False,False,True
+Moth To A Flame (with The Weeknd),"The Weeknd, Swedish House Mafia",2.7559143344259827,False,True,False,True
+Yandel 150,"Yandel, Feid",2.7470335374173414,False,False,False,True
+HAPPY,NF,2.7438536512937817,False,False,False,True
+La Santa,"Daddy Yankee, Bad Bunny",2.741817480493064,False,False,False,True
+Miss You,"Robin Schulz, Oliver Tree",2.7403578597264127,False,False,False,True
+Cupid ï¿½ï¿½ï¿½ Twin Ver. (FIFTY FIFTY) ï¿½ï¿½ï¿½ Spe,sped up 8282,2.740053307889202,False,False,False,True
+A Veces (feat. Feid),"Feid, Paulo Londra",2.736450223603085,False,False,False,True
+Bussin,"Nicki Minaj, Lil Baby",2.7345517150815617,False,False,False,True
+Angel Baby,Troye Sivan,2.7262749684639926,False,False,False,True
+Shut Down,BLACKPINK,2.7250720525284806,False,True,False,True
+SUPERMODEL,Mï¿½ï¿½ne,2.7167537614417294,False,False,False,True
+Sweater Weather,The Neighbourhood,2.711209445010887,False,False,False,True
+Es un Secreto,Plan B,2.7107983472538817,False,False,False,True
+Why'd You Only Call Me When You're High?,Arctic Monkeys,2.7099290363057347,False,False,False,True
+After Hours,The Weeknd,2.7030971356512494,False,False,False,True
+Creepin',"The Weeknd, 21 Savage, Metro Boomin",2.7028454752082807,False,False,False,True
+Dakiti,"Bad Bunny, Jhay Cortez",2.6930895446786933,False,False,False,True
+Tattoo,Loreen,2.6923291267334863,False,False,False,True
+Frï¿½ï¿½gil (feat. Grupo Front,"Yahritza Y Su Esencia, Grupo Frontera",2.683867296913034,False,False,False,True
+LAGUNAS,"Jasiel Nuï¿½ï¿½ez, Peso P",2.6817816602758584,False,False,False,True
+Miss You,Southstar,2.678974042350155,False,False,False,True
+New Jeans,NewJeans,2.6784884332508323,False,False,False,True
+Numb,"Marshmello, Khalid",2.6723294306195777,False,True,False,True
+"Annihilate (Spider-Man: Across the Spider-Verse) (Metro Boomin & Swae Lee, Lil Wayne, Offset)","Swae Lee, Lil Wayne, Offset, Metro Boomin",2.64750513155056,False,False,False,True
+Un Ratito,Bad Bunny,2.6360589059926833,False,True,False,True
+she's all i wanna be,Tate McRae,2.6351732584685204,False,False,False,True
+Life Goes On,Oliver Tree,2.6330406878357566,False,True,False,True
+AMERICA HAS A PROBLEM (feat. Kendrick Lamar),"Kendrick Lamar, Beyoncï¿",2.6314054722628795,False,False,False,True
+Sunroof,"Nicky Youre, Dazy",2.6275337150615266,False,False,False,True
+Wake Me Up - Radio Edit,Avicii,2.6255812425682525,False,False,False,True
+Rolling in the Deep,Adele,2.6194130076929834,False,False,False,True
+Nos Comemos (feat. Ozuna),"Ozuna, Tiago pzk",2.6097899873826242,False,False,False,True
+Leave The Door Open,"Bruno Mars, Anderson .Paak, Silk Sonic",2.6073509514064948,False,False,False,True
+Bejeweled,Taylor Swift,2.5978029516065653,False,False,False,True
+Low,SZA,2.59513622400745,False,True,False,True
+En Paris,"El Chachito, Junior H",2.592626949501371,False,False,False,True
+Celestial,Ed Sheeran,2.5903466820953964,False,False,False,True
+AMARGURA,Karol G,2.588894915827107,False,False,False,True
+Pasoori,"Shae Gill, Ali Sethi",2.5872666137207534,False,False,False,True
+Summertime Sadness,Lana Del Rey,2.5847324482203153,False,False,False,True
+Neverita,Bad Bunny,2.5700405537289206,False,False,False,True
+thought i was playing,"21 Savage, Gunna",2.568376768286581,False,False,False,True
+Freaky Deaky,"Tyga, Doja Cat",2.5674776731503655,False,False,False,True
+Chanel,"Becky G, Peso Pluma",2.5664850746755614,False,False,False,True
+Flowers,Miley Cyrus,2.5658570165018406,False,True,False,True
+Chance,Paulo Londra,2.5642243398658384,False,False,False,True
+X ï¿½ï¿½LTIMA,"Daddy Yankee, Bad Bunny",2.5447726981008474,False,False,False,True
+Honest (feat. Don Toliver),"Justin Bieber, Don Toliver",2.536274916302451,False,False,False,True
+Stefania (Kalush Orchestra),KALUSH,2.527723828882823,False,False,False,True
+I AM,IVE,2.5250677562340837,False,False,False,True
+Moscow Mule,Bad Bunny,2.5190161658530243,False,False,False,True
+El Azul,"Junior H, Peso Pluma",2.5048398231087123,False,False,False,True
+UNFORGIVEN (feat. Nile Rodgers),"Nile Rodgers, LE SSERAFIM",2.494967280626373,False,False,False,True
+One Right Now (with The Weeknd),"The Weeknd, Post Malone",2.494261455479387,False,False,False,True
+Too Many Nights (feat. Don Toliver & with Future),"Future, Metro Boomin, Don Toliver",2.4915286337297324,False,False,False,True
+Mon Amour - Remix,"Aitana, zzoilo",2.4787905286467864,False,False,False,True
+Spin Bout U,"Drake, 21 Savage",2.4761419358427648,False,False,False,True
+OMG,NewJeans,2.469774158107951,False,False,False,True
+Mas Rica Que Ayer,"Mambo Kingz, DJ Luian, Anuel Aa",2.4619837081349645,False,False,False,True
+Excuses,"Intense, AP Dhillon, Gurinder Gill",2.4598586535507527,False,False,False,True
+Salimo de Noche,"Trueno, Tiago pzk",2.452341075282536,False,False,False,True
+Style,Taylor Swift,2.4456945184604826,False,False,False,True
+LA INOCENTE,"Feid, Mora",2.4399802823470926,False,False,False,True
+SPIT IN MY FACE!,ThxSoMch,2.4377958907363797,False,False,False,True
+Ferxxo 100,Feid,2.435416928160818,False,False,False,True
+"Peso Pluma: Bzrp Music Sessions, Vol. 55","Bizarrap, Peso Pluma",2.433309329571059,False,False,False,True
+Maan Meri Jaan,King,2.4206110922527,False,False,False,True
+MORE,j-hope,2.4126956157835715,False,False,False,True
+How Do I Make You Love Me?,The Weeknd,2.4099705046285194,False,False,False,True
+Potion (with Dua Lipa & Young Thug),"Calvin Harris, Dua Lipa, Young Thug",2.4083585339286717,False,False,False,True
+Sï¿½ï¿½,"Anuel Aa, Myke Towers, Jhay Cortez",2.4008645595859672,False,False,False,True
+Cool for the Summer,Demi Lovato,2.3933811470106705,False,False,False,True
+Astronaut In The Ocean,Masked Wolf,2.3843158178414727,False,False,False,True
+Late Night Talking,Harry Styles,2.3722788263041448,False,False,False,True
+Envolver,Anitta,2.3717055701830887,False,False,False,True
+Columbia,Quevedo,2.368935941433142,False,False,False,True
+Don't Start Now,Dua Lipa,2.351386343296516,False,False,False,True
+Todo De Ti,Rauw Alejandro,2.348265845562338,False,False,False,True
+"Come Back Home - From ""Purple Hearts""",Sofia Carson,2.3467038327514316,False,False,False,True
+Lady Mi Amor,Feid,2.3445589683189674,False,False,False,True
+Stand By Me (feat. Morgan Wallen),"Lil Durk, Morgan Wallen",2.3419378107332993,False,False,False,True
+Wait a Minute!,Willow,2.338703178329427,False,False,False,True
+Bloody Mary,Lady Gaga,2.3384401969330315,False,False,False,True
+LOKERA,"Brray, Rauw Alejandro, Lyanno",2.336936588950371,False,False,False,True
+The Great War,Taylor Swift,2.327468677616553,False,False,False,True
+Lost in the Fire,"The Weeknd, Gesaffelstein",2.3240971913521142,False,False,False,True
+Just The Way You Are,Bruno Mars,2.3150964512728436,False,False,False,True
+Super Shy,NewJeans,2.304360505506532,False,False,False,True
+Kiss Me More (feat. SZA),"SZA, Doja Cat",2.298832601742317,False,False,False,True
+Siempre Pendientes,"Peso Pluma, Luis R Conriquez",2.298509210369302,False,True,False,True
+LUNA,"Junior H, Peso Pluma",2.295181096006518,False,False,False,True
+Stay Alive (Prod. SUGA of BTS),Jung Kook,2.2936625725975244,False,False,False,True
+Save Your Tears (with Ariana Grande) (Remix),"Ariana Grande, The Weeknd",2.291923044330987,False,True,False,True
+Pepas,Farruko,2.290552283540399,False,False,False,True
+Is There Someone Else?,The Weeknd,2.2900604208845534,False,False,False,True
+En La De Ella,"Feid, Sech, Jhayco",2.2891015585683485,False,False,False,True
+Attention,NewJeans,2.2775959498246383,False,False,False,True
+Mine (Taylor's Version),Taylor Swift,2.274550578116471,False,False,False,True
+Vampiro,"Matuï¿½ï¿½, Wiu, ",2.27271794159382,False,False,False,True
+Anti-Hero,Taylor Swift,2.256351579204711,False,False,False,True
+Pantysito,"Feid, Alejo, Robi",2.2525527757580575,False,False,False,True
+Have You Ever Seen The Rain?,Creedence Clearwater Revival,2.2359293750811293,False,True,False,True
+Something Just Like This,"The Chainsmokers, Coldplay",2.2334859864425733,False,False,False,True
+Fin de Semana,"Oscar Maydon, Junior H",2.225979059503798,False,True,False,True
+El Cielo,"Feid, Myke Towers, Sky Rompiendo",2.2063489532869007,False,False,False,True
+Set Fire to the Rain,Adele,2.201776342425859,False,False,False,True
+"Besharam Rang (From ""Pathaan"")","Vishal-Shekhar, Shilpa Rao, Caralisa Monteiro, Kumaar, Vishal Dadlani, Shekhar Ravjiani",2.1916287873641793,False,False,False,True
+Ojos Marrones,Lasso,2.1890476873405813,False,False,False,True
+Dandelions,Ruth B.,2.188328574187581,False,False,False,True
+Rush,Troye Sivan,2.183650754274102,False,False,False,True
+Need To Know,Doja Cat,2.1763156199071343,False,False,False,True
+Mirror,Kendrick Lamar,2.169286808059334,False,False,False,True
+Rosa Pastel,"Jasiel Nuï¿½ï¿½ez, Peso P",2.1593285699764118,False,False,False,True
+Monï¿½ï¿½y so,YEAT,2.1417212872883735,False,False,False,True
+My Universe,"Coldplay, BTS",2.1394152985657815,False,False,False,True
+Dijeron Que No La Iba Lograr,"Fuerza Regida, Chino Pacas",2.1241133431655026,False,False,False,True
+Bones,Imagine Dragons,2.119982352987291,False,False,False,True
+You Right,"Doja Cat, The Weeknd",2.1189024700217653,False,False,False,True
+You Belong With Me (Taylorï¿½ï¿½ï¿½s Ve,Taylor Swift,2.111549831447654,False,False,False,True
+LALA,Myke Towers,2.1109855544104463,False,False,False,True
+Fast Car,Luke Combs,2.1102445839152018,False,False,False,True
+XQ Te Pones Asï¿,"Yandel, Feid",2.0992099581992054,False,False,False,True
+El Merengue,"Marshmello, Manuel Turizo",2.078603667986207,False,False,False,True
+Alone,Burna Boy,2.0441582048461684,False,False,False,True
+Me Fui de Vacaciones,Bad Bunny,2.0215381233900076,False,False,False,True
+Crazy What Love Can Do,"David Guetta, Ella Henderson, Becky Hill",2.0154238967170204,False,False,False,True
+Lovezinho,Treyce,2.0145464003438085,False,False,False,True
+DANï¿½ï¿½A,"Mc Pedrinho, Pedro Sampaio",1.9955893578578348,False,False,False,True
+Die For You,The Weeknd,1.979098548774072,False,False,False,True
+Mami Chula,"Quevedo, Jhayco",1.9632872232880556,False,False,False,True
+Acapulco,Jason Derulo,1.9537117996056552,False,False,False,True
+Better Days (NEIKED x Mae Muller x Polo G),"NEIKED, Mae Muller, Polo G",1.9471249238940898,False,True,False,True
+Problemï¿½,"Alvaro Diaz, Rauw Alejandro",1.9361959238247513,False,False,False,True
+The Motto,"Tiï¿½ï¿½sto, Ava",1.9252544468906123,False,False,False,True
+Adore You,Harry Styles,1.919709409306405,False,False,False,True
+Besos Moja2,"Wisin & Yandel, ROSALï¿½",1.8977573729507426,False,False,False,True
+Leave Before You Love Me (with Jonas Brothers),"Marshmello, Jonas Brothers",1.8851813832982682,False,False,False,True
+Eyes Closed,Ed Sheeran,1.8786823899516807,False,False,False,True
+Everybody Wants To Rule The World,Tears For Fears,1.8771265853186867,False,False,False,True
+Private Landing (feat. Justin Bieber & Future),"Don Toliver, Future, Justin Bieber",1.8655084634287247,False,False,False,True
+STAR WALKIN' (League of Legends Worlds Anthem),Lil Nas X,1.8602508543197152,False,False,False,True
+We Found Love,"Rihanna, Calvin Harris",1.8434385317093782,False,False,False,True
+Volando - Remix,"Sech, Bad Bunny, Mora",1.836649047004093,False,False,False,True
+Set Me Free Pt.2,Jimin,1.8114652280884844,False,True,False,True
+SloMo,Chanel,1.7759209711819441,False,False,False,True
+Los del Espacio,"Big One, Duki, Lit Killah, Maria Becerra, FMK, Rusherking, Emilia, Tiago pzk",1.7746027995049212,False,True,False,True
+Under The Influence,Chris Brown,1.751945895321985,False,False,False,True
+PLAYA DEL INGLï¿½,"Myke Towers, Quevedo",1.723305632644169,False,False,False,True
+Angels Like You,Miley Cyrus,1.6927994944258282,False,False,False,True
+The Color Violet,Tory Lanez,1.6773907811432516,False,False,False,True
+Circles,Post Malone,1.5730711656678797,False,True,False,True
+Esqueï¿½ï¿½a-Me Se For C,"Marï¿½ï¿½lia Mendonï¿½ï¿½a, Maiara &",1.5384706931047636,False,False,False,True
+Dos Mil 16,Bad Bunny,1.5348902230891603,False,False,False,True
+Blank Space,Taylor Swift,1.5255275577839396,False,False,False,True
+Take My Breath,The Weeknd,1.5052583016320469,False,False,False,True
+"Shakira: Bzrp Music Sessions, Vol. 53","Shakira, Bizarrap",1.431795256591751,False,False,False,True
+Counting Stars,OneRepublic,1.3895356896207072,False,False,False,True
+What Else Can I Do?,"Stephanie Beatriz, Diane Guerrero",1.3510195695008043,False,False,False,True
+I Like You (A Happier Song) (with Doja Cat),"Post Malone, Doja Cat",1.3441781120884266,False,False,False,True

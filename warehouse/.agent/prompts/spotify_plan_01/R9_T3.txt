@@ -1,0 +1,51 @@
+You are implementing task T3 of responsibility R9 (interpretation_synthesis) in the warehouse workspace. Run ID is spotify_plan_01. Do not implement or answer any other task (T1, T2, T4) in this responsibility.
+
+ANALYTICAL OBJECTIVE
+Integrate the upstream segmentation and anomaly-detection results into an interpretive account. The question to answer: "How should identified song, artist, and audio-profile segments and anomalies be interpreted as distinct success profiles rather than as merely statistical clusters or unexplained outliers?" Concretely:
+- Describe each upstream segment's distinguishing profile across popularity, platform presence, release timing, artist participation, and musical attributes, citing the upstream segmentation finding each draws from.
+- Characterize each detected anomaly and classify it as a plausible data-quality artifact versus a genuine exceptional/distinct case, citing the specific evidence behind each classification.
+- Connect segments and anomalies to popularity, platform presence, release characteristics, and musical attributes.
+
+Profile evidence to verify against actual upstream outputs (do not force-reproduce; report discrepancies): strong artist concentration (Taylor Swift 34, The Weeknd 22, Bad Bunny 19, SZA 19) alongside 645 unique artist names; artist_count range 1–8 with mean 1.56 and mode split Major 550 / Minor 403; in_shazam_charts has 344 zero values plus 50 missing values; platform chart metrics contain many zeros (e.g., in_deezer_charts median 0, max 58). Use these to inform anomaly classification (artifact vs genuine) but base classifications on the actual upstream findings and evidence you load.
+
+FILES AND OWNERSHIP
+- Owned file to create/implement: src/responsibilities/interpretation_synthesis/segment_anomaly_interpretation.py. The snapshot shows this file does NOT yet exist; create it directly with write_file at that path (write_file creates parent dirs). Do not repeatedly list the parent directory.
+- Owned functions to implement in that file: load_upstream_segmentation_findings, load_upstream_anomaly_findings, characterize_segment_profiles, classify_anomalies_as_artifact_or_genuine, compose_segment_anomaly_interpretation, write_segment_anomaly_evidence, run_segment_anomaly_interpretation.
+- Shared loader to reuse (do not duplicate loading logic): src/responsibilities/interpretation_synthesis/data_loader.py. It already exists and exposes run_dir, findings_dir, evidence_dir, findings_path, ensure_dir, read_json, write_json, list_findings, load_findings_by_task, load_upstream_findings, load_evidence_csv, load_raw_songs_columns. Read this file first to confirm exact signatures before using it.
+- Responsibility pipeline to update if needed: src/responsibilities/interpretation_synthesis/pipeline.py already exists and dispatches by --task-id. Read it first; ensure it dispatches T3 to run_segment_anomaly_interpretation and writes output/runs/spotify_plan_01/findings/R9_T3.json. Preserve existing T1/T2 behavior; do not break other tasks.
+- Do NOT modify upstream responsibility modules (segmentation_archetype_analysis, anomaly_outlier_analysis, etc.). Only read their outputs.
+- No dependencies for T3. Do not read data/raw/ directly; read upstream findings from output/runs/spotify_plan_01/findings/ and evidence from output/runs/spotify_plan_01/evidence/.
+
+UPSTREAM INPUTS TO CONSUME (read via data_loader)
+Segmentation findings (from segmentation_archetype_analysis): audio_profile_segmentation, artist_archetype_segmentation, collaboration_segmentation, platform_presence_archetypes. Anomaly findings (from anomaly_outlier_analysis): song_metric_outliers, audio_profile_anomalies, cross_platform_engagement_anomalies, artist_aggregate_anomalies. Inspect the actual findings JSONs and referenced evidence CSVs to obtain real segment IDs, sizes, and anomaly records. If a given upstream finding is absent, record that in errors/limitations and proceed with what exists; do not fabricate.
+
+IMPLEMENTATION STEPS
+1. Read src/responsibilities/interpretation_synthesis/data_loader.py and pipeline.py to confirm interfaces.
+2. Implement load_upstream_segmentation_findings and load_upstream_anomaly_findings using data_loader helpers to load the relevant findings JSONs and any referenced evidence CSVs.
+3. Implement characterize_segment_profiles: for each segment from each segmentation source, build a profile summarizing popularity, platform presence, release timing, artist participation, and musical attributes, with an upstream_reference pointing to the source finding/artifact. Derive summaries from actual upstream segment records/evidence; do not invent values.
+4. Implement classify_anomalies_as_artifact_or_genuine: for each detected anomaly, assign classification in {data_quality_artifact, genuine_exceptional_case} with a cited_evidence string grounded in documented missingness/zero-value evidence and the anomaly's own upstream evidence, plus upstream_reference. Keep classification consistent with the documented missingness and zero-value evidence.
+5. Implement compose_segment_anomaly_interpretation: assemble the integrated interpretive account (segments as distinct success profiles; anomalies as artifact vs genuine), phrased as interpretation, not causal claims.
+6. Implement write_segment_anomaly_evidence: write the three evidence artifacts (below) from actual results, deterministic ordering, exact required columns.
+7. Implement run_segment_anomaly_interpretation: orchestrate load → characterize → classify → compose → write evidence → write compact findings JSON to output/runs/spotify_plan_01/findings/R9_T3.json. Return a result dict.
+8. Ensure pipeline.py --run-id spotify_plan_01 --responsibility-id R9 --task-id T3 executes only T3 and writes R9_T3.json.
+
+EVIDENCE ARTIFACTS (mandatory; generate from actual execution; no fabrication; complete, not truncated)
+- R9_T3_E01: output/runs/spotify_plan_01/evidence/R9_T3/segment_profiles.csv — format csv. Per-segment interpretive profiles. Required columns exactly: segment_id, segment_source, popularity_summary, platform_presence_summary, release_timing_summary, artist_participation_summary, audio_attribute_summary, upstream_reference. One row per segment across all segmentation sources. Supports segment interpretation.
+- R9_T3_E02: output/runs/spotify_plan_01/evidence/R9_T3/anomaly_classification.csv — format csv. Per-anomaly classification. Required columns exactly: anomaly_id, anomaly_source, classification, cited_evidence, upstream_reference. One row per detected anomaly across all anomaly sources. classification must be data_quality_artifact or genuine_exceptional_case. Supports anomaly classification.
+- R9_T3_E03: output/runs/spotify_plan_01/evidence/R9_T3/segment_anomaly_interpretation.md — format md. Integrated interpretive account describing each segment as a distinct success profile and each anomaly as either a data-quality artifact or a genuine exceptional case. Supports the overall interpretation.
+If any artifact cannot be generated, report it in errors and limitations, do not claim the file exists, and set status accordingly.
+
+FINDINGS JSON (compact, at output/runs/spotify_plan_01/findings/R9_T3.json)
+Include: interpretive account of each upstream segment (with the five profile dimensions and upstream citation) and each detected anomaly (with classification and cited evidence); key counts (number of segments per source, number of anomalies, artifact vs genuine counts); validation/check outcomes; limitations; and references to R9_T3_E01/E02/E03 by artifact_id and path. Keep exhaustive per-item detail in the CSVs; keep essential conclusions and counts in the JSON.
+
+ACCEPTANCE CRITERIA (verify by execution)
+- Running pipeline.py with --task-id T3 writes output/runs/spotify_plan_01/findings/R9_T3.json containing an interpretive account of each upstream segment and each detected anomaly.
+- Each segment entry describes popularity, platform presence, release timing, artist participation, and musical attributes, citing its upstream segmentation finding.
+- Each anomaly entry is classified as data_quality_artifact or genuine_exceptional_case with a cited evidence field, consistent with documented missingness and zero-value evidence.
+- R9_T3_E01, R9_T3_E02, R9_T3_E03 exist at the exact paths with the exact required columns/format.
+- No writes outside output/runs/spotify_plan_01/ (and data/processed/ if applicable; none expected here). No unit tests or test directories created. No new third-party dependencies.
+
+VALIDATION
+Run the actual pipeline for T3, inspect exit status, confirm R9_T3.json and all three evidence artifacts were written, and verify required columns and non-empty content. Report real results only; never claim a check passed unless it ran and passed.
+
+RETURN a STRICT JSON object with fields: responsibility_id ("R9"), task_id ("T3"), status (completed|partial|blocked|failed), findings (object with actual results), evidence (array of source columns/counts/calculations/output refs), evidence_artifacts (array of artifact refs), checks (array of {name, passed, details}), execution (object with exit_code, files_created, files_modified, functions_added, functions_reused), artifacts (array of warehouse-relative paths), limitations (array), errors (array).

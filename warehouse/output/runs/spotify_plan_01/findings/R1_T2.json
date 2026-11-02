@@ -1,0 +1,271 @@
+{
+  "responsibility_id": "R1",
+  "task_id": "T2",
+  "status": "completed",
+  "numeric_text_fields": {
+    "streams": {
+      "observed_dtype": "str",
+      "numeric_parse_count": 952,
+      "non_numeric_count": 1,
+      "missing_marker_count": 0,
+      "example_non_numeric_tokens": [
+        "BPM110KeyAModeMajorDanceability53Valence75Energy69Acousticness7Instrumentalness0Liveness17Speechiness3"
+      ]
+    },
+    "in_deezer_playlists": {
+      "observed_dtype": "str",
+      "numeric_parse_count": 953,
+      "non_numeric_count": 0,
+      "missing_marker_count": 0,
+      "example_non_numeric_tokens": []
+    },
+    "in_shazam_charts": {
+      "observed_dtype": "str",
+      "numeric_parse_count": 903,
+      "non_numeric_count": 0,
+      "missing_marker_count": 50,
+      "example_non_numeric_tokens": []
+    }
+  },
+  "release_date_coherence": {
+    "can_combine_into_valid_dates": true,
+    "valid_combination_count": 953,
+    "invalid_combination_count": 0,
+    "observed_year_range": [
+      1930,
+      2023
+    ],
+    "observed_dtypes": {
+      "released_year": "str",
+      "released_month": "str",
+      "released_day": "str"
+    },
+    "profile_expected_dtypes": {
+      "released_year": "int64",
+      "released_month": "int64",
+      "released_day": "int64"
+    },
+    "dtype_matches_profile_evidence": {
+      "released_year": false,
+      "released_month": false,
+      "released_day": false
+    },
+    "dtype_reconciliation": "Observed dtypes for released_year, released_month, released_day are 'str' (the shared loader reads every column as str), which conflicts with the profile evidence reporting int64. Reported honestly as a discrepancy; values are still integer-like and combine into valid dates.",
+    "example_invalid_combinations": []
+  },
+  "audio_feature_typing": {
+    "observed": {
+      "danceability_%": {
+        "observed_dtype": "str",
+        "expected_dtype": "int64"
+      },
+      "valence_%": {
+        "observed_dtype": "str",
+        "expected_dtype": "int64"
+      },
+      "energy_%": {
+        "observed_dtype": "str",
+        "expected_dtype": "int64"
+      },
+      "acousticness_%": {
+        "observed_dtype": "str",
+        "expected_dtype": "int64"
+      },
+      "instrumentalness_%": {
+        "observed_dtype": "str",
+        "expected_dtype": "int64"
+      },
+      "liveness_%": {
+        "observed_dtype": "str",
+        "expected_dtype": "int64"
+      },
+      "speechiness_%": {
+        "observed_dtype": "str",
+        "expected_dtype": "int64"
+      },
+      "bpm": {
+        "observed_dtype": "str",
+        "expected_dtype": "int64"
+      },
+      "key": {
+        "observed_dtype": "str",
+        "expected_dtype": "str"
+      },
+      "mode": {
+        "observed_dtype": "str",
+        "expected_dtype": "str"
+      }
+    },
+    "inconsistencies": [
+      {
+        "column": "danceability_%",
+        "observed_dtype": "str",
+        "expected_dtype": "int64"
+      },
+      {
+        "column": "valence_%",
+        "observed_dtype": "str",
+        "expected_dtype": "int64"
+      },
+      {
+        "column": "energy_%",
+        "observed_dtype": "str",
+        "expected_dtype": "int64"
+      },
+      {
+        "column": "acousticness_%",
+        "observed_dtype": "str",
+        "expected_dtype": "int64"
+      },
+      {
+        "column": "instrumentalness_%",
+        "observed_dtype": "str",
+        "expected_dtype": "int64"
+      },
+      {
+        "column": "liveness_%",
+        "observed_dtype": "str",
+        "expected_dtype": "int64"
+      },
+      {
+        "column": "speechiness_%",
+        "observed_dtype": "str",
+        "expected_dtype": "int64"
+      },
+      {
+        "column": "bpm",
+        "observed_dtype": "str",
+        "expected_dtype": "int64"
+      }
+    ]
+  },
+  "fields_requiring_conversion_or_cleaning": [
+    {
+      "field": "released_year",
+      "observed_dtype": "str",
+      "comparability_risk": "Observed dtype is text (conflicts with profile evidence int64); all year/month/day combinations are valid and can be combined into dates, but no datetime column exists, so temporal ordering/trend analysis requires explicit combination into a datetime field."
+    },
+    {
+      "field": "released_month",
+      "observed_dtype": "str",
+      "comparability_risk": "Observed dtype is text (conflicts with profile evidence int64); all year/month/day combinations are valid and can be combined into dates, but no datetime column exists, so temporal ordering/trend analysis requires explicit combination into a datetime field."
+    },
+    {
+      "field": "released_day",
+      "observed_dtype": "str",
+      "comparability_risk": "Observed dtype is text (conflicts with profile evidence int64); all year/month/day combinations are valid and can be combined into dates, but no datetime column exists, so temporal ordering/trend analysis requires explicit combination into a datetime field."
+    },
+    {
+      "field": "streams",
+      "observed_dtype": "str",
+      "comparability_risk": "Numeric quantities stored as text; sorting/aggregation would be lexicographic or fail, making cross-track comparisons invalid until cast."
+    },
+    {
+      "field": "in_deezer_playlists",
+      "observed_dtype": "str",
+      "comparability_risk": "Numeric quantities stored as text; sorting/aggregation would be lexicographic or fail, making cross-track comparisons invalid until cast."
+    },
+    {
+      "field": "in_shazam_charts",
+      "observed_dtype": "str",
+      "comparability_risk": "Numeric quantities stored as text; sorting/aggregation would be lexicographic or fail, making cross-track comparisons invalid until cast."
+    },
+    {
+      "field": "bpm",
+      "observed_dtype": "str",
+      "comparability_risk": "Observed dtype conflicts with profile evidence; downstream typing assumptions may break."
+    },
+    {
+      "field": "danceability_%",
+      "observed_dtype": "str",
+      "comparability_risk": "Observed dtype conflicts with profile evidence; downstream typing assumptions may break."
+    },
+    {
+      "field": "valence_%",
+      "observed_dtype": "str",
+      "comparability_risk": "Observed dtype conflicts with profile evidence; downstream typing assumptions may break."
+    },
+    {
+      "field": "energy_%",
+      "observed_dtype": "str",
+      "comparability_risk": "Observed dtype conflicts with profile evidence; downstream typing assumptions may break."
+    },
+    {
+      "field": "acousticness_%",
+      "observed_dtype": "str",
+      "comparability_risk": "Observed dtype conflicts with profile evidence; downstream typing assumptions may break."
+    },
+    {
+      "field": "instrumentalness_%",
+      "observed_dtype": "str",
+      "comparability_risk": "Observed dtype conflicts with profile evidence; downstream typing assumptions may break."
+    },
+    {
+      "field": "liveness_%",
+      "observed_dtype": "str",
+      "comparability_risk": "Observed dtype conflicts with profile evidence; downstream typing assumptions may break."
+    },
+    {
+      "field": "speechiness_%",
+      "observed_dtype": "str",
+      "comparability_risk": "Observed dtype conflicts with profile evidence; downstream typing assumptions may break."
+    }
+  ],
+  "evidence_artifacts": [
+    {
+      "artifact_id": "R1_T2_E01",
+      "path": "output/runs/spotify_plan_01/evidence/R1_T2/column_type_parseability_audit.csv",
+      "format": "csv",
+      "description": "Complete per-column dtype and parseability audit for all 24 columns, including numeric-parse counts for text-typed numeric fields.",
+      "columns": [
+        "column",
+        "observed_dtype",
+        "numeric_parse_count",
+        "non_numeric_count",
+        "missing_marker_count",
+        "requires_conversion"
+      ],
+      "record_count": 24,
+      "purpose": "Detailed evidence for type and format consistency conclusions."
+    },
+    {
+      "artifact_id": "R1_T2_E02",
+      "path": "output/runs/spotify_plan_01/evidence/R1_T2/non_numeric_tokens_and_invalid_dates.csv",
+      "format": "csv",
+      "description": "Complete list of non-numeric tokens observed in text-typed numeric fields and complete list of invalid released_year/month/day combinations.",
+      "columns": [
+        "column",
+        "token_or_combination",
+        "occurrence_count",
+        "issue_type"
+      ],
+      "record_count": 1,
+      "purpose": "Detailed evidence for parseability and release-date coherence conclusions."
+    }
+  ],
+  "checks": [],
+  "execution": {
+    "exit_code": 0,
+    "files_created": [
+      "output/runs/spotify_plan_01/evidence/R1_T2/column_type_parseability_audit.csv",
+      "output/runs/spotify_plan_01/evidence/R1_T2/non_numeric_tokens_and_invalid_dates.csv"
+    ],
+    "files_modified": [],
+    "functions_added": [
+      "audit_column_dtypes",
+      "parse_numeric_text_fields",
+      "assess_release_date_coherence",
+      "audit_audio_feature_typing",
+      "run_type_format_audit"
+    ],
+    "functions_reused": [
+      "load_spotify_songs"
+    ]
+  },
+  "artifacts": [
+    "output/runs/spotify_plan_01/evidence/R1_T2/column_type_parseability_audit.csv",
+    "output/runs/spotify_plan_01/evidence/R1_T2/non_numeric_tokens_and_invalid_dates.csv"
+  ],
+  "limitations": [],
+  "errors": []
+}

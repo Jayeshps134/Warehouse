@@ -1,0 +1,338 @@
+{
+  "responsibility_id": "R8",
+  "task_id": "T1",
+  "run_id": "spotify_plan_01",
+  "status": "completed",
+  "validation_protocol": {
+    "protocol": "repeated_k_fold_cross_validation",
+    "n_splits": 5,
+    "n_repeats": 3,
+    "random_state": 42,
+    "total_folds": 15,
+    "held_out_test_size": 0.2,
+    "rationale": "Modest sample (~953 rows): 5-fold repeated 3x yields ~190 validation rows per fold and 15 fold-level metric values per model for variability estimation, while every row is validated multiple times."
+  },
+  "outcome_specifications": [
+    {
+      "outcome": "streams",
+      "outcome_type": "regression",
+      "target_semantics": "continuous (streams count, log1p-transformed for fitting)",
+      "transform": "log1p",
+      "n_predictors": 40,
+      "candidate_models": [
+        "streams_ridge_baseline",
+        "streams_random_forest_alternative"
+      ],
+      "baselines": [
+        "baseline_mean",
+        "baseline_median"
+      ],
+      "metrics": [
+        "rmse",
+        "mae",
+        "r2"
+      ],
+      "summary": {
+        "baseline_mean": {
+          "rmse": {
+            "mean": 605306149.6559622,
+            "std": 50239980.34240574,
+            "min": 524477929.8016998,
+            "max": 689801392.8409503,
+            "n_folds": 15
+          },
+          "mae": {
+            "mean": 368056675.94341815,
+            "std": 28405105.557897992,
+            "min": 327405733.4036216,
+            "max": 416625577.89233,
+            "n_folds": 15
+          },
+          "r2": {
+            "mean": -0.1513728126201064,
+            "std": 0.04068038744077233,
+            "min": -0.21353806269003472,
+            "max": -0.07545877612182705,
+            "n_folds": 15
+          }
+        },
+        "baseline_median": {
+          "rmse": {
+            "mean": 607276681.7119666,
+            "std": 50081605.10163985,
+            "min": 525657917.04358774,
+            "max": 691698249.9878551,
+            "n_folds": 15
+          },
+          "mae": {
+            "mean": 368044383.7255563,
+            "std": 28551713.51714611,
+            "min": 326396771.405427,
+            "max": 416531549.19895285,
+            "n_folds": 15
+          },
+          "r2": {
+            "mean": -0.15895128511314177,
+            "std": 0.040175080196922515,
+            "min": -0.22370712246659075,
+            "max": -0.0841808760039009,
+            "n_folds": 15
+          }
+        },
+        "streams_ridge_baseline": {
+          "rmse": {
+            "mean": 596750354.505161,
+            "std": 49988271.50260216,
+            "min": 516011319.75752807,
+            "max": 673159550.5018743,
+            "n_folds": 15
+          },
+          "mae": {
+            "mean": 363155808.12674814,
+            "std": 24593209.69481464,
+            "min": 326001703.0099755,
+            "max": 399104796.61437476,
+            "n_folds": 15
+          },
+          "r2": {
+            "mean": -0.12427273269688627,
+            "std": 0.12805552714570495,
+            "min": -0.4938963408813839,
+            "max": 0.004630157935967882,
+            "n_folds": 15
+          }
+        },
+        "streams_random_forest_alternative": {
+          "rmse": {
+            "mean": 445300717.5068969,
+            "std": 38409945.78218777,
+            "min": 395131407.0337117,
+            "max": 501992038.35982823,
+            "n_folds": 15
+          },
+          "mae": {
+            "mean": 262414644.35616153,
+            "std": 23778982.547211617,
+            "min": 222760588.86149445,
+            "max": 312417176.92013764,
+            "n_folds": 15
+          },
+          "r2": {
+            "mean": 0.3755001919334757,
+            "std": 0.051803745584629364,
+            "min": 0.2623224413047548,
+            "max": 0.4751173950840675,
+            "n_folds": 15
+          }
+        }
+      },
+      "key_result": {
+        "primary_metric": "r2",
+        "per_metric": {
+          "rmse": {
+            "best_candidate": "streams_random_forest_alternative",
+            "best_candidate_mean": 445300717.5068969,
+            "best_baseline": "baseline_mean",
+            "best_baseline_mean": 605306149.6559622,
+            "candidate_beats_baseline": true
+          },
+          "mae": {
+            "best_candidate": "streams_random_forest_alternative",
+            "best_candidate_mean": 262414644.35616153,
+            "best_baseline": "baseline_median",
+            "best_baseline_mean": 368044383.7255563,
+            "candidate_beats_baseline": true
+          },
+          "r2": {
+            "best_candidate": "streams_random_forest_alternative",
+            "best_candidate_mean": 0.3755001919334757,
+            "best_baseline": "baseline_mean",
+            "best_baseline_mean": -0.1513728126201064,
+            "candidate_beats_baseline": true
+          }
+        },
+        "summary": "Best candidate streams_random_forest_alternative (r2 mean 0.3755001919334757) vs best baseline baseline_mean (r2 mean -0.1513728126201064); candidate beats baseline: True."
+      }
+    },
+    {
+      "outcome": "in_spotify_playlists",
+      "outcome_type": "regression",
+      "target_semantics": "count (non-negative integer playlist inclusion count)",
+      "transform": "none",
+      "n_predictors": 40,
+      "candidate_models": [
+        "platform_outcome_poisson_baseline",
+        "platform_outcome_random_forest_alternative"
+      ],
+      "baselines": [
+        "baseline_mean",
+        "baseline_median"
+      ],
+      "metrics": [
+        "rmse",
+        "mae",
+        "r2"
+      ],
+      "summary": {
+        "baseline_mean": {
+          "rmse": {
+            "mean": 7833.303026627353,
+            "std": 1091.262174437216,
+            "min": 6381.388096400727,
+            "max": 9462.35197483445,
+            "n_folds": 15
+          },
+          "mae": {
+            "mean": 5089.683637319509,
+            "std": 427.2804032364315,
+            "min": 4375.197565013451,
+            "max": 5665.397213216526,
+            "n_folds": 15
+          },
+          "r2": {
+            "mean": -0.008763052939544203,
+            "std": 0.00973126095070668,
+            "min": -0.03729302759014419,
+            "max": -3.205455402222057e-06,
+            "n_folds": 15
+          }
+        },
+        "baseline_median": {
+          "rmse": {
+            "mean": 8360.332823944527,
+            "std": 1221.4489652109917,
+            "min": 6555.368155384683,
+            "max": 10154.155275612864,
+            "n_folds": 15
+          },
+          "mae": {
+            "mean": 4239.99592908974,
+            "std": 539.940122240476,
+            "min": 3477.410994764398,
+            "max": 4933.685863874345,
+            "n_folds": 15
+          },
+          "r2": {
+            "mean": -0.14721020164020462,
+            "std": 0.03394012776244898,
+            "min": -0.20981244765902285,
+            "max": -0.0946248850087994,
+            "n_folds": 15
+          }
+        },
+        "platform_outcome_poisson_baseline": {
+          "rmse": {
+            "mean": 8308.479150662806,
+            "std": 2076.9183711998485,
+            "min": 6328.417478275203,
+            "max": 13044.247172793286,
+            "n_folds": 15
+          },
+          "mae": {
+            "mean": 4671.534035401902,
+            "std": 355.47422897486865,
+            "min": 4142.69170600595,
+            "max": 5255.982604068103,
+            "n_folds": 15
+          },
+          "r2": {
+            "mean": -0.2999384237353066,
+            "std": 0.9940727675839277,
+            "min": -2.8105509532645128,
+            "max": 0.24004698697639704,
+            "n_folds": 15
+          }
+        },
+        "platform_outcome_random_forest_alternative": {
+          "rmse": {
+            "mean": 5840.837776736536,
+            "std": 720.104111264684,
+            "min": 4734.224224105707,
+            "max": 7239.811742121157,
+            "n_folds": 15
+          },
+          "mae": {
+            "mean": 3399.5853944285054,
+            "std": 412.6116057010398,
+            "min": 2820.150612388715,
+            "max": 4077.0048881556336,
+            "n_folds": 15
+          },
+          "r2": {
+            "mean": 0.43301021065269957,
+            "std": 0.06807987928957777,
+            "min": 0.2582146160163875,
+            "max": 0.5219499999077968,
+            "n_folds": 15
+          }
+        }
+      },
+      "key_result": {
+        "primary_metric": "r2",
+        "per_metric": {
+          "rmse": {
+            "best_candidate": "platform_outcome_random_forest_alternative",
+            "best_candidate_mean": 5840.837776736536,
+            "best_baseline": "baseline_mean",
+            "best_baseline_mean": 7833.303026627353,
+            "candidate_beats_baseline": true
+          },
+          "mae": {
+            "best_candidate": "platform_outcome_random_forest_alternative",
+            "best_candidate_mean": 3399.5853944285054,
+            "best_baseline": "baseline_median",
+            "best_baseline_mean": 4239.99592908974,
+            "candidate_beats_baseline": true
+          },
+          "r2": {
+            "best_candidate": "platform_outcome_random_forest_alternative",
+            "best_candidate_mean": 0.43301021065269957,
+            "best_baseline": "baseline_mean",
+            "best_baseline_mean": -0.008763052939544203,
+            "candidate_beats_baseline": true
+          }
+        },
+        "summary": "Best candidate platform_outcome_random_forest_alternative (r2 mean 0.43301021065269957) vs best baseline baseline_mean (r2 mean -0.008763052939544203); candidate beats baseline: True."
+      }
+    }
+  ],
+  "outcome_type_statement": "All R7 outcomes are regression targets: streams (continuous, log1p-transformed) and platform count outcomes (non-negative integer counts). Metric set: RMSE, MAE, R2.",
+  "metric_set": [
+    "rmse",
+    "mae",
+    "r2"
+  ],
+  "n_fold_records": 360,
+  "evidence_artifacts": [
+    {
+      "artifact_id": "R8_T1_E01",
+      "path": "output/runs/spotify_plan_01/evidence/R8_T1/candidate_vs_baseline_metrics.csv",
+      "format": "csv",
+      "description": "Per-model, per-baseline, per-metric, per-fold metric values under repeated CV.",
+      "columns": [
+        "model",
+        "baseline",
+        "metric",
+        "fold",
+        "value",
+        "repeat",
+        "outcome",
+        "outcome_type"
+      ],
+      "record_count": 360,
+      "purpose": "Detailed supporting evidence for candidate-versus-baseline comparison."
+    },
+    {
+      "artifact_id": "R8_T1_E02",
+      "path": "output/runs/spotify_plan_01/evidence/R8_T1/candidate_vs_baseline_plot.png",
+      "format": "png",
+      "description": "Plot of candidate-versus-baseline metric distributions across folds.",
+      "purpose": "Visual evidence supporting the baseline comparison conclusion."
+    }
+  ],
+  "limitations": [
+    "Models refit inside each CV training fold using R7 hyperparameters; R7 persisted artifacts are not re-scored on a single held-out set.",
+    "Modest sample (~953 rows) limits precision of fold-level estimates."
+  ],
+  "errors": []
+}

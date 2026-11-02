@@ -1,0 +1,128 @@
+{
+  "responsibility_id": "R4",
+  "task_id": "T3",
+  "status": "completed",
+  "n_rows": 953,
+  "audio_features_profiled": [
+    "bpm",
+    "danceability_%",
+    "valence_%",
+    "energy_%",
+    "acousticness_%",
+    "instrumentalness_%",
+    "liveness_%",
+    "speechiness_%"
+  ],
+  "skew_threshold_for_transform": 1.0,
+  "high_corr_threshold": 0.7,
+  "skew_summary": [
+    {"feature": "bpm", "skew": 0.41324554805389563, "mean": 122.54039874081847, "median": 121.0, "max": 206.0, "high_correlation_partner": "", "correlation": null},
+    {"feature": "danceability_%", "skew": -0.4358781336949469, "mean": 66.96956977964324, "median": 69.0, "max": 96.0, "high_correlation_partner": "", "correlation": null},
+    {"feature": "valence_%", "skew": 0.008223536857626971, "mean": 51.43126967471144, "median": 51.0, "max": 97.0, "high_correlation_partner": "", "correlation": null},
+    {"feature": "energy_%", "skew": -0.4463992182089164, "mean": 64.2791185729276, "median": 66.0, "max": 97.0, "high_correlation_partner": "", "correlation": null},
+    {"feature": "acousticness_%", "skew": 0.9524616977684848, "mean": 27.057712486883524, "median": 18.0, "max": 97.0, "high_correlation_partner": "", "correlation": null},
+    {"feature": "instrumentalness_%", "skew": 7.124217248314748, "mean": 1.5813221406086044, "median": 0.0, "max": 91.0, "high_correlation_partner": "", "correlation": null},
+    {"feature": "liveness_%", "skew": 2.104280045529731, "mean": 18.213011542497377, "median": 12.0, "max": 97.0, "high_correlation_partner": "", "correlation": null},
+    {"feature": "speechiness_%", "skew": 1.9346683431950478, "mean": 10.131164742917104, "median": 6.0, "max": 64.0, "high_correlation_partner": "", "correlation": null}
+  ],
+  "high_correlation_pairs": [],
+  "transformations": [
+    {"feature": "bpm", "representation": "bpm__zscore", "transform": "zscore_standardization", "skew": 0.41324554805389563, "justification": "Standardized for scale-sensitive models; percentage features are bounded 0-100 and bpm has a wide range."},
+    {"feature": "danceability_%", "representation": "danceability_%__zscore", "transform": "zscore_standardization", "skew": -0.4358781336949469, "justification": "Standardized for scale-sensitive models; percentage features are bounded 0-100 and bpm has a wide range."},
+    {"feature": "valence_%", "representation": "valence_%__zscore", "transform": "zscore_standardization", "skew": 0.008223536857626971, "justification": "Standardized for scale-sensitive models; percentage features are bounded 0-100 and bpm has a wide range."},
+    {"feature": "energy_%", "representation": "energy_%__zscore", "transform": "zscore_standardization", "skew": -0.4463992182089164, "justification": "Standardized for scale-sensitive models; percentage features are bounded 0-100 and bpm has a wide range."},
+    {"feature": "acousticness_%", "representation": "acousticness_%__zscore", "transform": "zscore_standardization", "skew": 0.9524616977684848, "justification": "Standardized for scale-sensitive models; percentage features are bounded 0-100 and bpm has a wide range."},
+    {"feature": "instrumentalness_%", "representation": "instrumentalness_%__zscore", "transform": "zscore_standardization", "skew": 7.124217248314748, "justification": "Standardized for scale-sensitive models; percentage features are bounded 0-100 and bpm has a wide range."},
+    {"feature": "instrumentalness_%", "representation": "instrumentalness_%__log1p", "transform": "log1p", "skew": 7.124217248314748, "justification": "Skew 7.124 exceeds threshold 1.0; log1p reduces right-skew for linear models."},
+    {"feature": "liveness_%", "representation": "liveness_%__zscore", "transform": "zscore_standardization", "skew": 2.104280045529731, "justification": "Standardized for scale-sensitive models; percentage features are bounded 0-100 and bpm has a wide range."},
+    {"feature": "liveness_%", "representation": "liveness_%__log1p", "transform": "log1p", "skew": 2.104280045529731, "justification": "Skew 2.104 exceeds threshold 1.0; log1p reduces right-skew for linear models."},
+    {"feature": "speechiness_%", "representation": "speechiness_%__zscore", "transform": "zscore_standardization", "skew": 1.9346683431950478, "justification": "Standardized for scale-sensitive models; percentage features are bounded 0-100 and bpm has a wide range."},
+    {"feature": "speechiness_%", "representation": "speechiness_%__log1p", "transform": "log1p", "skew": 1.9346683431950478, "justification": "Skew 1.935 exceeds threshold 1.0; log1p reduces right-skew for linear models."}
+  ],
+  "key_encoding": {
+    "missing_count": 95,
+    "missing_pct": 9.968520461699896,
+    "categories": ["A", "A#", "B", "C#", "D", "D#", "E", "F", "F#", "G", "G#", "missing"],
+    "encoded_columns": ["key_A", "key_A#", "key_B", "key_C#", "key_D", "key_D#", "key_E", "key_F", "key_F#", "key_G", "key_G#", "key_missing"],
+    "treatment": "explicit_missing_category_one_hot"
+  },
+  "mode_artist_count_encoding": {
+    "mode_mapping": {"Major": 1, "Minor": 0},
+    "mode_unknown_count": 0,
+    "artist_count_mean": 1.5561385099685205,
+    "artist_count_median": 1.0,
+    "artist_count_max": 8.0,
+    "artist_count_missing": 0,
+    "schemes": {
+      "mode_is_major": "binary 1=Major, 0=Minor",
+      "artist_count": "raw integer count",
+      "artist_count_is_group": "binary 1 if artist_count>=2 else 0"
+    }
+  },
+  "feature_matrix_specification": [
+    {"feature": "bpm__zscore", "encoding": "zscore_standardization", "dtype": "float64", "missingness_treatment": "none (source has no missing values)"},
+    {"feature": "danceability_%__zscore", "encoding": "zscore_standardization", "dtype": "float64", "missingness_treatment": "none (source has no missing values)"},
+    {"feature": "valence_%__zscore", "encoding": "zscore_standardization", "dtype": "float64", "missingness_treatment": "none (source has no missing values)"},
+    {"feature": "energy_%__zscore", "encoding": "zscore_standardization", "dtype": "float64", "missingness_treatment": "none (source has no missing values)"},
+    {"feature": "acousticness_%__zscore", "encoding": "zscore_standardization", "dtype": "float64", "missingness_treatment": "none (source has no missing values)"},
+    {"feature": "instrumentalness_%__zscore", "encoding": "zscore_standardization", "dtype": "float64", "missingness_treatment": "none (source has no missing values)"},
+    {"feature": "instrumentalness_%__log1p", "encoding": "log1p", "dtype": "float64", "missingness_treatment": "none (source has no missing values)"},
+    {"feature": "liveness_%__zscore", "encoding": "zscore_standardization", "dtype": "float64", "missingness_treatment": "none (source has no missing values)"},
+    {"feature": "liveness_%__log1p", "encoding": "log1p", "dtype": "float64", "missingness_treatment": "none (source has no missing values)"},
+    {"feature": "speechiness_%__zscore", "encoding": "zscore_standardization", "dtype": "float64", "missingness_treatment": "none (source has no missing values)"},
+    {"feature": "speechiness_%__log1p", "encoding": "log1p", "dtype": "float64", "missingness_treatment": "none (source has no missing values)"},
+    {"feature": "key_A", "encoding": "one_hot", "dtype": "int64", "missingness_treatment": "missing mapped to key_missing"},
+    {"feature": "key_A#", "encoding": "one_hot", "dtype": "int64", "missingness_treatment": "missing mapped to key_missing"},
+    {"feature": "key_B", "encoding": "one_hot", "dtype": "int64", "missingness_treatment": "missing mapped to key_missing"},
+    {"feature": "key_C#", "encoding": "one_hot", "dtype": "int64", "missingness_treatment": "missing mapped to key_missing"},
+    {"feature": "key_D", "encoding": "one_hot", "dtype": "int64", "missingness_treatment": "missing mapped to key_missing"},
+    {"feature": "key_D#", "encoding": "one_hot", "dtype": "int64", "missingness_treatment": "missing mapped to key_missing"},
+    {"feature": "key_E", "encoding": "one_hot", "dtype": "int64", "missingness_treatment": "missing mapped to key_missing"},
+    {"feature": "key_F", "encoding": "one_hot", "dtype": "int64", "missingness_treatment": "missing mapped to key_missing"},
+    {"feature": "key_F#", "encoding": "one_hot", "dtype": "int64", "missingness_treatment": "missing mapped to key_missing"},
+    {"feature": "key_G", "encoding": "one_hot", "dtype": "int64", "missingness_treatment": "missing mapped to key_missing"},
+    {"feature": "key_G#", "encoding": "one_hot", "dtype": "int64", "missingness_treatment": "missing mapped to key_missing"},
+    {"feature": "key_missing", "encoding": "one_hot", "dtype": "int64", "missingness_treatment": "explicit key_missing category"},
+    {"feature": "mode_is_major", "encoding": "binary", "dtype": "int64", "missingness_treatment": "unknown mapped to 0 (Minor) with documented count"},
+    {"feature": "artist_count", "encoding": "raw_count", "dtype": "float64", "missingness_treatment": "none (source has no missing values)"},
+    {"feature": "artist_count_is_group", "encoding": "binary", "dtype": "int64", "missingness_treatment": "missing treated as solo (1)"}
+  ],
+  "processed_dataset": "data/processed/spotify_songs_audio_attribute_features.csv",
+  "processed_columns_count": 26,
+  "processed_columns": [
+    "bpm__zscore", "danceability_%__zscore", "valence_%__zscore", "energy_%__zscore", "acousticness_%__zscore", "instrumentalness_%__zscore", "instrumentalness_%__log1p", "liveness_%__zscore", "liveness_%__log1p", "speechiness_%__zscore", "speechiness_%__log1p", "key_A", "key_A#", "key_B", "key_C#", "key_D", "key_D#", "key_E", "key_F", "key_F#", "key_G", "key_G#", "key_missing", "mode_is_major", "artist_count", "artist_count_is_group"
+  ],
+  "evidence_artifacts": [
+    {
+      "artifact_id": "R4_T3_E01",
+      "path": "output/runs/spotify_plan_01/evidence/R4_T3/audio_feature_skew_collinearity.csv",
+      "format": "csv",
+      "description": "Skew statistics and collinearity summary for bpm and all percentage audio features, including high-correlation pairs.",
+      "columns": ["feature", "skew", "mean", "median", "max", "high_correlation_partner", "correlation"],
+      "record_count": 8,
+      "purpose": "Supports the skew/collinearity profiling and transformation justification."
+    },
+    {
+      "artifact_id": "R4_T3_E02",
+      "path": "output/runs/spotify_plan_01/evidence/R4_T3/feature_matrix_specification.csv",
+      "format": "csv",
+      "description": "Analysis-ready feature matrix specification listing each music-attribute feature, its encoding scheme, and dtype.",
+      "columns": ["feature", "encoding", "dtype", "missingness_treatment", "justification"],
+      "record_count": 26,
+      "purpose": "Supports the feature matrix specification."
+    },
+    {
+      "artifact_id": "R4_T3_E03",
+      "path": "output/runs/spotify_plan_01/evidence/R4_T3/audio_feature_correlation_heatmap.png",
+      "format": "png",
+      "description": "Correlation heatmap of bpm and percentage audio features supporting the collinearity assessment.",
+      "columns": [],
+      "record_count": null,
+      "purpose": "Visual evidence supporting the collinearity conclusion."
+    }
+  ],
+  "limitations": [
+    "No high-correlation pairs (|r|>=0.7) were found among the profiled audio features, so no collinearity-driven feature reduction was applied."
+  ],
+  "errors": []
+}

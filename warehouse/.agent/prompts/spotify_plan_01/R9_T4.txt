@@ -1,0 +1,57 @@
+You are implementing task T4 of responsibility R9 (interpretation_synthesis) in the warehouse workspace. Run ID is spotify_plan_01. Do not implement or answer any other task (T1, T2, T3) beyond what T4 requires as a read-only dependency.
+
+ANALYTICAL OBJECTIVE
+Using upstream modeling and evaluation results, explain in domain terms what the models do and do not establish about music performance, reporting performance and robustness only as characterized by the upstream evaluation. Then derive a prioritized set of actionable insights, each explicitly linked to the analytical evidence supporting it and to the limitation(s) that qualify it. Conclude with an explicit list of causal or overconfident predictive claims that must be withheld, together with the reason each is unsupported. Coverage: interpreting model findings in domain terms; synthesizing evidence-backed actionable intelligence; avoiding unsupported causal claims; connecting predictive findings to documented limitations.
+
+Treat the following profile evidence as items to verify against actual upstream findings and data, not as values to reproduce regardless of results: (a) profile reports target_column = None, so any predictive outcome must have been explicitly selected and justified upstream; (b) platform popularity and chart measures are observational indicators, not controlled or experimental outcomes; (c) documented missingness (key 9.97%, in_shazam_charts 5.25%) and text-typed numeric fields (streams, in_deezer_playlists) limit precision of claims derived from models using these variables; (d) no duplicate rows and high track_name uniqueness (943 of 953) support song-level interpretation while still requiring limitation-aware conclusions. If actual upstream findings or data disagree with any of these, report the discrepancy honestly in findings/limitations rather than forcing agreement.
+
+FILES AND OWNERSHIP
+- Create the new file src/responsibilities/interpretation_synthesis/predictive_insight_synthesis.py (it does not yet exist in the snapshot; create it directly with write_file at this exact path). It must implement these owned functions: load_upstream_modeling_and_evaluation_findings, summarize_model_scope_and_limits, derive_prioritized_actionable_insights, link_insights_to_evidence_and_limitations, enumerate_withheld_claims, write_predictive_insight_evidence, run_predictive_insight_synthesis.
+- Reuse the existing shared loader src/responsibilities/interpretation_synthesis/data_loader.py (functions run_dir, findings_dir, evidence_dir, findings_path, ensure_dir, read_json, write_json, list_findings, load_findings_by_task, load_upstream_findings, load_evidence_csv, load_raw_songs_columns). Read it first to confirm signatures; do not duplicate its loading logic in the task module.
+- The responsibility pipeline src/responsibilities/interpretation_synthesis/pipeline.py already exists and dispatches by --task-id. Read it first; if it does not already route T4 to run_predictive_insight_synthesis, make the minimal edit to add that dispatch while preserving existing T1/T2/T3 behavior. Do not otherwise refactor it.
+- Do not modify upstream responsibility modules (predictive_modeling, model_evaluation_validation, feature_engineering_modeling_readiness, association_analysis, segmentation_archetype_analysis, anomaly_outlier_analysis, dataset_quality_profiling, descriptive_distribution_analysis). Read only their outputs.
+- Dependency: T4 depends on T1. Read output/runs/spotify_plan_01/findings/R9_T1.json (and its evidence under output/runs/spotify_plan_01/evidence/R9_T1/) to obtain limitation_ids. If R9_T1.json is missing, do not fabricate limitation IDs; report blocked status with an error and stop.
+
+INPUTS TO READ (from output/runs/spotify_plan_01/findings/ and output/runs/spotify_plan_01/evidence/)
+- R9_T1.json limitation register (required, for limitation_id resolution).
+- Upstream predictive modeling findings (predictive_modeling responsibility, e.g. outcome_selection, model_family_specification, streams_model_development, platform_outcome_model_development findings).
+- Upstream model evaluation/validation findings (model_evaluation_validation responsibility, e.g. baseline_comparison, evaluation_metrics, leakage_audit, overfitting_stability, subgroup_generalization, validation_protocol findings).
+- Optionally R9_T2.json and R9_T3.json if present, to cross-reference statistical and segment evidence when linking insights. Do not require them; if absent, note it.
+Use load_upstream_findings / load_findings_by_task from the shared loader to discover and read these. Do not read data/raw/ directly; if a raw column check is genuinely needed, use load_raw_songs_columns from the shared loader.
+
+IMPLEMENTATION STEPS
+1. load_upstream_modeling_and_evaluation_findings: load modeling and evaluation findings via the shared loader; return a normalized structure keyed by source finding with the fields needed downstream (outcome/target used, model families, evaluation metrics, robustness/stability indicators, leakage flags, subgroup notes).
+2. summarize_model_scope_and_limits: produce a domain-terms summary of what the models do and do not establish, reporting performance and robustness only as characterized by the upstream evaluation (do not invent metrics). Explicitly note that target_column = None in the profile means the outcome was selected upstream, and state which outcome(s) the upstream findings actually used.
+3. derive_prioritized_actionable_insights: derive a prioritized list of actionable insights grounded in the upstream modeling/evaluation plus statistical and segment evidence; assign priority_rank deterministically.
+4. link_insights_to_evidence_and_limitations: attach supporting_evidence_reference (upstream finding/artifact reference) and qualifying_limitation_reference (one or more limitation_ids) to each insight. Every qualifying_limitation_reference must resolve to a limitation_id present in R9_T1.json; validate this and fail loudly if any does not resolve.
+5. enumerate_withheld_claims: build the withheld-claims list. It must contain at least one entry for each of: (i) causal claims about audio features driving streams, (ii) causal claims about platform presence driving popularity, (iii) overconfident predictive claims given target_column = None and documented missingness. Each entry states the withheld_claim, reason_unsupported, and related_limitation_id (resolving to R9_T1.json).
+6. write_predictive_insight_evidence: write the three evidence artifacts below from actual computed results, deterministic ordering, exact required columns.
+7. run_predictive_insight_synthesis: orchestrate the above, write the primary finding JSON, and return the structured result.
+
+EVIDENCE ARTIFACTS (all mandatory; generate from actual execution; do not fabricate records, counts, or metadata; do not truncate; if any cannot be generated, record the failure in errors and limitations and reflect it in status)
+- R9_T4_E01: output/runs/spotify_plan_01/evidence/R9_T4/actionable_insights.csv, format csv. Required columns exactly: insight_id, priority_rank, insight_text, supporting_evidence_reference, qualifying_limitation_reference. One row per prioritized insight; supports the actionable-insight synthesis.
+- R9_T4_E02: output/runs/spotify_plan_01/evidence/R9_T4/withheld_claims.csv, format csv. Required columns exactly: claim_id, withheld_claim, reason_unsupported, related_limitation_id. One row per withheld claim; supports the withheld-claims list.
+- R9_T4_E03: output/runs/spotify_plan_01/evidence/R9_T4/predictive_insight_synthesis.md, format md. Human-readable synthesis presenting the model-scope summary, prioritized actionable insights with evidence and limitation links, and the withheld-claims list.
+
+PRIMARY FINDING JSON
+Write output/runs/spotify_plan_01/findings/R9_T4.json containing a compact model-scope summary, the prioritized actionable-insight list (each with supporting_evidence_reference and qualifying_limitation_reference), and the withheld-claims list. Reference all three evidence artifacts by artifact_id and path. Keep essential conclusions, key counts/percentages, validation/check outcomes, limitations, and artifact references in the JSON; push exhaustive per-item detail into the CSVs/MD. Do not overwrite other tasks' findings or prior runs.
+
+ACCEPTANCE CRITERIA (verify by actual execution)
+- Running the pipeline with --run-id spotify_plan_01 --responsibility-id R9 --task-id T4 writes output/runs/spotify_plan_01/findings/R9_T4.json containing a model-scope summary, a prioritized actionable-insight list, and a withheld-claims list.
+- Each actionable insight includes supporting_evidence_reference and qualifying_limitation_reference, and every qualifying_limitation_reference resolves to a limitation_id present in R9_T1.json (validate programmatically and report the check result).
+- The withheld_claims list contains at least one entry for each of: causal claims about audio features driving streams, causal claims about platform presence driving popularity, and overconfident predictive claims given target_column = None and documented missingness; each states the reason it is unsupported.
+- R9_T4_E01 exists with the exact required columns; R9_T4_E02 exists with the exact required columns; R9_T4_E03 exists and presents model-scope summary, prioritized insights, and withheld-claims list.
+- All outputs are written beneath output/runs/spotify_plan_01/; no writes to data/raw/; no unit-test files or test directories created.
+
+CONSTRAINTS
+- Workspace-relative paths only; no absolute paths or '..'.
+- No new third-party dependencies; use standard library and packages already present.
+- Do not create unit tests or test directories; verify through execution and generated artifacts.
+- Preserve existing pipeline behavior for T1/T2/T3 when editing pipeline.py.
+- Do not invent measurements, execution outcomes, checks, or artifacts. Report discrepancies from profile_evidence honestly.
+
+EXECUTION AND VALIDATION
+Run the actual task entry point (e.g. python -m src.responsibilities.interpretation_synthesis.pipeline --run-id spotify_plan_01 --responsibility-id R9 --task-id T4, or the pipeline's documented invocation). Inspect the real exit status, confirm the finding JSON and all three evidence artifacts were written, and verify the limitation-reference resolution check actually ran and passed. Do not claim a check passed unless it ran and passed.
+
+RETURN VALUE
+Return a JSON object with at least: responsibility_id ("R9"), task_id ("T4"), status (completed|partial|blocked|failed), findings (object with actual calculated/observed results), evidence (array of source columns, counts, calculations, or output references), evidence_artifacts (array of references to the three evidence files), checks (array of {name, passed, details}), execution (object with exit_code, files_created, files_modified, functions_added, functions_reused), artifacts (array of warehouse-relative paths), limitations (array), errors (array). If implementation, execution, or validation fails, report it honestly rather than claiming completion.

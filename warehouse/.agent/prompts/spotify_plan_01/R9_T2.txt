@@ -1,0 +1,46 @@
+You are implementing task T2 of responsibility R9 (interpretation_synthesis) in the warehouse workspace. Run ID is spotify_plan_01. Do not implement or answer any other task (T1, T3, T4).
+
+OBJECTIVE
+Synthesize the upstream exploratory and statistical association findings into a plain-language, non-causal narrative reporting the direction and relative strength of associations among audio features (danceability_%, valence_%, energy_%, acousticness_%, bpm, and related attributes), platform playlist/chart indicators, and streams or other popularity measures. For every stated relationship: phrase it explicitly as an association, assign a robustness label from {robust, weak_or_noisy, inconclusive}, cite the upstream finding reference, and avoid causal wording. Coverage: interpreting statistical findings in domain terms; distinguishing robust associations from noise; avoiding unsupported causal claims.
+
+Treat the profile_evidence (danceability_% mean 66.97/std 14.63, energy_% mean 64.28/std 16.55, acousticness_% mean 27.06/std 26.00; in_spotify_playlists mean 5,200.12/median 2,224; presence of in_spotify_charts, in_apple_playlists, in_apple_charts, in_deezer_charts, streams) as context to verify against actual upstream findings, not as values to reproduce regardless of results. Report discrepancies honestly.
+
+FILES AND OWNERSHIP
+- Create the new file src/responsibilities/interpretation_synthesis/association_narrative.py (it does not yet exist in the snapshot; create it directly with write_file — do not repeatedly list its parent directory).
+- Reuse the existing shared loader src/responsibilities/interpretation_synthesis/data_loader.py for all upstream findings/evidence loading (functions run_dir, findings_dir, evidence_dir, findings_path, ensure_dir, read_json, write_json, list_findings, load_findings_by_task, load_upstream_findings, load_evidence_csv, load_raw_songs_columns). Read that file first to confirm exact signatures before using it; do not duplicate its loading logic in the task module.
+- Update src/responsibilities/interpretation_synthesis/pipeline.py so it dispatches --task-id T2 to run_association_narrative and writes output/runs/spotify_plan_01/findings/R9_T2.json. Read the existing pipeline.py first to preserve its existing T1 dispatch behavior and CLI (--run-id, --responsibility-id, --task-id). Do not break T1.
+- Do not modify upstream responsibility modules (association_analysis, descriptive_distribution_analysis, dataset_quality_profiling, etc.); only read their outputs.
+- Do not create unit tests or test directories. Do not write to data/raw/. No data_outputs for this task.
+
+IMPLEMENT THESE OWNED FUNCTIONS in association_narrative.py (type hints consistent with repo style):
+- load_upstream_association_findings(run_id): use data_loader to read upstream findings JSONs from output/runs/<run_id>/findings/ produced by association_analysis (and any relevant descriptive_distribution_analysis bivariate screening findings). Return a normalized structure keyed by source task/finding.
+- extract_association_records(findings): flatten upstream association results into per-relationship records with variables, direction, effect size/statistic, p-value or CI if present, sample size, and upstream finding reference (task id + finding key + artifact path).
+- classify_association_robustness(record): assign one of {robust, weak_or_noisy, inconclusive} using explicit, documented rules based on effect magnitude, statistical significance/CI, consistency across strata (e.g., stratified_audio_associations consistency findings), and sample size. Document the thresholds in code comments and in the finding JSON.
+- compose_non_causal_narrative(records): produce plain-language sentences, each explicitly phrased as an association (e.g., 'is associated with', 'tends to co-occur with'), organized by feature family (audio features) and platform indicator family. Run a causal-language audit: scan the draft for causal terms (cause, causes, caused, drive, drives, driven, lead to, leads to, leads, effect of, impact, impacts, influence, influences, because of, results in, produces, determines, predicts causally, etc.), record each detected term, and confirm it was removed or rephrased. Return both the final narrative and the audit record.
+- write_association_narrative_evidence(run_id, records, narrative, audit): write the two required evidence artifacts (paths below) and return their references.
+- run_association_narrative(run_id): orchestrate load -> extract -> classify -> compose -> write evidence -> write findings JSON; return the findings dict.
+
+REQUIRED EVIDENCE ARTIFACTS (mandatory, generated from actual execution; do not fabricate records, counts, or coverage; do not truncate; deterministic ordering; preserve column names):
+1. R9_T2_E01 — output/runs/spotify_plan_01/evidence/R9_T2/association_narrative_records.csv (CSV). One row per relationship stated in the narrative, covering audio features, platform indicators, and streams/popularity measures. Required columns exactly: relationship_id, variables, direction, robustness_label, upstream_finding_reference, narrative_sentence. Supports the association narrative conclusions.
+2. R9_T2_E02 — output/runs/spotify_plan_01/evidence/R9_T2/association_narrative.md (Markdown). Plain-language non-causal narrative organized by feature family and platform indicator family, with robustness qualifiers and explicit association phrasing. Supports the association narrative conclusions.
+If either artifact cannot be generated, record the failure in errors and limitations, do not claim the file exists, and set status accordingly.
+
+PRIMARY FINDINGS JSON — output/runs/spotify_plan_01/findings/R9_T2.json (compact but complete):
+- narrative of associations among audio features, platform indicators, and streams/popularity measures.
+- Every stated relationship phrased as an association with a robustness_label in {robust, weak_or_noisy, inconclusive} and its supporting upstream finding reference.
+- causal_language_audit section listing any causal terms detected in the draft narrative and confirming they were removed or rephrased.
+- References to both evidence artifacts by artifact_id and path.
+- Key counts/percentages, main conclusions, important exceptions, validation/check outcomes, limitations, and errors. Push exhaustive per-relationship detail into R9_T2_E01.
+
+ACCEPTANCE CRITERIA (verify by actual execution):
+- Running pipeline.py with --task-id T2 writes output/runs/spotify_plan_01/findings/R9_T2.json containing the association narrative.
+- Every stated relationship in R9_T2.json is phrased as an association and includes a robustness label from {robust, weak_or_noisy, inconclusive} with the supporting upstream finding reference.
+- R9_T2.json contains a causal_language_audit section listing any causal terms detected in the draft narrative and confirming they were removed or rephrased.
+- R9_T2_E01 exists with the exact required columns.
+- R9_T2_E02 exists and presents the plain-language narrative organized by feature family and platform indicator family.
+
+EXECUTION AND VALIDATION
+- Run the actual entry point, e.g. python -m src.responsibilities.interpretation_synthesis.pipeline --run-id spotify_plan_01 --responsibility-id R9 --task-id T2 (or the repo's established invocation). Inspect the real exit status and confirm the expected files were written. Do not claim a check passed unless it actually ran and passed. Do not run prohibited test frameworks.
+- If upstream association findings are missing or unreadable, report that honestly in errors/limitations and set status to blocked or partial rather than inventing results.
+
+RETURN a STRICT JSON object (no markdown fences) with at least: responsibility_id ('R9'), task_id ('T2'), status (completed|partial|blocked|failed), findings (object with actual observed results), evidence (array of source columns, counts, calculations, output references), evidence_artifacts (array of references to R9_T2_E01 and R9_T2_E02), checks (array of {name, passed, details}), execution (object with exit_code, files_created, files_modified, functions_added, functions_reused), artifacts (array of warehouse-relative paths), limitations (array), errors (array).

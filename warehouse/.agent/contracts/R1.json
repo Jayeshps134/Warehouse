@@ -1,0 +1,267 @@
+{
+  "responsibility_id": "R1",
+  "objective": "Establish the structural, typing, completeness, and scale-quality profile of the Spotify songs dataset so downstream analyses can rely on documented identifiers, parsed numeric/temporal fields, quantified missingness, and comparability assessments.",
+  "code_structure": [
+    {
+      "path": "src/responsibilities/dataset_quality_profiling/__init__.py",
+      "purpose": "Package marker for the dataset quality profiling responsibility."
+    },
+    {
+      "path": "src/responsibilities/dataset_quality_profiling/data_loader.py",
+      "purpose": "Responsibility-local loader that reads data/raw/spotify-songs-2023.csv with consistent dtypes and exposes a single load function reused by all four tasks."
+    },
+    {
+      "path": "src/responsibilities/dataset_quality_profiling/structure_inventory.py",
+      "purpose": "Task T1 implementation: row/column inventory, dtype summary, exact-duplicate detection, and track_name/artist(s)_name duplication and aggregation-key assessment."
+    },
+    {
+      "path": "src/responsibilities/dataset_quality_profiling/type_format_audit.py",
+      "purpose": "Task T2 implementation: dtype and value-format audit, numeric parseability of streams/in_deezer_playlists/in_shazam_charts, and release-date coherence checks."
+    },
+    {
+      "path": "src/responsibilities/dataset_quality_profiling/missingness_coverage.py",
+      "purpose": "Task T3 implementation: per-field missingness, co-missingness, zero-vs-missing distinction, and coverage across release years, platforms, artists, and audio features."
+    },
+    {
+      "path": "src/responsibilities/dataset_quality_profiling/scale_reliability.py",
+      "purpose": "Task T4 implementation: distributional summaries, zero frequency, skew/floor/ceiling diagnostics, and cross-platform scale comparability assessment."
+    },
+    {
+      "path": "src/responsibilities/dataset_quality_profiling/pipeline.py",
+      "purpose": "Responsibility-level entry point accepting --run-id, --responsibility-id, --task-id; dispatches to the requested task module and writes output/runs/<run_id>/findings/<responsibility_id>_<task_id>.json plus declared evidence artifacts."
+    }
+  ],
+  "shared_files": [
+    "src/responsibilities/dataset_quality_profiling/data_loader.py"
+  ],
+  "task_ownership": {
+    "T1": {
+      "functions": [
+        "inventory_structure",
+        "detect_exact_duplicates",
+        "analyze_name_duplication",
+        "assess_aggregation_keys",
+        "run_structure_inventory"
+      ],
+      "files": [
+        "src/responsibilities/dataset_quality_profiling/structure_inventory.py"
+      ]
+    },
+    "T2": {
+      "functions": [
+        "audit_column_dtypes",
+        "parse_numeric_text_fields",
+        "assess_release_date_coherence",
+        "audit_audio_feature_typing",
+        "run_type_format_audit"
+      ],
+      "files": [
+        "src/responsibilities/dataset_quality_profiling/type_format_audit.py"
+      ]
+    },
+    "T3": {
+      "functions": [
+        "quantify_missingness",
+        "analyze_co_missingness",
+        "distinguish_zero_vs_missing",
+        "assess_coverage_by_group",
+        "run_missingness_coverage"
+      ],
+      "files": [
+        "src/responsibilities/dataset_quality_profiling/missingness_coverage.py"
+      ]
+    },
+    "T4": {
+      "functions": [
+        "summarize_platform_metrics",
+        "summarize_audio_features",
+        "diagnose_skew_and_floor_effects",
+        "assess_cross_platform_comparability",
+        "run_scale_reliability"
+      ],
+      "files": [
+        "src/responsibilities/dataset_quality_profiling/scale_reliability.py"
+      ]
+    }
+  },
+  "dependencies": {
+    "T1": [],
+    "T2": [],
+    "T3": [],
+    "T4": []
+  },
+  "acceptance_criteria": {
+    "T1": [
+      "Finding JSON at output/runs/spotify_plan_01/findings/R1_T1.json reports observed row count, column count, and per-column dtype counts, and explicitly compares them to the profile evidence (953 rows, 24 columns, duplicate_rows = 0).",
+      "Finding JSON reports the number of exact duplicate records observed and the number of unique track_name values and unique artist(s)_name values, with the top repeated track_name and artist(s)_name entries listed.",
+      "Finding JSON reports the count of duplicate (track_name, artist(s)_name) combinations and distinguishes exact duplicate records from repeated titles by different artists where the text supports it.",
+      "Finding JSON states a conclusion on whether records can be treated as unique songs and which aggregation keys are appropriate for song-level and artist-level analyses, with explicit caveats about ambiguous naming.",
+      "Evidence artifact R1_T1_E01 (CSV) contains the complete per-column dtype inventory and the complete repeated-name counts; R1_T1_E02 (CSV) contains the complete duplicate-combination listing."
+    ],
+    "T2": [
+      "Finding JSON reports, for streams, in_deezer_playlists, and in_shazam_charts, the count of values that parse as numeric, the count of non-numeric tokens, and the count of missing markers, with examples of non-numeric tokens.",
+      "Finding JSON reports whether released_year, released_month, and released_day can be combined into valid dates, including the count of invalid combinations (e.g., day out of range for month) and the observed year range.",
+      "Finding JSON reports the observed dtypes for audio-feature percentage fields, bpm, key, and mode, and flags any typing inconsistencies relative to the profile evidence.",
+      "Finding JSON lists each field requiring conversion or cleaning and states the comparability risk for each.",
+      "Evidence artifact R1_T2_E01 (CSV) contains the complete per-column dtype and parseability audit; R1_T2_E02 (CSV) contains the complete list of non-numeric tokens and invalid date combinations."
+    ],
+    "T3": [
+      "Finding JSON reports missing counts and percentages for every column, and explicitly confirms or corrects the profile evidence for key (95 missing, 9.97%) and in_shazam_charts (50 missing, 5.25%).",
+      "Finding JSON reports co-missingness between key and in_shazam_charts (count of rows missing both, missing only one, missing neither).",
+      "Finding JSON reports zero counts for in_shazam_charts and for the platform chart/playlist metrics, and states whether zeros can be interpreted as no presence versus unavailable data given documented field meanings.",
+      "Finding JSON reports coverage across release years, platforms, artists, and audio features, and identifies fields with incomplete or uneven coverage and their downstream implications.",
+      "Evidence artifact R1_T3_E01 (CSV) contains the complete per-field missingness table; R1_T3_E02 (CSV) contains the complete coverage-by-release-year table."
+    ],
+    "T4": [
+      "Finding JSON reports scale, central tendency, dispersion, zero frequency, and extreme values for each platform playlist/chart/streaming metric and each audio-feature variable, and explicitly compares observed values to the profile evidence (e.g., in_spotify_playlists mean 5200.12, median 2224, max 52898; bpm range 65-206).",
+      "Finding JSON reports skew and floor/ceiling diagnostics for each metric and flags severe skew, floor effects, or values inconsistent with documented definitions.",
+      "Finding JSON states whether direct comparison, aggregation, or modeling across platforms and features is appropriate, and documents whether normalization or robust handling may be needed.",
+      "Finding JSON does not conduct substantive relationship analysis (no correlations, regressions, or hypothesis tests between variables).",
+      "Evidence artifact R1_T4_E01 (CSV) contains the complete per-variable distribution summary; R1_T4_E02 (PNG) contains distribution plots for platform metrics and audio features."
+    ]
+  },
+  "global_acceptance_criteria": [
+    "All four task findings exist at output/runs/spotify_plan_01/findings/R1_T1.json through R1_T4.json after a full responsibility run, and each task-scoped run produces only its own finding and declared artifacts.",
+    "pipeline.py accepts --run-id, --responsibility-id, and --task-id, executes only the requested task, and writes findings to output/runs/<run_id>/findings/<responsibility_id>_<task_id>.json.",
+    "No file under data/raw/ is modified, renamed, or deleted; no processed dataset is written because no task transforms raw data.",
+    "All evidence artifacts are written under output/runs/spotify_plan_01/evidence/R1_<task_id>/ and match their declared format and required_columns.",
+    "No unit-test files or test directories are created; verification is through execution results and generated artifacts."
+  ],
+  "common_rules": [
+    "Read data/raw/spotify-songs-2023.csv only through src/responsibilities/dataset_quality_profiling/data_loader.py to keep dtype handling consistent across tasks.",
+    "Use workspace-relative paths only; never use absolute paths or paths containing '..'.",
+    "Do not add third-party dependencies beyond what the existing coding agent policy permits; prefer pandas and standard library.",
+    "Keep primary finding JSON compact; move exhaustive tables and listings to declared evidence artifacts.",
+    "Do not write to another task's finding or evidence path.",
+    "Do not perform substantive relationship analysis in any task; this responsibility is profiling and quality assessment only."
+  ],
+  "evidence_artifacts": {
+    "T1": [
+      {
+        "artifact_id": "R1_T1_E01",
+        "path": "output/runs/spotify_plan_01/evidence/R1_T1/column_dtype_and_repeated_name_counts.csv",
+        "format": "csv",
+        "description": "Complete per-column dtype inventory (column, dtype, non_null_count, unique_count) plus complete repeated track_name and artist(s)_name counts.",
+        "required_columns": [
+          "column",
+          "dtype",
+          "non_null_count",
+          "unique_count",
+          "top_value",
+          "top_count"
+        ],
+        "purpose": "Detailed supporting evidence for structural composition and name duplication conclusions.",
+        "required": true
+      },
+      {
+        "artifact_id": "R1_T1_E02",
+        "path": "output/runs/spotify_plan_01/evidence/R1_T1/duplicate_combination_listing.csv",
+        "format": "csv",
+        "description": "Complete listing of duplicate (track_name, artist(s)_name) combinations and exact duplicate records, with occurrence counts.",
+        "required_columns": [
+          "track_name",
+          "artist_name",
+          "occurrence_count",
+          "is_exact_duplicate"
+        ],
+        "purpose": "Detailed evidence for aggregation-key suitability and ambiguity assessment.",
+        "required": true
+      }
+    ],
+    "T2": [
+      {
+        "artifact_id": "R1_T2_E01",
+        "path": "output/runs/spotify_plan_01/evidence/R1_T2/column_type_parseability_audit.csv",
+        "format": "csv",
+        "description": "Complete per-column dtype and parseability audit for all 24 columns, including numeric-parse counts for text-typed numeric fields.",
+        "required_columns": [
+          "column",
+          "observed_dtype",
+          "numeric_parse_count",
+          "non_numeric_count",
+          "missing_marker_count",
+          "requires_conversion"
+        ],
+        "purpose": "Detailed evidence for type and format consistency conclusions.",
+        "required": true
+      },
+      {
+        "artifact_id": "R1_T2_E02",
+        "path": "output/runs/spotify_plan_01/evidence/R1_T2/non_numeric_tokens_and_invalid_dates.csv",
+        "format": "csv",
+        "description": "Complete list of non-numeric tokens observed in text-typed numeric fields and complete list of invalid released_year/month/day combinations.",
+        "required_columns": [
+          "column",
+          "token_or_combination",
+          "occurrence_count",
+          "issue_type"
+        ],
+        "purpose": "Detailed evidence for parseability and release-date coherence conclusions.",
+        "required": true
+      }
+    ],
+    "T3": [
+      {
+        "artifact_id": "R1_T3_E01",
+        "path": "output/runs/spotify_plan_01/evidence/R1_T3/per_field_missingness.csv",
+        "format": "csv",
+        "description": "Complete per-field missingness table for all 24 columns, including zero counts for platform metrics.",
+        "required_columns": [
+          "column",
+          "missing_count",
+          "missing_pct",
+          "zero_count",
+          "non_null_count"
+        ],
+        "purpose": "Detailed evidence for completeness and zero-vs-missing conclusions.",
+        "required": true
+      },
+      {
+        "artifact_id": "R1_T3_E02",
+        "path": "output/runs/spotify_plan_01/evidence/R1_T3/coverage_by_release_year.csv",
+        "format": "csv",
+        "description": "Complete coverage table by release year for key fields (key, in_shazam_charts, platform metrics, audio features).",
+        "required_columns": [
+          "released_year",
+          "row_count",
+          "key_missing_count",
+          "in_shazam_charts_missing_count",
+          "platform_metric_zero_count"
+        ],
+        "purpose": "Detailed evidence for coverage-across-release-periods conclusions.",
+        "required": true
+      }
+    ],
+    "T4": [
+      {
+        "artifact_id": "R1_T4_E01",
+        "path": "output/runs/spotify_plan_01/evidence/R1_T4/variable_distribution_summary.csv",
+        "format": "csv",
+        "description": "Complete per-variable distribution summary (count, mean, median, std, min, max, zero_count, skew) for platform metrics and audio-feature variables.",
+        "required_columns": [
+          "variable",
+          "count",
+          "mean",
+          "median",
+          "std",
+          "min",
+          "max",
+          "zero_count",
+          "skew"
+        ],
+        "purpose": "Detailed evidence for scale, skew, and floor-effect conclusions.",
+        "required": true
+      },
+      {
+        "artifact_id": "R1_T4_E02",
+        "path": "output/runs/spotify_plan_01/evidence/R1_T4/distribution_plots.png",
+        "format": "png",
+        "description": "Distribution plots (histograms or boxplots) for platform playlist/chart/streaming metrics and audio-feature variables.",
+        "required_columns": [],
+        "purpose": "Visual evidence supporting skew, floor-effect, and comparability conclusions.",
+        "required": true
+      }
+    ]
+  },
+  "data_outputs": {}
+}

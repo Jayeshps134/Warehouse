@@ -1,0 +1,870 @@
+{
+  "task_ref": {
+    "run_id": "spotify_plan_01",
+    "responsibility_id": "R2",
+    "task_id": "T3"
+  },
+  "prompt_source": "cto_generated",
+  "prompt_artifact": ".agent/prompts/spotify_plan_01/R2_T3.txt",
+  "ready_to_proceed": true,
+  "final_review": {
+    "review_type": "requirements_coverage_only",
+    "task_ref": {
+      "run_id": "spotify_plan_01",
+      "responsibility_id": "R2",
+      "task_id": "T3"
+    },
+    "review_status": "coverage_complete",
+    "summary": "The Coding Agent's result reports all deliverables required for T3: marginal summaries for the eight numeric audio features, key/mode frequencies with missingness and profile comparison, Pearson/Spearman co-occurrence with strongest pairs and matrix layout, common range/profile flags, missingness, four declared evidence artifact references matching the contract paths/columns, limitations, and empty errors. Deterministic pre-checks report no identity or evidence-artifact issues. No formal modeling or causal language is present. Coverage is complete; correctness of reported numbers is not independently verified.",
+    "expected_deliverables": [
+      {
+        "name": "Finding JSON output/runs/spotify_plan_01/findings/R2_T3.json",
+        "requirement": "Pipeline with --task-id T3 writes the compact finding JSON with required sections.",
+        "status": "present",
+        "evidence_refs": [
+          "$.findings",
+          "$.execution.files_created",
+          "$.checks[1]"
+        ],
+        "details": "Result reports status completed, findings object with marginal_summary, key_mode, cooccurrence, common_ranges, missingness, limitations, errors; execution exit_code 0 and finding path listed."
+      },
+      {
+        "name": "R2_T3_E01 audio_feature_marginal_table.csv",
+        "requirement": "CSV with feature, count, missing, min, q1, median, q3, mean, max, std for the eight numeric audio features.",
+        "status": "present",
+        "evidence_refs": [
+          "$.evidence_artifacts[0]",
+          "$.evidence[0]"
+        ],
+        "details": "Reference declares path output/runs/spotify_plan_01/evidence/R2_T3/audio_feature_marginal_table.csv, format csv, required columns, record_count 8. Deterministic validation reports no issues."
+      },
+      {
+        "name": "R2_T3_E02 key_mode_frequencies.csv",
+        "requirement": "CSV with field, category, count, share for key (including missing) and mode.",
+        "status": "present",
+        "evidence_refs": [
+          "$.evidence_artifacts[1]",
+          "$.evidence[1]"
+        ],
+        "details": "Reference declares path output/runs/spotify_plan_01/evidence/R2_T3/key_mode_frequencies.csv, format csv, required columns, record_count 14. Deterministic validation reports no issues."
+      },
+      {
+        "name": "R2_T3_E03 audio_feature_correlation_matrix.csv",
+        "requirement": "CSV with feature, pearson, spearman preserving both coefficients for every ordered pair, layout documented in finding.",
+        "status": "present",
+        "evidence_refs": [
+          "$.evidence_artifacts[2]",
+          "$.findings.cooccurrence.matrix_layout",
+          "$.evidence[2]"
+        ],
+        "details": "Reference declares path output/runs/spotify_plan_01/evidence/R2_T3/audio_feature_correlation_matrix.csv, format csv, columns feature, other_feature, pearson, spearman, pair_n, record_count 64; finding documents long-format layout. Deterministic validation reports no issues."
+      },
+      {
+        "name": "R2_T3_E04 audio_feature_correlation_heatmap.png",
+        "requirement": "PNG heatmap of the audio-feature correlation matrix, labeled Pearson or Spearman.",
+        "status": "present",
+        "evidence_refs": [
+          "$.evidence_artifacts[3]",
+          "$.evidence[3]"
+        ],
+        "details": "Reference declares path output/runs/spotify_plan_01/evidence/R2_T3/audio_feature_correlation_heatmap.png, format png, description states Pearson heatmap. Deterministic validation reports no issues."
+      }
+    ],
+    "criteria": [
+      {
+        "criterion_id": "T3-AC1",
+        "source": "task contract acceptance_criteria.T3",
+        "requirement": "Finding contains marginal distribution summaries for bpm, key, mode, danceability_%, valence_%, energy_%, acousticness_%, instrumentalness_%, liveness_%, and speechiness_%.",
+        "status": "present",
+        "evidence_refs": [
+          "$.findings.marginal_summary",
+          "$.findings.key_mode"
+        ],
+        "details": "marginal_summary reports count, missing, min, q1, median, q3, mean, max, std for all eight numeric features; key and mode are covered in key_mode with counts/shares.",
+        "required_action": ""
+      },
+      {
+        "criterion_id": "T3-AC2",
+        "source": "task contract acceptance_criteria.T3",
+        "requirement": "Finding reports key missingness (expected near 95 / 9.97%) and mode category frequencies (Major/Minor) validated against actual data.",
+        "status": "present",
+        "evidence_refs": [
+          "$.findings.key_mode.key_missing_count",
+          "$.findings.key_mode.key_missing_share",
+          "$.findings.key_mode.mode_counts",
+          "$.findings.key_mode.discrepancy_vs_profile",
+          "$.findings.missingness"
+        ],
+        "details": "Reports key_missing_count 95, share 0.099685, mode Major=550 Minor=403, and a discrepancy_vs_profile statement; missingness section also reports key and numeric feature missingness.",
+        "required_action": ""
+      },
+      {
+        "criterion_id": "T3-AC3",
+        "source": "task contract acceptance_criteria.T3",
+        "requirement": "Finding includes a descriptive pairwise correlation or rank-correlation matrix among audio features and flags commonly co-occurring feature ranges or profiles.",
+        "status": "present",
+        "evidence_refs": [
+          "$.findings.cooccurrence",
+          "$.findings.common_ranges"
+        ],
+        "details": "cooccurrence reports strongest positive/negative Pearson and Spearman pairs with coefficients and pair_n plus matrix layout; common_ranges reports 11 range flags and 4 profile flags with counts/shares.",
+        "required_action": ""
+      },
+      {
+        "criterion_id": "T3-AC4",
+        "source": "task contract acceptance_criteria.T3",
+        "requirement": "Finding contains no formal modeling or causal interpretation.",
+        "status": "present",
+        "evidence_refs": [
+          "$.limitations",
+          "$.findings.common_ranges"
+        ],
+        "details": "Limitations state descriptive only, no inferential tests/model fitting/causal claims; range/profile flags described as simple descriptive thresholds, not clusters or models. No p-values, model fits, or causal language reported.",
+        "required_action": ""
+      },
+      {
+        "criterion_id": "T3-AC5",
+        "source": "task contract acceptance_criteria.T3",
+        "requirement": "Declared evidence artifacts for T3 exist at declared paths and are non-empty.",
+        "status": "present",
+        "evidence_refs": [
+          "$.evidence_artifacts",
+          "$.evidence",
+          "$.checks"
+        ],
+        "details": "All four declared artifacts referenced with matching paths/formats/columns; deterministic evidence validation reports valid=true, required_valid=true, no issues. This reflects reported/deterministic validation, not independent inspection.",
+        "required_action": ""
+      },
+      {
+        "criterion_id": "T3-PROMPT-MARGINALS",
+        "source": "task prompt",
+        "requirement": "Marginal summaries use count, missing, min, q1, median, q3, mean, max, std for the eight numeric features.",
+        "status": "present",
+        "evidence_refs": [
+          "$.findings.marginal_summary"
+        ],
+        "details": "All nine statistics reported per feature.",
+        "required_action": ""
+      },
+      {
+        "criterion_id": "T3-PROMPT-KEYMODE",
+        "source": "task prompt",
+        "requirement": "Key category counts/shares including explicit missing category; mode Major/Minor counts/shares; discrepancy vs profile evidence reported.",
+        "status": "present",
+        "evidence_refs": [
+          "$.findings.key_mode.key_counts",
+          "$.findings.key_mode.mode_counts",
+          "$.findings.key_mode.discrepancy_vs_profile"
+        ],
+        "details": "key_counts includes 'missing': 95 and all 11 key categories; mode_counts Major/Minor; discrepancy statement present.",
+        "required_action": ""
+      },
+      {
+        "criterion_id": "T3-PROMPT-COOCCURRENCE",
+        "source": "task prompt",
+        "requirement": "Pairwise Pearson and Spearman matrices with pairwise n; strongest positive and negative pairs with coefficients and n; matrix layout noted.",
+        "status": "present",
+        "evidence_refs": [
+          "$.findings.cooccurrence.matrix_layout",
+          "$.findings.cooccurrence.strongest_positive_pearson",
+          "$.findings.cooccurrence.strongest_negative_pearson",
+          "$.findings.cooccurrence.strongest_positive_spearman",
+          "$.findings.cooccurrence.strongest_negative_spearman"
+        ],
+        "details": "Layout documented; strongest pos/neg Pearson and Spearman pairs each include feature_a, feature_b, coefficient, pair_n.",
+        "required_action": ""
+      },
+      {
+        "criterion_id": "T3-PROMPT-RANGES",
+        "source": "task prompt",
+        "requirement": "Descriptive range flags (bpm bands, danceability>=60, energy>=60, instrumentalness<5, acousticness<20, etc.) and co-occurring profiles with counts/shares.",
+        "status": "present",
+        "evidence_refs": [
+          "$.findings.common_ranges.range_flags",
+          "$.findings.common_ranges.profile_flags"
+        ],
+        "details": "Range flags include bpm bands, danceability_ge_60, energy_ge_60, instrumentalness_lt_5, acousticness_lt_20, valence_ge_50, speechiness_lt_10, liveness_lt_20; profile flags include high_danceability_and_high_energy, low_instrumentalness_and_high_speechiness, and others with counts/shares.",
+        "required_action": ""
+      },
+      {
+        "criterion_id": "T3-PROMPT-MISSINGNESS",
+        "source": "task prompt",
+        "requirement": "Report key missingness and any other relevant missingness observed.",
+        "status": "present",
+        "evidence_refs": [
+          "$.findings.missingness"
+        ],
+        "details": "Reports key_missing_count/share, mode_missing_count, and numeric_feature_missing for all eight features.",
+        "required_action": ""
+      },
+      {
+        "criterion_id": "T3-PROMPT-EVIDENCE-REFS",
+        "source": "task prompt",
+        "requirement": "evidence_artifacts references to the four artifact paths.",
+        "status": "present",
+        "evidence_refs": [
+          "$.evidence_artifacts"
+        ],
+        "details": "Four references with artifact_id, path, format, description, purpose, columns, record_count where applicable.",
+        "required_action": ""
+      },
+      {
+        "criterion_id": "T3-PROMPT-LIMITATIONS-ERRORS",
+        "source": "task prompt",
+        "requirement": "Limitations (descriptive only, no inference/modeling/causality, pairwise-complete caveats) and errors arrays.",
+        "status": "present",
+        "evidence_refs": [
+          "$.limitations",
+          "$.errors"
+        ],
+        "details": "Limitations cover descriptive-only, pairwise-complete correlation caveat, exploratory coercion, and threshold flags; errors is empty.",
+        "required_action": ""
+      },
+      {
+        "criterion_id": "T3-PROMPT-RETURN",
+        "source": "task prompt",
+        "requirement": "Return object with responsibility_id, task_id, status, findings, evidence, evidence_artifacts, checks, execution, artifacts, limitations, errors.",
+        "status": "present",
+        "evidence_refs": [
+          "$.responsibility_id",
+          "$.task_id",
+          "$.status",
+          "$.findings",
+          "$.evidence",
+          "$.evidence_artifacts",
+          "$.checks",
+          "$.execution",
+          "$.artifacts",
+          "$.limitations",
+          "$.errors"
+        ],
+        "details": "All required top-level fields present; status completed.",
+        "required_action": ""
+      },
+      {
+        "criterion_id": "T3-OWNERSHIP",
+        "source": "task contract task_ownership.T3",
+        "requirement": "Owned file audio_feature_summary.py with the five owned functions; pipeline.py extended minimally for T3 dispatch.",
+        "status": "present",
+        "evidence_refs": [
+          "$.execution.files_created",
+          "$.execution.files_modified",
+          "$.execution.functions_added",
+          "$.execution.functions_reused"
+        ],
+        "details": "Reports creation of audio_feature_summary.py, modification of pipeline.py, and the five owned functions added; reused loader functions listed. This is a report of implementation metadata, not independent verification.",
+        "required_action": ""
+      },
+      {
+        "criterion_id": "T3-DATA-OUTPUTS",
+        "source": "task contract data_outputs",
+        "requirement": "If data_outputs has entries for T3, require processed_datasets reporting.",
+        "status": "not_applicable",
+        "evidence_refs": [],
+        "details": "Contract data_outputs is empty; no processed dataset required.",
+        "required_action": ""
+      },
+      {
+        "criterion_id": "T3-IDENTITY",
+        "source": "deterministic_checks_json",
+        "requirement": "No responsibility_id/task_id mismatch.",
+        "status": "present",
+        "evidence_refs": [
+          "$.responsibility_id",
+          "$.task_id"
+        ],
+        "details": "Result reports R2/T3; deterministic identity_issues is empty.",
+        "required_action": ""
+      },
+      {
+        "criterion_id": "T3-EVIDENCE-VALIDATION",
+        "source": "evidence_validation_json",
+        "requirement": "Declared evidence artifacts structurally valid with no required issues.",
+        "status": "present",
+        "evidence_refs": [
+          "$.evidence_artifacts"
+        ],
+        "details": "Deterministic evidence validation reports valid=true, required_valid=true, no issues; declared and referenced counts both 4.",
+        "required_action": ""
+      }
+    ],
+    "missing_items": [],
+    "deferred_global_requirements": [
+      "Full responsibility execution (no --task-id) produces all four findings R2_T1.json through R2_T4.json — assessable only after all tasks complete.",
+      "No task writes to another task's finding or evidence paths — cross-task check assessable after all tasks complete.",
+      "No new third-party dependencies introduced — assessable via implementation review outside this coverage review.",
+      "No transformed datasets written to output/ or src/ — assessable after full responsibility execution."
+    ],
+    "repair_instructions": [],
+    "review_errors": [],
+    "independent_code_verification": false,
+    "independent_numeric_verification": false
+  },
+  "review_history": [
+    {
+      "review_type": "requirements_coverage_only",
+      "task_ref": {
+        "run_id": "spotify_plan_01",
+        "responsibility_id": "R2",
+        "task_id": "T3"
+      },
+      "review_status": "needs_changes",
+      "summary": "The result reports the T3 finding JSON and claims all four evidence artifacts were generated, but the evidence_artifacts array contains bare path strings rather than structured reference objects. The deterministic evidence validation reports all four required artifacts as missing_reference and four invalid_reference issues, so required evidence references are not properly reported. Additionally, several required finding sections are only described by notes rather than populated with the required values: marginal_summary lacks per-feature statistics, cooccurrence lacks the strongest positive/negative Pearson and Spearman pairs with coefficients and pairwise n, and common_ranges lacks the actual range/profile flags with counts and shares. The result also reports a changed file 'verify_t3.py' outside the permitted src/ and output/ paths, which conflicts with the task's file-scope constraints.",
+      "expected_deliverables": [
+        {
+          "name": "Finding JSON output/runs/spotify_plan_01/findings/R2_T3.json",
+          "requirement": "Compact finding JSON with responsibility_id, task_id, status, marginal_summary, key_mode, cooccurrence, common_ranges, missingness, evidence_artifacts, limitations, errors.",
+          "status": "incomplete",
+          "evidence_refs": [
+            "$.findings",
+            "$.findings.marginal_summary",
+            "$.findings.cooccurrence",
+            "$.findings.common_ranges"
+          ],
+          "details": "Top-level fields present, but marginal_summary, cooccurrence, and common_ranges contain only notes/feature lists rather than the required values."
+        },
+        {
+          "name": "R2_T3_E01 audio_feature_marginal_table.csv",
+          "requirement": "CSV with columns feature, count, missing, min, q1, median, q3, mean, max, std for the eight numeric audio features.",
+          "status": "incomplete",
+          "evidence_refs": [
+            "$.evidence_artifacts[0]",
+            "$.evidence[0]"
+          ],
+          "details": "Reported as a bare path string in evidence_artifacts; deterministic validation reports missing_reference and invalid_reference. The finding's marginal_summary does not include the per-feature statistics, only a note pointing to the artifact."
+        },
+        {
+          "name": "R2_T3_E02 key_mode_frequencies.csv",
+          "requirement": "CSV with columns field, category, count, share for key (including missing) and mode.",
+          "status": "incomplete",
+          "evidence_refs": [
+            "$.evidence_artifacts[1]",
+            "$.evidence[1]"
+          ],
+          "details": "Reported as a bare path string; deterministic validation reports missing_reference and invalid_reference."
+        },
+        {
+          "name": "R2_T3_E03 audio_feature_correlation_matrix.csv",
+          "requirement": "CSV with columns feature, pearson, spearman preserving both coefficients for every ordered pair, with layout documented in the finding.",
+          "status": "incomplete",
+          "evidence_refs": [
+            "$.evidence_artifacts[2]",
+            "$.evidence[2]",
+            "$.findings.cooccurrence.matrix_layout"
+          ],
+          "details": "Reported as a bare path string; deterministic validation reports missing_reference and invalid_reference. Layout is documented, but the finding does not report the strongest positive/negative Pearson and Spearman pairs with coefficients and pairwise n."
+        },
+        {
+          "name": "R2_T3_E04 audio_feature_correlation_heatmap.png",
+          "requirement": "PNG heatmap of the audio-feature correlation matrix, labeled Pearson or Spearman.",
+          "status": "incomplete",
+          "evidence_refs": [
+            "$.evidence_artifacts[3]",
+            "$.evidence[3]"
+          ],
+          "details": "Reported as a bare path string; deterministic validation reports missing_reference and invalid_reference."
+        }
+      ],
+      "criteria": [
+        {
+          "criterion_id": "T3-C1",
+          "source": "task contract acceptance_criteria.T3",
+          "requirement": "Running pipeline.py with --task-id T3 writes output/runs/spotify_plan_01/findings/R2_T3.json containing marginal distribution summaries for bpm, key, mode, danceability_%, valence_%, energy_%, acousticness_%, instrumentalness_%, liveness_%, and speechiness_%.",
+          "status": "incomplete",
+          "evidence_refs": [
+            "$.findings.marginal_summary",
+            "$.findings.key_mode"
+          ],
+          "details": "The finding lists the eight numeric features and reports key/mode counts, but does not include the per-feature count/missing/min/q1/median/q3/mean/max/std values in the finding JSON; it only points to E01. Key and mode are covered via key_mode counts, but the marginal statistics themselves are not reported in the finding.",
+          "required_action": "Include the per-feature marginal statistics (count, missing, min, q1, median, q3, mean, max, std) for all eight numeric features directly in findings.marginal_summary, in addition to referencing E01."
+        },
+        {
+          "criterion_id": "T3-C2",
+          "source": "task contract acceptance_criteria.T3",
+          "requirement": "The finding reports key missingness (expected near 95 missing values, 9.97%) and mode category frequencies (Major/Minor) validated against the actual data.",
+          "status": "present",
+          "evidence_refs": [
+            "$.findings.key_mode.key_missing_count",
+            "$.findings.key_mode.key_missing_share",
+            "$.findings.key_mode.mode_counts",
+            "$.findings.key_mode.discrepancy_vs_profile"
+          ],
+          "details": "Reports key_missing_count=95, key_missing_share=0.099685, mode Major=550/Minor=403, and a discrepancy note. Key category counts/shares are not explicitly listed in the finding, though the task prompt asks for key category counts/shares; this is partially covered by E02 reference.",
+          "required_action": ""
+        },
+        {
+          "criterion_id": "T3-C3",
+          "source": "task contract acceptance_criteria.T3",
+          "requirement": "The finding includes a descriptive pairwise correlation or rank-correlation matrix among audio features and flags commonly co-occurring feature ranges or profiles.",
+          "status": "incomplete",
+          "evidence_refs": [
+            "$.findings.cooccurrence",
+            "$.findings.common_ranges"
+          ],
+          "details": "cooccurrence only contains a matrix_layout note and a note that strongest pairs are 'recorded in finding JSON', but the actual strongest positive/negative Pearson and Spearman pairs with coefficients and pairwise n are not present. common_ranges only contains a note describing what was computed, not the actual counts/shares for bpm bands, danceability>=60, energy>=60, instrumentalness<5, acousticness<20, or the co-occurring profiles.",
+          "required_action": "Populate findings.cooccurrence with the strongest positive and negative Pearson and Spearman pairs including coefficients and pairwise n. Populate findings.common_ranges with the actual range/profile flags and their counts and shares."
+        },
+        {
+          "criterion_id": "T3-C4",
+          "source": "task contract acceptance_criteria.T3",
+          "requirement": "The finding contains no formal modeling or causal interpretation.",
+          "status": "present",
+          "evidence_refs": [
+            "$.limitations",
+            "$.findings"
+          ],
+          "details": "Limitations state descriptive only, no inference/modeling/causal interpretation. No p-values, model fits, or causal language observed in the reported finding.",
+          "required_action": ""
+        },
+        {
+          "criterion_id": "T3-C5",
+          "source": "task contract acceptance_criteria.T3",
+          "requirement": "Declared evidence artifacts for T3 exist at the declared paths and are non-empty.",
+          "status": "incomplete",
+          "evidence_refs": [
+            "$.evidence_artifacts",
+            "$.evidence"
+          ],
+          "details": "The result claims four artifacts at the declared paths, but evidence_artifacts is an array of bare strings rather than structured reference objects. The deterministic evidence validation reports four invalid_reference issues and four missing_reference issues for R2_T3_E01 through R2_T3_E04, so required evidence references are not properly reported.",
+          "required_action": "Replace the bare-string evidence_artifacts entries with structured objects containing artifact_id, path, format, description, columns (where applicable), record_count (where supplied), and purpose, matching the contract declarations for R2_T3_E01 through R2_T3_E04."
+        },
+        {
+          "criterion_id": "T3-C6",
+          "source": "task prompt FINDING JSON",
+          "requirement": "Finding JSON includes responsibility_id, task_id, status, marginal_summary, key_mode, cooccurrence, common_ranges, missingness, evidence_artifacts, limitations, errors.",
+          "status": "incomplete",
+          "evidence_refs": [
+            "$.responsibility_id",
+            "$.task_id",
+            "$.status",
+            "$.findings",
+            "$.evidence_artifacts",
+            "$.limitations",
+            "$.errors"
+          ],
+          "details": "All top-level keys are present, but marginal_summary, cooccurrence, and common_ranges are placeholder notes rather than populated values. evidence_artifacts is a bare-string array rather than structured references.",
+          "required_action": ""
+        },
+        {
+          "criterion_id": "T3-C7",
+          "source": "task prompt VALIDATION",
+          "requirement": "Report real pipeline exit code, confirm finding JSON parses, confirm all four evidence artifacts exist and are non-empty with required columns and non-zero rows, confirm key missing/mode frequencies from actual data, confirm no data/raw modifications and no writes outside permitted output/ and src/ paths.",
+          "status": "incomplete",
+          "evidence_refs": [
+            "$.checks",
+            "$.execution.exit_code",
+            "$.changed_files"
+          ],
+          "details": "Checks and exit_code are reported, but changed_files includes 'verify_t3.py', which is outside the permitted src/ and output/ paths and conflicts with the task's file-scope constraint. The result does not explicitly report the no-data/raw-modification confirmation as a check.",
+          "required_action": ""
+        },
+        {
+          "criterion_id": "T3-C8",
+          "source": "task prompt OWNERSHIP AND FILES",
+          "requirement": "Owned file src/responsibilities/descriptive_distribution_analysis/audio_feature_summary.py created with the five owned functions; pipeline.py extended minimally to dispatch T3 while preserving T1/T2.",
+          "status": "present",
+          "evidence_refs": [
+            "$.execution.files_created",
+            "$.execution.files_modified",
+            "$.execution.functions_added",
+            "$.execution.functions_reused"
+          ],
+          "details": "Reports creation of audio_feature_summary.py, modification of pipeline.py, and the five owned functions added. This is a report claim, not independently verified.",
+          "required_action": ""
+        },
+        {
+          "criterion_id": "T3-C9",
+          "source": "task prompt OWNERSHIP AND FILES",
+          "requirement": "Do not create unit tests or test directories; do not write outside permitted output/ and src/ paths.",
+          "status": "conflict",
+          "evidence_refs": [
+            "$.changed_files"
+          ],
+          "details": "changed_files lists 'verify_t3.py', which is outside the permitted src/ and output/ paths and is not a declared deliverable. This conflicts with the task's file-scope constraint.",
+          "required_action": "Remove or relocate verify_t3.py so that no files are written outside src/ and output/; report the final changed_files list consistent with the permitted paths."
+        },
+        {
+          "criterion_id": "T3-C10",
+          "source": "task contract common_rules",
+          "requirement": "Report missingness and sample sizes alongside every descriptive comparison; keep primary finding JSON compact but complete.",
+          "status": "incomplete",
+          "evidence_refs": [
+            "$.findings.missingness",
+            "$.findings.cooccurrence"
+          ],
+          "details": "Missingness for key is reported, but pairwise n for correlations is not reported in the finding, and common_ranges lacks counts/shares. The finding is compact but not complete.",
+          "required_action": ""
+        },
+        {
+          "criterion_id": "T3-C11",
+          "source": "task contract data_outputs",
+          "requirement": "If the contract's data_outputs has entries for the current task, require each to be reported in processed_datasets.",
+          "status": "not_applicable",
+          "evidence_refs": [],
+          "details": "The contract declares no data_outputs for T3.",
+          "required_action": ""
+        },
+        {
+          "criterion_id": "T3-C12",
+          "source": "deterministic_checks_json",
+          "requirement": "No identity mismatches and no required evidence failures.",
+          "status": "conflict",
+          "evidence_refs": [
+            "$.evidence_artifacts"
+          ],
+          "details": "Identity is consistent (no identity_issues), but the deterministic evidence validation reports four invalid_reference and four missing_reference issues for the required T3 artifacts.",
+          "required_action": "Provide structured evidence_artifacts objects for R2_T3_E01 through R2_T3_E04 so the deterministic validation can match them to the contract declarations."
+        }
+      ],
+      "missing_items": [
+        "Per-feature marginal statistics (count, missing, min, q1, median, q3, mean, max, std) for the eight numeric audio features are not present in findings.marginal_summary; only a note and feature list are provided.",
+        "Key category counts/shares are not explicitly listed in findings.key_mode (only missing count/share and mode counts are given).",
+        "Strongest positive and negative Pearson and Spearman pairs with coefficients and pairwise n are not present in findings.cooccurrence.",
+        "Actual common_ranges flags with counts and shares (bpm bands, danceability>=60, energy>=60, instrumentalness<5, acousticness<20, co-occurring profiles) are not present in findings.common_ranges.",
+        "evidence_artifacts entries are bare path strings rather than structured reference objects with artifact_id, path, format, description, columns, record_count, and purpose.",
+        "Deterministic evidence validation reports all four required T3 artifacts as missing_reference and four invalid_reference issues.",
+        "changed_files includes 'verify_t3.py' outside the permitted src/ and output/ paths.",
+        "Required evidence artifact <unknown>: invalid_reference. Each evidence_artifacts entry must be a JSON object.",
+        "Required evidence artifact R2_T3_E01: missing_reference. The finding does not reference the evidence artifact declared by the responsibility contract.",
+        "Required evidence artifact R2_T3_E02: missing_reference. The finding does not reference the evidence artifact declared by the responsibility contract.",
+        "Required evidence artifact R2_T3_E03: missing_reference. The finding does not reference the evidence artifact declared by the responsibility contract.",
+        "Required evidence artifact R2_T3_E04: missing_reference. The finding does not reference the evidence artifact declared by the responsibility contract."
+      ],
+      "deferred_global_requirements": [
+        "Full responsibility execution (no --task-id) produces all four task findings R2_T1.json through R2_T4.json — deferred until all tasks complete.",
+        "No transformed datasets written to output/ or src/; if produced, written under data/processed/ — deferred to global review.",
+        "No task writes to another task's finding or evidence paths — deferred to global review.",
+        "No new third-party dependencies introduced — deferred to global review."
+      ],
+      "repair_instructions": [
+        "Replace the evidence_artifacts array with structured objects for R2_T3_E01, R2_T3_E02, R2_T3_E03, and R2_T3_E04, each including artifact_id, path (matching the contract), format, description, columns (for CSVs), record_count where supplied, and purpose.",
+        "Populate findings.marginal_summary with the actual per-feature count, missing, min, q1, median, q3, mean, max, std values for bpm, danceability_%, valence_%, energy_%, acousticness_%, instrumentalness_%, liveness_%, and speechiness_%.",
+        "Populate findings.key_mode with key category counts and shares (including the missing category) in addition to the missing count/share and mode counts already reported.",
+        "Populate findings.cooccurrence with the strongest positive and negative Pearson and Spearman pairs, including coefficients and pairwise n, while retaining the E03 matrix layout note.",
+        "Populate findings.common_ranges with the actual descriptive range/profile flags and their counts and shares (bpm bands, danceability>=60, energy>=60, instrumentalness<5, acousticness<20, and the co-occurring profiles).",
+        "Remove or relocate verify_t3.py so that no files are written outside src/ and output/; update changed_files accordingly.",
+        "Add a check confirming no files under data/raw/ were modified and no files were written outside permitted output/ and src/ paths.",
+        "Resolve this deterministic application check: Required evidence artifact <unknown>: invalid_reference. Each evidence_artifacts entry must be a JSON object.",
+        "Resolve this deterministic application check: Required evidence artifact R2_T3_E01: missing_reference. The finding does not reference the evidence artifact declared by the responsibility contract.",
+        "Resolve this deterministic application check: Required evidence artifact R2_T3_E02: missing_reference. The finding does not reference the evidence artifact declared by the responsibility contract.",
+        "Resolve this deterministic application check: Required evidence artifact R2_T3_E03: missing_reference. The finding does not reference the evidence artifact declared by the responsibility contract.",
+        "Resolve this deterministic application check: Required evidence artifact R2_T3_E04: missing_reference. The finding does not reference the evidence artifact declared by the responsibility contract."
+      ],
+      "review_errors": [],
+      "independent_code_verification": false,
+      "independent_numeric_verification": false
+    },
+    {
+      "review_type": "requirements_coverage_only",
+      "task_ref": {
+        "run_id": "spotify_plan_01",
+        "responsibility_id": "R2",
+        "task_id": "T3"
+      },
+      "review_status": "coverage_complete",
+      "summary": "The Coding Agent's result reports all deliverables required for T3: marginal summaries for the eight numeric audio features, key/mode frequencies with missingness and profile comparison, Pearson/Spearman co-occurrence with strongest pairs and matrix layout, common range/profile flags, missingness, four declared evidence artifact references matching the contract paths/columns, limitations, and empty errors. Deterministic pre-checks report no identity or evidence-artifact issues. No formal modeling or causal language is present. Coverage is complete; correctness of reported numbers is not independently verified.",
+      "expected_deliverables": [
+        {
+          "name": "Finding JSON output/runs/spotify_plan_01/findings/R2_T3.json",
+          "requirement": "Pipeline with --task-id T3 writes the compact finding JSON with required sections.",
+          "status": "present",
+          "evidence_refs": [
+            "$.findings",
+            "$.execution.files_created",
+            "$.checks[1]"
+          ],
+          "details": "Result reports status completed, findings object with marginal_summary, key_mode, cooccurrence, common_ranges, missingness, limitations, errors; execution exit_code 0 and finding path listed."
+        },
+        {
+          "name": "R2_T3_E01 audio_feature_marginal_table.csv",
+          "requirement": "CSV with feature, count, missing, min, q1, median, q3, mean, max, std for the eight numeric audio features.",
+          "status": "present",
+          "evidence_refs": [
+            "$.evidence_artifacts[0]",
+            "$.evidence[0]"
+          ],
+          "details": "Reference declares path output/runs/spotify_plan_01/evidence/R2_T3/audio_feature_marginal_table.csv, format csv, required columns, record_count 8. Deterministic validation reports no issues."
+        },
+        {
+          "name": "R2_T3_E02 key_mode_frequencies.csv",
+          "requirement": "CSV with field, category, count, share for key (including missing) and mode.",
+          "status": "present",
+          "evidence_refs": [
+            "$.evidence_artifacts[1]",
+            "$.evidence[1]"
+          ],
+          "details": "Reference declares path output/runs/spotify_plan_01/evidence/R2_T3/key_mode_frequencies.csv, format csv, required columns, record_count 14. Deterministic validation reports no issues."
+        },
+        {
+          "name": "R2_T3_E03 audio_feature_correlation_matrix.csv",
+          "requirement": "CSV with feature, pearson, spearman preserving both coefficients for every ordered pair, layout documented in finding.",
+          "status": "present",
+          "evidence_refs": [
+            "$.evidence_artifacts[2]",
+            "$.findings.cooccurrence.matrix_layout",
+            "$.evidence[2]"
+          ],
+          "details": "Reference declares path output/runs/spotify_plan_01/evidence/R2_T3/audio_feature_correlation_matrix.csv, format csv, columns feature, other_feature, pearson, spearman, pair_n, record_count 64; finding documents long-format layout. Deterministic validation reports no issues."
+        },
+        {
+          "name": "R2_T3_E04 audio_feature_correlation_heatmap.png",
+          "requirement": "PNG heatmap of the audio-feature correlation matrix, labeled Pearson or Spearman.",
+          "status": "present",
+          "evidence_refs": [
+            "$.evidence_artifacts[3]",
+            "$.evidence[3]"
+          ],
+          "details": "Reference declares path output/runs/spotify_plan_01/evidence/R2_T3/audio_feature_correlation_heatmap.png, format png, description states Pearson heatmap. Deterministic validation reports no issues."
+        }
+      ],
+      "criteria": [
+        {
+          "criterion_id": "T3-AC1",
+          "source": "task contract acceptance_criteria.T3",
+          "requirement": "Finding contains marginal distribution summaries for bpm, key, mode, danceability_%, valence_%, energy_%, acousticness_%, instrumentalness_%, liveness_%, and speechiness_%.",
+          "status": "present",
+          "evidence_refs": [
+            "$.findings.marginal_summary",
+            "$.findings.key_mode"
+          ],
+          "details": "marginal_summary reports count, missing, min, q1, median, q3, mean, max, std for all eight numeric features; key and mode are covered in key_mode with counts/shares.",
+          "required_action": ""
+        },
+        {
+          "criterion_id": "T3-AC2",
+          "source": "task contract acceptance_criteria.T3",
+          "requirement": "Finding reports key missingness (expected near 95 / 9.97%) and mode category frequencies (Major/Minor) validated against actual data.",
+          "status": "present",
+          "evidence_refs": [
+            "$.findings.key_mode.key_missing_count",
+            "$.findings.key_mode.key_missing_share",
+            "$.findings.key_mode.mode_counts",
+            "$.findings.key_mode.discrepancy_vs_profile",
+            "$.findings.missingness"
+          ],
+          "details": "Reports key_missing_count 95, share 0.099685, mode Major=550 Minor=403, and a discrepancy_vs_profile statement; missingness section also reports key and numeric feature missingness.",
+          "required_action": ""
+        },
+        {
+          "criterion_id": "T3-AC3",
+          "source": "task contract acceptance_criteria.T3",
+          "requirement": "Finding includes a descriptive pairwise correlation or rank-correlation matrix among audio features and flags commonly co-occurring feature ranges or profiles.",
+          "status": "present",
+          "evidence_refs": [
+            "$.findings.cooccurrence",
+            "$.findings.common_ranges"
+          ],
+          "details": "cooccurrence reports strongest positive/negative Pearson and Spearman pairs with coefficients and pair_n plus matrix layout; common_ranges reports 11 range flags and 4 profile flags with counts/shares.",
+          "required_action": ""
+        },
+        {
+          "criterion_id": "T3-AC4",
+          "source": "task contract acceptance_criteria.T3",
+          "requirement": "Finding contains no formal modeling or causal interpretation.",
+          "status": "present",
+          "evidence_refs": [
+            "$.limitations",
+            "$.findings.common_ranges"
+          ],
+          "details": "Limitations state descriptive only, no inferential tests/model fitting/causal claims; range/profile flags described as simple descriptive thresholds, not clusters or models. No p-values, model fits, or causal language reported.",
+          "required_action": ""
+        },
+        {
+          "criterion_id": "T3-AC5",
+          "source": "task contract acceptance_criteria.T3",
+          "requirement": "Declared evidence artifacts for T3 exist at declared paths and are non-empty.",
+          "status": "present",
+          "evidence_refs": [
+            "$.evidence_artifacts",
+            "$.evidence",
+            "$.checks"
+          ],
+          "details": "All four declared artifacts referenced with matching paths/formats/columns; deterministic evidence validation reports valid=true, required_valid=true, no issues. This reflects reported/deterministic validation, not independent inspection.",
+          "required_action": ""
+        },
+        {
+          "criterion_id": "T3-PROMPT-MARGINALS",
+          "source": "task prompt",
+          "requirement": "Marginal summaries use count, missing, min, q1, median, q3, mean, max, std for the eight numeric features.",
+          "status": "present",
+          "evidence_refs": [
+            "$.findings.marginal_summary"
+          ],
+          "details": "All nine statistics reported per feature.",
+          "required_action": ""
+        },
+        {
+          "criterion_id": "T3-PROMPT-KEYMODE",
+          "source": "task prompt",
+          "requirement": "Key category counts/shares including explicit missing category; mode Major/Minor counts/shares; discrepancy vs profile evidence reported.",
+          "status": "present",
+          "evidence_refs": [
+            "$.findings.key_mode.key_counts",
+            "$.findings.key_mode.mode_counts",
+            "$.findings.key_mode.discrepancy_vs_profile"
+          ],
+          "details": "key_counts includes 'missing': 95 and all 11 key categories; mode_counts Major/Minor; discrepancy statement present.",
+          "required_action": ""
+        },
+        {
+          "criterion_id": "T3-PROMPT-COOCCURRENCE",
+          "source": "task prompt",
+          "requirement": "Pairwise Pearson and Spearman matrices with pairwise n; strongest positive and negative pairs with coefficients and n; matrix layout noted.",
+          "status": "present",
+          "evidence_refs": [
+            "$.findings.cooccurrence.matrix_layout",
+            "$.findings.cooccurrence.strongest_positive_pearson",
+            "$.findings.cooccurrence.strongest_negative_pearson",
+            "$.findings.cooccurrence.strongest_positive_spearman",
+            "$.findings.cooccurrence.strongest_negative_spearman"
+          ],
+          "details": "Layout documented; strongest pos/neg Pearson and Spearman pairs each include feature_a, feature_b, coefficient, pair_n.",
+          "required_action": ""
+        },
+        {
+          "criterion_id": "T3-PROMPT-RANGES",
+          "source": "task prompt",
+          "requirement": "Descriptive range flags (bpm bands, danceability>=60, energy>=60, instrumentalness<5, acousticness<20, etc.) and co-occurring profiles with counts/shares.",
+          "status": "present",
+          "evidence_refs": [
+            "$.findings.common_ranges.range_flags",
+            "$.findings.common_ranges.profile_flags"
+          ],
+          "details": "Range flags include bpm bands, danceability_ge_60, energy_ge_60, instrumentalness_lt_5, acousticness_lt_20, valence_ge_50, speechiness_lt_10, liveness_lt_20; profile flags include high_danceability_and_high_energy, low_instrumentalness_and_high_speechiness, and others with counts/shares.",
+          "required_action": ""
+        },
+        {
+          "criterion_id": "T3-PROMPT-MISSINGNESS",
+          "source": "task prompt",
+          "requirement": "Report key missingness and any other relevant missingness observed.",
+          "status": "present",
+          "evidence_refs": [
+            "$.findings.missingness"
+          ],
+          "details": "Reports key_missing_count/share, mode_missing_count, and numeric_feature_missing for all eight features.",
+          "required_action": ""
+        },
+        {
+          "criterion_id": "T3-PROMPT-EVIDENCE-REFS",
+          "source": "task prompt",
+          "requirement": "evidence_artifacts references to the four artifact paths.",
+          "status": "present",
+          "evidence_refs": [
+            "$.evidence_artifacts"
+          ],
+          "details": "Four references with artifact_id, path, format, description, purpose, columns, record_count where applicable.",
+          "required_action": ""
+        },
+        {
+          "criterion_id": "T3-PROMPT-LIMITATIONS-ERRORS",
+          "source": "task prompt",
+          "requirement": "Limitations (descriptive only, no inference/modeling/causality, pairwise-complete caveats) and errors arrays.",
+          "status": "present",
+          "evidence_refs": [
+            "$.limitations",
+            "$.errors"
+          ],
+          "details": "Limitations cover descriptive-only, pairwise-complete correlation caveat, exploratory coercion, and threshold flags; errors is empty.",
+          "required_action": ""
+        },
+        {
+          "criterion_id": "T3-PROMPT-RETURN",
+          "source": "task prompt",
+          "requirement": "Return object with responsibility_id, task_id, status, findings, evidence, evidence_artifacts, checks, execution, artifacts, limitations, errors.",
+          "status": "present",
+          "evidence_refs": [
+            "$.responsibility_id",
+            "$.task_id",
+            "$.status",
+            "$.findings",
+            "$.evidence",
+            "$.evidence_artifacts",
+            "$.checks",
+            "$.execution",
+            "$.artifacts",
+            "$.limitations",
+            "$.errors"
+          ],
+          "details": "All required top-level fields present; status completed.",
+          "required_action": ""
+        },
+        {
+          "criterion_id": "T3-OWNERSHIP",
+          "source": "task contract task_ownership.T3",
+          "requirement": "Owned file audio_feature_summary.py with the five owned functions; pipeline.py extended minimally for T3 dispatch.",
+          "status": "present",
+          "evidence_refs": [
+            "$.execution.files_created",
+            "$.execution.files_modified",
+            "$.execution.functions_added",
+            "$.execution.functions_reused"
+          ],
+          "details": "Reports creation of audio_feature_summary.py, modification of pipeline.py, and the five owned functions added; reused loader functions listed. This is a report of implementation metadata, not independent verification.",
+          "required_action": ""
+        },
+        {
+          "criterion_id": "T3-DATA-OUTPUTS",
+          "source": "task contract data_outputs",
+          "requirement": "If data_outputs has entries for T3, require processed_datasets reporting.",
+          "status": "not_applicable",
+          "evidence_refs": [],
+          "details": "Contract data_outputs is empty; no processed dataset required.",
+          "required_action": ""
+        },
+        {
+          "criterion_id": "T3-IDENTITY",
+          "source": "deterministic_checks_json",
+          "requirement": "No responsibility_id/task_id mismatch.",
+          "status": "present",
+          "evidence_refs": [
+            "$.responsibility_id",
+            "$.task_id"
+          ],
+          "details": "Result reports R2/T3; deterministic identity_issues is empty.",
+          "required_action": ""
+        },
+        {
+          "criterion_id": "T3-EVIDENCE-VALIDATION",
+          "source": "evidence_validation_json",
+          "requirement": "Declared evidence artifacts structurally valid with no required issues.",
+          "status": "present",
+          "evidence_refs": [
+            "$.evidence_artifacts"
+          ],
+          "details": "Deterministic evidence validation reports valid=true, required_valid=true, no issues; declared and referenced counts both 4.",
+          "required_action": ""
+        }
+      ],
+      "missing_items": [],
+      "deferred_global_requirements": [
+        "Full responsibility execution (no --task-id) produces all four findings R2_T1.json through R2_T4.json — assessable only after all tasks complete.",
+        "No task writes to another task's finding or evidence paths — cross-task check assessable after all tasks complete.",
+        "No new third-party dependencies introduced — assessable via implementation review outside this coverage review.",
+        "No transformed datasets written to output/ or src/ — assessable after full responsibility execution."
+      ],
+      "repair_instructions": [],
+      "review_errors": [],
+      "independent_code_verification": false,
+      "independent_numeric_verification": false
+    }
+  ],
+  "repair_attempts": 1,
+  "review_generation_error": false,
+  "orchestration_error": "",
+  "evidence_validation": {
+    "responsibility_id": "R2",
+    "task_id": "T3",
+    "run_id": "spotify_plan_01",
+    "evidence_dir": "output/runs/spotify_plan_01/evidence/R2_T3",
+    "declared_artifact_count": 4,
+    "referenced_artifact_count": 4,
+    "issues": [],
+    "required_issues": [],
+    "valid": true,
+    "required_valid": true
+  },
+  "evidence_validation_artifact": "output/runs/spotify_plan_01/reviews/R2_T3_evidence_validation.json",
+  "independent_code_verification": false,
+  "independent_numeric_verification": false,
+  "independent_evidence_verification": false
+}

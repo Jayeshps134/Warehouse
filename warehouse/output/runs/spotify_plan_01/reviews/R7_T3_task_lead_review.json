@@ -1,0 +1,1425 @@
+{
+  "task_ref": {
+    "run_id": "spotify_plan_01",
+    "responsibility_id": "R7",
+    "task_id": "T3"
+  },
+  "prompt_source": "cto_generated",
+  "prompt_artifact": ".agent/prompts/spotify_plan_01/R7_T3.txt",
+  "ready_to_proceed": true,
+  "final_review": {
+    "review_type": "requirements_coverage_only",
+    "task_ref": {
+      "run_id": "spotify_plan_01",
+      "responsibility_id": "R7",
+      "task_id": "T3"
+    },
+    "review_status": "coverage_complete",
+    "summary": "The T3 result reports a fitted regularized linear baseline (Ridge) and a nonlinear tree-based alternative (Random Forest) for streams as a continuous outcome, a full predictor list grouped by source with streams explicitly excluded, documented leakage-risk platform fields with rationale, a documented train/validation split and hyperparameter selection procedure, explicit deferral of final performance/robustness/overfitting/generalization assessment, and references to both required evidence artifacts and persisted model binaries. Deterministic pre-checks report no identity or evidence-artifact issues, and the evidence validation report marks both declared artifacts valid. All applicable T3 acceptance criteria and common rules are covered at the reporting level. No independent verification of code, numbers, or artifact existence was performed.",
+    "expected_deliverables": [
+      {
+        "name": "Finding JSON R7_T3.json",
+        "requirement": "Finding JSON at output/runs/spotify_plan_01/findings/R7_T3.json reporting fitted baseline and tree-based alternative, predictor list, leakage handling, train/validation and hyperparameter selection, deferral statement, and artifact references.",
+        "status": "present",
+        "evidence_refs": [
+          "$.findings",
+          "$.artifacts",
+          "$.execution.files_created"
+        ],
+        "details": "Result reports the finding JSON path and its contents covering all required sections."
+      },
+      {
+        "name": "Evidence artifact R7_T3_E01 (streams_predictor_set.csv)",
+        "requirement": "CSV at output/runs/spotify_plan_01/evidence/R7_T3/streams_predictor_set.csv with columns predictor, source_group, role, rationale; role in {predictor, excluded-leakage}; source_group in the five allowed groups; covering every candidate field including excluded-leakage platform fields.",
+        "status": "present",
+        "evidence_refs": [
+          "$.evidence_artifacts[0]",
+          "$.findings.evidence_artifacts[0]"
+        ],
+        "details": "Reference includes artifact_id, path, format, description, columns, and purpose matching the contract declaration. Deterministic evidence validation reports no issues for this artifact."
+      },
+      {
+        "name": "Evidence artifact R7_T3_E02 (streams_model_artifacts.json)",
+        "requirement": "JSON manifest at output/runs/spotify_plan_01/evidence/R7_T3/streams_model_artifacts.json with fields model_id, model_family, artifact_path, hyperparameter_selection_procedure, train_validation_split, final_performance_deferred; one record per fitted model.",
+        "status": "present",
+        "evidence_refs": [
+          "$.evidence_artifacts[1]",
+          "$.findings.evidence_artifacts[1]"
+        ],
+        "details": "Reference includes artifact_id, path, format, description, columns, and purpose matching the contract declaration. Deterministic evidence validation reports no issues for this artifact."
+      },
+      {
+        "name": "Persisted fitted model binaries",
+        "requirement": "Fitted model artifacts persisted under output/runs/spotify_plan_01/evidence/R7_T3/ and referenced in E02 and the finding JSON.",
+        "status": "present",
+        "evidence_refs": [
+          "$.findings.model_artifact_paths",
+          "$.findings.fitted_models[*].artifact_path",
+          "$.artifacts"
+        ],
+        "details": "Result reports two joblib artifact paths under the required evidence directory and references them in the finding JSON and manifest."
+      }
+    ],
+    "criteria": [
+      {
+        "criterion_id": "T3-AC1",
+        "source": "task contract acceptance_criteria.T3",
+        "requirement": "Finding JSON reports a fitted interpretable regularized linear baseline and at least one fitted nonlinear tree-based alternative for Spotify streams as a continuous outcome.",
+        "status": "present",
+        "evidence_refs": [
+          "$.findings.fitted_models",
+          "$.findings.outcome"
+        ],
+        "details": "Reports Ridge baseline (alpha=10.0) and Random Forest alternative with chosen hyperparameters; outcome reported as streams with log1p transform.",
+        "required_action": ""
+      },
+      {
+        "criterion_id": "T3-AC2",
+        "source": "task contract acceptance_criteria.T3",
+        "requirement": "Finding JSON contains the full predictor list used, grouped by source (track/artist metadata, artist_count, release timing, audio features, non-leaking platform indicators), and explicitly excludes streams itself.",
+        "status": "present",
+        "evidence_refs": [
+          "$.findings.predictor_set.grouped_by_source",
+          "$.findings.predictor_set.streams_excluded",
+          "$.findings.predictor_set.n_predictors"
+        ],
+        "details": "Predictor list grouped by the five source groups; streams_excluded is true; n_predictors reported as 40. Non-leaking platform indicators group is empty, which is consistent with the reported leakage exclusion.",
+        "required_action": ""
+      },
+      {
+        "criterion_id": "T3-AC3",
+        "source": "task contract acceptance_criteria.T3",
+        "requirement": "Finding JSON documents platform fields treated as leakage risks (e.g., in_spotify_charts, in_spotify_playlists) and the rationale for exclusion or inclusion.",
+        "status": "present",
+        "evidence_refs": [
+          "$.findings.leakage_handling.excluded_leakage_fields",
+          "$.findings.leakage_handling.rationale",
+          "$.findings.leakage_handling.retained_platform_indicators"
+        ],
+        "details": "Seven platform fields listed as excluded-leakage with rationale; retained platform indicators reported as empty.",
+        "required_action": ""
+      },
+      {
+        "criterion_id": "T3-AC4",
+        "source": "task contract acceptance_criteria.T3",
+        "requirement": "Finding JSON documents the train/validation procedure and hyperparameter selection procedure, and explicitly defers final performance, robustness, overfitting, and generalization assessment to the evaluation responsibility.",
+        "status": "present",
+        "evidence_refs": [
+          "$.findings.train_validation_and_selection",
+          "$.findings.final_performance_deferred",
+          "$.findings.deferral_statement"
+        ],
+        "details": "Split (test_size 0.2, random_state 42, n_train 761, n_val 191), grids, and chosen hyperparameters reported; deferral explicitly stated.",
+        "required_action": ""
+      },
+      {
+        "criterion_id": "T3-AC5",
+        "source": "task contract acceptance_criteria.T3",
+        "requirement": "Fitted model artifacts are persisted under output/runs/spotify_plan_01/evidence/R7_T3/ and referenced in the finding JSON.",
+        "status": "present",
+        "evidence_refs": [
+          "$.findings.model_artifact_paths",
+          "$.findings.fitted_models[*].artifact_path"
+        ],
+        "details": "Two joblib paths under the required directory are reported and referenced.",
+        "required_action": ""
+      },
+      {
+        "criterion_id": "T3-AC6",
+        "source": "task contract acceptance_criteria.T3",
+        "requirement": "Evidence CSV lists the predictor set with role (predictor/excluded-leakage) and source group.",
+        "status": "present",
+        "evidence_refs": [
+          "$.evidence_artifacts[0].columns",
+          "$.checks"
+        ],
+        "details": "E01 reference declares columns predictor, source_group, role, rationale; checks report roles valid and each predictor mapped to a single source group. Deterministic evidence validation reports no issues.",
+        "required_action": ""
+      },
+      {
+        "criterion_id": "T3-PROMPT-DEPS",
+        "source": "task prompt",
+        "requirement": "Read T1 and T2 findings if present to align outcome and model-family choices; if absent, proceed and note absence in limitations without fabricating contents.",
+        "status": "present",
+        "evidence_refs": [
+          "$.findings.dependency_findings"
+        ],
+        "details": "Reports both R7_T1.json and R7_T2.json as read. No fabricated contents are asserted.",
+        "required_action": ""
+      },
+      {
+        "criterion_id": "T3-PROMPT-OBSERVED",
+        "source": "task prompt",
+        "requirement": "Report observed values from the data and note discrepancies from profile evidence.",
+        "status": "present",
+        "evidence_refs": [
+          "$.findings.observed_counts",
+          "$.findings.profile_discrepancy_notes"
+        ],
+        "details": "Reports observed n_rows, streams missing/unique counts, in_shazam_charts missing count, and notes discrepancies vs profile (unique count and dtype).",
+        "required_action": ""
+      },
+      {
+        "criterion_id": "T3-PROMPT-RETURN",
+        "source": "task prompt",
+        "requirement": "Return a strict JSON object with responsibility_id, task_id, status, findings, evidence, evidence_artifacts, checks, execution, artifacts, limitations, errors.",
+        "status": "present",
+        "evidence_refs": [
+          "$.responsibility_id",
+          "$.task_id",
+          "$.status",
+          "$.findings",
+          "$.evidence",
+          "$.evidence_artifacts",
+          "$.checks",
+          "$.execution",
+          "$.artifacts",
+          "$.limitations",
+          "$.errors"
+        ],
+        "details": "All required top-level fields are present.",
+        "required_action": ""
+      },
+      {
+        "criterion_id": "T3-PROMPT-EXEC",
+        "source": "task prompt",
+        "requirement": "Report execution metadata including exit_code, files_created, files_modified, functions_added, functions_reused.",
+        "status": "present",
+        "evidence_refs": [
+          "$.execution"
+        ],
+        "details": "Execution object reports exit_code 0 and all required subfields.",
+        "required_action": ""
+      },
+      {
+        "criterion_id": "T3-PROMPT-OWNERSHIP",
+        "source": "task contract task_ownership.T3",
+        "requirement": "Implement the seven owned functions in streams_model_development.py and update pipeline.py dispatch for T3 only.",
+        "status": "present",
+        "evidence_refs": [
+          "$.execution.functions_added",
+          "$.execution.files_created",
+          "$.execution.files_modified"
+        ],
+        "details": "All seven owned functions reported as added; streams_model_development.py reported created; pipeline.py reported modified. No other task files reported as modified.",
+        "required_action": ""
+      },
+      {
+        "criterion_id": "T3-COMMON-NO-RAW",
+        "source": "common rule",
+        "requirement": "Do not modify data/raw/; read-only access only.",
+        "status": "present",
+        "evidence_refs": [
+          "$.execution.files_created",
+          "$.execution.files_modified",
+          "$.changed_files"
+        ],
+        "details": "No data/raw/ paths appear in created or modified files.",
+        "required_action": ""
+      },
+      {
+        "criterion_id": "T3-COMMON-NO-DATAOUT",
+        "source": "common rule",
+        "requirement": "No data_outputs declared for T3; do not write transformed datasets to output/ or src/.",
+        "status": "not_applicable",
+        "evidence_refs": [
+          "$.execution.files_created"
+        ],
+        "details": "Contract data_outputs is empty; no processed_datasets requirement applies. No transformed dataset files are reported as created.",
+        "required_action": ""
+      },
+      {
+        "criterion_id": "T3-COMMON-PATHS",
+        "source": "common rule",
+        "requirement": "Use workspace-relative paths only; no absolute paths and no '..' segments.",
+        "status": "present",
+        "evidence_refs": [
+          "$.artifacts",
+          "$.findings.model_artifact_paths",
+          "$.evidence_artifacts[*].path"
+        ],
+        "details": "All reported paths are workspace-relative.",
+        "required_action": ""
+      },
+      {
+        "criterion_id": "T3-COMMON-NO-TESTS",
+        "source": "common rule",
+        "requirement": "Do not create unit-test files or test directories.",
+        "status": "present",
+        "evidence_refs": [
+          "$.checks",
+          "$.execution.files_created"
+        ],
+        "details": "No test files or directories reported; a check asserts none were created.",
+        "required_action": ""
+      },
+      {
+        "criterion_id": "T3-COMMON-ARTIFACT-SCOPE",
+        "source": "common rule",
+        "requirement": "Keep per-task findings and evidence under the task-specific paths; do not declare or write to another task's artifact paths.",
+        "status": "present",
+        "evidence_refs": [
+          "$.artifacts",
+          "$.evidence_artifacts[*].path"
+        ],
+        "details": "All reported artifacts are under R7_T3 findings/evidence paths.",
+        "required_action": ""
+      },
+      {
+        "criterion_id": "T3-COMMON-DEFER",
+        "source": "common rule",
+        "requirement": "T3 fits models but defers final performance, robustness, overfitting, and generalization assessment to the evaluation responsibility.",
+        "status": "present",
+        "evidence_refs": [
+          "$.findings.final_performance_deferred",
+          "$.findings.deferral_statement",
+          "$.findings.train_validation_and_selection.note"
+        ],
+        "details": "Deferral explicitly stated; validation R^2 noted as used only for selection, not final performance.",
+        "required_action": ""
+      },
+      {
+        "criterion_id": "T3-IDENTITY",
+        "source": "deterministic pre-check",
+        "requirement": "Result must identify the correct responsibility and task.",
+        "status": "present",
+        "evidence_refs": [
+          "$.responsibility_id",
+          "$.task_id"
+        ],
+        "details": "Result reports R7/T3; deterministic_checks_json reports no identity issues.",
+        "required_action": ""
+      },
+      {
+        "criterion_id": "T3-EVIDENCE-VALID",
+        "source": "deterministic pre-check",
+        "requirement": "Declared evidence artifacts must be reported and structurally valid per deterministic validation.",
+        "status": "present",
+        "evidence_refs": [
+          "$.evidence_artifacts"
+        ],
+        "details": "evidence_validation_json reports 2 declared, 2 referenced, no issues, valid=true, required_valid=true.",
+        "required_action": ""
+      }
+    ],
+    "missing_items": [],
+    "deferred_global_requirements": [
+      "Task-scoped run produces only that task's finding JSON and declared evidence artifacts (global criterion; partially evidenced by reported artifacts but full confirmation deferred to consolidated review).",
+      "Full responsibility run produces all four task findings R7_T1.json through R7_T4.json and all declared evidence artifacts (deferred until all tasks complete).",
+      "All source files reside under src/responsibilities/predictive_modeling/ (global; reported for T3 but full confirmation deferred).",
+      "All analytical outputs written beneath output/runs/spotify_plan_01/ (global; reported for T3 but full confirmation deferred).",
+      "No task constructs new derived target variables (global; T3 reports log1p transform of streams for fitting, which is a modeling transform rather than a new derived target; final consolidated confirmation deferred).",
+      "Pipeline imports responsibility modules and reused src/common utilities and is the reproducible entry point (global; reported for T3 but full confirmation deferred).",
+      "Findings JSONs remain compact and reference detailed evidence artifacts (global; reported for T3 but full confirmation deferred).",
+      "No new third-party dependencies introduced beyond workspace policy (global; not assessable from this result alone)."
+    ],
+    "repair_instructions": [],
+    "review_errors": [],
+    "independent_code_verification": false,
+    "independent_numeric_verification": false
+  },
+  "review_history": [
+    {
+      "review_type": "requirements_coverage_only",
+      "task_ref": {
+        "run_id": "spotify_plan_01",
+        "responsibility_id": "R7",
+        "task_id": "T3"
+      },
+      "review_status": "needs_changes",
+      "summary": "The result reports the core T3 content (fitted ridge baseline and random forest alternative, predictor set grouped by source with streams excluded, leakage-risk platform fields with rationale, train/validation and hyperparameter selection procedure, deferral of final performance assessment, model artifact paths, observed counts, limitations). However, the deterministic evidence validation reports that the top-level evidence_artifacts array contains non-object entries and that the finding does not reference the contract-declared artifacts R7_T3_E01 and R7_T3_E02 in the required object form. The finding's nested $.findings.evidence_artifacts does reference both artifacts as objects, but the top-level $.evidence_artifacts array (strings) fails the deterministic reference check. This must be repaired before coverage can be accepted.",
+      "expected_deliverables": [
+        {
+          "name": "Finding JSON R7_T3.json",
+          "requirement": "Finding JSON at output/runs/spotify_plan_01/findings/R7_T3.json reporting fitted baseline and tree alternative, predictor list grouped by source with streams excluded, leakage-risk platform fields with rationale, train/validation and hyperparameter selection procedure, deferral of final performance assessment, and artifact references.",
+          "status": "present",
+          "evidence_refs": [
+            "$.findings.fitted_models",
+            "$.findings.predictor_set",
+            "$.findings.leakage_handling",
+            "$.findings.train_validation_and_selection",
+            "$.findings.final_performance_deferred",
+            "$.findings.deferral_statement",
+            "$.findings.model_artifact_paths"
+          ],
+          "details": "All required narrative content is reported in the findings object."
+        },
+        {
+          "name": "Evidence artifact R7_T3_E01 streams_predictor_set.csv",
+          "requirement": "CSV at output/runs/spotify_plan_01/evidence/R7_T3/streams_predictor_set.csv with columns predictor, source_group, role, rationale; role in {predictor, excluded-leakage}; source_group from the allowed set; covering all candidate fields including excluded-leakage platform fields.",
+          "status": "incomplete",
+          "evidence_refs": [
+            "$.findings.evidence_artifacts[0]",
+            "$.evidence_artifacts[0]",
+            "$.checks"
+          ],
+          "details": "The finding's nested $.findings.evidence_artifacts[0] references R7_T3_E01 as an object with path/format/description, and the agent claims required columns and valid roles. However, the deterministic evidence validation reports missing_reference for R7_T3_E01 because the top-level $.evidence_artifacts array contains strings rather than objects, so the declared artifact is not recognized as referenced. Structural validity of the CSV itself is not confirmed by the deterministic report."
+        },
+        {
+          "name": "Evidence artifact R7_T3_E02 streams_model_artifacts.json",
+          "requirement": "JSON manifest at output/runs/spotify_plan_01/evidence/R7_T3/streams_model_artifacts.json with fields model_id, model_family, artifact_path, hyperparameter_selection_procedure, train_validation_split, final_performance_deferred; one record per fitted model.",
+          "status": "incomplete",
+          "evidence_refs": [
+            "$.findings.evidence_artifacts[1]",
+            "$.evidence_artifacts[1]",
+            "$.checks"
+          ],
+          "details": "The finding's nested $.findings.evidence_artifacts[1] references R7_T3_E02 as an object, and the agent claims two model records with all required fields. However, the deterministic evidence validation reports missing_reference for R7_T3_E02 due to the top-level $.evidence_artifacts array containing strings rather than objects. Structural validity of the manifest is not confirmed by the deterministic report."
+        },
+        {
+          "name": "Persisted model binary artifacts",
+          "requirement": "Fitted model binaries persisted under output/runs/spotify_plan_01/evidence/R7_T3/ and referenced in E02 and the finding JSON.",
+          "status": "present",
+          "evidence_refs": [
+            "$.findings.model_artifact_paths",
+            "$.findings.fitted_models[*].artifact_path",
+            "$.artifacts"
+          ],
+          "details": "Two joblib paths are reported and referenced in the finding JSON. Existence is a claim, not independently verified."
+        }
+      ],
+      "criteria": [
+        {
+          "criterion_id": "T3-AC1",
+          "source": "task contract acceptance_criteria.T3",
+          "requirement": "Finding JSON reports a fitted interpretable regularized linear baseline and at least one fitted nonlinear tree-based alternative for Spotify streams as a continuous outcome.",
+          "status": "present",
+          "evidence_refs": [
+            "$.findings.fitted_models",
+            "$.findings.outcome",
+            "$.findings.outcome_transform"
+          ],
+          "details": "Ridge baseline (alpha=10.0) and RandomForest alternative (n_estimators=200, max_depth=12, min_samples_leaf=2) are reported as fitted.",
+          "required_action": ""
+        },
+        {
+          "criterion_id": "T3-AC2",
+          "source": "task contract acceptance_criteria.T3",
+          "requirement": "Finding JSON contains the full predictor list used, grouped by source (track/artist metadata, artist_count, release timing, audio features, non-leaking platform indicators), and explicitly excludes streams itself.",
+          "status": "present",
+          "evidence_refs": [
+            "$.findings.predictor_set.grouped_by_source",
+            "$.findings.predictor_set.streams_excluded",
+            "$.findings.predictor_set.n_predictors"
+          ],
+          "details": "Grouped predictor lists are reported for all five source groups (non-leaking platform indicators is empty), and streams_excluded is true. Note: 'artist_count' appears both under track/artist metadata and its own group; this is a reporting ambiguity but the required grouping is present.",
+          "required_action": ""
+        },
+        {
+          "criterion_id": "T3-AC3",
+          "source": "task contract acceptance_criteria.T3",
+          "requirement": "Finding JSON documents platform fields treated as leakage risks (e.g., in_spotify_charts, in_spotify_playlists) and the rationale for exclusion or inclusion.",
+          "status": "present",
+          "evidence_refs": [
+            "$.findings.leakage_handling.excluded_leakage_fields",
+            "$.findings.leakage_handling.rationale",
+            "$.findings.leakage_handling.retained_platform_indicators"
+          ],
+          "details": "Seven platform fields are listed as excluded-leakage with rationale; retained platform indicators is empty.",
+          "required_action": ""
+        },
+        {
+          "criterion_id": "T3-AC4",
+          "source": "task contract acceptance_criteria.T3",
+          "requirement": "Finding JSON documents the train/validation procedure and hyperparameter selection procedure, and explicitly defers final performance, robustness, overfitting, and generalization assessment to the evaluation responsibility.",
+          "status": "present",
+          "evidence_refs": [
+            "$.findings.train_validation_and_selection",
+            "$.findings.final_performance_deferred",
+            "$.findings.deferral_statement"
+          ],
+          "details": "Split (test_size 0.2, random_state 42, n_train 761, n_val 191), grids, chosen hyperparameters, and deferral statement are reported.",
+          "required_action": ""
+        },
+        {
+          "criterion_id": "T3-AC5",
+          "source": "task contract acceptance_criteria.T3",
+          "requirement": "Fitted model artifacts are persisted under output/runs/spotify_plan_01/evidence/R7_T3/ and referenced in the finding JSON.",
+          "status": "present",
+          "evidence_refs": [
+            "$.findings.model_artifact_paths",
+            "$.findings.fitted_models[*].artifact_path"
+          ],
+          "details": "Both joblib paths are under the required directory and referenced in the finding JSON. Existence is claimed, not independently verified.",
+          "required_action": ""
+        },
+        {
+          "criterion_id": "T3-AC6",
+          "source": "task contract acceptance_criteria.T3",
+          "requirement": "Evidence CSV lists the predictor set with role (predictor/excluded-leakage) and source group.",
+          "status": "incomplete",
+          "evidence_refs": [
+            "$.findings.evidence_artifacts[0]",
+            "$.evidence_artifacts[0]",
+            "$.checks"
+          ],
+          "details": "The agent claims the CSV has required columns and valid roles, but the deterministic evidence validation reports missing_reference for R7_T3_E01 because the top-level evidence_artifacts array contains strings rather than objects. The declared artifact is therefore not recognized as referenced, and structural validity is not confirmed.",
+          "required_action": ""
+        },
+        {
+          "criterion_id": "T3-EVREF-E01",
+          "source": "task contract evidence_artifacts.T3 / deterministic evidence validation",
+          "requirement": "The finding must reference declared evidence artifact R7_T3_E01 (streams_predictor_set.csv) in the required object form so the deterministic validator recognizes it.",
+          "status": "incomplete",
+          "evidence_refs": [
+            "$.evidence_artifacts",
+            "$.findings.evidence_artifacts[0]"
+          ],
+          "details": "Deterministic report: missing_reference for R7_T3_E01 and four invalid_reference issues (top-level evidence_artifacts entries are strings, not objects). The nested $.findings.evidence_artifacts[0] is an object but the top-level array is not.",
+          "required_action": ""
+        },
+        {
+          "criterion_id": "T3-EVREF-E02",
+          "source": "task contract evidence_artifacts.T3 / deterministic evidence validation",
+          "requirement": "The finding must reference declared evidence artifact R7_T3_E02 (streams_model_artifacts.json) in the required object form so the deterministic validator recognizes it.",
+          "status": "incomplete",
+          "evidence_refs": [
+            "$.evidence_artifacts",
+            "$.findings.evidence_artifacts[1]"
+          ],
+          "details": "Deterministic report: missing_reference for R7_T3_E02. The nested $.findings.evidence_artifacts[1] is an object but the top-level array is not.",
+          "required_action": ""
+        },
+        {
+          "criterion_id": "T3-EVREF-FORM",
+          "source": "deterministic evidence validation",
+          "requirement": "Each entry in the top-level evidence_artifacts array must be a JSON object (with artifact_id, path, format, description, and purpose/columns where applicable).",
+          "status": "incomplete",
+          "evidence_refs": [
+            "$.evidence_artifacts"
+          ],
+          "details": "Deterministic report lists four invalid_reference issues: top-level evidence_artifacts entries are strings, not objects.",
+          "required_action": ""
+        },
+        {
+          "criterion_id": "T3-DEP",
+          "source": "task prompt context and dependencies",
+          "requirement": "Read T1/T2 findings if present to align outcome and model-family choices; if absent, proceed and note absence in limitations.",
+          "status": "ambiguous",
+          "evidence_refs": [
+            "$.findings.limitations"
+          ],
+          "details": "The result does not state whether R7_T1.json and R7_T2.json were read or absent, nor does it note their absence in limitations. The task prompt requires noting absence if they are missing.",
+          "required_action": ""
+        },
+        {
+          "criterion_id": "T3-OBS",
+          "source": "task prompt profile evidence",
+          "requirement": "Report observed values from the data and any discrepancies from profile evidence.",
+          "status": "present",
+          "evidence_refs": [
+            "$.findings.observed_counts",
+            "$.findings.profile_discrepancy_notes"
+          ],
+          "details": "Observed n_rows, streams missing/unique counts, in_shazam_charts missing count, and two profile discrepancies are reported.",
+          "required_action": ""
+        },
+        {
+          "criterion_id": "T3-EXEC",
+          "source": "task prompt RETURN fields",
+          "requirement": "Return strict JSON with responsibility_id, task_id, status, findings, evidence, evidence_artifacts, checks, execution, artifacts, limitations, errors.",
+          "status": "present",
+          "evidence_refs": [
+            "$.responsibility_id",
+            "$.task_id",
+            "$.status",
+            "$.execution",
+            "$.checks",
+            "$.artifacts",
+            "$.limitations",
+            "$.errors"
+          ],
+          "details": "All required top-level fields are present. Identity matches R7/T3.",
+          "required_action": ""
+        },
+        {
+          "criterion_id": "T3-DATAOUT",
+          "source": "task contract data_outputs",
+          "requirement": "No data_outputs declared for T3; processed_datasets not required.",
+          "status": "not_applicable",
+          "evidence_refs": [],
+          "details": "Contract data_outputs is empty.",
+          "required_action": ""
+        },
+        {
+          "criterion_id": "T3-GLOBAL-SCOPE",
+          "source": "global acceptance criteria",
+          "requirement": "Task-scoped run produces only that task's finding JSON and declared evidence artifacts; no writes to data/raw/ or top-level findings/reports; no unit tests.",
+          "status": "present",
+          "evidence_refs": [
+            "$.execution.files_created",
+            "$.execution.files_modified",
+            "$.artifacts"
+          ],
+          "details": "Reported files are within the T3 finding/evidence paths and the owned module plus pipeline.py. Note: $.changed_files lists inspect_r7_t3.py and verify_t3.py, which are not in $.execution.files_created; this is a reporting inconsistency but not a declared artifact path violation. No unit-test files are reported.",
+          "required_action": ""
+        }
+      ],
+      "missing_items": [
+        "Top-level $.evidence_artifacts entries are strings, not JSON objects; deterministic validator reports four invalid_reference issues.",
+        "Deterministic validator reports missing_reference for R7_T3_E01 and R7_T3_E02 because the declared artifacts are not referenced in the required object form at the top level.",
+        "No statement of whether R7_T1.json and R7_T2.json were read or absent, and no limitation noting their absence if absent.",
+        "Required evidence artifact <unknown>: invalid_reference. Each evidence_artifacts entry must be a JSON object.",
+        "Required evidence artifact R7_T3_E01: missing_reference. The finding does not reference the evidence artifact declared by the responsibility contract.",
+        "Required evidence artifact R7_T3_E02: missing_reference. The finding does not reference the evidence artifact declared by the responsibility contract."
+      ],
+      "deferred_global_requirements": [
+        "Full responsibility run producing all four task findings R7_T1.json through R7_T4.json and all declared evidence artifacts (assessed after all tasks finish).",
+        "Consolidated evaluation of final performance, robustness, overfitting, and generalization (owned by the evaluation responsibility, not T3)."
+      ],
+      "repair_instructions": [
+        "Rewrite the top-level $.evidence_artifacts array so each entry is a JSON object with at least artifact_id, path, format, description, and purpose (and columns where applicable), matching the contract declarations: R7_T3_E01 -> output/runs/spotify_plan_01/evidence/R7_T3/streams_predictor_set.csv (csv, columns predictor, source_group, role, rationale); R7_T3_E02 -> output/runs/spotify_plan_01/evidence/R7_T3/streams_model_artifacts.json (json, fields model_id, model_family, artifact_path, hyperparameter_selection_procedure, train_validation_split, final_performance_deferred).",
+        "Ensure the finding JSON references both declared artifacts in the form the deterministic validator recognizes (object entries with artifact_id and path matching the contract), so missing_reference issues for R7_T3_E01 and R7_T3_E02 are resolved.",
+        "Add a statement in findings (and limitations if applicable) indicating whether output/runs/spotify_plan_01/findings/R7_T1.json and R7_T2.json were read or absent; if absent, note the absence in limitations as required by the task prompt.",
+        "Reconcile $.changed_files with $.execution.files_created/files_modified so the reported file set is consistent (inspect_r7_t3.py and verify_t3.py appear only in changed_files).",
+        "Re-run the pipeline and the deterministic evidence validation after the repair so the evidence_artifacts references validate.",
+        "Resolve this deterministic application check: Required evidence artifact <unknown>: invalid_reference. Each evidence_artifacts entry must be a JSON object.",
+        "Resolve this deterministic application check: Required evidence artifact R7_T3_E01: missing_reference. The finding does not reference the evidence artifact declared by the responsibility contract.",
+        "Resolve this deterministic application check: Required evidence artifact R7_T3_E02: missing_reference. The finding does not reference the evidence artifact declared by the responsibility contract."
+      ],
+      "review_errors": [],
+      "independent_code_verification": false,
+      "independent_numeric_verification": false
+    },
+    {
+      "review_type": "requirements_coverage_only",
+      "task_ref": {
+        "run_id": "spotify_plan_01",
+        "responsibility_id": "R7",
+        "task_id": "T3"
+      },
+      "review_status": "needs_changes",
+      "summary": "The T3 result reports a fitted Ridge baseline and Random Forest alternative, a predictor set with streams excluded, leakage-risk platform fields with rationale, a train/validation and hyperparameter selection procedure, deferral of final performance assessment, and references to both required evidence artifacts and model binaries. However, the deterministic evidence validation reports that required evidence artifact R7_T3_E02 (streams_model_artifacts.json) is missing all required fields (model_id, model_family, artifact_path, hyperparameter_selection_procedure, train_validation_split, final_performance_deferred). This is a required-artifact structural failure that must be repaired. Additionally, the result's changed_files lists a non-owned file 'verify_t3_final.py', which is outside the task's ownership and conflicts with the no-test-files rule; this should be removed or clarified. The predictor set grouping is also internally inconsistent (artist_count appears under both 'track/artist metadata' and 'artist_count'; release timing lists both released_* and release_* variants), which makes the grouped-by-source report ambiguous.",
+      "expected_deliverables": [
+        {
+          "name": "Finding JSON R7_T3.json",
+          "requirement": "Finding JSON at output/runs/spotify_plan_01/findings/R7_T3.json reporting fitted baseline and tree alternative, predictor list grouped by source with streams excluded, leakage-risk platform fields with rationale, train/validation and hyperparameter selection procedure, deferral of final performance assessment, and evidence/model artifact references.",
+          "status": "present",
+          "evidence_refs": [
+            "$.findings",
+            "$.findings.fitted_models",
+            "$.findings.predictor_set",
+            "$.findings.leakage_handling",
+            "$.findings.train_validation_and_selection",
+            "$.findings.final_performance_deferred",
+            "$.findings.deferral_statement",
+            "$.findings.evidence_artifacts",
+            "$.findings.model_artifact_paths"
+          ],
+          "details": "All required narrative sections are reported in the findings object."
+        },
+        {
+          "name": "Evidence artifact R7_T3_E01 streams_predictor_set.csv",
+          "requirement": "CSV with required columns predictor, source_group, role, rationale; role in {predictor, excluded-leakage}; source_group in the allowed set; covering every candidate field including excluded-leakage platform fields.",
+          "status": "present",
+          "evidence_refs": [
+            "$.evidence_artifacts[0]",
+            "$.findings.evidence_artifacts[0]",
+            "$.checks"
+          ],
+          "details": "Deterministic validation reports no issue for R7_T3_E01; the result references it with matching path, format, and required columns."
+        },
+        {
+          "name": "Evidence artifact R7_T3_E02 streams_model_artifacts.json",
+          "requirement": "JSON manifest with required fields model_id, model_family, artifact_path, hyperparameter_selection_procedure, train_validation_split, final_performance_deferred; one record per fitted model.",
+          "status": "incomplete",
+          "evidence_refs": [
+            "$.evidence_artifacts[1]",
+            "$.findings.evidence_artifacts[1]"
+          ],
+          "details": "Deterministic evidence validation reports missing_columns for R7_T3_E02: all six required fields are absent from the artifact. The result's own checks claim manifest_record_fields passed, which conflicts with the deterministic report."
+        },
+        {
+          "name": "Fitted model binary artifacts",
+          "requirement": "Persisted fitted model binaries under output/runs/spotify_plan_01/evidence/R7_T3/ referenced in E02 and the finding JSON.",
+          "status": "present",
+          "evidence_refs": [
+            "$.findings.model_artifact_paths",
+            "$.findings.fitted_models[0].artifact_path",
+            "$.findings.fitted_models[1].artifact_path",
+            "$.artifacts"
+          ],
+          "details": "Two joblib paths are reported and referenced; existence is a claim, not independently verified."
+        }
+      ],
+      "criteria": [
+        {
+          "criterion_id": "T3-AC1",
+          "source": "task contract acceptance_criteria.T3",
+          "requirement": "Finding JSON reports a fitted interpretable regularized linear baseline and at least one fitted nonlinear tree-based alternative for Spotify streams as a continuous outcome.",
+          "status": "present",
+          "evidence_refs": [
+            "$.findings.fitted_models[0]",
+            "$.findings.fitted_models[1]",
+            "$.findings.outcome"
+          ],
+          "details": "Ridge baseline and Random Forest alternative are reported with model_family, role, and chosen hyperparameters.",
+          "required_action": ""
+        },
+        {
+          "criterion_id": "T3-AC2",
+          "source": "task contract acceptance_criteria.T3",
+          "requirement": "Finding JSON contains the full predictor list used, grouped by source (track/artist metadata, artist_count, release timing, audio features, non-leaking platform indicators), and explicitly excludes streams itself.",
+          "status": "incomplete",
+          "evidence_refs": [
+            "$.findings.predictor_set.grouped_by_source",
+            "$.findings.predictor_set.streams_excluded"
+          ],
+          "details": "streams_excluded is true and groups are present, but the grouping is internally inconsistent: artist_count appears under both 'track/artist metadata' and 'artist_count'; release timing lists both released_* and release_* variants; 'non-leaking platform indicators' is empty. The grouping does not cleanly map each predictor to exactly one source group.",
+          "required_action": ""
+        },
+        {
+          "criterion_id": "T3-AC3",
+          "source": "task contract acceptance_criteria.T3",
+          "requirement": "Finding JSON documents platform fields treated as leakage risks (e.g., in_spotify_charts, in_spotify_playlists) and the rationale for exclusion or inclusion.",
+          "status": "present",
+          "evidence_refs": [
+            "$.findings.leakage_handling.excluded_leakage_fields",
+            "$.findings.leakage_handling.rationale",
+            "$.findings.leakage_handling.retained_platform_indicators"
+          ],
+          "details": "Seven platform fields are listed as excluded-leakage with rationale; retained_platform_indicators is empty and consistent with the limitation note.",
+          "required_action": ""
+        },
+        {
+          "criterion_id": "T3-AC4",
+          "source": "task contract acceptance_criteria.T3",
+          "requirement": "Finding JSON documents the train/validation procedure and hyperparameter selection procedure, and explicitly defers final performance, robustness, overfitting, and generalization assessment to the evaluation responsibility.",
+          "status": "present",
+          "evidence_refs": [
+            "$.findings.train_validation_and_selection",
+            "$.findings.final_performance_deferred",
+            "$.findings.deferral_statement"
+          ],
+          "details": "Split (test_size 0.2, random_state 42, n_train 761, n_val 191), grids, and chosen hyperparameters are reported; deferral is explicit.",
+          "required_action": ""
+        },
+        {
+          "criterion_id": "T3-AC5",
+          "source": "task contract acceptance_criteria.T3",
+          "requirement": "Fitted model artifacts are persisted under output/runs/spotify_plan_01/evidence/R7_T3/ and referenced in the finding JSON.",
+          "status": "present",
+          "evidence_refs": [
+            "$.findings.model_artifact_paths",
+            "$.findings.fitted_models[*].artifact_path"
+          ],
+          "details": "Both joblib paths are under the required directory and referenced. Existence is a claim only.",
+          "required_action": ""
+        },
+        {
+          "criterion_id": "T3-AC6",
+          "source": "task contract acceptance_criteria.T3",
+          "requirement": "Evidence CSV lists the predictor set with role (predictor/excluded-leakage) and source group.",
+          "status": "present",
+          "evidence_refs": [
+            "$.evidence_artifacts[0]",
+            "$.checks"
+          ],
+          "details": "Deterministic validation reports no issue for R7_T3_E01; required columns are declared.",
+          "required_action": ""
+        },
+        {
+          "criterion_id": "T3-EV-E02",
+          "source": "task contract evidence_artifacts.T3 / deterministic pre-check",
+          "requirement": "Evidence artifact R7_T3_E02 streams_model_artifacts.json must contain required fields model_id, model_family, artifact_path, hyperparameter_selection_procedure, train_validation_split, final_performance_deferred.",
+          "status": "missing",
+          "evidence_refs": [
+            "$.evidence_artifacts[1]",
+            "deterministic_checks_json.evidence_artifact_issues[0]",
+            "evidence_validation_json.required_issues[0]"
+          ],
+          "details": "Deterministic validation reports all six required fields missing from the artifact. The result's own check 'manifest_record_fields' claims passed, which conflicts with the deterministic report.",
+          "required_action": ""
+        },
+        {
+          "criterion_id": "T3-DEP",
+          "source": "task prompt (context and dependencies)",
+          "requirement": "Read T1 and T2 findings if present to align outcome and model-family choices; if absent, proceed and note absence in limitations without fabricating contents.",
+          "status": "present",
+          "evidence_refs": [
+            "$.findings.dependency_findings",
+            "$.findings.limitations"
+          ],
+          "details": "Both dependency findings are reported as read; no fabricated contents are asserted.",
+          "required_action": ""
+        },
+        {
+          "criterion_id": "T3-PROFILE",
+          "source": "task prompt (profile evidence)",
+          "requirement": "Report observed values from the data and note discrepancies from profile evidence (streams dtype/unique count, in_shazam_charts missingness).",
+          "status": "present",
+          "evidence_refs": [
+            "$.findings.observed_counts",
+            "$.findings.profile_discrepancy_notes"
+          ],
+          "details": "Observed counts and two discrepancy notes are reported.",
+          "required_action": ""
+        },
+        {
+          "criterion_id": "T3-OWNERSHIP",
+          "source": "task contract task_ownership.T3 / common_rules",
+          "requirement": "Only the owned file streams_model_development.py is created/implemented; pipeline.py dispatch is extended for T3 only; no unit-test files or test directories are created.",
+          "status": "conflict",
+          "evidence_refs": [
+            "$.execution.files_created",
+            "$.execution.files_modified",
+            "$.changed_files"
+          ],
+          "details": "execution.files_created and files_modified are consistent with ownership, but changed_files additionally lists 'verify_t3_final.py', which is not an owned file and appears to be a test/verification script, conflicting with the no-test-files rule and the ownership boundary.",
+          "required_action": ""
+        },
+        {
+          "criterion_id": "T3-DATAOUTPUTS",
+          "source": "task contract data_outputs / common_rules",
+          "requirement": "No data_outputs are declared for T3; no transformed datasets should be written to output/ or src/.",
+          "status": "not_applicable",
+          "evidence_refs": [],
+          "details": "Contract data_outputs is empty; no processed_datasets reporting is required.",
+          "required_action": ""
+        },
+        {
+          "criterion_id": "T3-IDENTITY",
+          "source": "deterministic pre-check",
+          "requirement": "Result must identify responsibility R7 and task T3.",
+          "status": "present",
+          "evidence_refs": [
+            "$.responsibility_id",
+            "$.task_id"
+          ],
+          "details": "No identity issues reported by deterministic pre-check.",
+          "required_action": ""
+        }
+      ],
+      "missing_items": [
+        "R7_T3_E02 streams_model_artifacts.json is missing all required fields: model_id, model_family, artifact_path, hyperparameter_selection_procedure, train_validation_split, final_performance_deferred (per deterministic evidence validation).",
+        "Predictor set grouping is internally inconsistent: artist_count appears under both 'track/artist metadata' and 'artist_count'; release timing lists both released_* and release_* variants; each predictor should map to exactly one source group.",
+        "changed_files lists non-owned 'verify_t3_final.py', which conflicts with the no-test-files rule and task ownership.",
+        "Required evidence artifact R7_T3_E02: missing_columns. JSON evidence artifact is missing required field(s): model_id, model_family, artifact_path, hyperparameter_selection_procedure, train_validation_split, final_performance_deferred"
+      ],
+      "deferred_global_requirements": [
+        "Full responsibility run producing all four task findings R7_T1.json through R7_T4.json and all declared evidence artifacts (assessed after all tasks complete).",
+        "Global compactness of findings JSONs and reference to evidence artifacts rather than embedding exhaustive tables (assessed across all tasks).",
+        "No new third-party dependencies beyond existing workspace usage (assessed across all tasks)."
+      ],
+      "repair_instructions": [
+        "Regenerate output/runs/spotify_plan_01/evidence/R7_T3/streams_model_artifacts.json so that each model record contains the required fields: model_id, model_family, artifact_path, hyperparameter_selection_procedure, train_validation_split, final_performance_deferred. Include one record per fitted model (Ridge baseline and Random Forest alternative).",
+        "Re-run the pipeline for T3 and confirm the deterministic evidence validation reports no required_issues for R7_T3_E02.",
+        "Fix the predictor_set.grouped_by_source so each predictor appears in exactly one source group; remove the duplicate artist_count entry and reconcile released_* vs release_* naming so the grouping is unambiguous.",
+        "Remove 'verify_t3_final.py' from changed_files (and do not create test/verification scripts); confirm only owned files (streams_model_development.py and pipeline.py dispatch) are modified.",
+        "Update the result's checks so they do not claim 'manifest_record_fields' passed when the deterministic report shows missing fields; align self-reported checks with the deterministic evidence validation.",
+        "Resolve this deterministic application check: Required evidence artifact R7_T3_E02: missing_columns. JSON evidence artifact is missing required field(s): model_id, model_family, artifact_path, hyperparameter_selection_procedure, train_validation_split, final_performance_deferred"
+      ],
+      "review_errors": [],
+      "independent_code_verification": false,
+      "independent_numeric_verification": false
+    },
+    {
+      "review_type": "requirements_coverage_only",
+      "task_ref": {
+        "run_id": "spotify_plan_01",
+        "responsibility_id": "R7",
+        "task_id": "T3"
+      },
+      "review_status": "needs_changes",
+      "summary": "The result reports the required T3 deliverables: a fitted regularized linear baseline and a tree-based alternative for streams, a leakage-aware predictor set with streams excluded, documented leakage-risk platform fields, a train/validation and hyperparameter selection procedure, explicit deferral of final performance assessment, and references to both required evidence artifacts and model binaries. Deterministic pre-checks and evidence validation report no identity or artifact issues. However, the result contains an internal contradiction: $.changed_files lists 'verify_t3_final.py' as a changed file, while $.checks 'no_verify_script' claims that file does not exist and $.execution.files_created/files_modified do not include it. This ambiguity must be resolved before coverage can be accepted.",
+      "expected_deliverables": [
+        {
+          "name": "Finding JSON R7_T3.json",
+          "requirement": "Finding JSON at output/runs/spotify_plan_01/findings/R7_T3.json reporting fitted baseline and tree-based alternative, predictor list, leakage handling, selection procedure, deferral, and artifact references.",
+          "status": "present",
+          "evidence_refs": [
+            "$.findings",
+            "$.artifacts",
+            "$.evidence"
+          ],
+          "details": "Reported as created and non-empty; content fields present in $.findings."
+        },
+        {
+          "name": "Evidence R7_T3_E01 streams_predictor_set.csv",
+          "requirement": "CSV with predictor, source_group, role, rationale covering all candidate fields including excluded-leakage platform fields.",
+          "status": "present",
+          "evidence_refs": [
+            "$.evidence_artifacts[0]",
+            "$.findings.evidence_artifacts[0]"
+          ],
+          "details": "Declared with required columns; deterministic evidence validation reports valid with no issues."
+        },
+        {
+          "name": "Evidence R7_T3_E02 streams_model_artifacts.json",
+          "requirement": "JSON manifest with model_id, model_family, artifact_path, hyperparameter_selection_procedure, train_validation_split, final_performance_deferred for each fitted model.",
+          "status": "present",
+          "evidence_refs": [
+            "$.evidence_artifacts[1]",
+            "$.findings.evidence_artifacts[1]"
+          ],
+          "details": "Declared with required fields; deterministic evidence validation reports valid with no issues."
+        },
+        {
+          "name": "Fitted model binary artifacts",
+          "requirement": "Persisted fitted model binaries under output/runs/spotify_plan_01/evidence/R7_T3/ referenced in E02 and finding JSON.",
+          "status": "present",
+          "evidence_refs": [
+            "$.findings.model_artifact_paths",
+            "$.findings.fitted_models[0].artifact_path",
+            "$.findings.fitted_models[1].artifact_path"
+          ],
+          "details": "Two joblib paths reported and referenced; existence is a Coding Agent claim, not independently verified."
+        }
+      ],
+      "criteria": [
+        {
+          "criterion_id": "T3-AC1",
+          "source": "task contract acceptance_criteria.T3",
+          "requirement": "Finding JSON reports a fitted interpretable regularized linear baseline and at least one fitted nonlinear tree-based alternative for Spotify streams as a continuous outcome.",
+          "status": "present",
+          "evidence_refs": [
+            "$.findings.fitted_models",
+            "$.findings.outcome"
+          ],
+          "details": "Ridge baseline and RandomForest alternative reported with chosen hyperparameters and artifact paths.",
+          "required_action": ""
+        },
+        {
+          "criterion_id": "T3-AC2",
+          "source": "task contract acceptance_criteria.T3",
+          "requirement": "Finding JSON contains the full predictor list grouped by source and explicitly excludes streams itself.",
+          "status": "present",
+          "evidence_refs": [
+            "$.findings.predictor_set.grouped_by_source",
+            "$.findings.predictor_set.streams_excluded"
+          ],
+          "details": "Predictors grouped by source; streams_excluded=true reported.",
+          "required_action": ""
+        },
+        {
+          "criterion_id": "T3-AC3",
+          "source": "task contract acceptance_criteria.T3",
+          "requirement": "Finding JSON documents platform fields treated as leakage risks and rationale for exclusion or inclusion.",
+          "status": "present",
+          "evidence_refs": [
+            "$.findings.leakage_handling"
+          ],
+          "details": "Seven platform fields listed as excluded-leakage with rationale; retained_platform_indicators empty.",
+          "required_action": ""
+        },
+        {
+          "criterion_id": "T3-AC4",
+          "source": "task contract acceptance_criteria.T3",
+          "requirement": "Finding JSON documents train/validation procedure and hyperparameter selection procedure, and explicitly defers final performance, robustness, overfitting, and generalization assessment.",
+          "status": "present",
+          "evidence_refs": [
+            "$.findings.train_validation_and_selection",
+            "$.findings.final_performance_deferred",
+            "$.findings.deferral_statement"
+          ],
+          "details": "Split, grids, chosen hyperparameters, and deferral statement reported.",
+          "required_action": ""
+        },
+        {
+          "criterion_id": "T3-AC5",
+          "source": "task contract acceptance_criteria.T3",
+          "requirement": "Fitted model artifacts are persisted under output/runs/spotify_plan_01/evidence/R7_T3/ and referenced in the finding JSON.",
+          "status": "present",
+          "evidence_refs": [
+            "$.findings.model_artifact_paths",
+            "$.findings.fitted_models[*].artifact_path"
+          ],
+          "details": "Paths reported under the required directory and referenced; existence is a claim.",
+          "required_action": ""
+        },
+        {
+          "criterion_id": "T3-AC6",
+          "source": "task contract acceptance_criteria.T3",
+          "requirement": "Evidence CSV lists the predictor set with role (predictor/excluded-leakage) and source group.",
+          "status": "present",
+          "evidence_refs": [
+            "$.evidence_artifacts[0]",
+            "$.checks"
+          ],
+          "details": "Declared columns include predictor, source_group, role, rationale; deterministic validation reports valid.",
+          "required_action": ""
+        },
+        {
+          "criterion_id": "T3-PROMPT-E01",
+          "source": "task prompt evidence artifacts",
+          "requirement": "R7_T3_E01 covers every candidate field considered, including excluded-leakage platform fields, with deterministic ordering and role/source_group constraints.",
+          "status": "present",
+          "evidence_refs": [
+            "$.findings.leakage_handling.excluded_leakage_fields",
+            "$.evidence_artifacts[0]"
+          ],
+          "details": "Reported coverage of excluded-leakage fields; deterministic validation reports no issues.",
+          "required_action": ""
+        },
+        {
+          "criterion_id": "T3-PROMPT-E02",
+          "source": "task prompt evidence artifacts",
+          "requirement": "R7_T3_E02 includes one record per fitted model with all six required fields.",
+          "status": "present",
+          "evidence_refs": [
+            "$.evidence_artifacts[1]",
+            "$.checks"
+          ],
+          "details": "Two model records reported with all six required fields; deterministic validation reports valid.",
+          "required_action": ""
+        },
+        {
+          "criterion_id": "T3-PROMPT-DEPS",
+          "source": "task prompt context and dependencies",
+          "requirement": "Read T1/T2 findings if present to align outcome and model-family choices; note absence in limitations if absent.",
+          "status": "present",
+          "evidence_refs": [
+            "$.findings.dependency_findings"
+          ],
+          "details": "Reports both R7_T1.json and R7_T2.json read.",
+          "required_action": ""
+        },
+        {
+          "criterion_id": "T3-PROMPT-OBSERVED",
+          "source": "task prompt profile evidence",
+          "requirement": "Report observed values from the data and note discrepancies from profile evidence.",
+          "status": "present",
+          "evidence_refs": [
+            "$.findings.observed_counts",
+            "$.findings.profile_discrepancy_notes"
+          ],
+          "details": "Observed counts and discrepancy notes reported.",
+          "required_action": ""
+        },
+        {
+          "criterion_id": "T3-PROMPT-EXEC",
+          "source": "task prompt validation and return fields",
+          "requirement": "Return strict JSON with execution metadata (exit_code, files_created, files_modified, functions_added, functions_reused), checks, artifacts, limitations, errors.",
+          "status": "present",
+          "evidence_refs": [
+            "$.execution",
+            "$.checks",
+            "$.artifacts",
+            "$.limitations",
+            "$.errors"
+          ],
+          "details": "All required return fields present.",
+          "required_action": ""
+        },
+        {
+          "criterion_id": "T3-CONSISTENCY-CHANGED-FILES",
+          "source": "task prompt validation and common rules",
+          "requirement": "Result must not contain contradictory claims about files created/modified; no unit-test files or test directories may be created.",
+          "status": "conflict",
+          "evidence_refs": [
+            "$.changed_files",
+            "$.checks[15]",
+            "$.execution.files_created",
+            "$.execution.files_modified"
+          ],
+          "details": "$.changed_files lists 'verify_t3_final.py', while $.checks 'no_verify_script' claims it does not exist and $.execution.files_created/files_modified omit it. This is an unresolved contradiction and also raises a possible violation of the no-test-files rule if such a script was created.",
+          "required_action": ""
+        },
+        {
+          "criterion_id": "T3-COMMON-RAW-READONLY",
+          "source": "common rules",
+          "requirement": "Do not modify data/raw/.",
+          "status": "present",
+          "evidence_refs": [
+            "$.execution.files_modified",
+            "$.artifacts"
+          ],
+          "details": "No data/raw/ paths reported as modified.",
+          "required_action": ""
+        },
+        {
+          "criterion_id": "T3-COMMON-NO-DATAOUTPUTS",
+          "source": "common rules and contract data_outputs",
+          "requirement": "No data_outputs declared for T3; no transformed datasets written to output/ or src/.",
+          "status": "not_applicable",
+          "evidence_refs": [],
+          "details": "Contract data_outputs is empty; processed_datasets not required.",
+          "required_action": ""
+        },
+        {
+          "criterion_id": "T3-COMMON-PATHS",
+          "source": "common rules",
+          "requirement": "Use workspace-relative paths only; no absolute paths or '..' segments.",
+          "status": "present",
+          "evidence_refs": [
+            "$.artifacts",
+            "$.findings.model_artifact_paths"
+          ],
+          "details": "Reported paths are workspace-relative.",
+          "required_action": ""
+        },
+        {
+          "criterion_id": "T3-COMMON-SCOPE",
+          "source": "common rules and task ownership",
+          "requirement": "Do not declare or write to another task's artifact paths; only T3 files and shared pipeline dispatch.",
+          "status": "present",
+          "evidence_refs": [
+            "$.artifacts",
+            "$.execution.files_modified"
+          ],
+          "details": "Reported artifacts are T3-scoped plus pipeline.py dispatch modification.",
+          "required_action": ""
+        },
+        {
+          "criterion_id": "T3-IDENTITY",
+          "source": "deterministic pre-checks",
+          "requirement": "Responsibility and task identity must match R7/T3.",
+          "status": "present",
+          "evidence_refs": [
+            "$.responsibility_id",
+            "$.task_id"
+          ],
+          "details": "Identity matches; deterministic_checks_json reports no identity issues.",
+          "required_action": ""
+        }
+      ],
+      "missing_items": [
+        "Resolution of the contradiction between $.changed_files (lists 'verify_t3_final.py') and $.checks 'no_verify_script' / $.execution.files_created/files_modified (which omit it)."
+      ],
+      "deferred_global_requirements": [
+        "Full responsibility run producing all four task findings R7_T1.json through R7_T4.json and all declared evidence artifacts.",
+        "Task-scoped run isolation across all tasks (only the requested task's finding and evidence produced).",
+        "Consolidated cross-task consistency of model-family choices between T2 specification and T3/T4 fitted models.",
+        "Final performance, robustness, overfitting, and generalization assessment deferred to the evaluation responsibility."
+      ],
+      "repair_instructions": [
+        "Reconcile the file-change reporting: either remove 'verify_t3_final.py' from $.changed_files if it was not created, or, if it was created, report it consistently in $.execution.files_created and remove the contradictory 'no_verify_script' check claim. Note that creating a verification script at the warehouse root may violate the no-test-files rule; if such a file exists, delete it and confirm no unit-test files or test directories were created.",
+        "Ensure $.changed_files, $.execution.files_created, $.execution.files_modified, and $.checks are mutually consistent for all reported files.",
+        "No other T3 report fields require repair; do not add unrelated work or other tasks' artifacts."
+      ],
+      "review_errors": [],
+      "independent_code_verification": false,
+      "independent_numeric_verification": false
+    },
+    {
+      "review_type": "requirements_coverage_only",
+      "task_ref": {
+        "run_id": "spotify_plan_01",
+        "responsibility_id": "R7",
+        "task_id": "T3"
+      },
+      "review_status": "coverage_complete",
+      "summary": "The T3 result reports a fitted regularized linear baseline (Ridge) and a nonlinear tree-based alternative (Random Forest) for streams as a continuous outcome, a full predictor list grouped by source with streams explicitly excluded, documented leakage-risk platform fields with rationale, a documented train/validation split and hyperparameter selection procedure, explicit deferral of final performance/robustness/overfitting/generalization assessment, and references to both required evidence artifacts and persisted model binaries. Deterministic pre-checks report no identity or evidence-artifact issues, and the evidence validation report marks both declared artifacts valid. All applicable T3 acceptance criteria and common rules are covered at the reporting level. No independent verification of code, numbers, or artifact existence was performed.",
+      "expected_deliverables": [
+        {
+          "name": "Finding JSON R7_T3.json",
+          "requirement": "Finding JSON at output/runs/spotify_plan_01/findings/R7_T3.json reporting fitted baseline and tree-based alternative, predictor list, leakage handling, train/validation and hyperparameter selection, deferral statement, and artifact references.",
+          "status": "present",
+          "evidence_refs": [
+            "$.findings",
+            "$.artifacts",
+            "$.execution.files_created"
+          ],
+          "details": "Result reports the finding JSON path and its contents covering all required sections."
+        },
+        {
+          "name": "Evidence artifact R7_T3_E01 (streams_predictor_set.csv)",
+          "requirement": "CSV at output/runs/spotify_plan_01/evidence/R7_T3/streams_predictor_set.csv with columns predictor, source_group, role, rationale; role in {predictor, excluded-leakage}; source_group in the five allowed groups; covering every candidate field including excluded-leakage platform fields.",
+          "status": "present",
+          "evidence_refs": [
+            "$.evidence_artifacts[0]",
+            "$.findings.evidence_artifacts[0]"
+          ],
+          "details": "Reference includes artifact_id, path, format, description, columns, and purpose matching the contract declaration. Deterministic evidence validation reports no issues for this artifact."
+        },
+        {
+          "name": "Evidence artifact R7_T3_E02 (streams_model_artifacts.json)",
+          "requirement": "JSON manifest at output/runs/spotify_plan_01/evidence/R7_T3/streams_model_artifacts.json with fields model_id, model_family, artifact_path, hyperparameter_selection_procedure, train_validation_split, final_performance_deferred; one record per fitted model.",
+          "status": "present",
+          "evidence_refs": [
+            "$.evidence_artifacts[1]",
+            "$.findings.evidence_artifacts[1]"
+          ],
+          "details": "Reference includes artifact_id, path, format, description, columns, and purpose matching the contract declaration. Deterministic evidence validation reports no issues for this artifact."
+        },
+        {
+          "name": "Persisted fitted model binaries",
+          "requirement": "Fitted model artifacts persisted under output/runs/spotify_plan_01/evidence/R7_T3/ and referenced in E02 and the finding JSON.",
+          "status": "present",
+          "evidence_refs": [
+            "$.findings.model_artifact_paths",
+            "$.findings.fitted_models[*].artifact_path",
+            "$.artifacts"
+          ],
+          "details": "Result reports two joblib artifact paths under the required evidence directory and references them in the finding JSON and manifest."
+        }
+      ],
+      "criteria": [
+        {
+          "criterion_id": "T3-AC1",
+          "source": "task contract acceptance_criteria.T3",
+          "requirement": "Finding JSON reports a fitted interpretable regularized linear baseline and at least one fitted nonlinear tree-based alternative for Spotify streams as a continuous outcome.",
+          "status": "present",
+          "evidence_refs": [
+            "$.findings.fitted_models",
+            "$.findings.outcome"
+          ],
+          "details": "Reports Ridge baseline (alpha=10.0) and Random Forest alternative with chosen hyperparameters; outcome reported as streams with log1p transform.",
+          "required_action": ""
+        },
+        {
+          "criterion_id": "T3-AC2",
+          "source": "task contract acceptance_criteria.T3",
+          "requirement": "Finding JSON contains the full predictor list used, grouped by source (track/artist metadata, artist_count, release timing, audio features, non-leaking platform indicators), and explicitly excludes streams itself.",
+          "status": "present",
+          "evidence_refs": [
+            "$.findings.predictor_set.grouped_by_source",
+            "$.findings.predictor_set.streams_excluded",
+            "$.findings.predictor_set.n_predictors"
+          ],
+          "details": "Predictor list grouped by the five source groups; streams_excluded is true; n_predictors reported as 40. Non-leaking platform indicators group is empty, which is consistent with the reported leakage exclusion.",
+          "required_action": ""
+        },
+        {
+          "criterion_id": "T3-AC3",
+          "source": "task contract acceptance_criteria.T3",
+          "requirement": "Finding JSON documents platform fields treated as leakage risks (e.g., in_spotify_charts, in_spotify_playlists) and the rationale for exclusion or inclusion.",
+          "status": "present",
+          "evidence_refs": [
+            "$.findings.leakage_handling.excluded_leakage_fields",
+            "$.findings.leakage_handling.rationale",
+            "$.findings.leakage_handling.retained_platform_indicators"
+          ],
+          "details": "Seven platform fields listed as excluded-leakage with rationale; retained platform indicators reported as empty.",
+          "required_action": ""
+        },
+        {
+          "criterion_id": "T3-AC4",
+          "source": "task contract acceptance_criteria.T3",
+          "requirement": "Finding JSON documents the train/validation procedure and hyperparameter selection procedure, and explicitly defers final performance, robustness, overfitting, and generalization assessment to the evaluation responsibility.",
+          "status": "present",
+          "evidence_refs": [
+            "$.findings.train_validation_and_selection",
+            "$.findings.final_performance_deferred",
+            "$.findings.deferral_statement"
+          ],
+          "details": "Split (test_size 0.2, random_state 42, n_train 761, n_val 191), grids, and chosen hyperparameters reported; deferral explicitly stated.",
+          "required_action": ""
+        },
+        {
+          "criterion_id": "T3-AC5",
+          "source": "task contract acceptance_criteria.T3",
+          "requirement": "Fitted model artifacts are persisted under output/runs/spotify_plan_01/evidence/R7_T3/ and referenced in the finding JSON.",
+          "status": "present",
+          "evidence_refs": [
+            "$.findings.model_artifact_paths",
+            "$.findings.fitted_models[*].artifact_path"
+          ],
+          "details": "Two joblib paths under the required directory are reported and referenced.",
+          "required_action": ""
+        },
+        {
+          "criterion_id": "T3-AC6",
+          "source": "task contract acceptance_criteria.T3",
+          "requirement": "Evidence CSV lists the predictor set with role (predictor/excluded-leakage) and source group.",
+          "status": "present",
+          "evidence_refs": [
+            "$.evidence_artifacts[0].columns",
+            "$.checks"
+          ],
+          "details": "E01 reference declares columns predictor, source_group, role, rationale; checks report roles valid and each predictor mapped to a single source group. Deterministic evidence validation reports no issues.",
+          "required_action": ""
+        },
+        {
+          "criterion_id": "T3-PROMPT-DEPS",
+          "source": "task prompt",
+          "requirement": "Read T1 and T2 findings if present to align outcome and model-family choices; if absent, proceed and note absence in limitations without fabricating contents.",
+          "status": "present",
+          "evidence_refs": [
+            "$.findings.dependency_findings"
+          ],
+          "details": "Reports both R7_T1.json and R7_T2.json as read. No fabricated contents are asserted.",
+          "required_action": ""
+        },
+        {
+          "criterion_id": "T3-PROMPT-OBSERVED",
+          "source": "task prompt",
+          "requirement": "Report observed values from the data and note discrepancies from profile evidence.",
+          "status": "present",
+          "evidence_refs": [
+            "$.findings.observed_counts",
+            "$.findings.profile_discrepancy_notes"
+          ],
+          "details": "Reports observed n_rows, streams missing/unique counts, in_shazam_charts missing count, and notes discrepancies vs profile (unique count and dtype).",
+          "required_action": ""
+        },
+        {
+          "criterion_id": "T3-PROMPT-RETURN",
+          "source": "task prompt",
+          "requirement": "Return a strict JSON object with responsibility_id, task_id, status, findings, evidence, evidence_artifacts, checks, execution, artifacts, limitations, errors.",
+          "status": "present",
+          "evidence_refs": [
+            "$.responsibility_id",
+            "$.task_id",
+            "$.status",
+            "$.findings",
+            "$.evidence",
+            "$.evidence_artifacts",
+            "$.checks",
+            "$.execution",
+            "$.artifacts",
+            "$.limitations",
+            "$.errors"
+          ],
+          "details": "All required top-level fields are present.",
+          "required_action": ""
+        },
+        {
+          "criterion_id": "T3-PROMPT-EXEC",
+          "source": "task prompt",
+          "requirement": "Report execution metadata including exit_code, files_created, files_modified, functions_added, functions_reused.",
+          "status": "present",
+          "evidence_refs": [
+            "$.execution"
+          ],
+          "details": "Execution object reports exit_code 0 and all required subfields.",
+          "required_action": ""
+        },
+        {
+          "criterion_id": "T3-PROMPT-OWNERSHIP",
+          "source": "task contract task_ownership.T3",
+          "requirement": "Implement the seven owned functions in streams_model_development.py and update pipeline.py dispatch for T3 only.",
+          "status": "present",
+          "evidence_refs": [
+            "$.execution.functions_added",
+            "$.execution.files_created",
+            "$.execution.files_modified"
+          ],
+          "details": "All seven owned functions reported as added; streams_model_development.py reported created; pipeline.py reported modified. No other task files reported as modified.",
+          "required_action": ""
+        },
+        {
+          "criterion_id": "T3-COMMON-NO-RAW",
+          "source": "common rule",
+          "requirement": "Do not modify data/raw/; read-only access only.",
+          "status": "present",
+          "evidence_refs": [
+            "$.execution.files_created",
+            "$.execution.files_modified",
+            "$.changed_files"
+          ],
+          "details": "No data/raw/ paths appear in created or modified files.",
+          "required_action": ""
+        },
+        {
+          "criterion_id": "T3-COMMON-NO-DATAOUT",
+          "source": "common rule",
+          "requirement": "No data_outputs declared for T3; do not write transformed datasets to output/ or src/.",
+          "status": "not_applicable",
+          "evidence_refs": [
+            "$.execution.files_created"
+          ],
+          "details": "Contract data_outputs is empty; no processed_datasets requirement applies. No transformed dataset files are reported as created.",
+          "required_action": ""
+        },
+        {
+          "criterion_id": "T3-COMMON-PATHS",
+          "source": "common rule",
+          "requirement": "Use workspace-relative paths only; no absolute paths and no '..' segments.",
+          "status": "present",
+          "evidence_refs": [
+            "$.artifacts",
+            "$.findings.model_artifact_paths",
+            "$.evidence_artifacts[*].path"
+          ],
+          "details": "All reported paths are workspace-relative.",
+          "required_action": ""
+        },
+        {
+          "criterion_id": "T3-COMMON-NO-TESTS",
+          "source": "common rule",
+          "requirement": "Do not create unit-test files or test directories.",
+          "status": "present",
+          "evidence_refs": [
+            "$.checks",
+            "$.execution.files_created"
+          ],
+          "details": "No test files or directories reported; a check asserts none were created.",
+          "required_action": ""
+        },
+        {
+          "criterion_id": "T3-COMMON-ARTIFACT-SCOPE",
+          "source": "common rule",
+          "requirement": "Keep per-task findings and evidence under the task-specific paths; do not declare or write to another task's artifact paths.",
+          "status": "present",
+          "evidence_refs": [
+            "$.artifacts",
+            "$.evidence_artifacts[*].path"
+          ],
+          "details": "All reported artifacts are under R7_T3 findings/evidence paths.",
+          "required_action": ""
+        },
+        {
+          "criterion_id": "T3-COMMON-DEFER",
+          "source": "common rule",
+          "requirement": "T3 fits models but defers final performance, robustness, overfitting, and generalization assessment to the evaluation responsibility.",
+          "status": "present",
+          "evidence_refs": [
+            "$.findings.final_performance_deferred",
+            "$.findings.deferral_statement",
+            "$.findings.train_validation_and_selection.note"
+          ],
+          "details": "Deferral explicitly stated; validation R^2 noted as used only for selection, not final performance.",
+          "required_action": ""
+        },
+        {
+          "criterion_id": "T3-IDENTITY",
+          "source": "deterministic pre-check",
+          "requirement": "Result must identify the correct responsibility and task.",
+          "status": "present",
+          "evidence_refs": [
+            "$.responsibility_id",
+            "$.task_id"
+          ],
+          "details": "Result reports R7/T3; deterministic_checks_json reports no identity issues.",
+          "required_action": ""
+        },
+        {
+          "criterion_id": "T3-EVIDENCE-VALID",
+          "source": "deterministic pre-check",
+          "requirement": "Declared evidence artifacts must be reported and structurally valid per deterministic validation.",
+          "status": "present",
+          "evidence_refs": [
+            "$.evidence_artifacts"
+          ],
+          "details": "evidence_validation_json reports 2 declared, 2 referenced, no issues, valid=true, required_valid=true.",
+          "required_action": ""
+        }
+      ],
+      "missing_items": [],
+      "deferred_global_requirements": [
+        "Task-scoped run produces only that task's finding JSON and declared evidence artifacts (global criterion; partially evidenced by reported artifacts but full confirmation deferred to consolidated review).",
+        "Full responsibility run produces all four task findings R7_T1.json through R7_T4.json and all declared evidence artifacts (deferred until all tasks complete).",
+        "All source files reside under src/responsibilities/predictive_modeling/ (global; reported for T3 but full confirmation deferred).",
+        "All analytical outputs written beneath output/runs/spotify_plan_01/ (global; reported for T3 but full confirmation deferred).",
+        "No task constructs new derived target variables (global; T3 reports log1p transform of streams for fitting, which is a modeling transform rather than a new derived target; final consolidated confirmation deferred).",
+        "Pipeline imports responsibility modules and reused src/common utilities and is the reproducible entry point (global; reported for T3 but full confirmation deferred).",
+        "Findings JSONs remain compact and reference detailed evidence artifacts (global; reported for T3 but full confirmation deferred).",
+        "No new third-party dependencies introduced beyond workspace policy (global; not assessable from this result alone)."
+      ],
+      "repair_instructions": [],
+      "review_errors": [],
+      "independent_code_verification": false,
+      "independent_numeric_verification": false
+    }
+  ],
+  "repair_attempts": 3,
+  "review_generation_error": false,
+  "orchestration_error": "",
+  "evidence_validation": {
+    "responsibility_id": "R7",
+    "task_id": "T3",
+    "run_id": "spotify_plan_01",
+    "evidence_dir": "output/runs/spotify_plan_01/evidence/R7_T3",
+    "declared_artifact_count": 2,
+    "referenced_artifact_count": 2,
+    "issues": [],
+    "required_issues": [],
+    "valid": true,
+    "required_valid": true
+  },
+  "evidence_validation_artifact": "output/runs/spotify_plan_01/reviews/R7_T3_evidence_validation.json",
+  "independent_code_verification": false,
+  "independent_numeric_verification": false,
+  "independent_evidence_verification": false
+}

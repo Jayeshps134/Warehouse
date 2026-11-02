@@ -1,0 +1,60 @@
+You are implementing task T1 of responsibility R1 (dataset quality profiling) for the Spotify songs dataset. Work only inside the warehouse/ workspace. Do not implement or answer tasks T2, T3, or T4.
+
+TASK ID: T1
+RESPONSIBILITY ID: R1
+RUN ID: spotify_plan_01
+
+ANALYTICAL OBJECTIVE
+Inventory the dataset's structural composition (rows, columns, data types, duplicate records) and assess the extent to which track_name and artist(s)_name support unambiguous song identification and aggregation. Specifically:
+- Report observed row count, column count, and per-column dtype counts, and explicitly compare them to the profile evidence (953 rows, 24 columns, duplicate_rows = 0).
+- Report the number of exact duplicate records observed, the number of unique track_name values and unique artist(s)_name values, and list the top repeated track_name and artist(s)_name entries.
+- Report the count of duplicate (track_name, artist(s)_name) combinations and distinguish exact duplicate records from repeated titles by different artists where the text supports it.
+- State a conclusion on whether records can be treated as unique songs, which aggregation keys are appropriate for song-level and artist-level analyses, and explicit caveats about ambiguous naming.
+
+Treat the profile evidence as claims to verify against the actual data, not as values to reproduce regardless of results. If observed values differ from the profile evidence, report the discrepancy honestly.
+
+SOURCE DATA
+- Input dataset: data/raw/spotify-songs-2023.csv (present in the workspace snapshot). Read it only through the responsibility-local loader you create at src/responsibilities/dataset_quality_profiling/data_loader.py. Do not modify, rename, or delete anything under data/raw/.
+
+FILES TO CREATE (none of these exist yet per the workspace snapshot; create them directly with write_file, which creates parent directories)
+- src/responsibilities/dataset_quality_profiling/__init__.py — package marker.
+- src/responsibilities/dataset_quality_profiling/data_loader.py — responsibility-local loader exposing a single load function (e.g., load_spotify_songs()) that reads data/raw/spotify-songs-2023.csv with consistent dtypes and is reused by all four tasks. Keep it minimal and stable; do not implement T2/T3/T4 logic here.
+- src/responsibilities/dataset_quality_profiling/structure_inventory.py — T1 implementation with the owned functions: inventory_structure, detect_exact_duplicates, analyze_name_duplication, assess_aggregation_keys, run_structure_inventory.
+- src/responsibilities/dataset_quality_profiling/pipeline.py — responsibility-level entry point accepting --run-id, --responsibility-id, --task-id; dispatches to the requested task module and writes output/runs/<run_id>/findings/<responsibility_id>_<task_id>.json plus declared evidence artifacts. For this task it must execute only T1.
+
+OWNERSHIP AND SCOPE
+- Owned functions (implement in structure_inventory.py): inventory_structure, detect_exact_duplicates, analyze_name_duplication, assess_aggregation_keys, run_structure_inventory.
+- Owned file: src/responsibilities/dataset_quality_profiling/structure_inventory.py.
+- Shared file: src/responsibilities/dataset_quality_profiling/data_loader.py (create it; keep it reusable and behavior-stable for T2–T4).
+- Dependencies: none. Do not implement T2, T3, or T4 logic, and do not write to their finding or evidence paths.
+- Do not create unit-test files or test directories. Verification is via execution results and generated artifacts.
+- Do not add third-party dependencies beyond what the workspace policy permits; prefer pandas and the standard library.
+- Use workspace-relative paths only; never absolute paths or paths containing '..'.
+
+IMPLEMENTATION STEPS
+1. Create the package marker and data_loader.py. The loader should read data/raw/spotify-songs-2023.csv with consistent dtypes (e.g., read all columns as strings or with explicit dtype mapping so dtype reporting reflects the raw file faithfully) and expose a single load function. If you need the exact column names, read only the CSV header (e.g., pandas read_csv with nrows=0) rather than loading the whole file to rediscover columns.
+2. Implement inventory_structure: compute row count, column count, per-column dtype counts, and per-column non_null_count, unique_count, top_value, top_count. Compare observed row/column counts and duplicate_rows to the profile evidence (953 rows, 24 columns, duplicate_rows = 0) and record the comparison.
+3. Implement detect_exact_duplicates: count exact duplicate records (full-row duplicates) and identify them.
+4. Implement analyze_name_duplication: compute unique counts for track_name and artist(s)_name, list top repeated track_name and artist(s)_name entries with counts, and compute duplicate (track_name, artist(s)_name) combinations. Distinguish exact duplicate records from repeated titles by different artists where the text supports it.
+5. Implement assess_aggregation_keys: state whether records can be treated as unique songs, which aggregation keys are appropriate for song-level and artist-level analyses, and explicit caveats about ambiguous naming (e.g., repeated titles by different artists, multi-artist strings, missing identifier columns).
+6. Implement run_structure_inventory: orchestrate the above, write the finding JSON and the two evidence CSVs, and return a structured result.
+7. Implement pipeline.py to accept --run-id, --responsibility-id, --task-id, dispatch only to T1's run_structure_inventory, and write findings to output/runs/<run_id>/findings/<responsibility_id>_<task_id>.json. For this run, the finding path is output/runs/spotify_plan_01/findings/R1_T1.json.
+
+EVIDENCE ARTIFACTS (mandatory; generate from actual execution results; do not fabricate, truncate, or sample)
+- R1_T1_E01: output/runs/spotify_plan_01/evidence/R1_T1/column_dtype_and_repeated_name_counts.csv
+  Format: CSV. Description: complete per-column dtype inventory (column, dtype, non_null_count, unique_count) plus complete repeated track_name and artist(s)_name counts. Required columns: column, dtype, non_null_count, unique_count, top_value, top_count. Coverage: all 24 columns plus complete repeated-name counts. Supports structural composition and name duplication conclusions.
+- R1_T1_E02: output/runs/spotify_plan_01/evidence/R1_T1/duplicate_combination_listing.csv
+  Format: CSV. Description: complete listing of duplicate (track_name, artist(s)_name) combinations and exact duplicate records, with occurrence counts. Required columns: track_name, artist_name, occurrence_count, is_exact_duplicate. Coverage: all duplicate combinations and exact duplicate records. Supports aggregation-key suitability and ambiguity assessment.
+Use deterministic ordering where practical and preserve column names and data types. Do not create empty or redundant evidence files. If a required artifact cannot be generated, report the failure in errors and limitations, do not claim the file exists, and reflect the failure in status.
+
+FINDING JSON
+Write output/runs/spotify_plan_01/findings/R1_T1.json. Keep it compact but retain essential conclusions: observed row/column counts and dtype counts with explicit comparison to profile evidence; exact duplicate count; unique track_name and artist(s)_name counts; top repeated entries; duplicate (track_name, artist(s)_name) combination count; the distinction between exact duplicates and repeated titles by different artists; the conclusion on record uniqueness and appropriate aggregation keys with caveats; validation/check outcomes; limitations; and evidence artifact references. Do not overwrite another task's findings or a prior run.
+
+VALIDATION
+- Execute the actual task (e.g., python -m src.responsibilities.dataset_quality_profiling.pipeline --run-id spotify_plan_01 --responsibility-id R1 --task-id T1) and inspect the real exit status.
+- Confirm the finding JSON and both evidence CSVs were written at the exact paths above and are non-empty and complete.
+- Confirm no file under data/raw/ was modified, renamed, or deleted, and no processed dataset was written.
+- Do not create unit tests or invoke test frameworks. Do not claim a check passed unless it actually ran and passed.
+
+RETURN VALUE
+Return a JSON object with at least: responsibility_id, task_id, status (completed|partial|blocked|failed), findings (object with actual calculated/observed results), evidence (array of source columns, counts, calculations, or output references), evidence_artifacts (array of references to detailed evidence files), checks (array of {name, passed, details}), execution (object with exit_code, files_created, files_modified, functions_added, functions_reused), artifacts (array of warehouse-relative paths), limitations (array), errors (array). Report the real result honestly; if implementation, execution, or validation fails, report that rather than claiming completion.

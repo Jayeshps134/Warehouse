@@ -1,0 +1,873 @@
+{
+  "task_ref": {
+    "run_id": "spotify_plan_01",
+    "responsibility_id": "R4",
+    "task_id": "T3"
+  },
+  "prompt_source": "cto_generated",
+  "prompt_artifact": ".agent/prompts/spotify_plan_01/R4_T3.txt",
+  "ready_to_proceed": true,
+  "final_review": {
+    "review_type": "requirements_coverage_only",
+    "task_ref": {
+      "run_id": "spotify_plan_01",
+      "responsibility_id": "R4",
+      "task_id": "T3"
+    },
+    "review_status": "coverage_complete",
+    "summary": "The T3 result reports all required deliverables: skew/collinearity profiling for bpm and all percentage audio features, scaled/transformed representations with per-feature justification, key encoding with an explicit missing category preserving 95 missing values, mode and artist_count encoding with documented schemes, an analysis-ready feature matrix specification, a processed dataset at a transformation-descriptive path under data/processed/, and a compact finding JSON referencing the declared evidence artifacts. Deterministic pre-checks report no identity or evidence-artifact issues, and the evidence validation report is valid with no required issues. No missing, incomplete, ambiguous, or conflicting items were found for the current task.",
+    "expected_deliverables": [
+      {
+        "name": "Skew and collinearity profiling",
+        "requirement": "Skew statistics and collinearity summary for bpm and all percentage audio features.",
+        "status": "present",
+        "evidence_refs": [
+          "$.findings.skew_summary",
+          "$.findings.high_correlation_pairs",
+          "$.findings.high_corr_threshold",
+          "$.evidence_artifacts[0]"
+        ],
+        "details": "skew_summary covers bpm, danceability_%, valence_%, energy_%, acousticness_%, instrumentalness_%, liveness_%, speechiness_% with skew/mean/median/max; high_correlation_pairs and threshold 0.7 reported; E01 declared with required columns."
+      },
+      {
+        "name": "Scaled/transformed audio-feature representations with justification",
+        "requirement": "Scaled or transformed representations created where justified, with per-feature justification documented.",
+        "status": "present",
+        "evidence_refs": [
+          "$.findings.transformations",
+          "$.findings.skew_threshold_for_transform"
+        ],
+        "details": "transformations array lists representation, transform, and justification per feature; skew threshold 1.0 stated; log1p applied to instrumentalness_%, liveness_%, speechiness_% with skew-based justification."
+      },
+      {
+        "name": "Key encoding with explicit missing category",
+        "requirement": "key encoded with explicit missing-key category (or documented alternative) so 95 missing values are not silently dropped.",
+        "status": "present",
+        "evidence_refs": [
+          "$.findings.key_encoding"
+        ],
+        "details": "missing_count 95, missing_pct 9.97, treatment explicit_missing_category_one_hot, categories include 'missing', encoded_columns include key_missing."
+      },
+      {
+        "name": "Mode and artist_count encoding",
+        "requirement": "mode and artist_count encoded with documented, justified schemes.",
+        "status": "present",
+        "evidence_refs": [
+          "$.findings.mode_artist_count_encoding"
+        ],
+        "details": "mode_mapping Major=1/Minor=0, mode_unknown_count 0; artist_count raw integer plus artist_count_is_group binary; schemes documented."
+      },
+      {
+        "name": "Analysis-ready feature matrix specification",
+        "requirement": "Specification listing each music-attribute feature, its encoding, and dtype.",
+        "status": "present",
+        "evidence_refs": [
+          "$.findings.feature_matrix_specification",
+          "$.evidence_artifacts[1]"
+        ],
+        "details": "feature_matrix_specification lists feature, encoding, dtype, missingness_treatment for 26 features; E02 declared with required columns."
+      },
+      {
+        "name": "Processed dataset",
+        "requirement": "Processed dataset with encoded audio-attribute features written to data/processed/ with a transformation-descriptive filename.",
+        "status": "present",
+        "evidence_refs": [
+          "$.findings.processed_dataset",
+          "$.artifacts"
+        ],
+        "details": "Reported path data/processed/spotify_songs_audio_attribute_features.csv; transformation-descriptive and not the raw filename."
+      },
+      {
+        "name": "Compact finding JSON",
+        "requirement": "Compact finding JSON at output/runs/spotify_plan_01/findings/R4_T3.json referencing detailed evidence artifacts.",
+        "status": "present",
+        "evidence_refs": [
+          "$.evidence_artifacts",
+          "$.artifacts"
+        ],
+        "details": "Result is compact with key results and evidence_artifacts array referencing E01, E02, E03."
+      }
+    ],
+    "criteria": [
+      {
+        "criterion_id": "T3-AC1",
+        "source": "task contract acceptance_criteria.T3",
+        "requirement": "Skew and collinearity profiling is produced for bpm and all percentage audio features, with skew statistics and a collinearity summary reported.",
+        "status": "present",
+        "evidence_refs": [
+          "$.findings.skew_summary",
+          "$.findings.high_correlation_pairs",
+          "$.findings.high_corr_threshold",
+          "$.evidence_artifacts[0]"
+        ],
+        "details": "All eight features profiled; high-correlation threshold and pairs reported; E01 declared with required columns.",
+        "required_action": ""
+      },
+      {
+        "criterion_id": "T3-AC2",
+        "source": "task contract acceptance_criteria.T3",
+        "requirement": "Scaled or transformed audio-feature representations are created where justified by the skew/collinearity evidence, and the justification is documented per feature.",
+        "status": "present",
+        "evidence_refs": [
+          "$.findings.transformations",
+          "$.findings.skew_threshold_for_transform"
+        ],
+        "details": "Per-feature justification present for zscore and log1p representations.",
+        "required_action": ""
+      },
+      {
+        "criterion_id": "T3-AC3",
+        "source": "task contract acceptance_criteria.T3",
+        "requirement": "key is encoded with an explicit missing-key category (or a documented alternative missingness treatment) so that the 95 missing values are not silently dropped without documentation.",
+        "status": "present",
+        "evidence_refs": [
+          "$.findings.key_encoding"
+        ],
+        "details": "Explicit key_missing one-hot column; missing_count 95 and missing_pct 9.97 documented.",
+        "required_action": ""
+      },
+      {
+        "criterion_id": "T3-AC4",
+        "source": "task contract acceptance_criteria.T3",
+        "requirement": "mode and artist_count are encoded with documented schemes and the chosen scheme is justified.",
+        "status": "present",
+        "evidence_refs": [
+          "$.findings.mode_artist_count_encoding"
+        ],
+        "details": "mode_is_major binary and artist_count raw plus artist_count_is_group binary; schemes documented.",
+        "required_action": ""
+      },
+      {
+        "criterion_id": "T3-AC5",
+        "source": "task contract acceptance_criteria.T3",
+        "requirement": "An analysis-ready feature matrix specification is produced listing each music-attribute feature, its encoding, and its dtype.",
+        "status": "present",
+        "evidence_refs": [
+          "$.findings.feature_matrix_specification",
+          "$.evidence_artifacts[1]"
+        ],
+        "details": "26 features listed with encoding, dtype, missingness_treatment.",
+        "required_action": ""
+      },
+      {
+        "criterion_id": "T3-AC6",
+        "source": "task contract acceptance_criteria.T3",
+        "requirement": "A processed dataset with the encoded audio-attribute features is written to data/processed/ with a transformation-descriptive filename.",
+        "status": "present",
+        "evidence_refs": [
+          "$.findings.processed_dataset",
+          "$.artifacts"
+        ],
+        "details": "Reported path data/processed/spotify_songs_audio_attribute_features.csv.",
+        "required_action": ""
+      },
+      {
+        "criterion_id": "T3-AC7",
+        "source": "task contract acceptance_criteria.T3",
+        "requirement": "The task finding JSON at output/runs/spotify_plan_01/findings/R4_T3.json is compact and references the detailed evidence artifacts.",
+        "status": "present",
+        "evidence_refs": [
+          "$.evidence_artifacts",
+          "$.artifacts"
+        ],
+        "details": "Compact result with evidence_artifacts array referencing E01, E02, E03.",
+        "required_action": ""
+      },
+      {
+        "criterion_id": "T3-EV-E01",
+        "source": "task contract evidence_artifacts.T3",
+        "requirement": "R4_T3_E01 required CSV at declared path with columns feature, skew, mean, median, max, high_correlation_partner, correlation.",
+        "status": "present",
+        "evidence_refs": [
+          "$.evidence_artifacts[0]"
+        ],
+        "details": "Declared with matching path, format, and required columns; deterministic evidence validation reports no required issues.",
+        "required_action": ""
+      },
+      {
+        "criterion_id": "T3-EV-E02",
+        "source": "task contract evidence_artifacts.T3",
+        "requirement": "R4_T3_E02 required CSV at declared path with columns feature, encoding, dtype, missingness_treatment.",
+        "status": "present",
+        "evidence_refs": [
+          "$.evidence_artifacts[1]"
+        ],
+        "details": "Declared with matching path, format, and required columns (plus justification); deterministic evidence validation reports no required issues.",
+        "required_action": ""
+      },
+      {
+        "criterion_id": "T3-EV-E03",
+        "source": "task contract evidence_artifacts.T3",
+        "requirement": "R4_T3_E03 optional PNG correlation heatmap.",
+        "status": "present",
+        "evidence_refs": [
+          "$.evidence_artifacts[2]"
+        ],
+        "details": "Optional artifact declared; no issue reported.",
+        "required_action": ""
+      },
+      {
+        "criterion_id": "T3-IDENTITY",
+        "source": "common rule / deterministic pre-check",
+        "requirement": "Result identifies the correct responsibility and task.",
+        "status": "present",
+        "evidence_refs": [
+          "$.responsibility_id",
+          "$.task_id"
+        ],
+        "details": "responsibility_id R4 and task_id T3 match; deterministic identity_issues empty.",
+        "required_action": ""
+      },
+      {
+        "criterion_id": "T3-RETURN",
+        "source": "task prompt RETURN VALUE",
+        "requirement": "Return JSON with responsibility_id, task_id, status, findings, evidence, evidence_artifacts, checks, execution, artifacts, limitations, errors.",
+        "status": "present",
+        "evidence_refs": [
+          "$.status",
+          "$.findings",
+          "$.evidence",
+          "$.evidence_artifacts",
+          "$.checks",
+          "$.execution",
+          "$.artifacts",
+          "$.limitations",
+          "$.errors"
+        ],
+        "details": "All required top-level fields present.",
+        "required_action": ""
+      },
+      {
+        "criterion_id": "T3-DATA-OUTPUTS",
+        "source": "contract data_outputs",
+        "requirement": "Contract data_outputs entries for current task must be reported in processed_datasets.",
+        "status": "not_applicable",
+        "evidence_refs": [],
+        "details": "Contract data_outputs is empty; no processed_datasets requirement applies.",
+        "required_action": ""
+      }
+    ],
+    "missing_items": [],
+    "deferred_global_requirements": [
+      "All four task findings exist at output/runs/spotify_plan_01/findings/R4_T1.json through R4_T4.json after a full responsibility run.",
+      "Every declared evidence artifact exists at its declared path with declared format and required columns, and none is written outside output/runs/spotify_plan_01/evidence/R4_<task_id>/.",
+      "Every processed dataset is written under data/processed/ with a transformation-descriptive filename and no code writes to data/raw/.",
+      "pipeline.py accepts --run-id, --responsibility-id, --task-id, executes only the requested task, and writes that task's finding.",
+      "No unit-test files or test directories are created, and no source file is named with an opaque responsibility or task ID.",
+      "The responsibility-local data_loader.py is the single shared loader used by all four task modules, and no responsibility-specific helper is placed in src/common/."
+    ],
+    "repair_instructions": [],
+    "review_errors": [],
+    "independent_code_verification": false,
+    "independent_numeric_verification": false
+  },
+  "review_history": [
+    {
+      "review_type": "requirements_coverage_only",
+      "task_ref": {
+        "run_id": "spotify_plan_01",
+        "responsibility_id": "R4",
+        "task_id": "T3"
+      },
+      "review_status": "needs_changes",
+      "summary": "The result reports the substantive T3 analytical content (skew/collinearity profiling, transformations with justification, key missing-category encoding, mode/artist_count encoding, feature matrix specification, processed dataset path, and finding JSON path). However, the evidence_artifacts field is a JSON object rather than the required array, so the deterministic pre-check and evidence validation report cannot match the required artifacts R4_T3_E01 and R4_T3_E02 (and optional E03) to the finding. This is a report-structure gap, not a claim that the underlying work was not done. Repair requires re-emitting evidence_artifacts as an array of references with artifact_id, path, format, description, columns, record_count, and purpose.",
+      "expected_deliverables": [
+        {
+          "name": "Skew/collinearity profiling of bpm and percentage audio features",
+          "requirement": "Skew statistics and a collinearity summary (correlation matrix or high-correlation pairs) for bpm and all percentage audio features.",
+          "status": "present",
+          "evidence_refs": [
+            "$.findings.skew_summary",
+            "$.findings.high_correlation_pairs",
+            "$.findings.high_corr_threshold",
+            "$.findings.audio_features_profiled"
+          ],
+          "details": "Skew, mean, median, max reported per feature; high-correlation pairs list and threshold reported."
+        },
+        {
+          "name": "Scaled/transformed audio-feature representations with per-feature justification",
+          "requirement": "Create scaled/transformed representations where justified by skew/collinearity evidence, documenting justification per feature.",
+          "status": "incomplete",
+          "evidence_refs": [
+            "$.findings.transformations",
+            "$.findings.skew_threshold_for_transform"
+          ],
+          "details": "A summary transformation statement is present (zscore for all 8; log1p for instrumentalness_%, liveness_%, speechiness_%), but per-feature justification is not explicitly enumerated in the finding JSON; it is only claimed to be in E02. Per-feature justification should be reported in the primary JSON or clearly referenced."
+        },
+        {
+          "name": "key encoded with explicit missing category",
+          "requirement": "key encoded with explicit missing-key category (or documented alternative) so 95 missing values are not silently dropped.",
+          "status": "present",
+          "evidence_refs": [
+            "$.findings.key_encoding"
+          ],
+          "details": "Reports missing_count 95, missing_pct 9.97, treatment explicit_missing_category_one_hot, and category list including 'missing'."
+        },
+        {
+          "name": "mode and artist_count encoded with documented, justified schemes",
+          "requirement": "mode and artist_count encoded with documented schemes and justification.",
+          "status": "present",
+          "evidence_refs": [
+            "$.findings.mode_artist_count_encoding"
+          ],
+          "details": "mode_mapping Major=1/Minor=0, artist_count raw integer plus artist_count_is_group binary, with summary statistics reported."
+        },
+        {
+          "name": "Analysis-ready feature matrix specification",
+          "requirement": "Specification listing each music-attribute feature, its encoding, and dtype.",
+          "status": "incomplete",
+          "evidence_refs": [
+            "$.checks[4]",
+            "$.evidence_artifacts.R4_T3_E02"
+          ],
+          "details": "The finding claims E02 contains feature/encoding/dtype/missingness_treatment/justification, but the primary JSON does not itself list the per-feature specification rows, and the evidence_artifacts field is not an array so the reference cannot be validated. The specification content should be summarized in the primary JSON and the artifact reference must be a proper array entry."
+        },
+        {
+          "name": "Processed dataset with encoded audio-attribute features",
+          "requirement": "Processed dataset written to data/processed/ with transformation-descriptive filename.",
+          "status": "present",
+          "evidence_refs": [
+            "$.findings.processed_dataset",
+            "$.findings.processed_columns_count",
+            "$.artifacts"
+          ],
+          "details": "Reports data/processed/spotify_songs_audio_attribute_features.csv with 26 columns. This is a claim; not independently verified."
+        },
+        {
+          "name": "Compact finding JSON at output/runs/spotify_plan_01/findings/R4_T3.json",
+          "requirement": "Compact finding JSON referencing detailed evidence artifacts.",
+          "status": "incomplete",
+          "evidence_refs": [
+            "$.evidence.output_references",
+            "$.evidence_artifacts"
+          ],
+          "details": "Finding JSON path is reported, but the evidence_artifacts field is an object rather than an array, so the required artifact references (R4_T3_E01, R4_T3_E02, optional R4_T3_E03) are not properly declared per the deterministic pre-check."
+        }
+      ],
+      "criteria": [
+        {
+          "criterion_id": "T3-AC1",
+          "source": "task contract acceptance_criteria.T3",
+          "requirement": "Skew and collinearity profiling produced for bpm and all percentage audio features, with skew statistics and a collinearity summary reported.",
+          "status": "present",
+          "evidence_refs": [
+            "$.findings.skew_summary",
+            "$.findings.high_correlation_pairs",
+            "$.findings.high_corr_threshold"
+          ],
+          "details": "Skew/mean/median/max per feature and high-correlation pairs (empty) with threshold 0.7 reported.",
+          "required_action": ""
+        },
+        {
+          "criterion_id": "T3-AC2",
+          "source": "task contract acceptance_criteria.T3",
+          "requirement": "Scaled or transformed audio-feature representations created where justified, with per-feature justification documented.",
+          "status": "incomplete",
+          "evidence_refs": [
+            "$.findings.transformations",
+            "$.checks[1]"
+          ],
+          "details": "Transformation summary present, but per-feature justification is not enumerated in the primary JSON; it is only claimed to exist in E02, whose reference is not properly declared.",
+          "required_action": ""
+        },
+        {
+          "criterion_id": "T3-AC3",
+          "source": "task contract acceptance_criteria.T3",
+          "requirement": "key encoded with explicit missing-key category (or documented alternative) so 95 missing values are not silently dropped.",
+          "status": "present",
+          "evidence_refs": [
+            "$.findings.key_encoding"
+          ],
+          "details": "Explicit missing category reported with count and percentage.",
+          "required_action": ""
+        },
+        {
+          "criterion_id": "T3-AC4",
+          "source": "task contract acceptance_criteria.T3",
+          "requirement": "mode and artist_count encoded with documented schemes and justification.",
+          "status": "present",
+          "evidence_refs": [
+            "$.findings.mode_artist_count_encoding"
+          ],
+          "details": "Schemes and summary statistics reported.",
+          "required_action": ""
+        },
+        {
+          "criterion_id": "T3-AC5",
+          "source": "task contract acceptance_criteria.T3",
+          "requirement": "Analysis-ready feature matrix specification produced listing each music-attribute feature, its encoding, and dtype.",
+          "status": "incomplete",
+          "evidence_refs": [
+            "$.checks[4]",
+            "$.evidence_artifacts.R4_T3_E02"
+          ],
+          "details": "Claimed in checks and referenced via an object field, but the primary JSON does not summarize the specification rows and the artifact reference is not a valid array entry.",
+          "required_action": ""
+        },
+        {
+          "criterion_id": "T3-AC6",
+          "source": "task contract acceptance_criteria.T3",
+          "requirement": "Processed dataset with encoded audio-attribute features written to data/processed/ with a transformation-descriptive filename.",
+          "status": "present",
+          "evidence_refs": [
+            "$.findings.processed_dataset",
+            "$.artifacts"
+          ],
+          "details": "Path reported as data/processed/spotify_songs_audio_attribute_features.csv. Claim only; not independently verified.",
+          "required_action": ""
+        },
+        {
+          "criterion_id": "T3-AC7",
+          "source": "task contract acceptance_criteria.T3",
+          "requirement": "Compact finding JSON at output/runs/spotify_plan_01/findings/R4_T3.json referencing detailed evidence artifacts.",
+          "status": "incomplete",
+          "evidence_refs": [
+            "$.evidence.output_references",
+            "$.evidence_artifacts"
+          ],
+          "details": "Path reported, but evidence_artifacts is an object, not an array, so required artifact references are not properly declared per deterministic pre-check.",
+          "required_action": ""
+        },
+        {
+          "criterion_id": "T3-EV-E01",
+          "source": "task contract evidence_artifacts.T3",
+          "requirement": "R4_T3_E01 (required csv) at output/runs/spotify_plan_01/evidence/R4_T3/audio_feature_skew_collinearity.csv with columns feature, skew, mean, median, max, high_correlation_partner, correlation, referenced in the finding.",
+          "status": "incomplete",
+          "evidence_refs": [
+            "$.evidence_artifacts.R4_T3_E01",
+            "$.checks[0]"
+          ],
+          "details": "Path is mentioned as an object value, but the deterministic pre-check reports missing_reference because evidence_artifacts is not an array. Required columns are not declared in the reference.",
+          "required_action": ""
+        },
+        {
+          "criterion_id": "T3-EV-E02",
+          "source": "task contract evidence_artifacts.T3",
+          "requirement": "R4_T3_E02 (required csv) at output/runs/spotify_plan_01/evidence/R4_T3/feature_matrix_specification.csv with columns feature, encoding, dtype, missingness_treatment, referenced in the finding.",
+          "status": "incomplete",
+          "evidence_refs": [
+            "$.evidence_artifacts.R4_T3_E02",
+            "$.checks[4]"
+          ],
+          "details": "Path is mentioned as an object value, but the deterministic pre-check reports missing_reference because evidence_artifacts is not an array. Required columns are not declared in the reference.",
+          "required_action": ""
+        },
+        {
+          "criterion_id": "T3-EV-E03",
+          "source": "task contract evidence_artifacts.T3",
+          "requirement": "R4_T3_E03 (optional png) at output/runs/spotify_plan_01/evidence/R4_T3/audio_feature_correlation_heatmap.png, referenced if produced.",
+          "status": "incomplete",
+          "evidence_refs": [
+            "$.evidence_artifacts.R4_T3_E03",
+            "$.execution.files_created"
+          ],
+          "details": "Optional artifact is claimed created and listed, but the reference is not a valid array entry. Optional failure alone would not fail the task, but the malformed evidence_artifacts field affects required artifacts too.",
+          "required_action": ""
+        },
+        {
+          "criterion_id": "T3-EXEC",
+          "source": "task prompt RETURN VALUE / VALIDATION",
+          "requirement": "Report execution metadata: exit_code, files_created, files_modified, functions_added, functions_reused, artifacts, limitations, errors.",
+          "status": "present",
+          "evidence_refs": [
+            "$.execution",
+            "$.artifacts",
+            "$.limitations",
+            "$.errors"
+          ],
+          "details": "All required execution fields are reported. Claims only; not independently verified.",
+          "required_action": ""
+        },
+        {
+          "criterion_id": "T3-IDENTITY",
+          "source": "common rule / deterministic pre-check",
+          "requirement": "Result identifies responsibility R4 and task T3 with no identity mismatch.",
+          "status": "present",
+          "evidence_refs": [
+            "$.responsibility_id",
+            "$.task_id"
+          ],
+          "details": "Deterministic pre-check reports no identity issues.",
+          "required_action": ""
+        },
+        {
+          "criterion_id": "T3-COMMON-RAW",
+          "source": "common rule",
+          "requirement": "Raw input read-only; no writes to data/raw/.",
+          "status": "present",
+          "evidence_refs": [
+            "$.execution.files_created",
+            "$.execution.files_modified"
+          ],
+          "details": "No data/raw/ paths reported in created/modified files. Claim only.",
+          "required_action": ""
+        },
+        {
+          "criterion_id": "T3-COMMON-PATHS",
+          "source": "common rule",
+          "requirement": "Workspace-relative paths only; findings under output/runs/spotify_plan_01/findings/R4_T3.json; evidence under output/runs/spotify_plan_01/evidence/R4_T3/; processed dataset under data/processed/.",
+          "status": "present",
+          "evidence_refs": [
+            "$.findings.processed_dataset",
+            "$.evidence.output_references",
+            "$.artifacts"
+          ],
+          "details": "Reported paths conform to the required locations. Claim only.",
+          "required_action": ""
+        },
+        {
+          "criterion_id": "T3-COMMON-NOTESTS",
+          "source": "common rule",
+          "requirement": "No unit tests or test directories created.",
+          "status": "present",
+          "evidence_refs": [
+            "$.execution.files_created",
+            "$.execution.files_modified"
+          ],
+          "details": "No test files reported. Claim only.",
+          "required_action": ""
+        },
+        {
+          "criterion_id": "T3-COMMON-STRUCTURE",
+          "source": "common rule / task_ownership",
+          "requirement": "T3 functions implemented in audio_attribute_encoding.py; pipeline.py extended minimally; shared loader reused; no responsibility-specific helpers in src/common/.",
+          "status": "present",
+          "evidence_refs": [
+            "$.execution.functions_added",
+            "$.execution.functions_reused",
+            "$.execution.files_created",
+            "$.execution.files_modified"
+          ],
+          "details": "Reported functions and files align with task ownership. Claim only; not independently verified.",
+          "required_action": ""
+        },
+        {
+          "criterion_id": "T3-COMMON-CLEANUP",
+          "source": "common rule / task prompt",
+          "requirement": "No stray inspection scripts left in the responsibility directory.",
+          "status": "ambiguous",
+          "evidence_refs": [
+            "$.changed_files",
+            "$.limitations[1]"
+          ],
+          "details": "changed_files lists src/responsibilities/feature_engineering_modeling_readiness/_inspect_t3.py while limitations state it was already absent at cleanup. The result does not clearly state whether this file remains in the workspace. This is a reporting ambiguity, not a claim of failure.",
+          "required_action": ""
+        },
+        {
+          "criterion_id": "T3-GLOBAL-DEFERRED",
+          "source": "global_acceptance_criteria",
+          "requirement": "Cross-task global criteria (all four findings present, all evidence artifacts valid, pipeline dispatch for all tasks, no test files, single shared loader).",
+          "status": "not_applicable",
+          "evidence_refs": [],
+          "details": "Deferred to post-T1-T4 consolidated review; not assessed here.",
+          "required_action": ""
+        }
+      ],
+      "missing_items": [
+        "evidence_artifacts is a JSON object, not the required JSON array; required artifacts R4_T3_E01 and R4_T3_E02 (and optional R4_T3_E03) are therefore not properly referenced per the deterministic pre-check.",
+        "Per-feature transformation justification is not enumerated in the primary finding JSON; it is only claimed to exist in E02.",
+        "The analysis-ready feature matrix specification rows (feature, encoding, dtype, missingness_treatment) are not summarized in the primary JSON and the E02 reference is malformed.",
+        "Ambiguity: changed_files lists _inspect_t3.py while limitations state it was already absent; the result does not clearly state whether the file remains.",
+        "Required evidence artifact <unknown>: invalid_evidence_artifacts_field. Coding result evidence_artifacts must be a JSON array.",
+        "Required evidence artifact R4_T3_E01: missing_reference. The finding does not reference the evidence artifact declared by the responsibility contract.",
+        "Required evidence artifact R4_T3_E02: missing_reference. The finding does not reference the evidence artifact declared by the responsibility contract."
+      ],
+      "deferred_global_requirements": [
+        "All four task findings exist at output/runs/spotify_plan_01/findings/R4_T1.json through R4_T4.json after a full responsibility run.",
+        "Every declared evidence artifact exists at its declared path with the declared format and required columns, and no evidence artifact is written outside output/runs/spotify_plan_01/evidence/R4_<task_id>/.",
+        "Every processed dataset is written under data/processed/ with a transformation-descriptive filename that does not reuse the raw filename, and no code writes to data/raw/.",
+        "pipeline.py accepts --run-id, --responsibility-id, --task-id, executes only the requested task, and writes that task's finding to output/runs/<run_id>/findings/R4_<task_id>.json.",
+        "No unit-test files or test directories are created, and no source file is named with an opaque responsibility or task ID.",
+        "The responsibility-local data_loader.py is the single shared loader used by all four task modules, and no responsibility-specific helper is placed in src/common/."
+      ],
+      "repair_instructions": [
+        "Re-emit evidence_artifacts as a JSON array (not an object). Each entry must include artifact_id, path, format, description, columns (for csv artifacts), record_count where available, and purpose. Include at minimum R4_T3_E01 and R4_T3_E02; include R4_T3_E03 only if the png was actually produced.",
+        "For R4_T3_E01, declare path output/runs/spotify_plan_01/evidence/R4_T3/audio_feature_skew_collinearity.csv, format csv, and columns [feature, skew, mean, median, max, high_correlation_partner, correlation].",
+        "For R4_T3_E02, declare path output/runs/spotify_plan_01/evidence/R4_T3/feature_matrix_specification.csv, format csv, and columns [feature, encoding, dtype, missingness_treatment].",
+        "Add per-feature transformation justification to the primary finding JSON (e.g., a list of {feature, transformation, justification}) so the justification is not only claimed to exist in E02.",
+        "Add a compact summary of the analysis-ready feature matrix specification rows to the primary finding JSON (feature, encoding, dtype, missingness_treatment) so the specification is reported in the finding itself, with E02 as supporting detail.",
+        "Clarify the _inspect_t3.py status: state explicitly whether the file was removed or remains, and if it remains, remove it and update changed_files/limitations accordingly.",
+        "Do not re-run or re-verify analytical work; only correct the report structure and add the missing reported fields.",
+        "Resolve this deterministic application check: Required evidence artifact <unknown>: invalid_evidence_artifacts_field. Coding result evidence_artifacts must be a JSON array.",
+        "Resolve this deterministic application check: Required evidence artifact R4_T3_E01: missing_reference. The finding does not reference the evidence artifact declared by the responsibility contract.",
+        "Resolve this deterministic application check: Required evidence artifact R4_T3_E02: missing_reference. The finding does not reference the evidence artifact declared by the responsibility contract."
+      ],
+      "review_errors": [],
+      "independent_code_verification": false,
+      "independent_numeric_verification": false
+    },
+    {
+      "review_type": "requirements_coverage_only",
+      "task_ref": {
+        "run_id": "spotify_plan_01",
+        "responsibility_id": "R4",
+        "task_id": "T3"
+      },
+      "review_status": "coverage_complete",
+      "summary": "The T3 result reports all required deliverables: skew/collinearity profiling for bpm and all percentage audio features, scaled/transformed representations with per-feature justification, key encoding with an explicit missing category preserving 95 missing values, mode and artist_count encoding with documented schemes, an analysis-ready feature matrix specification, a processed dataset at a transformation-descriptive path under data/processed/, and a compact finding JSON referencing the declared evidence artifacts. Deterministic pre-checks report no identity or evidence-artifact issues, and the evidence validation report is valid with no required issues. No missing, incomplete, ambiguous, or conflicting items were found for the current task.",
+      "expected_deliverables": [
+        {
+          "name": "Skew and collinearity profiling",
+          "requirement": "Skew statistics and collinearity summary for bpm and all percentage audio features.",
+          "status": "present",
+          "evidence_refs": [
+            "$.findings.skew_summary",
+            "$.findings.high_correlation_pairs",
+            "$.findings.high_corr_threshold",
+            "$.evidence_artifacts[0]"
+          ],
+          "details": "skew_summary covers bpm, danceability_%, valence_%, energy_%, acousticness_%, instrumentalness_%, liveness_%, speechiness_% with skew/mean/median/max; high_correlation_pairs and threshold 0.7 reported; E01 declared with required columns."
+        },
+        {
+          "name": "Scaled/transformed audio-feature representations with justification",
+          "requirement": "Scaled or transformed representations created where justified, with per-feature justification documented.",
+          "status": "present",
+          "evidence_refs": [
+            "$.findings.transformations",
+            "$.findings.skew_threshold_for_transform"
+          ],
+          "details": "transformations array lists representation, transform, and justification per feature; skew threshold 1.0 stated; log1p applied to instrumentalness_%, liveness_%, speechiness_% with skew-based justification."
+        },
+        {
+          "name": "Key encoding with explicit missing category",
+          "requirement": "key encoded with explicit missing-key category (or documented alternative) so 95 missing values are not silently dropped.",
+          "status": "present",
+          "evidence_refs": [
+            "$.findings.key_encoding"
+          ],
+          "details": "missing_count 95, missing_pct 9.97, treatment explicit_missing_category_one_hot, categories include 'missing', encoded_columns include key_missing."
+        },
+        {
+          "name": "Mode and artist_count encoding",
+          "requirement": "mode and artist_count encoded with documented, justified schemes.",
+          "status": "present",
+          "evidence_refs": [
+            "$.findings.mode_artist_count_encoding"
+          ],
+          "details": "mode_mapping Major=1/Minor=0, mode_unknown_count 0; artist_count raw integer plus artist_count_is_group binary; schemes documented."
+        },
+        {
+          "name": "Analysis-ready feature matrix specification",
+          "requirement": "Specification listing each music-attribute feature, its encoding, and dtype.",
+          "status": "present",
+          "evidence_refs": [
+            "$.findings.feature_matrix_specification",
+            "$.evidence_artifacts[1]"
+          ],
+          "details": "feature_matrix_specification lists feature, encoding, dtype, missingness_treatment for 26 features; E02 declared with required columns."
+        },
+        {
+          "name": "Processed dataset",
+          "requirement": "Processed dataset with encoded audio-attribute features written to data/processed/ with a transformation-descriptive filename.",
+          "status": "present",
+          "evidence_refs": [
+            "$.findings.processed_dataset",
+            "$.artifacts"
+          ],
+          "details": "Reported path data/processed/spotify_songs_audio_attribute_features.csv; transformation-descriptive and not the raw filename."
+        },
+        {
+          "name": "Compact finding JSON",
+          "requirement": "Compact finding JSON at output/runs/spotify_plan_01/findings/R4_T3.json referencing detailed evidence artifacts.",
+          "status": "present",
+          "evidence_refs": [
+            "$.evidence_artifacts",
+            "$.artifacts"
+          ],
+          "details": "Result is compact with key results and evidence_artifacts array referencing E01, E02, E03."
+        }
+      ],
+      "criteria": [
+        {
+          "criterion_id": "T3-AC1",
+          "source": "task contract acceptance_criteria.T3",
+          "requirement": "Skew and collinearity profiling is produced for bpm and all percentage audio features, with skew statistics and a collinearity summary reported.",
+          "status": "present",
+          "evidence_refs": [
+            "$.findings.skew_summary",
+            "$.findings.high_correlation_pairs",
+            "$.findings.high_corr_threshold",
+            "$.evidence_artifacts[0]"
+          ],
+          "details": "All eight features profiled; high-correlation threshold and pairs reported; E01 declared with required columns.",
+          "required_action": ""
+        },
+        {
+          "criterion_id": "T3-AC2",
+          "source": "task contract acceptance_criteria.T3",
+          "requirement": "Scaled or transformed audio-feature representations are created where justified by the skew/collinearity evidence, and the justification is documented per feature.",
+          "status": "present",
+          "evidence_refs": [
+            "$.findings.transformations",
+            "$.findings.skew_threshold_for_transform"
+          ],
+          "details": "Per-feature justification present for zscore and log1p representations.",
+          "required_action": ""
+        },
+        {
+          "criterion_id": "T3-AC3",
+          "source": "task contract acceptance_criteria.T3",
+          "requirement": "key is encoded with an explicit missing-key category (or a documented alternative missingness treatment) so that the 95 missing values are not silently dropped without documentation.",
+          "status": "present",
+          "evidence_refs": [
+            "$.findings.key_encoding"
+          ],
+          "details": "Explicit key_missing one-hot column; missing_count 95 and missing_pct 9.97 documented.",
+          "required_action": ""
+        },
+        {
+          "criterion_id": "T3-AC4",
+          "source": "task contract acceptance_criteria.T3",
+          "requirement": "mode and artist_count are encoded with documented schemes and the chosen scheme is justified.",
+          "status": "present",
+          "evidence_refs": [
+            "$.findings.mode_artist_count_encoding"
+          ],
+          "details": "mode_is_major binary and artist_count raw plus artist_count_is_group binary; schemes documented.",
+          "required_action": ""
+        },
+        {
+          "criterion_id": "T3-AC5",
+          "source": "task contract acceptance_criteria.T3",
+          "requirement": "An analysis-ready feature matrix specification is produced listing each music-attribute feature, its encoding, and its dtype.",
+          "status": "present",
+          "evidence_refs": [
+            "$.findings.feature_matrix_specification",
+            "$.evidence_artifacts[1]"
+          ],
+          "details": "26 features listed with encoding, dtype, missingness_treatment.",
+          "required_action": ""
+        },
+        {
+          "criterion_id": "T3-AC6",
+          "source": "task contract acceptance_criteria.T3",
+          "requirement": "A processed dataset with the encoded audio-attribute features is written to data/processed/ with a transformation-descriptive filename.",
+          "status": "present",
+          "evidence_refs": [
+            "$.findings.processed_dataset",
+            "$.artifacts"
+          ],
+          "details": "Reported path data/processed/spotify_songs_audio_attribute_features.csv.",
+          "required_action": ""
+        },
+        {
+          "criterion_id": "T3-AC7",
+          "source": "task contract acceptance_criteria.T3",
+          "requirement": "The task finding JSON at output/runs/spotify_plan_01/findings/R4_T3.json is compact and references the detailed evidence artifacts.",
+          "status": "present",
+          "evidence_refs": [
+            "$.evidence_artifacts",
+            "$.artifacts"
+          ],
+          "details": "Compact result with evidence_artifacts array referencing E01, E02, E03.",
+          "required_action": ""
+        },
+        {
+          "criterion_id": "T3-EV-E01",
+          "source": "task contract evidence_artifacts.T3",
+          "requirement": "R4_T3_E01 required CSV at declared path with columns feature, skew, mean, median, max, high_correlation_partner, correlation.",
+          "status": "present",
+          "evidence_refs": [
+            "$.evidence_artifacts[0]"
+          ],
+          "details": "Declared with matching path, format, and required columns; deterministic evidence validation reports no required issues.",
+          "required_action": ""
+        },
+        {
+          "criterion_id": "T3-EV-E02",
+          "source": "task contract evidence_artifacts.T3",
+          "requirement": "R4_T3_E02 required CSV at declared path with columns feature, encoding, dtype, missingness_treatment.",
+          "status": "present",
+          "evidence_refs": [
+            "$.evidence_artifacts[1]"
+          ],
+          "details": "Declared with matching path, format, and required columns (plus justification); deterministic evidence validation reports no required issues.",
+          "required_action": ""
+        },
+        {
+          "criterion_id": "T3-EV-E03",
+          "source": "task contract evidence_artifacts.T3",
+          "requirement": "R4_T3_E03 optional PNG correlation heatmap.",
+          "status": "present",
+          "evidence_refs": [
+            "$.evidence_artifacts[2]"
+          ],
+          "details": "Optional artifact declared; no issue reported.",
+          "required_action": ""
+        },
+        {
+          "criterion_id": "T3-IDENTITY",
+          "source": "common rule / deterministic pre-check",
+          "requirement": "Result identifies the correct responsibility and task.",
+          "status": "present",
+          "evidence_refs": [
+            "$.responsibility_id",
+            "$.task_id"
+          ],
+          "details": "responsibility_id R4 and task_id T3 match; deterministic identity_issues empty.",
+          "required_action": ""
+        },
+        {
+          "criterion_id": "T3-RETURN",
+          "source": "task prompt RETURN VALUE",
+          "requirement": "Return JSON with responsibility_id, task_id, status, findings, evidence, evidence_artifacts, checks, execution, artifacts, limitations, errors.",
+          "status": "present",
+          "evidence_refs": [
+            "$.status",
+            "$.findings",
+            "$.evidence",
+            "$.evidence_artifacts",
+            "$.checks",
+            "$.execution",
+            "$.artifacts",
+            "$.limitations",
+            "$.errors"
+          ],
+          "details": "All required top-level fields present.",
+          "required_action": ""
+        },
+        {
+          "criterion_id": "T3-DATA-OUTPUTS",
+          "source": "contract data_outputs",
+          "requirement": "Contract data_outputs entries for current task must be reported in processed_datasets.",
+          "status": "not_applicable",
+          "evidence_refs": [],
+          "details": "Contract data_outputs is empty; no processed_datasets requirement applies.",
+          "required_action": ""
+        }
+      ],
+      "missing_items": [],
+      "deferred_global_requirements": [
+        "All four task findings exist at output/runs/spotify_plan_01/findings/R4_T1.json through R4_T4.json after a full responsibility run.",
+        "Every declared evidence artifact exists at its declared path with declared format and required columns, and none is written outside output/runs/spotify_plan_01/evidence/R4_<task_id>/.",
+        "Every processed dataset is written under data/processed/ with a transformation-descriptive filename and no code writes to data/raw/.",
+        "pipeline.py accepts --run-id, --responsibility-id, --task-id, executes only the requested task, and writes that task's finding.",
+        "No unit-test files or test directories are created, and no source file is named with an opaque responsibility or task ID.",
+        "The responsibility-local data_loader.py is the single shared loader used by all four task modules, and no responsibility-specific helper is placed in src/common/."
+      ],
+      "repair_instructions": [],
+      "review_errors": [],
+      "independent_code_verification": false,
+      "independent_numeric_verification": false
+    }
+  ],
+  "repair_attempts": 1,
+  "review_generation_error": false,
+  "orchestration_error": "",
+  "evidence_validation": {
+    "responsibility_id": "R4",
+    "task_id": "T3",
+    "run_id": "spotify_plan_01",
+    "evidence_dir": "output/runs/spotify_plan_01/evidence/R4_T3",
+    "declared_artifact_count": 3,
+    "referenced_artifact_count": 3,
+    "issues": [],
+    "required_issues": [],
+    "valid": true,
+    "required_valid": true
+  },
+  "evidence_validation_artifact": "output/runs/spotify_plan_01/reviews/R4_T3_evidence_validation.json",
+  "independent_code_verification": false,
+  "independent_numeric_verification": false,
+  "independent_evidence_verification": false
+}

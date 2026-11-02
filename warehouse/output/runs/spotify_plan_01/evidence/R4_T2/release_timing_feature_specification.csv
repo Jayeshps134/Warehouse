@@ -1,0 +1,9 @@
+feature,definition,dtype,intended_use
+release_year,released_year cast to nullable integer (source year),Int64,Recency / trend modeling; year-level effects
+release_month,released_month cast to nullable integer (1-12),Int64,Seasonal modeling; base for cyclical encoding
+release_day,released_day cast to nullable integer (1-31),Int64,Day-of-month granularity where present
+quarter,"Calendar quarter from month: Q1=1-3, Q2=4-6, Q3=7-9, Q4=10-12",object,Coarse seasonal grouping / categorical feature
+season,"Meteorological season from month: Winter=Dec/Jan/Feb, Spring=Mar/Apr/May, Summer=Jun/Jul/Aug, Autumn=Sep/Oct/Nov",object,Interpretable seasonal categorical feature
+release_age,"max_observed_release_year - released_year (max computed from data, expected 2023)",Int64,Recency feature for modeling; NaN when year missing
+month_sin,sin(2*pi*release_month/12),float64,"Cyclical month encoding (continuous, no wrap artifact)"
+month_cos,cos(2*pi*release_month/12),float64,"Cyclical month encoding (continuous, no wrap artifact)"

@@ -1,0 +1,185 @@
+{
+  "responsibility_id": "R5",
+  "task_id": "T3",
+  "run_id": "spotify_plan_01",
+  "status": "completed",
+  "objective": "Identify artist-level success and style archetypes by aggregating songs by full artist(s)_name string and clustering artist-level features.",
+  "method": {
+    "grouping_key": "artist(s)_name",
+    "grouping_note": "Each full artist(s)_name string is one group; multi-artist strings are NOT split.",
+    "features_used_for_clustering": [
+      "song_count",
+      "in_spotify_playlists_mean",
+      "in_spotify_charts_mean",
+      "in_apple_playlists_mean",
+      "in_apple_charts_mean",
+      "in_deezer_charts_mean",
+      "bpm_mean",
+      "danceability_pct_mean",
+      "valence_pct_mean",
+      "energy_pct_mean",
+      "acousticness_pct_mean",
+      "instrumentalness_pct_mean",
+      "liveness_pct_mean",
+      "speechiness_pct_mean"
+    ],
+    "standardization": "StandardScaler (zero mean, unit variance)",
+    "algorithm": "KMeans (n_init=10, random_state=42)",
+    "k_selection": "silhouette score over candidate k=2..10 (bounded by number of artist groups); highest score selected",
+    "excluded_from_clustering": [
+      "streams"
+    ],
+    "exclusion_statement": "Streams were EXCLUDED from cluster construction and used ONLY for post-cluster characterization."
+  },
+  "n_songs_total": 953,
+  "n_unique_artist_strings": 645,
+  "artist_missing_pct": 0.0,
+  "n_artist_groups": 645,
+  "selected_k": 2,
+  "silhouette_scores": [
+    {
+      "k": 2,
+      "silhouette_score": 0.22200932206690957
+    },
+    {
+      "k": 3,
+      "silhouette_score": 0.15106973375575064
+    },
+    {
+      "k": 4,
+      "silhouette_score": 0.15810782761497394
+    },
+    {
+      "k": 5,
+      "silhouette_score": 0.1643405055672914
+    },
+    {
+      "k": 6,
+      "silhouette_score": 0.1427631021772263
+    },
+    {
+      "k": 7,
+      "silhouette_score": 0.1436989627740769
+    },
+    {
+      "k": 8,
+      "silhouette_score": 0.14857722843674948
+    },
+    {
+      "k": 9,
+      "silhouette_score": 0.13466360097766622
+    },
+    {
+      "k": 10,
+      "silhouette_score": 0.13670961065477288
+    }
+  ],
+  "archetype_sizes": {
+    "0": 132,
+    "1": 513
+  },
+  "archetype_size_sum": 645,
+  "archetypes": [
+    {
+      "archetype_id": 0,
+      "archetype_size": 132,
+      "representative_artists": "Ed Sheeran; Eminem; Adele; Arctic Monkeys; Imagine Dragons",
+      "song_count_median": 1.0,
+      "song_count_mean": 1.356060606060606,
+      "streams_median": 990061030.5,
+      "streams_mean": 1054772851.0162036,
+      "platform_medians": {
+        "in_spotify_playlists_median": 8723.0,
+        "in_spotify_charts_median": 27.25,
+        "in_apple_playlists_median": 138.0,
+        "in_apple_charts_median": 108.0,
+        "in_deezer_charts_median": 6.0
+      },
+      "audio_feature_medians": {
+        "bpm_median": 120.5,
+        "danceability_pct_median": 70.0,
+        "valence_pct_median": 54.0,
+        "energy_pct_median": 66.0,
+        "acousticness_pct_median": 19.0,
+        "instrumentalness_pct_median": 0.0,
+        "liveness_pct_median": 11.5,
+        "speechiness_pct_median": 5.0
+      }
+    },
+    {
+      "archetype_id": 1,
+      "archetype_size": 513,
+      "representative_artists": "Taylor Swift; The Weeknd; Bad Bunny; SZA; Harry Styles",
+      "song_count_median": 1.0,
+      "song_count_mean": 1.5087719298245614,
+      "streams_median": 238965574.0,
+      "streams_mean": 341471292.1490047,
+      "platform_medians": {
+        "in_spotify_playlists_median": 1561.0,
+        "in_spotify_charts_median": 2.0,
+        "in_apple_playlists_median": 27.0,
+        "in_apple_charts_median": 22.0,
+        "in_deezer_charts_median": 0.0
+      },
+      "audio_feature_medians": {
+        "bpm_median": 120.0,
+        "danceability_pct_median": 70.0,
+        "valence_pct_median": 53.0,
+        "energy_pct_median": 67.0,
+        "acousticness_pct_median": 18.0,
+        "instrumentalness_pct_median": 0.0,
+        "liveness_pct_median": 13.0,
+        "speechiness_pct_median": 6.0
+      }
+    }
+  ],
+  "checks": [
+    {
+      "name": "total_songs_953",
+      "passed": true,
+      "details": "total_songs=953"
+    },
+    {
+      "name": "artist_groups_formed",
+      "passed": true,
+      "details": "n_artist_groups=645, n_unique_artists=645"
+    },
+    {
+      "name": "archetype_sizes_sum_to_groups",
+      "passed": true,
+      "details": "sum=645, groups=645"
+    },
+    {
+      "name": "selected_k_in_range",
+      "passed": true,
+      "details": "selected_k=2"
+    },
+    {
+      "name": "e01_written",
+      "passed": true,
+      "details": "output/runs/spotify_plan_01/evidence/R5_T3/artist_archetype_characterization.csv"
+    },
+    {
+      "name": "e02_written",
+      "passed": true,
+      "details": "output/runs/spotify_plan_01/evidence/R5_T3/silhouette_scores.csv"
+    },
+    {
+      "name": "e03_written",
+      "passed": true,
+      "details": "output/runs/spotify_plan_01/evidence/R5_T3/artist_group_assignments.csv"
+    },
+    {
+      "name": "e03_row_count_matches_groups",
+      "passed": true,
+      "details": "e03_rows=645, groups=645"
+    }
+  ],
+  "limitations": [],
+  "errors": [],
+  "evidence_artifacts": {
+    "R5_T3_E01": "output/runs/spotify_plan_01/evidence/R5_T3/artist_archetype_characterization.csv",
+    "R5_T3_E02": "output/runs/spotify_plan_01/evidence/R5_T3/silhouette_scores.csv",
+    "R5_T3_E03": "output/runs/spotify_plan_01/evidence/R5_T3/artist_group_assignments.csv"
+  }
+}

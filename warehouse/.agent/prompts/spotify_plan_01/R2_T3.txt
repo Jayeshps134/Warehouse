@@ -1,0 +1,60 @@
+Implement task T3 for responsibility R2 in the warehouse workspace. Do not implement or answer any other task (T1, T2, T4).
+
+TASK OBJECTIVE
+Produce descriptive summaries of the audio-feature distributions and their co-occurrence structure for the Spotify songs dataset (data/raw/spotify-songs-2023.csv). Specifically:
+- Summarize marginal distributions of bpm, key, mode, danceability_%, valence_%, energy_%, acousticness_%, instrumentalness_%, liveness_%, and speechiness_% using appropriate descriptive statistics (count, missing, min, q1, median, q3, mean, max, std) and category frequencies for key and mode.
+- Report missingness for key and any other relevant field (verify against actual data; profile suggests key has ~95 missing values / 9.97% and mode is complete with Major=550, Minor=403 — treat these as expectations to verify, not values to force).
+- Examine simple co-occurrence structure among audio features using descriptive pairwise Pearson and Spearman correlation matrices.
+- Flag commonly occurring feature ranges or profiles (e.g., typical bpm bands, high-danceability/high-energy co-occurrence, low-instrumentalness prevalence) using descriptive summaries only.
+- Do NOT perform formal modeling, inferential tests, or causal interpretation.
+
+OWNERSHIP AND FILES
+- Owned file (create if absent; snapshot shows it does not yet exist): src/responsibilities/descriptive_distribution_analysis/audio_feature_summary.py
+- Owned functions to implement in that file: summarize_audio_feature_marginals, summarize_key_mode_frequencies, compute_audio_feature_cooccurrence, flag_common_feature_ranges, run_audio_feature_summary.
+- Shared files (already exist; reuse, do not duplicate):
+  - src/responsibilities/descriptive_distribution_analysis/data_loader.py — provides load_raw_songs and coerce_numeric_with_tracking / coerce_string_numeric_fields. Read this file first to confirm signatures before use.
+  - src/responsibilities/descriptive_distribution_analysis/pipeline.py — already exists with build_parser and main. Read it first, then extend it minimally so that --task-id T3 dispatches to run_audio_feature_summary. Preserve existing T1/T2 dispatch behavior.
+- Reuse src/responsibilities/dataset_quality_profiling/data_loader.py indirectly via the responsibility-local loader; do not re-implement CSV reading.
+- Do not modify data/raw/ files. Do not write transformed datasets unless a data_output is declared (none is declared for T3).
+- Do not create unit tests or test directories.
+
+IMPLEMENTATION STEPS
+1. Read src/responsibilities/descriptive_distribution_analysis/data_loader.py and src/responsibilities/descriptive_distribution_analysis/pipeline.py to confirm existing signatures and dispatch pattern. Read src/responsibilities/descriptive_distribution_analysis/release_artist_summary.py only if you need to mirror its artifact-writing and finding-JSON conventions.
+2. Create src/responsibilities/descriptive_distribution_analysis/audio_feature_summary.py implementing the five owned functions with clear type hints and docstrings. Use pandas/numpy/matplotlib already available in the environment; do not add new third-party dependencies.
+3. In summarize_audio_feature_marginals: compute count, missing, min, q1, median, q3, mean, max, std for each of bpm, danceability_%, valence_%, energy_%, acousticness_%, instrumentalness_%, liveness_%, speechiness_%. Coerce to numeric defensively (these are expected numeric already; record any coercion failures).
+4. In summarize_key_mode_frequencies: produce category counts and shares for key (including an explicit 'missing' category) and mode (Major/Minor). Validate against actual data and report discrepancies from the profile evidence in the finding.
+5. In compute_audio_feature_cooccurrence: compute pairwise Pearson and Spearman correlation matrices across the eight numeric audio features (bpm, danceability_%, valence_%, energy_%, acousticness_%, instrumentalness_%, liveness_%, speechiness_%). Use pairwise-complete observations and record pairwise n. Return both matrices plus the strongest positive and strongest negative pairs (with coefficients and n) for the finding.
+6. In flag_common_feature_ranges: derive descriptive range flags, e.g., share of songs in typical bpm bands, share with danceability_% >= 60, share with energy_% >= 60, share with instrumentalness_% < 5, share with acousticness_% < 20, and any other simple descriptive bands you deem informative. Also identify a small number of commonly co-occurring profiles (e.g., high-danceability & high-energy, low-instrumentalness & high-speechiness) as descriptive counts/shares only. No clustering, no modeling.
+7. In run_audio_feature_summary: orchestrate the above, write the four required evidence artifacts, and write the compact finding JSON to output/runs/spotify_plan_01/findings/R2_T3.json. Create parent directories as needed.
+8. Extend pipeline.py minimally so that running `python -m src.responsibilities.descriptive_distribution_analysis.pipeline --run-id spotify_plan_01 --responsibility-id R2 --task-id T3` executes only T3 and writes the finding. Preserve existing T1/T2 behavior and the --run-id/--responsibility-id/--task-id interface.
+
+REQUIRED EVIDENCE ARTIFACTS (all mandatory; write under the exact paths below; do not truncate; deterministic ordering; preserve declared column names)
+- R2_T3_E01 — output/runs/spotify_plan_01/evidence/R2_T3/audio_feature_marginal_table.csv — CSV — full marginal distribution summary for bpm, danceability_%, valence_%, energy_%, acousticness_%, instrumentalness_%, liveness_%, speechiness_%. Required columns: feature, count, missing, min, q1, median, q3, mean, max, std. Supports marginal-distribution conclusions.
+- R2_T3_E02 — output/runs/spotify_plan_01/evidence/R2_T3/key_mode_frequencies.csv — CSV — complete frequency table for key (including a missing category) and mode. Required columns: field, category, count, share. Supports key/mode frequency conclusions.
+- R2_T3_E03 — output/runs/spotify_plan_01/evidence/R2_T3/audio_feature_correlation_matrix.csv — CSV — full pairwise Pearson and Spearman correlation matrix among audio features. Required columns: feature, pearson, spearman. Include a 'feature' identifier column and one row per (feature, other_feature) pair OR one row per feature with the other feature encoded in the 'feature' column — choose a layout that preserves both coefficients for every ordered pair and document the layout in the finding. Supports co-occurrence conclusions.
+- R2_T3_E04 — output/runs/spotify_plan_01/evidence/R2_T3/audio_feature_correlation_heatmap.png — PNG — heatmap visualization of the audio-feature correlation matrix (Pearson or Spearman; label which). Supports co-occurrence conclusions.
+If any artifact cannot be generated, record the failure in errors and limitations, do not claim the file exists, and set status accordingly.
+
+FINDING JSON (output/runs/spotify_plan_01/findings/R2_T3.json)
+Keep it compact but complete. Include at minimum:
+- responsibility_id, task_id, status.
+- marginal_summary: per-feature count, missing, min, q1, median, q3, mean, max, std (compact).
+- key_mode: key missing count and share, key category counts/shares, mode category counts/shares, and any discrepancy vs profile evidence.
+- cooccurrence: strongest positive and negative Pearson and Spearman pairs with coefficients and pairwise n; note the matrix layout used in E03.
+- common_ranges: the descriptive range/profile flags with counts and shares.
+- missingness: key missing count/share and any other relevant missingness observed.
+- evidence_artifacts: references to the four artifact paths.
+- limitations: e.g., descriptive only, no inference/modeling/causality, pairwise-complete correlation caveats.
+- errors: any failures.
+Do not include formal tests, p-values, model fits, or causal language.
+
+VALIDATION (execute, do not fabricate)
+- Run the pipeline command above with --task-id T3 and capture the real exit code.
+- Confirm output/runs/spotify_plan_01/findings/R2_T3.json exists and parses as JSON.
+- Confirm all four evidence artifacts exist and are non-empty; for CSVs, confirm required columns are present and row counts are non-zero.
+- Confirm key missing count and mode frequencies are reported from actual data (report discrepancies vs profile evidence rather than forcing values).
+- Confirm no files under data/raw/ were modified and no files were written outside the permitted output/ and src/ paths.
+- Do not create or run unit tests.
+
+RETURN VALUE
+Return a single JSON object with at least: responsibility_id, task_id, status (completed|partial|blocked|failed), findings (object with actual results), evidence (array of source columns/counts/calculations/output references), evidence_artifacts (array of artifact references), checks (array of {name, passed, details}), execution (object with exit_code, files_created, files_modified, functions_added, functions_reused), artifacts (array of warehouse-relative paths), limitations (array), errors (array). Report honestly if any step failed.

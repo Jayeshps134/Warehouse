@@ -1,0 +1,486 @@
+{
+  "responsibility_id": "R2",
+  "task_id": "T1",
+  "run_id": "spotify_plan_01",
+  "status": "completed",
+  "dataset": {
+    "path": "data/raw/spotify-songs-2023.csv",
+    "n_rows": 953,
+    "n_columns": 24
+  },
+  "metric_distributions": [
+    {
+      "metric": "streams",
+      "count": 952,
+      "missing": 1,
+      "min": 2762.0,
+      "q1": 141636175.0,
+      "median": 290530915.0,
+      "q3": 673869022.0,
+      "mean": 514137424.93907565,
+      "max": 3703895074.0,
+      "std": 566856949.038883,
+      "zero_count": 0,
+      "low_end_count": 96,
+      "skew_indicator": 2.000591411894878
+    },
+    {
+      "metric": "in_spotify_playlists",
+      "count": 953,
+      "missing": 0,
+      "min": 31.0,
+      "q1": 875.0,
+      "median": 2224.0,
+      "q3": 5542.0,
+      "mean": 5200.124868835257,
+      "max": 52898.0,
+      "std": 7897.608990375098,
+      "zero_count": 0,
+      "low_end_count": 96,
+      "skew_indicator": 2.9291262419553714
+    },
+    {
+      "metric": "in_spotify_charts",
+      "count": 953,
+      "missing": 0,
+      "min": 0.0,
+      "q1": 0.0,
+      "median": 3.0,
+      "q3": 16.0,
+      "mean": 12.009443861490032,
+      "max": 147.0,
+      "std": 19.575991636055704,
+      "zero_count": 405,
+      "low_end_count": 0,
+      "skew_indicator": 2.5804820731727247
+    },
+    {
+      "metric": "in_apple_playlists",
+      "count": 953,
+      "missing": 0,
+      "min": 0.0,
+      "q1": 13.0,
+      "median": 34.0,
+      "q3": 88.0,
+      "mean": 67.8121720881427,
+      "max": 672.0,
+      "std": 86.4414929326428,
+      "zero_count": 23,
+      "low_end_count": 86,
+      "skew_indicator": 2.47398745357611
+    },
+    {
+      "metric": "in_apple_charts",
+      "count": 953,
+      "missing": 0,
+      "min": 0.0,
+      "q1": 7.0,
+      "median": 38.0,
+      "q3": 87.0,
+      "mean": 51.9087093389297,
+      "max": 275.0,
+      "std": 50.630240756979966,
+      "zero_count": 100,
+      "low_end_count": 0,
+      "skew_indicator": 1.035249172459153
+    },
+    {
+      "metric": "in_deezer_playlists",
+      "count": 953,
+      "missing": 0,
+      "min": 0.0,
+      "q1": 13.0,
+      "median": 44.0,
+      "q3": 164.0,
+      "mean": 385.1878279118573,
+      "max": 12367.0,
+      "std": 1130.535561054878,
+      "zero_count": 24,
+      "low_end_count": 85,
+      "skew_indicator": 4.964298600102482
+    },
+    {
+      "metric": "in_deezer_charts",
+      "count": 953,
+      "missing": 0,
+      "min": 0.0,
+      "q1": 0.0,
+      "median": 0.0,
+      "q3": 2.0,
+      "mean": 2.666316894018888,
+      "max": 58.0,
+      "std": 6.035598942337869,
+      "zero_count": 558,
+      "low_end_count": 0,
+      "skew_indicator": 3.766095003201424
+    },
+    {
+      "metric": "in_shazam_charts",
+      "count": 903,
+      "missing": 50,
+      "min": 0.0,
+      "q1": 0.0,
+      "median": 2.0,
+      "q3": 37.0,
+      "mean": 59.99557032115172,
+      "max": 1451.0,
+      "std": 161.16109327251036,
+      "zero_count": 344,
+      "low_end_count": 0,
+      "skew_indicator": 4.702459181866509
+    }
+  ],
+  "zero_and_low_end_prevalence": [
+    {
+      "metric": "streams",
+      "zero_count": 0,
+      "low_end_count": 96,
+      "low_end_threshold": 71438325.5
+    },
+    {
+      "metric": "in_spotify_playlists",
+      "zero_count": 0,
+      "low_end_count": 96,
+      "low_end_threshold": 406.2
+    },
+    {
+      "metric": "in_spotify_charts",
+      "zero_count": 405,
+      "low_end_count": 0,
+      "low_end_threshold": 0.0
+    },
+    {
+      "metric": "in_apple_playlists",
+      "zero_count": 23,
+      "low_end_count": 86,
+      "low_end_threshold": 5.0
+    },
+    {
+      "metric": "in_apple_charts",
+      "zero_count": 100,
+      "low_end_count": 0,
+      "low_end_threshold": 0.0
+    },
+    {
+      "metric": "in_deezer_playlists",
+      "zero_count": 24,
+      "low_end_count": 85,
+      "low_end_threshold": 5.0
+    },
+    {
+      "metric": "in_deezer_charts",
+      "zero_count": 558,
+      "low_end_count": 0,
+      "low_end_threshold": 0.0
+    },
+    {
+      "metric": "in_shazam_charts",
+      "zero_count": 344,
+      "low_end_count": 0,
+      "low_end_threshold": 0.0
+    }
+  ],
+  "skew_and_tail_indicators": [
+    {
+      "metric": "streams",
+      "skew_indicator": 2.000591411894878,
+      "max_over_median": 12.748712384016,
+      "top_decile_share": 0.36912989354016024
+    },
+    {
+      "metric": "in_spotify_playlists",
+      "skew_indicator": 2.9291262419553714,
+      "max_over_median": 23.78507194244604,
+      "top_decile_share": 0.4877284204370748
+    },
+    {
+      "metric": "in_spotify_charts",
+      "skew_indicator": 2.5804820731727247,
+      "max_over_median": 49.0,
+      "top_decile_share": 0.4927916120576671
+    },
+    {
+      "metric": "in_apple_playlists",
+      "skew_indicator": 2.47398745357611,
+      "max_over_median": 19.764705882352942,
+      "top_decile_share": 0.41166731141199225
+    },
+    {
+      "metric": "in_apple_charts",
+      "skew_indicator": 1.035249172459153,
+      "max_over_median": 7.2368421052631575,
+      "top_decile_share": 0.2985910368109321
+    },
+    {
+      "metric": "in_deezer_playlists",
+      "skew_indicator": 4.964298600102482,
+      "max_over_median": 281.0681818181818,
+      "top_decile_share": 0.7790859857689248
+    },
+    {
+      "metric": "in_deezer_charts",
+      "skew_indicator": 3.766095003201424,
+      "max_over_median": null,
+      "top_decile_share": 0.6713892168437623
+    },
+    {
+      "metric": "in_shazam_charts",
+      "skew_indicator": 4.702459181866509,
+      "max_over_median": 725.5,
+      "top_decile_share": 0.725985676314235
+    }
+  ],
+  "numeric_conversion_outcomes": {
+    "streams": {
+      "total_rows": 953,
+      "converted_count": 952,
+      "failure_count": 1,
+      "missing_count": 0,
+      "example_failures": "BPM110KeyAModeMajorDanceability53Valence75Energy69Acousticness7Instrumentalness0Liveness17Speechiness3"
+    },
+    "in_deezer_playlists": {
+      "total_rows": 953,
+      "converted_count": 953,
+      "failure_count": 0,
+      "missing_count": 0,
+      "example_failures": ""
+    },
+    "in_shazam_charts": {
+      "total_rows": 953,
+      "converted_count": 903,
+      "failure_count": 0,
+      "missing_count": 50,
+      "example_failures": ""
+    }
+  },
+  "cross_platform_scale_comparison": {
+    "caveat": "Platform metrics are on different scales (e.g. playlist counts vs chart counts vs stream counts). Raw magnitudes are NOT comparable across platforms and no platform ranking is implied. Compare only within-metric distributions or after explicit normalization.",
+    "per_metric_scale": {
+      "streams": {
+        "median": 290530915.0,
+        "mean": 514137424.93907565,
+        "max": 3703895074.0
+      },
+      "in_spotify_playlists": {
+        "median": 2224.0,
+        "mean": 5200.124868835257,
+        "max": 52898.0
+      },
+      "in_spotify_charts": {
+        "median": 3.0,
+        "mean": 12.009443861490032,
+        "max": 147.0
+      },
+      "in_apple_playlists": {
+        "median": 34.0,
+        "mean": 67.8121720881427,
+        "max": 672.0
+      },
+      "in_apple_charts": {
+        "median": 38.0,
+        "mean": 51.9087093389297,
+        "max": 275.0
+      },
+      "in_deezer_playlists": {
+        "median": 44.0,
+        "mean": 385.1878279118573,
+        "max": 12367.0
+      },
+      "in_deezer_charts": {
+        "median": 0.0,
+        "mean": 2.666316894018888,
+        "max": 58.0
+      },
+      "in_shazam_charts": {
+        "median": 2.0,
+        "mean": 59.99557032115172,
+        "max": 1451.0
+      }
+    },
+    "median_scale_ratio_vs_smallest": {
+      "streams": 145265457.5,
+      "in_spotify_playlists": 1112.0,
+      "in_spotify_charts": 1.5,
+      "in_apple_playlists": 17.0,
+      "in_apple_charts": 19.0,
+      "in_deezer_playlists": 22.0,
+      "in_shazam_charts": 1.0
+    },
+    "ranking_performed": false
+  },
+  "top_song_concentration": [
+    {
+      "metric": "streams",
+      "k": 1,
+      "top_k_sum": 3703895074.0,
+      "total_sum": 489458828542.0,
+      "share": 0.00756732713358785
+    },
+    {
+      "metric": "streams",
+      "k": 5,
+      "top_k_sum": 15826569000.0,
+      "total_sum": 489458828542.0,
+      "share": 0.032334832016707483
+    },
+    {
+      "metric": "streams",
+      "k": 10,
+      "top_k_sum": 28956629362.0,
+      "total_sum": 489458828542.0,
+      "share": 0.05916050068655623
+    },
+    {
+      "metric": "streams",
+      "k": 25,
+      "top_k_sum": 64123069649.0,
+      "total_sum": 489458828542.0,
+      "share": 0.13100809692208393
+    },
+    {
+      "metric": "streams",
+      "k": 50,
+      "top_k_sum": 111565035471.0,
+      "total_sum": 489458828542.0,
+      "share": 0.2279354849994839
+    },
+    {
+      "metric": "streams",
+      "k": 100,
+      "top_k_sum": 185837088871.0,
+      "total_sum": 489458828542.0,
+      "share": 0.37967869417039946
+    },
+    {
+      "metric": "in_spotify_playlists",
+      "k": 1,
+      "top_k_sum": 52898.0,
+      "total_sum": 4955719.0,
+      "share": 0.01067413225003274
+    },
+    {
+      "metric": "in_spotify_playlists",
+      "k": 5,
+      "top_k_sum": 250682.0,
+      "total_sum": 4955719.0,
+      "share": 0.0505843854342831
+    },
+    {
+      "metric": "in_spotify_playlists",
+      "k": 10,
+      "top_k_sum": 463618.0,
+      "total_sum": 4955719.0,
+      "share": 0.09355211625195052
+    },
+    {
+      "metric": "in_spotify_playlists",
+      "k": 25,
+      "top_k_sum": 970784.0,
+      "total_sum": 4955719.0,
+      "share": 0.19589165568104244
+    },
+    {
+      "metric": "in_spotify_playlists",
+      "k": 50,
+      "top_k_sum": 1606955.0,
+      "total_sum": 4955719.0,
+      "share": 0.32426273563936936
+    },
+    {
+      "metric": "in_spotify_playlists",
+      "k": 100,
+      "top_k_sum": 2471672.0,
+      "total_sum": 4955719.0,
+      "share": 0.4987514425252925
+    }
+  ],
+  "missing_value_totals": {
+    "streams": 1,
+    "in_spotify_playlists": 0,
+    "in_spotify_charts": 0,
+    "in_apple_playlists": 0,
+    "in_apple_charts": 0,
+    "in_deezer_playlists": 0,
+    "in_deezer_charts": 0,
+    "in_shazam_charts": 50
+  },
+  "low_end_threshold_definition": "low_end_count = count of values > 0 and <= 10th percentile of non-missing values (LOW_END_QUANTILE=0.10); zero_count counted separately",
+  "skew_indicator_definition": "skew_indicator = Fisher-Pearson skewness; max_over_median and top_decile_share (top 10% of songs' share of total) also reported",
+  "top_k_values": [
+    1,
+    5,
+    10,
+    25,
+    50,
+    100
+  ],
+  "exceptions": [
+    "streams: 1 value(s) failed temporary numeric conversion (examples: BPM110KeyAModeMajorDanceability53Valence75Energy69Acousticness7Instrumentalness0Liveness17Speechiness3)",
+    "in_shazam_charts: 50 missing value(s) excluded from summaries"
+  ],
+  "evidence_artifacts": [
+    {
+      "artifact_id": "R2_T1_E01",
+      "path": "output/runs/spotify_plan_01/evidence/R2_T1/platform_metric_distribution_table.csv",
+      "format": "csv",
+      "description": "Full per-metric distribution summary for the eight platform metrics with count, missingness, min, quartiles, median, mean, max, std, zero/low-end prevalence, and skew indicator.",
+      "columns": [
+        "metric",
+        "count",
+        "missing",
+        "min",
+        "q1",
+        "median",
+        "q3",
+        "mean",
+        "max",
+        "std",
+        "zero_count",
+        "low_end_count",
+        "skew_indicator"
+      ],
+      "record_count": 8,
+      "purpose": "Detailed supporting evidence for T1 distribution conclusions."
+    },
+    {
+      "artifact_id": "R2_T1_E02",
+      "path": "output/runs/spotify_plan_01/evidence/R2_T1/numeric_conversion_failures.csv",
+      "format": "csv",
+      "description": "Temporary numeric conversion outcomes for string-typed fields streams, in_deezer_playlists, in_shazam_charts with per-field converted and failure counts and example failures.",
+      "columns": [
+        "field",
+        "total_rows",
+        "converted_count",
+        "failure_count",
+        "example_failures"
+      ],
+      "record_count": 3,
+      "purpose": "Documents conversion failures required by the T1 task."
+    },
+    {
+      "artifact_id": "R2_T1_E03",
+      "path": "output/runs/spotify_plan_01/evidence/R2_T1/top_song_concentration.csv",
+      "format": "csv",
+      "description": "Top-k song concentration for streams and in_spotify_playlists showing cumulative share of total metric held by top-k songs.",
+      "columns": [
+        "metric",
+        "k",
+        "top_k_sum",
+        "total_sum",
+        "share"
+      ],
+      "record_count": 12,
+      "purpose": "Detailed concentration evidence supporting T1 tail/concentration conclusions."
+    },
+    {
+      "artifact_id": "R2_T1_E04",
+      "path": "output/runs/spotify_plan_01/evidence/R2_T1/platform_metric_distributions.png",
+      "format": "png",
+      "description": "Visual comparison of the eight platform metric distributions using independent per-metric scale panels.",
+      "columns": [],
+      "purpose": "Visual evidence supporting cross-platform scale comparison in T1."
+    }
+  ],
+  "limitations": [],
+  "errors": []
+}

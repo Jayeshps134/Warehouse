@@ -1,0 +1,832 @@
+{
+  "task_ref": {
+    "run_id": "spotify_plan_01",
+    "responsibility_id": "R2",
+    "task_id": "T2"
+  },
+  "prompt_source": "cto_generated",
+  "prompt_artifact": ".agent/prompts/spotify_plan_01/R2_T2.txt",
+  "ready_to_proceed": true,
+  "final_review": {
+    "review_type": "requirements_coverage_only",
+    "task_ref": {
+      "run_id": "spotify_plan_01",
+      "responsibility_id": "R2",
+      "task_id": "T2"
+    },
+    "review_status": "coverage_complete",
+    "summary": "The T2 result reports all required deliverables: distributions for released_year, released_month, released_day, and artist_count with counts/missingness/central tendency/spread/range; top artists and songs-per-artist distribution; artist-count-by-release-timing comparisons with sample sizes and an explicit insufficient-sample threshold (n<5) with 85 flagged groups; concentration/sparse period highlights; missing-value totals; discrepancies vs profile evidence; limitations; and all four declared evidence artifacts with matching paths, formats, and required columns. Deterministic pre-checks report no identity or evidence issues, and the evidence validation report is valid. No inferential or causal claims are made. Coverage is complete.",
+    "expected_deliverables": [
+      {
+        "name": "Primary finding JSON R2_T2.json",
+        "requirement": "Pipeline with --task-id T2 writes output/runs/spotify_plan_01/findings/R2_T2.json with required T2 content.",
+        "status": "present",
+        "evidence_refs": [
+          "$.execution.files_created",
+          "$.checks[1]",
+          "$.findings"
+        ],
+        "details": "Result reports the finding JSON path and its required keys; deterministic checks report no issues."
+      },
+      {
+        "name": "R2_T2_E01 release_timing_distribution_table.csv",
+        "requirement": "CSV with columns field, count, missing, min, q1, median, q3, mean, max, std.",
+        "status": "present",
+        "evidence_refs": [
+          "$.evidence_artifacts[0]"
+        ],
+        "details": "Declared with matching path, format csv, required columns, record_count 4; evidence validation reports valid."
+      },
+      {
+        "name": "R2_T2_E02 artist_song_frequency.csv",
+        "requirement": "CSV with columns artist, song_count.",
+        "status": "present",
+        "evidence_refs": [
+          "$.evidence_artifacts[1]"
+        ],
+        "details": "Declared with matching path, format csv, required columns, record_count 698; evidence validation reports valid."
+      },
+      {
+        "name": "R2_T2_E03 artist_count_by_release_timing.csv",
+        "requirement": "CSV with columns artist_count, release_period, n, median_release_year, mean_release_year.",
+        "status": "present",
+        "evidence_refs": [
+          "$.evidence_artifacts[2]"
+        ],
+        "details": "Declared with matching path, format csv, required columns, record_count 146; evidence validation reports valid."
+      },
+      {
+        "name": "R2_T2_E04 release_year_distribution.png",
+        "requirement": "PNG histogram/bar chart of released_year across 1930-2023.",
+        "status": "present",
+        "evidence_refs": [
+          "$.evidence_artifacts[3]"
+        ],
+        "details": "Declared with matching path and format png; evidence validation reports valid."
+      }
+    ],
+    "criteria": [
+      {
+        "criterion_id": "T2-AC1",
+        "source": "task contract acceptance_criteria.T2",
+        "requirement": "Finding contains distributions of released_year, released_month, released_day, and artist_count with counts, missingness, central tendency, spread, and range.",
+        "status": "present",
+        "evidence_refs": [
+          "$.findings.release_timing.distributions",
+          "$.findings.artist_count.distribution",
+          "$.findings.missing_value_totals"
+        ],
+        "details": "All four fields report count, missing, min, q1, median, q3, mean, max, std; year_range and missing totals also reported.",
+        "required_action": ""
+      },
+      {
+        "criterion_id": "T2-AC2",
+        "source": "task contract acceptance_criteria.T2",
+        "requirement": "Finding reports most frequently occurring artists and distribution of songs per artist, with top artists and song counts listed.",
+        "status": "present",
+        "evidence_refs": [
+          "$.findings.artist_frequency.top_artists",
+          "$.findings.artist_frequency.songs_per_artist_distribution",
+          "$.findings.artist_frequency.unique_artist_count"
+        ],
+        "details": "Top-10 artists with counts and full songs-per-artist bucket distribution reported.",
+        "required_action": ""
+      },
+      {
+        "criterion_id": "T2-AC3",
+        "source": "task contract acceptance_criteria.T2",
+        "requirement": "Finding reports descriptive comparisons of artist-count groups by release timing where sample sizes permit, and explicitly flags groups with insufficient sample size.",
+        "status": "present",
+        "evidence_refs": [
+          "$.findings.artist_count_by_release_timing",
+          "$.evidence_artifacts[2]"
+        ],
+        "details": "Reports threshold n<5, total groups 146, insufficient groups 85, and references full per-group table in E03 and finding JSON.",
+        "required_action": ""
+      },
+      {
+        "criterion_id": "T2-AC4",
+        "source": "task contract acceptance_criteria.T2",
+        "requirement": "Finding highlights notable concentration or sparse release periods without inferential or causal claims.",
+        "status": "present",
+        "evidence_refs": [
+          "$.findings.concentration_and_sparse_periods",
+          "$.limitations[0]"
+        ],
+        "details": "Reports 2022 concentration (402 songs), ~77.5% released 2020+, sparse years list, and descriptive-only note; limitations state no inference/causal claims.",
+        "required_action": ""
+      },
+      {
+        "criterion_id": "T2-AC5",
+        "source": "task contract acceptance_criteria.T2",
+        "requirement": "Declared evidence artifacts for T2 exist at declared paths and are non-empty.",
+        "status": "present",
+        "evidence_refs": [
+          "$.evidence_artifacts",
+          "$.checks[5]",
+          "$.checks[6]",
+          "$.checks[7]"
+        ],
+        "details": "All four artifacts declared with matching paths/formats/columns; deterministic evidence validation reports valid=true and required_valid=true with no issues.",
+        "required_action": ""
+      },
+      {
+        "criterion_id": "T2-PROMPT-DISCREPANCY",
+        "source": "task prompt",
+        "requirement": "Report discrepancies vs profile_evidence rather than forcing results to match.",
+        "status": "present",
+        "evidence_refs": [
+          "$.findings.discrepancies_vs_profile_evidence"
+        ],
+        "details": "Reports observed vs profile differences for unique artists and top artist counts, and confirms matches for year and artist_count stats.",
+        "required_action": ""
+      },
+      {
+        "criterion_id": "T2-PROMPT-RETURN",
+        "source": "task prompt",
+        "requirement": "Return JSON with responsibility_id, task_id, status, findings, evidence, evidence_artifacts, checks, execution, artifacts, limitations, errors.",
+        "status": "present",
+        "evidence_refs": [
+          "$.responsibility_id",
+          "$.task_id",
+          "$.status",
+          "$.findings",
+          "$.evidence",
+          "$.evidence_artifacts",
+          "$.checks",
+          "$.execution",
+          "$.artifacts",
+          "$.limitations",
+          "$.errors"
+        ],
+        "details": "All required top-level fields present; identity matches R2/T2.",
+        "required_action": ""
+      },
+      {
+        "criterion_id": "T2-PROMPT-FUNCS",
+        "source": "task prompt / task_ownership.T2",
+        "requirement": "Implement exactly the five owned functions and reuse loader functions.",
+        "status": "present",
+        "evidence_refs": [
+          "$.execution.functions_added",
+          "$.execution.functions_reused"
+        ],
+        "details": "Reports the five owned functions added and loader functions reused; this is a report claim, not independently verified.",
+        "required_action": ""
+      },
+      {
+        "criterion_id": "T2-PROMPT-PIPELINE",
+        "source": "task prompt",
+        "requirement": "Extend pipeline.py so --task-id T2 dispatches to run_release_artist_summary and writes findings to output/runs/<run_id>/findings/<responsibility_id>_<task_id>.json.",
+        "status": "present",
+        "evidence_refs": [
+          "$.execution.files_modified",
+          "$.checks[0]",
+          "$.execution.exit_code"
+        ],
+        "details": "Reports pipeline.py modified and exit code 0; deterministic checks report no identity issues.",
+        "required_action": ""
+      },
+      {
+        "criterion_id": "T2-COMMON-NO-INFERENCE",
+        "source": "common rule",
+        "requirement": "No formal inferential tests, model fitting, or causal claims.",
+        "status": "present",
+        "evidence_refs": [
+          "$.limitations[0]",
+          "$.findings.concentration_and_sparse_periods.note"
+        ],
+        "details": "Result explicitly states descriptive-only and no inference/causal claims.",
+        "required_action": ""
+      },
+      {
+        "criterion_id": "T2-COMMON-MISSINGNESS",
+        "source": "common rule",
+        "requirement": "Report missingness and sample sizes alongside descriptive comparisons.",
+        "status": "present",
+        "evidence_refs": [
+          "$.findings.missing_value_totals",
+          "$.findings.artist_count_by_release_timing"
+        ],
+        "details": "Missing totals per field and group sample sizes/threshold reported.",
+        "required_action": ""
+      },
+      {
+        "criterion_id": "T2-DATA-OUTPUTS",
+        "source": "task contract data_outputs",
+        "requirement": "If contract data_outputs has entries for current task, require processed_datasets reporting.",
+        "status": "not_applicable",
+        "evidence_refs": [],
+        "details": "Contract data_outputs is empty; no processed_datasets required.",
+        "required_action": ""
+      },
+      {
+        "criterion_id": "GLOBAL-FULL-RUN",
+        "source": "global acceptance criteria",
+        "requirement": "Full responsibility execution produces R2_T1 through R2_T4 findings.",
+        "status": "not_applicable",
+        "evidence_refs": [],
+        "details": "Deferred; only assessable after all tasks complete.",
+        "required_action": ""
+      },
+      {
+        "criterion_id": "GLOBAL-NO-RAW-MODIFY",
+        "source": "global acceptance criteria",
+        "requirement": "No modification of data/raw/.",
+        "status": "present",
+        "evidence_refs": [
+          "$.execution.files_created",
+          "$.execution.files_modified"
+        ],
+        "details": "Reported created/modified files do not include data/raw/ paths; this is a report claim, not independently verified.",
+        "required_action": ""
+      },
+      {
+        "criterion_id": "GLOBAL-NO-TESTS",
+        "source": "global acceptance criteria",
+        "requirement": "No unit-test files or test directories created.",
+        "status": "present",
+        "evidence_refs": [
+          "$.execution.files_created"
+        ],
+        "details": "No test files reported among created files.",
+        "required_action": ""
+      },
+      {
+        "criterion_id": "GLOBAL-EVIDENCE-PATHS",
+        "source": "global acceptance criteria",
+        "requirement": "Evidence artifacts under output/runs/spotify_plan_01/evidence/R2_T2/ matching declared formats and required columns.",
+        "status": "present",
+        "evidence_refs": [
+          "$.evidence_artifacts"
+        ],
+        "details": "All four declared paths match contract; deterministic evidence validation reports valid.",
+        "required_action": ""
+      }
+    ],
+    "missing_items": [],
+    "deferred_global_requirements": [
+      "Full responsibility execution (no --task-id) produces all four task findings R2_T1.json through R2_T4.json.",
+      "No task writes to another task's finding or evidence paths (cross-task check after all tasks).",
+      "No transformed datasets written to output/ or src/ (cross-task check)."
+    ],
+    "repair_instructions": [],
+    "review_errors": [],
+    "independent_code_verification": false,
+    "independent_numeric_verification": false
+  },
+  "review_history": [
+    {
+      "review_type": "requirements_coverage_only",
+      "task_ref": {
+        "run_id": "spotify_plan_01",
+        "responsibility_id": "R2",
+        "task_id": "T2"
+      },
+      "review_status": "needs_changes",
+      "summary": "The result identifies the correct task (R2/T2) and reports a completed status with execution metadata, top artists, and a released_year distribution. However, the primary findings JSON is materially incomplete: distributions for released_month, released_day, and artist_count are not reported (only referenced to artifacts), the songs-per-artist distribution summary is absent, artist-count-by-release-timing comparisons with sample sizes and insufficient-sample flags are absent, and notable concentration/sparse periods are not stated. Additionally, the evidence_artifacts array contains plain strings rather than JSON objects, so the deterministic validation reports all four required artifacts as missing references. These gaps require targeted repair.",
+      "expected_deliverables": [
+        {
+          "name": "Primary finding JSON R2_T2.json",
+          "requirement": "output/runs/spotify_plan_01/findings/R2_T2.json containing distributions of released_year, released_month, released_day, and artist_count with counts, missingness, central tendency, spread, and range; top artists; songs-per-artist distribution; artist-count-by-release-timing comparisons with sample sizes and insufficient-sample flags; notable concentration/sparse periods; missing-value totals; checks; limitations; evidence references.",
+          "status": "incomplete",
+          "evidence_refs": [
+            "$.findings.release_timing.distributions.released_year",
+            "$.findings.release_timing.note",
+            "$.findings.artist_count.note",
+            "$.findings.artist_frequency",
+            "$.findings.artist_count_by_release_timing.note"
+          ],
+          "details": "Only released_year distribution stats are present. released_month, released_day, and artist_count distributions are replaced by notes pointing to artifacts. Songs-per-artist distribution summary is absent. Artist-count-by-release-timing comparisons with n and insufficient-sample flags are absent (only a note). Notable concentration/sparse periods are not stated. Missing-value totals are not reported as a field."
+        },
+        {
+          "name": "Evidence artifact references (R2_T2_E01..E04)",
+          "requirement": "Each required evidence artifact must be referenced as a JSON object with artifact_id, path, format, description, columns where applicable, record_count where supplied, and purpose, matching the contract declaration.",
+          "status": "missing",
+          "evidence_refs": [
+            "$.evidence_artifacts",
+            "$.evidence"
+          ],
+          "details": "evidence_artifacts is an array of plain strings, not objects. Deterministic validation reports invalid_reference for all four entries and missing_reference for R2_T2_E01..E04. The $.evidence array contains output_reference paths but lacks artifact_id, format, description, columns, and purpose."
+        },
+        {
+          "name": "Execution metadata",
+          "requirement": "Return object with responsibility_id, task_id, status, findings, evidence, evidence_artifacts, checks, execution, artifacts, limitations, errors.",
+          "status": "present",
+          "evidence_refs": [
+            "$.responsibility_id",
+            "$.task_id",
+            "$.status",
+            "$.execution",
+            "$.checks",
+            "$.limitations",
+            "$.errors"
+          ],
+          "details": "All top-level envelope fields are present. Note: changed_files includes inspect_tmp.py, which is not among the declared created/modified files; this is a reporting inconsistency to clarify."
+        }
+      ],
+      "criteria": [
+        {
+          "criterion_id": "T2-AC1",
+          "source": "task contract acceptance_criteria.T2",
+          "requirement": "Finding contains distributions of released_year, released_month, released_day, and artist_count with counts, missingness, central tendency, spread, and range.",
+          "status": "incomplete",
+          "evidence_refs": [
+            "$.findings.release_timing.distributions.released_year",
+            "$.findings.release_timing.note",
+            "$.findings.artist_count.note"
+          ],
+          "details": "Only released_year stats are reported. released_month, released_day, and artist_count distributions are not present in the primary JSON; they are only referenced to artifacts.",
+          "required_action": "Include distribution stats (count, missing, min, q1, median, q3, mean, max, std) for released_month, released_day, and artist_count directly in findings."
+        },
+        {
+          "criterion_id": "T2-AC2",
+          "source": "task contract acceptance_criteria.T2",
+          "requirement": "Finding reports most frequently occurring artists and the distribution of songs per artist, with top artists and their song counts listed.",
+          "status": "incomplete",
+          "evidence_refs": [
+            "$.findings.artist_frequency.top_artists",
+            "$.findings.artist_frequency.unique_artist_count"
+          ],
+          "details": "Top artists with song counts are present. The distribution of songs per artist (e.g., how many artists have 1 song, 2 songs, etc.) is not reported in the primary JSON.",
+          "required_action": "Add a songs-per-artist distribution summary (counts of artists by song_count value) to findings."
+        },
+        {
+          "criterion_id": "T2-AC3",
+          "source": "task contract acceptance_criteria.T2",
+          "requirement": "Finding reports descriptive comparisons of artist-count groups by release timing where sample sizes permit, and explicitly flags any group with insufficient sample size.",
+          "status": "missing",
+          "evidence_refs": [
+            "$.findings.artist_count_by_release_timing.note"
+          ],
+          "details": "Only a note pointing to R2_T2_E03 is present. No comparison results, sample sizes, or insufficient-sample flags are reported in the primary JSON.",
+          "required_action": "Report artist-count-by-release-timing comparisons in findings with n, median/mean release year, the small-n threshold used, and explicit flags for insufficient groups."
+        },
+        {
+          "criterion_id": "T2-AC4",
+          "source": "task contract acceptance_criteria.T2",
+          "requirement": "Finding highlights notable concentration or sparse release periods without inferential or causal claims.",
+          "status": "missing",
+          "evidence_refs": [
+            "$.findings.release_timing.note"
+          ],
+          "details": "No explicit statement of notable concentration or sparse release periods is present in the primary JSON.",
+          "required_action": "Add a findings section identifying notable concentration and sparse release periods (e.g., year/month concentration), keeping language descriptive."
+        },
+        {
+          "criterion_id": "T2-AC5",
+          "source": "task contract acceptance_criteria.T2",
+          "requirement": "Declared evidence artifacts for T2 exist at the declared paths and are non-empty.",
+          "status": "incomplete",
+          "evidence_refs": [
+            "$.evidence_artifacts",
+            "$.checks"
+          ],
+          "details": "The result claims all four artifacts were created and non-empty, but the deterministic validation reports all four as missing_reference because evidence_artifacts entries are strings, not objects. The claim cannot be accepted as a valid reference.",
+          "required_action": "Replace evidence_artifacts string entries with JSON objects containing artifact_id, path, format, description, columns (where applicable), record_count (where supplied), and purpose matching the contract."
+        },
+        {
+          "criterion_id": "T2-PROMPT-MISSINGNESS",
+          "source": "task prompt",
+          "requirement": "Primary finding JSON retains missing-value totals.",
+          "status": "missing",
+          "evidence_refs": [
+            "$.findings"
+          ],
+          "details": "No explicit missing-value totals field is reported in findings (only per-field missing within released_year).",
+          "required_action": "Add a missing-value totals summary for the four fields (and artist column if applicable) to findings."
+        },
+        {
+          "criterion_id": "T2-PROMPT-DISCREPANCY",
+          "source": "task prompt",
+          "requirement": "Report discrepancies vs profile_evidence rather than forcing results to match.",
+          "status": "incomplete",
+          "evidence_refs": [
+            "$.findings.discrepancies_vs_profile_evidence"
+          ],
+          "details": "Only the unique-artist discrepancy (698 vs 645) is reported. Other profile values (released_year range/mean/median, artist_count mean/median/max, top artist counts) are not compared or noted as matching/discrepant.",
+          "required_action": "Report comparison outcomes for the remaining profile_evidence values (released_year range/mean/median, artist_count mean/median/max, top artist counts) as matching or discrepant."
+        },
+        {
+          "criterion_id": "T2-PROMPT-EVIDENCE-REFS",
+          "source": "task prompt",
+          "requirement": "Evidence artifact references include artifact_id, path, format, description, columns where applicable, record_count where supplied, and purpose.",
+          "status": "missing",
+          "evidence_refs": [
+            "$.evidence_artifacts",
+            "$.evidence"
+          ],
+          "details": "No structured artifact references with the required fields are present.",
+          "required_action": "Provide structured evidence_artifacts objects for R2_T2_E01..E04 with all required fields."
+        },
+        {
+          "criterion_id": "T2-PROMPT-CHECKS",
+          "source": "task prompt",
+          "requirement": "Report real validation/check outcomes (pipeline exit status, findings JSON validity, artifact existence/columns).",
+          "status": "present",
+          "evidence_refs": [
+            "$.checks",
+            "$.execution.exit_code"
+          ],
+          "details": "Checks array and exit_code are reported. These are self-reported and not independently verified.",
+          "required_action": ""
+        },
+        {
+          "criterion_id": "T2-PROMPT-LIMITATIONS",
+          "source": "task prompt",
+          "requirement": "Report limitations and errors.",
+          "status": "present",
+          "evidence_refs": [
+            "$.limitations",
+            "$.errors"
+          ],
+          "details": "Limitations and errors arrays are present (errors empty).",
+          "required_action": ""
+        },
+        {
+          "criterion_id": "T2-COMMON-NO-INFERENCE",
+          "source": "common rule",
+          "requirement": "No formal inferential tests, model fitting, or causal claims.",
+          "status": "present",
+          "evidence_refs": [
+            "$.limitations"
+          ],
+          "details": "Limitations state descriptive-only, no inference/modeling/causal claims. No inferential claims appear in reported findings.",
+          "required_action": ""
+        },
+        {
+          "criterion_id": "T2-COMMON-SAMPLE-SIZES",
+          "source": "common rule",
+          "requirement": "Report missingness and sample sizes alongside every descriptive comparison.",
+          "status": "incomplete",
+          "evidence_refs": [
+            "$.findings.artist_count_by_release_timing.note"
+          ],
+          "details": "The only reported comparison (artist-count-by-release-timing) lacks sample sizes in the primary JSON.",
+          "required_action": "Include n and missingness alongside the artist-count-by-release-timing comparisons in findings."
+        },
+        {
+          "criterion_id": "T2-DATA-OUTPUTS",
+          "source": "task contract data_outputs",
+          "requirement": "If data_outputs has entries for T2, require processed_datasets reporting.",
+          "status": "not_applicable",
+          "evidence_refs": [],
+          "details": "data_outputs is empty; no processed_datasets required.",
+          "required_action": ""
+        },
+        {
+          "criterion_id": "T2-IDENTITY",
+          "source": "deterministic_checks_json",
+          "requirement": "No responsibility_id/task_id mismatch.",
+          "status": "present",
+          "evidence_refs": [
+            "$.responsibility_id",
+            "$.task_id"
+          ],
+          "details": "identity_issues is empty; result reports R2/T2.",
+          "required_action": ""
+        },
+        {
+          "criterion_id": "T2-CHANGED-FILES-CONSISTENCY",
+          "source": "task prompt",
+          "requirement": "Reported files_created/files_modified should be consistent with changed_files.",
+          "status": "ambiguous",
+          "evidence_refs": [
+            "$.execution.files_created",
+            "$.execution.files_modified",
+            "$.changed_files"
+          ],
+          "details": "changed_files lists inspect_tmp.py, which is not in files_created or files_modified. This is a reporting inconsistency; clarify whether inspect_tmp.py was created and whether it should be removed.",
+          "required_action": "Reconcile changed_files with files_created/files_modified and clarify the status of inspect_tmp.py."
+        }
+      ],
+      "missing_items": [
+        "Distribution stats for released_month, released_day, and artist_count in the primary findings JSON.",
+        "Songs-per-artist distribution summary in findings.",
+        "Artist-count-by-release-timing comparison results with n, median/mean release year, and insufficient-sample flags in findings.",
+        "Explicit notable concentration/sparse release periods statement in findings.",
+        "Missing-value totals summary in findings.",
+        "Structured evidence_artifacts objects (artifact_id, path, format, description, columns, record_count, purpose) for R2_T2_E01..E04.",
+        "Comparison outcomes for remaining profile_evidence values (released_year range/mean/median, artist_count mean/median/max, top artist counts).",
+        "Reconciliation of changed_files vs files_created/files_modified (inspect_tmp.py).",
+        "Required evidence artifact <unknown>: invalid_reference. Each evidence_artifacts entry must be a JSON object.",
+        "Required evidence artifact R2_T2_E01: missing_reference. The finding does not reference the evidence artifact declared by the responsibility contract.",
+        "Required evidence artifact R2_T2_E02: missing_reference. The finding does not reference the evidence artifact declared by the responsibility contract.",
+        "Required evidence artifact R2_T2_E03: missing_reference. The finding does not reference the evidence artifact declared by the responsibility contract.",
+        "Required evidence artifact R2_T2_E04: missing_reference. The finding does not reference the evidence artifact declared by the responsibility contract."
+      ],
+      "deferred_global_requirements": [
+        "Full responsibility execution (no --task-id) produces R2_T1..R2_T4 findings — assess after all tasks complete.",
+        "No writes to other tasks' finding/evidence paths — assess across tasks.",
+        "No modifications under data/raw/ — assess across tasks.",
+        "No transformed datasets written to output/ or src/ — assess across tasks.",
+        "No new third-party dependencies — assess across tasks."
+      ],
+      "repair_instructions": [
+        "In findings, add full distribution stats (count, missing, min, q1, median, q3, mean, max, std) for released_month, released_day, and artist_count, not just released_year.",
+        "Add a songs-per-artist distribution summary to findings (e.g., number of artists with 1 song, 2 songs, ...).",
+        "Add artist-count-by-release-timing comparison results to findings: per artist_count group and release period, report n, median_release_year, mean_release_year, the small-n threshold used, and explicit insufficient-sample flags.",
+        "Add a findings section explicitly naming notable concentration and sparse release periods (descriptive language only).",
+        "Add a missing-value totals summary for released_year, released_month, released_day, artist_count (and artist column if applicable).",
+        "Replace the evidence_artifacts string array with JSON objects for R2_T2_E01..E04, each containing artifact_id, path, format, description, columns (for CSVs), record_count where supplied, and purpose, matching the contract declarations exactly.",
+        "Extend discrepancies_vs_profile_evidence to cover released_year range/mean/median, artist_count mean/median/max, and top artist counts, marking each as matching or discrepant.",
+        "Reconcile changed_files with files_created/files_modified; clarify whether inspect_tmp.py was created and remove it if it is a stray temporary file.",
+        "Resolve this deterministic application check: Required evidence artifact <unknown>: invalid_reference. Each evidence_artifacts entry must be a JSON object.",
+        "Resolve this deterministic application check: Required evidence artifact R2_T2_E01: missing_reference. The finding does not reference the evidence artifact declared by the responsibility contract.",
+        "Resolve this deterministic application check: Required evidence artifact R2_T2_E02: missing_reference. The finding does not reference the evidence artifact declared by the responsibility contract.",
+        "Resolve this deterministic application check: Required evidence artifact R2_T2_E03: missing_reference. The finding does not reference the evidence artifact declared by the responsibility contract.",
+        "Resolve this deterministic application check: Required evidence artifact R2_T2_E04: missing_reference. The finding does not reference the evidence artifact declared by the responsibility contract."
+      ],
+      "review_errors": [],
+      "independent_code_verification": false,
+      "independent_numeric_verification": false
+    },
+    {
+      "review_type": "requirements_coverage_only",
+      "task_ref": {
+        "run_id": "spotify_plan_01",
+        "responsibility_id": "R2",
+        "task_id": "T2"
+      },
+      "review_status": "coverage_complete",
+      "summary": "The T2 result reports all required deliverables: distributions for released_year, released_month, released_day, and artist_count with counts/missingness/central tendency/spread/range; top artists and songs-per-artist distribution; artist-count-by-release-timing comparisons with sample sizes and an explicit insufficient-sample threshold (n<5) with 85 flagged groups; concentration/sparse period highlights; missing-value totals; discrepancies vs profile evidence; limitations; and all four declared evidence artifacts with matching paths, formats, and required columns. Deterministic pre-checks report no identity or evidence issues, and the evidence validation report is valid. No inferential or causal claims are made. Coverage is complete.",
+      "expected_deliverables": [
+        {
+          "name": "Primary finding JSON R2_T2.json",
+          "requirement": "Pipeline with --task-id T2 writes output/runs/spotify_plan_01/findings/R2_T2.json with required T2 content.",
+          "status": "present",
+          "evidence_refs": [
+            "$.execution.files_created",
+            "$.checks[1]",
+            "$.findings"
+          ],
+          "details": "Result reports the finding JSON path and its required keys; deterministic checks report no issues."
+        },
+        {
+          "name": "R2_T2_E01 release_timing_distribution_table.csv",
+          "requirement": "CSV with columns field, count, missing, min, q1, median, q3, mean, max, std.",
+          "status": "present",
+          "evidence_refs": [
+            "$.evidence_artifacts[0]"
+          ],
+          "details": "Declared with matching path, format csv, required columns, record_count 4; evidence validation reports valid."
+        },
+        {
+          "name": "R2_T2_E02 artist_song_frequency.csv",
+          "requirement": "CSV with columns artist, song_count.",
+          "status": "present",
+          "evidence_refs": [
+            "$.evidence_artifacts[1]"
+          ],
+          "details": "Declared with matching path, format csv, required columns, record_count 698; evidence validation reports valid."
+        },
+        {
+          "name": "R2_T2_E03 artist_count_by_release_timing.csv",
+          "requirement": "CSV with columns artist_count, release_period, n, median_release_year, mean_release_year.",
+          "status": "present",
+          "evidence_refs": [
+            "$.evidence_artifacts[2]"
+          ],
+          "details": "Declared with matching path, format csv, required columns, record_count 146; evidence validation reports valid."
+        },
+        {
+          "name": "R2_T2_E04 release_year_distribution.png",
+          "requirement": "PNG histogram/bar chart of released_year across 1930-2023.",
+          "status": "present",
+          "evidence_refs": [
+            "$.evidence_artifacts[3]"
+          ],
+          "details": "Declared with matching path and format png; evidence validation reports valid."
+        }
+      ],
+      "criteria": [
+        {
+          "criterion_id": "T2-AC1",
+          "source": "task contract acceptance_criteria.T2",
+          "requirement": "Finding contains distributions of released_year, released_month, released_day, and artist_count with counts, missingness, central tendency, spread, and range.",
+          "status": "present",
+          "evidence_refs": [
+            "$.findings.release_timing.distributions",
+            "$.findings.artist_count.distribution",
+            "$.findings.missing_value_totals"
+          ],
+          "details": "All four fields report count, missing, min, q1, median, q3, mean, max, std; year_range and missing totals also reported.",
+          "required_action": ""
+        },
+        {
+          "criterion_id": "T2-AC2",
+          "source": "task contract acceptance_criteria.T2",
+          "requirement": "Finding reports most frequently occurring artists and distribution of songs per artist, with top artists and song counts listed.",
+          "status": "present",
+          "evidence_refs": [
+            "$.findings.artist_frequency.top_artists",
+            "$.findings.artist_frequency.songs_per_artist_distribution",
+            "$.findings.artist_frequency.unique_artist_count"
+          ],
+          "details": "Top-10 artists with counts and full songs-per-artist bucket distribution reported.",
+          "required_action": ""
+        },
+        {
+          "criterion_id": "T2-AC3",
+          "source": "task contract acceptance_criteria.T2",
+          "requirement": "Finding reports descriptive comparisons of artist-count groups by release timing where sample sizes permit, and explicitly flags groups with insufficient sample size.",
+          "status": "present",
+          "evidence_refs": [
+            "$.findings.artist_count_by_release_timing",
+            "$.evidence_artifacts[2]"
+          ],
+          "details": "Reports threshold n<5, total groups 146, insufficient groups 85, and references full per-group table in E03 and finding JSON.",
+          "required_action": ""
+        },
+        {
+          "criterion_id": "T2-AC4",
+          "source": "task contract acceptance_criteria.T2",
+          "requirement": "Finding highlights notable concentration or sparse release periods without inferential or causal claims.",
+          "status": "present",
+          "evidence_refs": [
+            "$.findings.concentration_and_sparse_periods",
+            "$.limitations[0]"
+          ],
+          "details": "Reports 2022 concentration (402 songs), ~77.5% released 2020+, sparse years list, and descriptive-only note; limitations state no inference/causal claims.",
+          "required_action": ""
+        },
+        {
+          "criterion_id": "T2-AC5",
+          "source": "task contract acceptance_criteria.T2",
+          "requirement": "Declared evidence artifacts for T2 exist at declared paths and are non-empty.",
+          "status": "present",
+          "evidence_refs": [
+            "$.evidence_artifacts",
+            "$.checks[5]",
+            "$.checks[6]",
+            "$.checks[7]"
+          ],
+          "details": "All four artifacts declared with matching paths/formats/columns; deterministic evidence validation reports valid=true and required_valid=true with no issues.",
+          "required_action": ""
+        },
+        {
+          "criterion_id": "T2-PROMPT-DISCREPANCY",
+          "source": "task prompt",
+          "requirement": "Report discrepancies vs profile_evidence rather than forcing results to match.",
+          "status": "present",
+          "evidence_refs": [
+            "$.findings.discrepancies_vs_profile_evidence"
+          ],
+          "details": "Reports observed vs profile differences for unique artists and top artist counts, and confirms matches for year and artist_count stats.",
+          "required_action": ""
+        },
+        {
+          "criterion_id": "T2-PROMPT-RETURN",
+          "source": "task prompt",
+          "requirement": "Return JSON with responsibility_id, task_id, status, findings, evidence, evidence_artifacts, checks, execution, artifacts, limitations, errors.",
+          "status": "present",
+          "evidence_refs": [
+            "$.responsibility_id",
+            "$.task_id",
+            "$.status",
+            "$.findings",
+            "$.evidence",
+            "$.evidence_artifacts",
+            "$.checks",
+            "$.execution",
+            "$.artifacts",
+            "$.limitations",
+            "$.errors"
+          ],
+          "details": "All required top-level fields present; identity matches R2/T2.",
+          "required_action": ""
+        },
+        {
+          "criterion_id": "T2-PROMPT-FUNCS",
+          "source": "task prompt / task_ownership.T2",
+          "requirement": "Implement exactly the five owned functions and reuse loader functions.",
+          "status": "present",
+          "evidence_refs": [
+            "$.execution.functions_added",
+            "$.execution.functions_reused"
+          ],
+          "details": "Reports the five owned functions added and loader functions reused; this is a report claim, not independently verified.",
+          "required_action": ""
+        },
+        {
+          "criterion_id": "T2-PROMPT-PIPELINE",
+          "source": "task prompt",
+          "requirement": "Extend pipeline.py so --task-id T2 dispatches to run_release_artist_summary and writes findings to output/runs/<run_id>/findings/<responsibility_id>_<task_id>.json.",
+          "status": "present",
+          "evidence_refs": [
+            "$.execution.files_modified",
+            "$.checks[0]",
+            "$.execution.exit_code"
+          ],
+          "details": "Reports pipeline.py modified and exit code 0; deterministic checks report no identity issues.",
+          "required_action": ""
+        },
+        {
+          "criterion_id": "T2-COMMON-NO-INFERENCE",
+          "source": "common rule",
+          "requirement": "No formal inferential tests, model fitting, or causal claims.",
+          "status": "present",
+          "evidence_refs": [
+            "$.limitations[0]",
+            "$.findings.concentration_and_sparse_periods.note"
+          ],
+          "details": "Result explicitly states descriptive-only and no inference/causal claims.",
+          "required_action": ""
+        },
+        {
+          "criterion_id": "T2-COMMON-MISSINGNESS",
+          "source": "common rule",
+          "requirement": "Report missingness and sample sizes alongside descriptive comparisons.",
+          "status": "present",
+          "evidence_refs": [
+            "$.findings.missing_value_totals",
+            "$.findings.artist_count_by_release_timing"
+          ],
+          "details": "Missing totals per field and group sample sizes/threshold reported.",
+          "required_action": ""
+        },
+        {
+          "criterion_id": "T2-DATA-OUTPUTS",
+          "source": "task contract data_outputs",
+          "requirement": "If contract data_outputs has entries for current task, require processed_datasets reporting.",
+          "status": "not_applicable",
+          "evidence_refs": [],
+          "details": "Contract data_outputs is empty; no processed_datasets required.",
+          "required_action": ""
+        },
+        {
+          "criterion_id": "GLOBAL-FULL-RUN",
+          "source": "global acceptance criteria",
+          "requirement": "Full responsibility execution produces R2_T1 through R2_T4 findings.",
+          "status": "not_applicable",
+          "evidence_refs": [],
+          "details": "Deferred; only assessable after all tasks complete.",
+          "required_action": ""
+        },
+        {
+          "criterion_id": "GLOBAL-NO-RAW-MODIFY",
+          "source": "global acceptance criteria",
+          "requirement": "No modification of data/raw/.",
+          "status": "present",
+          "evidence_refs": [
+            "$.execution.files_created",
+            "$.execution.files_modified"
+          ],
+          "details": "Reported created/modified files do not include data/raw/ paths; this is a report claim, not independently verified.",
+          "required_action": ""
+        },
+        {
+          "criterion_id": "GLOBAL-NO-TESTS",
+          "source": "global acceptance criteria",
+          "requirement": "No unit-test files or test directories created.",
+          "status": "present",
+          "evidence_refs": [
+            "$.execution.files_created"
+          ],
+          "details": "No test files reported among created files.",
+          "required_action": ""
+        },
+        {
+          "criterion_id": "GLOBAL-EVIDENCE-PATHS",
+          "source": "global acceptance criteria",
+          "requirement": "Evidence artifacts under output/runs/spotify_plan_01/evidence/R2_T2/ matching declared formats and required columns.",
+          "status": "present",
+          "evidence_refs": [
+            "$.evidence_artifacts"
+          ],
+          "details": "All four declared paths match contract; deterministic evidence validation reports valid.",
+          "required_action": ""
+        }
+      ],
+      "missing_items": [],
+      "deferred_global_requirements": [
+        "Full responsibility execution (no --task-id) produces all four task findings R2_T1.json through R2_T4.json.",
+        "No task writes to another task's finding or evidence paths (cross-task check after all tasks).",
+        "No transformed datasets written to output/ or src/ (cross-task check)."
+      ],
+      "repair_instructions": [],
+      "review_errors": [],
+      "independent_code_verification": false,
+      "independent_numeric_verification": false
+    }
+  ],
+  "repair_attempts": 1,
+  "review_generation_error": false,
+  "orchestration_error": "",
+  "evidence_validation": {
+    "responsibility_id": "R2",
+    "task_id": "T2",
+    "run_id": "spotify_plan_01",
+    "evidence_dir": "output/runs/spotify_plan_01/evidence/R2_T2",
+    "declared_artifact_count": 4,
+    "referenced_artifact_count": 4,
+    "issues": [],
+    "required_issues": [],
+    "valid": true,
+    "required_valid": true
+  },
+  "evidence_validation_artifact": "output/runs/spotify_plan_01/reviews/R2_T2_evidence_validation.json",
+  "independent_code_verification": false,
+  "independent_numeric_verification": false,
+  "independent_evidence_verification": false
+}

@@ -1,0 +1,532 @@
+{
+  "responsibility_id": "R3",
+  "task_id": "T4",
+  "run_id": "spotify_plan_01",
+  "status": "completed",
+  "row_count": 953,
+  "observational_statement": "All results are observational associations only; no causal claims are made. Associations may reflect confounding and do not imply that audio features cause streams.",
+  "audio_features": [
+    "bpm",
+    "danceability_%",
+    "valence_%",
+    "energy_%",
+    "acousticness_%",
+    "instrumentalness_%",
+    "liveness_%",
+    "speechiness_%",
+    "key",
+    "mode"
+  ],
+  "release_year_cohorts": {
+    "definition": "era-based released_year bins",
+    "boundaries": [
+      {
+        "label": "pre_1980",
+        "year_min": 1930,
+        "year_max": 1979
+      },
+      {
+        "label": "1980s_1990s",
+        "year_min": 1980,
+        "year_max": 1999
+      },
+      {
+        "label": "2000s",
+        "year_min": 2000,
+        "year_max": 2009
+      },
+      {
+        "label": "2010s",
+        "year_min": 2010,
+        "year_max": 2019
+      },
+      {
+        "label": "2020s",
+        "year_min": 2020,
+        "year_max": 2023
+      }
+    ],
+    "cohorts": [
+      {
+        "label": "pre_1980",
+        "year_min": 1930,
+        "year_max": 1979,
+        "n": 23
+      },
+      {
+        "label": "1980s_1990s",
+        "year_min": 1980,
+        "year_max": 1999,
+        "n": 26
+      },
+      {
+        "label": "2000s",
+        "year_min": 2000,
+        "year_max": 2009,
+        "n": 20
+      },
+      {
+        "label": "2010s",
+        "year_min": 2010,
+        "year_max": 2019,
+        "n": 151
+      },
+      {
+        "label": "2020s",
+        "year_min": 2020,
+        "year_max": 2023,
+        "n": 733
+      }
+    ],
+    "unassigned_n": 0,
+    "observed_year_min": 1930.0,
+    "observed_year_max": 2023.0,
+    "observed_year_median": 2022.0
+  },
+  "artist_count_groups": {
+    "definition": "artist_count bins",
+    "boundaries": [
+      {
+        "label": "solo",
+        "artist_count_min": 1,
+        "artist_count_max": 1
+      },
+      {
+        "label": "duo",
+        "artist_count_min": 2,
+        "artist_count_max": 2
+      },
+      {
+        "label": "ensemble_3plus",
+        "artist_count_min": 3,
+        "artist_count_max": 8
+      }
+    ],
+    "groups": [
+      {
+        "label": "solo",
+        "artist_count_min": 1,
+        "artist_count_max": 1,
+        "n": 587
+      },
+      {
+        "label": "duo",
+        "artist_count_min": 2,
+        "artist_count_max": 2,
+        "n": 254
+      },
+      {
+        "label": "ensemble_3plus",
+        "artist_count_min": 3,
+        "artist_count_max": 8,
+        "n": 112
+      }
+    ],
+    "unassigned_n": 0,
+    "observed_artist_count_min": 1.0,
+    "observed_artist_count_max": 8.0,
+    "observed_artist_count_median": 1.0
+  },
+  "consistency_summary": {
+    "thresholds": {
+      "nontrivial_abs_effect": 0.1,
+      "consistency_same_sign_share": 0.75,
+      "consistency_min_strata": 2,
+      "magnitude_range_threshold": 0.3,
+      "min_stratum_n": 30,
+      "min_pair_n": 20,
+      "fdr_alpha": 0.05
+    },
+    "per_feature": [
+      {
+        "feature": "bpm",
+        "feature_kind": "continuous",
+        "n_strata_usable": 5,
+        "n_strata_total": 8,
+        "effect_sizes": [
+          -0.036745,
+          0.03169,
+          0.01888,
+          -0.01875,
+          -0.164521
+        ],
+        "min_effect": -0.164521,
+        "max_effect": 0.03169,
+        "consistency_flag": "stable",
+        "key_missingness_sensitive": false
+      },
+      {
+        "feature": "danceability_%",
+        "feature_kind": "continuous",
+        "n_strata_usable": 5,
+        "n_strata_total": 8,
+        "effect_sizes": [
+          0.169016,
+          0.062755,
+          -0.053374,
+          -0.027768,
+          -0.104603
+        ],
+        "min_effect": -0.104603,
+        "max_effect": 0.169016,
+        "consistency_flag": "direction_inconsistent",
+        "key_missingness_sensitive": false
+      },
+      {
+        "feature": "valence_%",
+        "feature_kind": "continuous",
+        "n_strata_usable": 5,
+        "n_strata_total": 8,
+        "effect_sizes": [
+          0.185766,
+          0.038619,
+          -0.030869,
+          0.009694,
+          -0.051807
+        ],
+        "min_effect": -0.051807,
+        "max_effect": 0.185766,
+        "consistency_flag": "stable",
+        "key_missingness_sensitive": false
+      },
+      {
+        "feature": "energy_%",
+        "feature_kind": "continuous",
+        "n_strata_usable": 5,
+        "n_strata_total": 8,
+        "effect_sizes": [
+          -0.048953,
+          -0.01565,
+          -0.041234,
+          0.109576,
+          -0.01458
+        ],
+        "min_effect": -0.048953,
+        "max_effect": 0.109576,
+        "consistency_flag": "stable",
+        "key_missingness_sensitive": false
+      },
+      {
+        "feature": "acousticness_%",
+        "feature_kind": "continuous",
+        "n_strata_usable": 5,
+        "n_strata_total": 8,
+        "effect_sizes": [
+          0.024782,
+          -0.046275,
+          -0.027919,
+          -0.179523,
+          -0.050803
+        ],
+        "min_effect": -0.179523,
+        "max_effect": 0.024782,
+        "consistency_flag": "stable",
+        "key_missingness_sensitive": false
+      },
+      {
+        "feature": "instrumentalness_%",
+        "feature_kind": "continuous",
+        "n_strata_usable": 5,
+        "n_strata_total": 8,
+        "effect_sizes": [
+          -0.311408,
+          -0.019175,
+          0.015336,
+          -0.090538,
+          -0.104999
+        ],
+        "min_effect": -0.311408,
+        "max_effect": 0.015336,
+        "consistency_flag": "stable",
+        "key_missingness_sensitive": false
+      },
+      {
+        "feature": "liveness_%",
+        "feature_kind": "continuous",
+        "n_strata_usable": 5,
+        "n_strata_total": 8,
+        "effect_sizes": [
+          -0.008674,
+          -0.054184,
+          -0.042242,
+          -0.109594,
+          -0.007014
+        ],
+        "min_effect": -0.109594,
+        "max_effect": -0.007014,
+        "consistency_flag": "stable",
+        "key_missingness_sensitive": false
+      },
+      {
+        "feature": "speechiness_%",
+        "feature_kind": "continuous",
+        "n_strata_usable": 5,
+        "n_strata_total": 8,
+        "effect_sizes": [
+          0.041037,
+          -0.011678,
+          -0.088104,
+          -0.058438,
+          -0.099687
+        ],
+        "min_effect": -0.099687,
+        "max_effect": 0.041037,
+        "consistency_flag": "weak_or_noise",
+        "key_missingness_sensitive": false
+      },
+      {
+        "feature": "key",
+        "feature_kind": "categorical",
+        "n_strata_usable": 5,
+        "n_strata_total": 8,
+        "effect_sizes": [
+          0.007058,
+          0.0,
+          0.0,
+          0.021435,
+          0.112642
+        ],
+        "min_effect": 0.0,
+        "max_effect": 0.112642,
+        "consistency_flag": "stable",
+        "key_missingness_sensitive": true
+      },
+      {
+        "feature": "mode",
+        "feature_kind": "categorical",
+        "n_strata_usable": 5,
+        "n_strata_total": 8,
+        "effect_sizes": [
+          0.0,
+          0.0,
+          0.000966,
+          0.0,
+          0.0
+        ],
+        "min_effect": 0.0,
+        "max_effect": 0.000966,
+        "consistency_flag": "weak_or_noise",
+        "key_missingness_sensitive": false
+      }
+    ],
+    "stable_features": [
+      "bpm",
+      "valence_%",
+      "energy_%",
+      "acousticness_%",
+      "instrumentalness_%",
+      "liveness_%",
+      "key"
+    ],
+    "subgroup_specific_features": [
+      "danceability_%"
+    ],
+    "weak_or_noise_features": [
+      "speechiness_%",
+      "mode"
+    ],
+    "insufficient_n_features": [],
+    "key_missingness_sensitive_features": [
+      "key"
+    ]
+  },
+  "missing_key": {
+    "total_missing": 95,
+    "missing_share": 0.099685,
+    "per_stratum": [
+      {
+        "stratum_type": "release_year_cohort",
+        "stratum": "pre_1980",
+        "n": 23,
+        "missing_key_count": 3
+      },
+      {
+        "stratum_type": "release_year_cohort",
+        "stratum": "1980s_1990s",
+        "n": 26,
+        "missing_key_count": 1
+      },
+      {
+        "stratum_type": "release_year_cohort",
+        "stratum": "2000s",
+        "n": 20,
+        "missing_key_count": 3
+      },
+      {
+        "stratum_type": "release_year_cohort",
+        "stratum": "2010s",
+        "n": 151,
+        "missing_key_count": 12
+      },
+      {
+        "stratum_type": "release_year_cohort",
+        "stratum": "2020s",
+        "n": 733,
+        "missing_key_count": 76
+      },
+      {
+        "stratum_type": "artist_count_group",
+        "stratum": "solo",
+        "n": 587,
+        "missing_key_count": 60
+      },
+      {
+        "stratum_type": "artist_count_group",
+        "stratum": "duo",
+        "n": 254,
+        "missing_key_count": 23
+      },
+      {
+        "stratum_type": "artist_count_group",
+        "stratum": "ensemble_3plus",
+        "n": 112,
+        "missing_key_count": 12
+      }
+    ]
+  },
+  "numeric_conversion": {
+    "coerced_fields": [
+      "streams",
+      "in_deezer_playlists",
+      "in_shazam_charts",
+      "in_spotify_playlists",
+      "in_spotify_charts",
+      "in_apple_playlists",
+      "in_apple_charts",
+      "in_deezer_charts"
+    ],
+    "total_failures": 1,
+    "conversion_reports": [
+      {
+        "field": "streams",
+        "total_rows": 953,
+        "converted_count": 952,
+        "failure_count": 1,
+        "missing_count": 0,
+        "example_failures": "BPM110KeyAModeMajorDanceability53Valence75Energy69Acousticness7Instrumentalness0Liveness17Speechiness3"
+      },
+      {
+        "field": "in_deezer_playlists",
+        "total_rows": 953,
+        "converted_count": 953,
+        "failure_count": 0,
+        "missing_count": 0,
+        "example_failures": ""
+      },
+      {
+        "field": "in_shazam_charts",
+        "total_rows": 953,
+        "converted_count": 903,
+        "failure_count": 0,
+        "missing_count": 50,
+        "example_failures": ""
+      },
+      {
+        "field": "in_spotify_playlists",
+        "total_rows": 953,
+        "converted_count": 953,
+        "failure_count": 0,
+        "missing_count": 0,
+        "example_failures": ""
+      },
+      {
+        "field": "in_spotify_charts",
+        "total_rows": 953,
+        "converted_count": 953,
+        "failure_count": 0,
+        "missing_count": 0,
+        "example_failures": ""
+      },
+      {
+        "field": "in_apple_playlists",
+        "total_rows": 953,
+        "converted_count": 953,
+        "failure_count": 0,
+        "missing_count": 0,
+        "example_failures": ""
+      },
+      {
+        "field": "in_apple_charts",
+        "total_rows": 953,
+        "converted_count": 953,
+        "failure_count": 0,
+        "missing_count": 0,
+        "example_failures": ""
+      },
+      {
+        "field": "in_deezer_charts",
+        "total_rows": 953,
+        "converted_count": 953,
+        "failure_count": 0,
+        "missing_count": 0,
+        "example_failures": ""
+      }
+    ]
+  },
+  "checks": [
+    {
+      "name": "all_strata_features_covered",
+      "passed": true,
+      "details": "rows=80 expected=80"
+    },
+    {
+      "name": "evidence_e01_written",
+      "passed": true,
+      "details": "output/runs/spotify_plan_01/evidence/R3_T4/stratified_audio_associations.csv"
+    },
+    {
+      "name": "evidence_e02_written",
+      "passed": true,
+      "details": "output/runs/spotify_plan_01/evidence/R3_T4/stratum_sample_sizes.csv"
+    }
+  ],
+  "limitations": [
+    "Observational associations only; no causal claims are made.",
+    "Correlations use pairwise-complete observations; pairwise n varies by pair.",
+    "Spearman CIs use a large-sample Fisher-z approximation on rho.",
+    "Kruskal-Wallis epsilon-squared CIs are not provided (no closed-form CI).",
+    "Release-year distribution is highly imbalanced (median ~2022); older cohorts are small.",
+    "Key has substantial missingness; key associations are sensitive to missing values.",
+    "String-typed numeric fields were coerced in-memory for analysis only."
+  ],
+  "errors": [],
+  "evidence_artifacts": [
+    {
+      "artifact_id": "R3_T4_E01",
+      "path": "output/runs/spotify_plan_01/evidence/R3_T4/stratified_audio_associations.csv",
+      "format": "csv",
+      "description": "Complete stratum x audio-feature association table.",
+      "purpose": "Supports consistency and subgroup conclusions.",
+      "columns": [
+        "stratum_type",
+        "stratum",
+        "feature",
+        "feature_kind",
+        "method",
+        "effect_size",
+        "ci_low",
+        "ci_high",
+        "n",
+        "missing_count",
+        "p_value",
+        "multiple_comparison_flag",
+        "consistency_flag"
+      ],
+      "record_count": 80
+    },
+    {
+      "artifact_id": "R3_T4_E02",
+      "path": "output/runs/spotify_plan_01/evidence/R3_T4/stratum_sample_sizes.csv",
+      "format": "csv",
+      "description": "Sample sizes and missing-key counts per stratum.",
+      "purpose": "Supports sample-size and missingness limitation reporting.",
+      "columns": [
+        "stratum_type",
+        "stratum",
+        "n",
+        "missing_key_count"
+      ],
+      "record_count": 8
+    }
+  ]
+}

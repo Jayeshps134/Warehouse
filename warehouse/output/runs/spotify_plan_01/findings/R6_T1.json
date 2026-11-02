@@ -1,0 +1,949 @@
+{
+  "responsibility_id": "R6",
+  "task_id": "T1",
+  "run_id": "spotify_plan_01",
+  "status": "completed",
+  "dataset": {
+    "path": "data/raw/spotify-songs-2023.csv",
+    "n_rows": 953,
+    "n_columns": 48
+  },
+  "metrics": [
+    "streams",
+    "in_spotify_playlists",
+    "in_spotify_charts",
+    "in_apple_playlists",
+    "in_apple_charts",
+    "in_deezer_playlists",
+    "in_deezer_charts",
+    "in_shazam_charts"
+  ],
+  "flag_counts": {
+    "n_songs": 943,
+    "per_metric": {
+      "streams": {
+        "n": 953,
+        "iqr_count": 74,
+        "iqr_pct": 7.76495278069255,
+        "modified_z_count": 102,
+        "modified_z_pct": 10.703043022035677,
+        "combined_count": 102,
+        "combined_pct": 10.703043022035677
+      },
+      "in_spotify_playlists": {
+        "n": 953,
+        "iqr_count": 109,
+        "iqr_pct": 11.437565582371459,
+        "modified_z_count": 128,
+        "modified_z_pct": 13.431269674711437,
+        "combined_count": 128,
+        "combined_pct": 13.431269674711437
+      },
+      "in_spotify_charts": {
+        "n": 953,
+        "iqr_count": 78,
+        "iqr_pct": 8.184679958027282,
+        "modified_z_count": 216,
+        "modified_z_pct": 22.66526757607555,
+        "combined_count": 216,
+        "combined_pct": 22.66526757607555
+      },
+      "in_apple_playlists": {
+        "n": 953,
+        "iqr_count": 78,
+        "iqr_pct": 8.184679958027282,
+        "modified_z_count": 100,
+        "modified_z_pct": 10.49317943336831,
+        "combined_count": 100,
+        "combined_pct": 10.49317943336831
+      },
+      "in_apple_charts": {
+        "n": 953,
+        "iqr_count": 9,
+        "iqr_pct": 0.944386149003148,
+        "modified_z_count": 5,
+        "modified_z_pct": 0.5246589716684156,
+        "combined_count": 9,
+        "combined_pct": 0.944386149003148
+      },
+      "in_deezer_playlists": {
+        "n": 953,
+        "iqr_count": 154,
+        "iqr_pct": 16.1594963273872,
+        "modified_z_count": 204,
+        "modified_z_pct": 21.406086044071355,
+        "combined_count": 204,
+        "combined_pct": 21.406086044071355
+      },
+      "in_deezer_charts": {
+        "n": 953,
+        "iqr_count": 143,
+        "iqr_pct": 15.005246589716684,
+        "modified_z_count": 61,
+        "modified_z_pct": 6.40083945435467,
+        "combined_count": 143,
+        "combined_pct": 15.005246589716684
+      },
+      "in_shazam_charts": {
+        "n": 953,
+        "iqr_count": 139,
+        "iqr_pct": 14.585519412381952,
+        "modified_z_count": 330,
+        "modified_z_pct": 34.62749213011543,
+        "combined_count": 330,
+        "combined_pct": 34.62749213011543
+      }
+    }
+  },
+  "extreme_songs": [
+    {
+      "track_name": "Flowers",
+      "artist": "Miley Cyrus",
+      "released_year": 2023,
+      "n_flagged_metrics": 8,
+      "metric_values": {
+        "streams": 1316855716.0,
+        "in_spotify_playlists": 12211.0,
+        "in_spotify_charts": 115.0,
+        "in_apple_playlists": 300.0,
+        "in_apple_charts": 215.0,
+        "in_deezer_playlists": 745.0,
+        "in_deezer_charts": 58.0,
+        "in_shazam_charts": 1021.0
+      },
+      "outlier_directions": {
+        "streams": "high",
+        "in_spotify_playlists": "high",
+        "in_spotify_charts": "high",
+        "in_apple_playlists": "high",
+        "in_apple_charts": "high",
+        "in_deezer_playlists": "high",
+        "in_deezer_charts": "high",
+        "in_shazam_charts": "high"
+      }
+    },
+    {
+      "track_name": "Believer",
+      "artist": "Imagine Dragons",
+      "released_year": 2017,
+      "n_flagged_metrics": 7,
+      "metric_values": {
+        "streams": 2594040133.0,
+        "in_spotify_playlists": 18986.0,
+        "in_spotify_charts": 23.0,
+        "in_apple_playlists": 250.0,
+        "in_deezer_playlists": 2969.0,
+        "in_deezer_charts": 10.0,
+        "in_shazam_charts": 31.0
+      },
+      "outlier_directions": {
+        "streams": "high",
+        "in_spotify_playlists": "high",
+        "in_spotify_charts": "high",
+        "in_apple_playlists": "high",
+        "in_deezer_playlists": "high",
+        "in_deezer_charts": "high",
+        "in_shazam_charts": "high"
+      }
+    },
+    {
+      "track_name": "Cold Heart - PNAU Remix",
+      "artist": "Dua Lipa, Elton John, Pnau",
+      "released_year": 2017,
+      "n_flagged_metrics": 7,
+      "metric_values": {
+        "streams": 1605224506.0,
+        "in_spotify_playlists": 21097.0,
+        "in_spotify_charts": 52.0,
+        "in_apple_playlists": 384.0,
+        "in_deezer_playlists": 1034.0,
+        "in_deezer_charts": 37.0,
+        "in_shazam_charts": 312.0
+      },
+      "outlier_directions": {
+        "streams": "high",
+        "in_spotify_playlists": "high",
+        "in_spotify_charts": "high",
+        "in_apple_playlists": "high",
+        "in_deezer_playlists": "high",
+        "in_deezer_charts": "high",
+        "in_shazam_charts": "high"
+      }
+    },
+    {
+      "track_name": "Counting Stars",
+      "artist": "OneRepublic",
+      "released_year": 2013,
+      "n_flagged_metrics": 7,
+      "metric_values": {
+        "streams": 2011464183.0,
+        "in_spotify_playlists": 29215.0,
+        "in_spotify_charts": 43.0,
+        "in_apple_playlists": 179.0,
+        "in_deezer_playlists": 3394.0,
+        "in_deezer_charts": 11.0,
+        "in_shazam_charts": 153.0
+      },
+      "outlier_directions": {
+        "streams": "high",
+        "in_spotify_playlists": "high",
+        "in_spotify_charts": "high",
+        "in_apple_playlists": "high",
+        "in_deezer_playlists": "high",
+        "in_deezer_charts": "high",
+        "in_shazam_charts": "high"
+      }
+    },
+    {
+      "track_name": "Dakiti",
+      "artist": "Bad Bunny, Jhay Cortez",
+      "released_year": 2020,
+      "n_flagged_metrics": 7,
+      "metric_values": {
+        "streams": 1763363713.0,
+        "in_spotify_playlists": 11215.0,
+        "in_spotify_charts": 21.0,
+        "in_apple_playlists": 189.0,
+        "in_deezer_playlists": 525.0,
+        "in_deezer_charts": 9.0,
+        "in_shazam_charts": 25.0
+      },
+      "outlier_directions": {
+        "streams": "high",
+        "in_spotify_playlists": "high",
+        "in_spotify_charts": "high",
+        "in_apple_playlists": "high",
+        "in_deezer_playlists": "high",
+        "in_deezer_charts": "high",
+        "in_shazam_charts": "high"
+      }
+    },
+    {
+      "track_name": "Another Love",
+      "artist": "Tom Odell",
+      "released_year": 2012,
+      "n_flagged_metrics": 6,
+      "metric_values": {
+        "streams": 1813673666.0,
+        "in_spotify_playlists": 18371.0,
+        "in_spotify_charts": 83.0,
+        "in_apple_playlists": 250.0,
+        "in_deezer_playlists": 3394.0,
+        "in_deezer_charts": 19.0
+      },
+      "outlier_directions": {
+        "streams": "high",
+        "in_spotify_playlists": "high",
+        "in_spotify_charts": "high",
+        "in_apple_playlists": "high",
+        "in_deezer_playlists": "high",
+        "in_deezer_charts": "high"
+      }
+    },
+    {
+      "track_name": "As It Was",
+      "artist": "Harry Styles",
+      "released_year": 2022,
+      "n_flagged_metrics": 6,
+      "metric_values": {
+        "streams": 2513188493.0,
+        "in_spotify_playlists": 23575.0,
+        "in_spotify_charts": 130.0,
+        "in_apple_playlists": 403.0,
+        "in_deezer_playlists": 863.0,
+        "in_deezer_charts": 46.0
+      },
+      "outlier_directions": {
+        "streams": "high",
+        "in_spotify_playlists": "high",
+        "in_spotify_charts": "high",
+        "in_apple_playlists": "high",
+        "in_deezer_playlists": "high",
+        "in_deezer_charts": "high"
+      }
+    },
+    {
+      "track_name": "Blinding Lights",
+      "artist": "The Weeknd",
+      "released_year": 2019,
+      "n_flagged_metrics": 6,
+      "metric_values": {
+        "streams": 3703895074.0,
+        "in_spotify_playlists": 43899.0,
+        "in_spotify_charts": 69.0,
+        "in_apple_playlists": 672.0,
+        "in_deezer_playlists": 3421.0,
+        "in_deezer_charts": 20.0
+      },
+      "outlier_directions": {
+        "streams": "high",
+        "in_spotify_playlists": "high",
+        "in_spotify_charts": "high",
+        "in_apple_playlists": "high",
+        "in_deezer_playlists": "high",
+        "in_deezer_charts": "high"
+      }
+    },
+    {
+      "track_name": "Bohemian Rhapsody - Remastered 2011",
+      "artist": "Queen",
+      "released_year": 1975,
+      "n_flagged_metrics": 6,
+      "metric_values": {
+        "streams": 2197010679.0,
+        "in_spotify_playlists": 40112.0,
+        "in_apple_playlists": 321.0,
+        "in_deezer_playlists": 5691.0,
+        "in_deezer_charts": 8.0,
+        "in_shazam_charts": 17.0
+      },
+      "outlier_directions": {
+        "streams": "high",
+        "in_spotify_playlists": "high",
+        "in_apple_playlists": "high",
+        "in_deezer_playlists": "high",
+        "in_deezer_charts": "high",
+        "in_shazam_charts": "high"
+      }
+    },
+    {
+      "track_name": "Every Breath You Take - Remastered 2003",
+      "artist": "The Police",
+      "released_year": 1983,
+      "n_flagged_metrics": 6,
+      "metric_values": {
+        "streams": 1593270737.0,
+        "in_spotify_playlists": 22439.0,
+        "in_spotify_charts": 19.0,
+        "in_apple_playlists": 211.0,
+        "in_deezer_playlists": 929.0,
+        "in_shazam_charts": 129.0
+      },
+      "outlier_directions": {
+        "streams": "high",
+        "in_spotify_playlists": "high",
+        "in_spotify_charts": "high",
+        "in_apple_playlists": "high",
+        "in_deezer_playlists": "high",
+        "in_shazam_charts": "high"
+      }
+    },
+    {
+      "track_name": "Heat Waves",
+      "artist": "Glass Animals",
+      "released_year": 2020,
+      "n_flagged_metrics": 6,
+      "metric_values": {
+        "streams": 2557975762.0,
+        "in_spotify_playlists": 22543.0,
+        "in_spotify_charts": 63.0,
+        "in_apple_playlists": 386.0,
+        "in_deezer_playlists": 707.0,
+        "in_deezer_charts": 28.0
+      },
+      "outlier_directions": {
+        "streams": "high",
+        "in_spotify_playlists": "high",
+        "in_spotify_charts": "high",
+        "in_apple_playlists": "high",
+        "in_deezer_playlists": "high",
+        "in_deezer_charts": "high"
+      }
+    },
+    {
+      "track_name": "I'm Good (Blue)",
+      "artist": "Bebe Rexha, David Guetta",
+      "released_year": 2022,
+      "n_flagged_metrics": 6,
+      "metric_values": {
+        "in_spotify_playlists": 12482.0,
+        "in_spotify_charts": 80.0,
+        "in_apple_playlists": 291.0,
+        "in_deezer_playlists": 537.0,
+        "in_deezer_charts": 45.0,
+        "in_shazam_charts": 727.0
+      },
+      "outlier_directions": {
+        "in_spotify_playlists": "high",
+        "in_spotify_charts": "high",
+        "in_apple_playlists": "high",
+        "in_deezer_playlists": "high",
+        "in_deezer_charts": "high",
+        "in_shazam_charts": "high"
+      }
+    },
+    {
+      "track_name": "Lose Yourself - Soundtrack Version",
+      "artist": "Eminem",
+      "released_year": 2002,
+      "n_flagged_metrics": 6,
+      "metric_values": {
+        "streams": 1829992958.0,
+        "in_spotify_playlists": 32502.0,
+        "in_spotify_charts": 21.0,
+        "in_apple_playlists": 247.0,
+        "in_deezer_playlists": 5567.0,
+        "in_shazam_charts": 51.0
+      },
+      "outlier_directions": {
+        "streams": "high",
+        "in_spotify_playlists": "high",
+        "in_spotify_charts": "high",
+        "in_apple_playlists": "high",
+        "in_deezer_playlists": "high",
+        "in_shazam_charts": "high"
+      }
+    },
+    {
+      "track_name": "One Dance",
+      "artist": "Drake, WizKid, Kyla",
+      "released_year": 2016,
+      "n_flagged_metrics": 6,
+      "metric_values": {
+        "streams": 2713922350.0,
+        "in_spotify_playlists": 43257.0,
+        "in_spotify_charts": 24.0,
+        "in_apple_playlists": 433.0,
+        "in_deezer_playlists": 3631.0,
+        "in_shazam_charts": 26.0
+      },
+      "outlier_directions": {
+        "streams": "high",
+        "in_spotify_playlists": "high",
+        "in_spotify_charts": "high",
+        "in_apple_playlists": "high",
+        "in_deezer_playlists": "high",
+        "in_shazam_charts": "high"
+      }
+    },
+    {
+      "track_name": "STAY (with Justin Bieber)",
+      "artist": "Justin Bieber, The Kid Laroi",
+      "released_year": 2021,
+      "n_flagged_metrics": 6,
+      "metric_values": {
+        "streams": 2665343922.0,
+        "in_spotify_playlists": 17050.0,
+        "in_spotify_charts": 36.0,
+        "in_apple_playlists": 492.0,
+        "in_deezer_playlists": 798.0,
+        "in_deezer_charts": 31.0
+      },
+      "outlier_directions": {
+        "streams": "high",
+        "in_spotify_playlists": "high",
+        "in_spotify_charts": "high",
+        "in_apple_playlists": "high",
+        "in_deezer_playlists": "high",
+        "in_deezer_charts": "high"
+      }
+    },
+    {
+      "track_name": "Shallow",
+      "artist": "Lady Gaga, Bradley Cooper",
+      "released_year": 2018,
+      "n_flagged_metrics": 6,
+      "metric_values": {
+        "streams": 2159346687.0,
+        "in_spotify_playlists": 16636.0,
+        "in_apple_playlists": 368.0,
+        "in_deezer_playlists": 2854.0,
+        "in_deezer_charts": 6.0,
+        "in_shazam_charts": 121.0
+      },
+      "outlier_directions": {
+        "streams": "high",
+        "in_spotify_playlists": "high",
+        "in_apple_playlists": "high",
+        "in_deezer_playlists": "high",
+        "in_deezer_charts": "high",
+        "in_shazam_charts": "high"
+      }
+    },
+    {
+      "track_name": "Something Just Like This",
+      "artist": "The Chainsmokers, Coldplay",
+      "released_year": 2017,
+      "n_flagged_metrics": 6,
+      "metric_values": {
+        "streams": 2204080728.0,
+        "in_spotify_playlists": 23375.0,
+        "in_spotify_charts": 21.0,
+        "in_apple_playlists": 336.0,
+        "in_deezer_playlists": 2692.0,
+        "in_shazam_charts": 30.0
+      },
+      "outlier_directions": {
+        "streams": "high",
+        "in_spotify_playlists": "high",
+        "in_spotify_charts": "high",
+        "in_apple_playlists": "high",
+        "in_deezer_playlists": "high",
+        "in_shazam_charts": "high"
+      }
+    },
+    {
+      "track_name": "Starboy",
+      "artist": "The Weeknd, Daft Punk",
+      "released_year": 2016,
+      "n_flagged_metrics": 6,
+      "metric_values": {
+        "streams": 2565529693.0,
+        "in_spotify_playlists": 29536.0,
+        "in_spotify_charts": 79.0,
+        "in_apple_playlists": 281.0,
+        "in_deezer_playlists": 2445.0,
+        "in_shazam_charts": 140.0
+      },
+      "outlier_directions": {
+        "streams": "high",
+        "in_spotify_playlists": "high",
+        "in_spotify_charts": "high",
+        "in_apple_playlists": "high",
+        "in_deezer_playlists": "high",
+        "in_shazam_charts": "high"
+      }
+    },
+    {
+      "track_name": "Sunflower - Spider-Man: Into the Spider-Verse",
+      "artist": "Post Malone, Swae Lee",
+      "released_year": 2018,
+      "n_flagged_metrics": 6,
+      "metric_values": {
+        "streams": 2808096550.0,
+        "in_spotify_playlists": 24094.0,
+        "in_spotify_charts": 78.0,
+        "in_apple_playlists": 372.0,
+        "in_deezer_playlists": 843.0,
+        "in_shazam_charts": 69.0
+      },
+      "outlier_directions": {
+        "streams": "high",
+        "in_spotify_playlists": "high",
+        "in_spotify_charts": "high",
+        "in_apple_playlists": "high",
+        "in_deezer_playlists": "high",
+        "in_shazam_charts": "high"
+      }
+    },
+    {
+      "track_name": "Viva La Vida",
+      "artist": "Coldplay",
+      "released_year": 2008,
+      "n_flagged_metrics": 6,
+      "metric_values": {
+        "streams": 1592909789.0,
+        "in_spotify_playlists": 33898.0,
+        "in_spotify_charts": 62.0,
+        "in_apple_playlists": 233.0,
+        "in_deezer_playlists": 4095.0,
+        "in_deezer_charts": 9.0
+      },
+      "outlier_directions": {
+        "streams": "high",
+        "in_spotify_playlists": "high",
+        "in_spotify_charts": "high",
+        "in_apple_playlists": "high",
+        "in_deezer_playlists": "high",
+        "in_deezer_charts": "high"
+      }
+    },
+    {
+      "track_name": "Wake Me Up - Radio Edit",
+      "artist": "Avicii",
+      "released_year": 2013,
+      "n_flagged_metrics": 6,
+      "metric_values": {
+        "streams": 1970673297.0,
+        "in_spotify_playlists": 50887.0,
+        "in_spotify_charts": 34.0,
+        "in_apple_playlists": 315.0,
+        "in_deezer_playlists": 6284.0,
+        "in_shazam_charts": 46.0
+      },
+      "outlier_directions": {
+        "streams": "high",
+        "in_spotify_playlists": "high",
+        "in_spotify_charts": "high",
+        "in_apple_playlists": "high",
+        "in_deezer_playlists": "high",
+        "in_shazam_charts": "high"
+      }
+    },
+    {
+      "track_name": "Watermelon Sugar",
+      "artist": "Harry Styles",
+      "released_year": 2019,
+      "n_flagged_metrics": 6,
+      "metric_values": {
+        "streams": 2322580122.0,
+        "in_spotify_playlists": 21915.0,
+        "in_spotify_charts": 34.0,
+        "in_apple_playlists": 437.0,
+        "in_deezer_playlists": 1212.0,
+        "in_deezer_charts": 12.0
+      },
+      "outlier_directions": {
+        "streams": "high",
+        "in_spotify_playlists": "high",
+        "in_spotify_charts": "high",
+        "in_apple_playlists": "high",
+        "in_deezer_playlists": "high",
+        "in_deezer_charts": "high"
+      }
+    },
+    {
+      "track_name": "Where Are You Now",
+      "artist": "Lost Frequencies, Calum Scott",
+      "released_year": 2021,
+      "n_flagged_metrics": 6,
+      "metric_values": {
+        "in_spotify_playlists": 10565.0,
+        "in_spotify_charts": 44.0,
+        "in_apple_playlists": 238.0,
+        "in_deezer_playlists": 557.0,
+        "in_deezer_charts": 17.0,
+        "in_shazam_charts": 58.0
+      },
+      "outlier_directions": {
+        "in_spotify_playlists": "high",
+        "in_spotify_charts": "high",
+        "in_apple_playlists": "high",
+        "in_deezer_playlists": "high",
+        "in_deezer_charts": "high",
+        "in_shazam_charts": "high"
+      }
+    },
+    {
+      "track_name": "lovely - Bonus Track",
+      "artist": "Billie Eilish, Khalid",
+      "released_year": 2017,
+      "n_flagged_metrics": 6,
+      "metric_values": {
+        "streams": 2355719893.0,
+        "in_spotify_playlists": 15032.0,
+        "in_spotify_charts": 30.0,
+        "in_apple_playlists": 221.0,
+        "in_deezer_playlists": 1078.0,
+        "in_shazam_charts": 136.0
+      },
+      "outlier_directions": {
+        "streams": "high",
+        "in_spotify_playlists": "high",
+        "in_spotify_charts": "high",
+        "in_apple_playlists": "high",
+        "in_deezer_playlists": "high",
+        "in_shazam_charts": "high"
+      }
+    },
+    {
+      "track_name": "All of Me",
+      "artist": "John Legend",
+      "released_year": 2013,
+      "n_flagged_metrics": 5,
+      "metric_values": {
+        "streams": 2086124197.0,
+        "in_spotify_playlists": 27221.0,
+        "in_apple_playlists": 308.0,
+        "in_deezer_playlists": 4534.0,
+        "in_shazam_charts": 77.0
+      },
+      "outlier_directions": {
+        "streams": "high",
+        "in_spotify_playlists": "high",
+        "in_apple_playlists": "high",
+        "in_deezer_playlists": "high",
+        "in_shazam_charts": "high"
+      }
+    }
+  ],
+  "extreme_songs_cap": 25,
+  "extreme_songs_total": 515,
+  "parsing_summary": {
+    "streams": {
+      "missing_count": 0,
+      "parse_failure_count": 1,
+      "n_rows": 953
+    },
+    "in_deezer_playlists": {
+      "missing_count": 0,
+      "parse_failure_count": 0,
+      "n_rows": 953
+    },
+    "in_shazam_charts": {
+      "missing_count": 50,
+      "parse_failure_count": 0,
+      "n_rows": 953
+    }
+  },
+  "coincidence_summary": [
+    {
+      "metric": "streams",
+      "outlier_flag": true,
+      "missing_count": 0,
+      "parse_failure_count": 0,
+      "release_year_extreme_count": 23,
+      "total_count": 102,
+      "share": 0.10703043022035677
+    },
+    {
+      "metric": "streams",
+      "outlier_flag": false,
+      "missing_count": 0,
+      "parse_failure_count": 1,
+      "release_year_extreme_count": 720,
+      "total_count": 851,
+      "share": 0.8929695697796433
+    },
+    {
+      "metric": "in_spotify_playlists",
+      "outlier_flag": true,
+      "missing_count": 0,
+      "parse_failure_count": 0,
+      "release_year_extreme_count": 27,
+      "total_count": 128,
+      "share": 0.13431269674711438
+    },
+    {
+      "metric": "in_spotify_playlists",
+      "outlier_flag": false,
+      "missing_count": 0,
+      "parse_failure_count": 0,
+      "release_year_extreme_count": 716,
+      "total_count": 825,
+      "share": 0.8656873032528857
+    },
+    {
+      "metric": "in_spotify_charts",
+      "outlier_flag": true,
+      "missing_count": 0,
+      "parse_failure_count": 0,
+      "release_year_extreme_count": 160,
+      "total_count": 216,
+      "share": 0.2266526757607555
+    },
+    {
+      "metric": "in_spotify_charts",
+      "outlier_flag": false,
+      "missing_count": 0,
+      "parse_failure_count": 0,
+      "release_year_extreme_count": 583,
+      "total_count": 737,
+      "share": 0.7733473242392445
+    },
+    {
+      "metric": "in_apple_playlists",
+      "outlier_flag": true,
+      "missing_count": 0,
+      "parse_failure_count": 0,
+      "release_year_extreme_count": 44,
+      "total_count": 100,
+      "share": 0.1049317943336831
+    },
+    {
+      "metric": "in_apple_playlists",
+      "outlier_flag": false,
+      "missing_count": 0,
+      "parse_failure_count": 0,
+      "release_year_extreme_count": 699,
+      "total_count": 853,
+      "share": 0.8950682056663168
+    },
+    {
+      "metric": "in_apple_charts",
+      "outlier_flag": true,
+      "missing_count": 0,
+      "parse_failure_count": 0,
+      "release_year_extreme_count": 8,
+      "total_count": 9,
+      "share": 0.00944386149003148
+    },
+    {
+      "metric": "in_apple_charts",
+      "outlier_flag": false,
+      "missing_count": 0,
+      "parse_failure_count": 0,
+      "release_year_extreme_count": 735,
+      "total_count": 944,
+      "share": 0.9905561385099685
+    },
+    {
+      "metric": "in_deezer_playlists",
+      "outlier_flag": true,
+      "missing_count": 0,
+      "parse_failure_count": 0,
+      "release_year_extreme_count": 61,
+      "total_count": 204,
+      "share": 0.21406086044071354
+    },
+    {
+      "metric": "in_deezer_playlists",
+      "outlier_flag": false,
+      "missing_count": 0,
+      "parse_failure_count": 0,
+      "release_year_extreme_count": 682,
+      "total_count": 749,
+      "share": 0.7859391395592865
+    },
+    {
+      "metric": "in_deezer_charts",
+      "outlier_flag": true,
+      "missing_count": 0,
+      "parse_failure_count": 0,
+      "release_year_extreme_count": 122,
+      "total_count": 143,
+      "share": 0.15005246589716684
+    },
+    {
+      "metric": "in_deezer_charts",
+      "outlier_flag": false,
+      "missing_count": 0,
+      "parse_failure_count": 0,
+      "release_year_extreme_count": 621,
+      "total_count": 810,
+      "share": 0.8499475341028332
+    },
+    {
+      "metric": "in_shazam_charts",
+      "outlier_flag": true,
+      "missing_count": 0,
+      "parse_failure_count": 0,
+      "release_year_extreme_count": 248,
+      "total_count": 330,
+      "share": 0.3462749213011542
+    },
+    {
+      "metric": "in_shazam_charts",
+      "outlier_flag": false,
+      "missing_count": 50,
+      "parse_failure_count": 0,
+      "release_year_extreme_count": 495,
+      "total_count": 623,
+      "share": 0.6537250786988458
+    }
+  ],
+  "plausibility": {
+    "per_metric": {
+      "streams": {
+        "n_flagged": 102,
+        "n_high": 102,
+        "n_low": 0,
+        "flagged_missing": 0,
+        "flagged_parse_failure": 0,
+        "flagged_release_year_extreme": 23,
+        "verdict": "exceptional_performance"
+      },
+      "in_spotify_playlists": {
+        "n_flagged": 128,
+        "n_high": 128,
+        "n_low": 0,
+        "flagged_missing": 0,
+        "flagged_parse_failure": 0,
+        "flagged_release_year_extreme": 27,
+        "verdict": "exceptional_performance"
+      },
+      "in_spotify_charts": {
+        "n_flagged": 216,
+        "n_high": 216,
+        "n_low": 0,
+        "flagged_missing": 0,
+        "flagged_parse_failure": 0,
+        "flagged_release_year_extreme": 160,
+        "verdict": "exceptional_performance"
+      },
+      "in_apple_playlists": {
+        "n_flagged": 100,
+        "n_high": 100,
+        "n_low": 0,
+        "flagged_missing": 0,
+        "flagged_parse_failure": 0,
+        "flagged_release_year_extreme": 44,
+        "verdict": "exceptional_performance"
+      },
+      "in_apple_charts": {
+        "n_flagged": 9,
+        "n_high": 9,
+        "n_low": 0,
+        "flagged_missing": 0,
+        "flagged_parse_failure": 0,
+        "flagged_release_year_extreme": 8,
+        "verdict": "exceptional_performance"
+      },
+      "in_deezer_playlists": {
+        "n_flagged": 204,
+        "n_high": 204,
+        "n_low": 0,
+        "flagged_missing": 0,
+        "flagged_parse_failure": 0,
+        "flagged_release_year_extreme": 61,
+        "verdict": "exceptional_performance"
+      },
+      "in_deezer_charts": {
+        "n_flagged": 143,
+        "n_high": 143,
+        "n_low": 0,
+        "flagged_missing": 0,
+        "flagged_parse_failure": 0,
+        "flagged_release_year_extreme": 122,
+        "verdict": "exceptional_performance"
+      },
+      "in_shazam_charts": {
+        "n_flagged": 330,
+        "n_high": 330,
+        "n_low": 0,
+        "flagged_missing": 0,
+        "flagged_parse_failure": 0,
+        "flagged_release_year_extreme": 248,
+        "verdict": "exceptional_performance"
+      }
+    },
+    "total_flagged_songs": 515,
+    "multi_metric_flagged_songs": 308,
+    "overall_conclusion": "Outliers are predominantly high-direction and several songs are extreme on multiple metrics, consistent with exceptional performance rather than data-quality artifacts."
+  },
+  "evidence_artifacts": [
+    {
+      "artifact_id": "R6_T1_E01",
+      "path": "output/runs/spotify_plan_01/evidence/R6_T1/song_outlier_flags.csv",
+      "format": "csv",
+      "description": "Complete per-song outlier flag table covering all songs and all eight platform metrics (long format).",
+      "columns": [
+        "track_name",
+        "artist",
+        "released_year",
+        "metric",
+        "parsed_value",
+        "is_missing",
+        "is_parse_failure",
+        "iqr_flag",
+        "modified_z_flag",
+        "outlier_direction"
+      ],
+      "record_count": 7624,
+      "purpose": "Supports song-level outlier detection and coincidence checks."
+    },
+    {
+      "artifact_id": "R6_T1_E02",
+      "path": "output/runs/spotify_plan_01/evidence/R6_T1/outlier_quality_coincidence.csv",
+      "format": "csv",
+      "description": "Cross-tabulation of outlier flags against missingness, parsing failures, and release-year extremes per metric.",
+      "columns": [
+        "metric",
+        "outlier_flag",
+        "missing_count",
+        "parse_failure_count",
+        "release_year_extreme_count",
+        "total_count",
+        "share"
+      ],
+      "record_count": 16,
+      "purpose": "Supports the conclusion on exceptional performance versus data-quality/measurement artifacts."
+    }
+  ],
+  "limitations": [
+    "IQR and modified z-score are univariate and sensitive to skew and heavy tails; they do not capture multivariate anomalies.",
+    "Modified z-score uses a mean-absolute-deviation fallback when MAD == 0.",
+    "Release-year extreme rule: year <= 1950 or >= 2020, or in the bottom/top 1% of the released_year distribution."
+  ],
+  "errors": []
+}

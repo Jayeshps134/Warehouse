@@ -1,0 +1,5084 @@
+{
+  "responsibility_id": "R6",
+  "task_id": "T2",
+  "status": "completed",
+  "dataset": {
+    "n_rows": 953,
+    "n_distinct_artist_strings": 645
+  },
+  "multi_artist_records": 366,
+  "flag_rule": "catalog_size_flag = IQR(1.5) OR modified-z(>3.5) outlier on song_count; performance_flag = IQR OR modified-z outlier on median_streams OR total_streams.",
+  "n_flagged_artists": 161,
+  "flagged_artists": [
+    {
+      "artist_string": "(G)I-DLE",
+      "song_count": 2,
+      "median_streams": 133491665.0,
+      "total_streams": 266983330.0,
+      "spotify_playlists_sum": 881.0,
+      "spotify_charts_sum": 39.0,
+      "apple_playlists_sum": 24.0,
+      "apple_charts_sum": 242.0,
+      "deezer_charts_sum": 0.0,
+      "shazam_charts_sum": 159.0,
+      "flag_types": [
+        "catalog_size"
+      ]
+    },
+    {
+      "artist_string": "24kgoldn, Iann Dior",
+      "song_count": 1,
+      "median_streams": 1699402402.0,
+      "total_streams": 1699402402.0,
+      "spotify_playlists_sum": 12854.0,
+      "spotify_charts_sum": 0.0,
+      "apple_playlists_sum": 237.0,
+      "apple_charts_sum": 27.0,
+      "deezer_charts_sum": 0.0,
+      "shazam_charts_sum": 0.0,
+      "flag_types": [
+        "performance"
+      ]
+    },
+    {
+      "artist_string": "50 Cent",
+      "song_count": 1,
+      "median_streams": 1202722675.0,
+      "total_streams": 1202722675.0,
+      "spotify_playlists_sum": 30427.0,
+      "spotify_charts_sum": 7.0,
+      "apple_playlists_sum": 235.0,
+      "apple_charts_sum": 106.0,
+      "deezer_charts_sum": 1.0,
+      "shazam_charts_sum": 35.0,
+      "flag_types": [
+        "performance"
+      ]
+    },
+    {
+      "artist_string": "Adele",
+      "song_count": 4,
+      "median_streams": 1284865994.0,
+      "total_streams": 4508746590.0,
+      "spotify_playlists_sum": 65049.0,
+      "spotify_charts_sum": 69.0,
+      "apple_playlists_sum": 646.0,
+      "apple_charts_sum": 331.0,
+      "deezer_charts_sum": 29.0,
+      "shazam_charts_sum": 606.0,
+      "flag_types": [
+        "catalog_size",
+        "performance"
+      ]
+    },
+    {
+      "artist_string": "Alec Benjamin",
+      "song_count": 1,
+      "median_streams": 1374581173.0,
+      "total_streams": 1374581173.0,
+      "spotify_playlists_sum": 5897.0,
+      "spotify_charts_sum": 19.0,
+      "apple_playlists_sum": 0.0,
+      "apple_charts_sum": 0.0,
+      "deezer_charts_sum": 0.0,
+      "shazam_charts_sum": 0.0,
+      "flag_types": [
+        "performance"
+      ]
+    },
+    {
+      "artist_string": "Arctic Monkeys",
+      "song_count": 4,
+      "median_streams": 1282179788.0,
+      "total_streams": 5569806731.0,
+      "spotify_playlists_sum": 84016.0,
+      "spotify_charts_sum": 190.0,
+      "apple_playlists_sum": 241.0,
+      "apple_charts_sum": 340.0,
+      "deezer_charts_sum": 6.0,
+      "shazam_charts_sum": 101.0,
+      "flag_types": [
+        "catalog_size",
+        "performance"
+      ]
+    },
+    {
+      "artist_string": "Ariana Grande",
+      "song_count": 2,
+      "median_streams": 1043346468.0,
+      "total_streams": 2086692936.0,
+      "spotify_playlists_sum": 17615.0,
+      "spotify_charts_sum": 0.0,
+      "apple_playlists_sum": 406.0,
+      "apple_charts_sum": 161.0,
+      "deezer_charts_sum": 0.0,
+      "shazam_charts_sum": 2.0,
+      "flag_types": [
+        "catalog_size",
+        "performance"
+      ]
+    },
+    {
+      "artist_string": "Ariana Grande, The Weeknd",
+      "song_count": 2,
+      "median_streams": 870279295.5,
+      "total_streams": 1740558591.0,
+      "spotify_playlists_sum": 12569.0,
+      "spotify_charts_sum": 52.0,
+      "apple_playlists_sum": 327.0,
+      "apple_charts_sum": 184.0,
+      "deezer_charts_sum": 4.0,
+      "shazam_charts_sum": 26.0,
+      "flag_types": [
+        "catalog_size",
+        "performance"
+      ]
+    },
+    {
+      "artist_string": "Avicii",
+      "song_count": 2,
+      "median_streams": 1713377373.0,
+      "total_streams": 3426754746.0,
+      "spotify_playlists_sum": 68241.0,
+      "spotify_charts_sum": 42.0,
+      "apple_playlists_sum": 407.0,
+      "apple_charts_sum": 282.0,
+      "deezer_charts_sum": 1.0,
+      "shazam_charts_sum": 101.0,
+      "flag_types": [
+        "catalog_size",
+        "performance"
+      ]
+    },
+    {
+      "artist_string": "BLACKPINK",
+      "song_count": 3,
+      "median_streams": 482175240.0,
+      "total_streams": 1269030423.0,
+      "spotify_playlists_sum": 3939.0,
+      "spotify_charts_sum": 43.0,
+      "apple_playlists_sum": 112.0,
+      "apple_charts_sum": 368.0,
+      "deezer_charts_sum": 1.0,
+      "shazam_charts_sum": 16.0,
+      "flag_types": [
+        "catalog_size"
+      ]
+    },
+    {
+      "artist_string": "BTS",
+      "song_count": 8,
+      "median_streams": 316443895.0,
+      "total_streams": 4389891591.0,
+      "spotify_playlists_sum": 17953.0,
+      "spotify_charts_sum": 60.0,
+      "apple_playlists_sum": 558.0,
+      "apple_charts_sum": 838.0,
+      "deezer_charts_sum": 4.0,
+      "shazam_charts_sum": 88.0,
+      "flag_types": [
+        "catalog_size",
+        "performance"
+      ]
+    },
+    {
+      "artist_string": "Bad Bunny",
+      "song_count": 19,
+      "median_streams": 338422004.0,
+      "total_streams": 9997799607.0,
+      "spotify_playlists_sum": 51317.0,
+      "spotify_charts_sum": 268.0,
+      "apple_playlists_sum": 589.0,
+      "apple_charts_sum": 852.0,
+      "deezer_charts_sum": 56.0,
+      "shazam_charts_sum": 603.0,
+      "flag_types": [
+        "catalog_size",
+        "performance"
+      ]
+    },
+    {
+      "artist_string": "Bad Bunny, Jhay Cortez",
+      "song_count": 2,
+      "median_streams": 1185796180.0,
+      "total_streams": 2371592360.0,
+      "spotify_playlists_sum": 13697.0,
+      "spotify_charts_sum": 41.0,
+      "apple_playlists_sum": 216.0,
+      "apple_charts_sum": 243.0,
+      "deezer_charts_sum": 11.0,
+      "shazam_charts_sum": 25.0,
+      "flag_types": [
+        "catalog_size",
+        "performance"
+      ]
+    },
+    {
+      "artist_string": "Bad Bunny, Tainy",
+      "song_count": 1,
+      "median_streams": 1304313953.0,
+      "total_streams": 1304313953.0,
+      "spotify_playlists_sum": 9539.0,
+      "spotify_charts_sum": 15.0,
+      "apple_playlists_sum": 162.0,
+      "apple_charts_sum": 116.0,
+      "deezer_charts_sum": 7.0,
+      "shazam_charts_sum": 0.0,
+      "flag_types": [
+        "performance"
+      ]
+    },
+    {
+      "artist_string": "Beyonc\u00ef\u00bf",
+      "song_count": 3,
+      "median_streams": 354614964.0,
+      "total_streams": 1122304190.0,
+      "spotify_playlists_sum": 20254.0,
+      "spotify_charts_sum": 10.0,
+      "apple_playlists_sum": 476.0,
+      "apple_charts_sum": 196.0,
+      "deezer_charts_sum": 40.0,
+      "shazam_charts_sum": 25.0,
+      "flag_types": [
+        "catalog_size"
+      ]
+    },
+    {
+      "artist_string": "Billie Eilish",
+      "song_count": 5,
+      "median_streams": 412795151.0,
+      "total_streams": 2616432448.0,
+      "spotify_playlists_sum": 18521.0,
+      "spotify_charts_sum": 106.0,
+      "apple_playlists_sum": 344.0,
+      "apple_charts_sum": 494.0,
+      "deezer_charts_sum": 24.0,
+      "shazam_charts_sum": 1198.0,
+      "flag_types": [
+        "catalog_size",
+        "performance"
+      ]
+    },
+    {
+      "artist_string": "Billie Eilish, Khalid",
+      "song_count": 1,
+      "median_streams": 2355719893.0,
+      "total_streams": 2355719893.0,
+      "spotify_playlists_sum": 15032.0,
+      "spotify_charts_sum": 30.0,
+      "apple_playlists_sum": 221.0,
+      "apple_charts_sum": 96.0,
+      "deezer_charts_sum": 2.0,
+      "shazam_charts_sum": 136.0,
+      "flag_types": [
+        "performance"
+      ]
+    },
+    {
+      "artist_string": "Bizarrap, Quevedo",
+      "song_count": 1,
+      "median_streams": 1356565093.0,
+      "total_streams": 1356565093.0,
+      "spotify_playlists_sum": 8506.0,
+      "spotify_charts_sum": 45.0,
+      "apple_playlists_sum": 94.0,
+      "apple_charts_sum": 65.0,
+      "deezer_charts_sum": 14.0,
+      "shazam_charts_sum": 176.0,
+      "flag_types": [
+        "performance"
+      ]
+    },
+    {
+      "artist_string": "Bruno Mars",
+      "song_count": 4,
+      "median_streams": 1561388326.0,
+      "total_streams": 5846920599.0,
+      "spotify_playlists_sum": 32257.0,
+      "spotify_charts_sum": 35.0,
+      "apple_playlists_sum": 87.0,
+      "apple_charts_sum": 0.0,
+      "deezer_charts_sum": 0.0,
+      "shazam_charts_sum": 0.0,
+      "flag_types": [
+        "catalog_size",
+        "performance"
+      ]
+    },
+    {
+      "artist_string": "Bruno Mars, Anderson .Paak, Silk Sonic",
+      "song_count": 2,
+      "median_streams": 749715500.0,
+      "total_streams": 1499431000.0,
+      "spotify_playlists_sum": 19380.0,
+      "spotify_charts_sum": 0.0,
+      "apple_playlists_sum": 300.0,
+      "apple_charts_sum": 163.0,
+      "deezer_charts_sum": 0.0,
+      "shazam_charts_sum": 10.0,
+      "flag_types": [
+        "catalog_size",
+        "performance"
+      ]
+    },
+    {
+      "artist_string": "Burna Boy",
+      "song_count": 2,
+      "median_streams": 194736957.0,
+      "total_streams": 389473914.0,
+      "spotify_playlists_sum": 5308.0,
+      "spotify_charts_sum": 14.0,
+      "apple_playlists_sum": 183.0,
+      "apple_charts_sum": 293.0,
+      "deezer_charts_sum": 4.0,
+      "shazam_charts_sum": 128.0,
+      "flag_types": [
+        "catalog_size"
+      ]
+    },
+    {
+      "artist_string": "Calvin Harris, Dua Lipa",
+      "song_count": 1,
+      "median_streams": 1897517891.0,
+      "total_streams": 1897517891.0,
+      "spotify_playlists_sum": 27705.0,
+      "spotify_charts_sum": 10.0,
+      "apple_playlists_sum": 537.0,
+      "apple_charts_sum": 122.0,
+      "deezer_charts_sum": 6.0,
+      "shazam_charts_sum": 0.0,
+      "flag_types": [
+        "performance"
+      ]
+    },
+    {
+      "artist_string": "Central Cee",
+      "song_count": 2,
+      "median_streams": 390160602.5,
+      "total_streams": 780321205.0,
+      "spotify_playlists_sum": 6470.0,
+      "spotify_charts_sum": 64.0,
+      "apple_playlists_sum": 106.0,
+      "apple_charts_sum": 67.0,
+      "deezer_charts_sum": 1.0,
+      "shazam_charts_sum": 19.0,
+      "flag_types": [
+        "catalog_size"
+      ]
+    },
+    {
+      "artist_string": "Charlie Puth",
+      "song_count": 2,
+      "median_streams": 323351736.0,
+      "total_streams": 646703472.0,
+      "spotify_playlists_sum": 4735.0,
+      "spotify_charts_sum": 2.0,
+      "apple_playlists_sum": 130.0,
+      "apple_charts_sum": 12.0,
+      "deezer_charts_sum": 1.0,
+      "shazam_charts_sum": 16.0,
+      "flag_types": [
+        "catalog_size"
+      ]
+    },
+    {
+      "artist_string": "Chencho Corleone, Bad Bunny",
+      "song_count": 1,
+      "median_streams": 1440757818.0,
+      "total_streams": 1440757818.0,
+      "spotify_playlists_sum": 8870.0,
+      "spotify_charts_sum": 43.0,
+      "apple_playlists_sum": 104.0,
+      "apple_charts_sum": 120.0,
+      "deezer_charts_sum": 26.0,
+      "shazam_charts_sum": 49.0,
+      "flag_types": [
+        "performance"
+      ]
+    },
+    {
+      "artist_string": "Chris Molitor",
+      "song_count": 1,
+      "median_streams": 1755214421.0,
+      "total_streams": 1755214421.0,
+      "spotify_playlists_sum": 31358.0,
+      "spotify_charts_sum": 43.0,
+      "apple_playlists_sum": 196.0,
+      "apple_charts_sum": 2.0,
+      "deezer_charts_sum": 5.0,
+      "shazam_charts_sum": 0.0,
+      "flag_types": [
+        "performance"
+      ]
+    },
+    {
+      "artist_string": "Coldplay",
+      "song_count": 3,
+      "median_streams": 1592909789.0,
+      "total_streams": 3825176058.0,
+      "spotify_playlists_sum": 75716.0,
+      "spotify_charts_sum": 72.0,
+      "apple_playlists_sum": 381.0,
+      "apple_charts_sum": 25.0,
+      "deezer_charts_sum": 10.0,
+      "shazam_charts_sum": 0.0,
+      "flag_types": [
+        "catalog_size",
+        "performance"
+      ]
+    },
+    {
+      "artist_string": "Conan Gray",
+      "song_count": 1,
+      "median_streams": 1301799902.0,
+      "total_streams": 1301799902.0,
+      "spotify_playlists_sum": 6170.0,
+      "spotify_charts_sum": 7.0,
+      "apple_playlists_sum": 82.0,
+      "apple_charts_sum": 1.0,
+      "deezer_charts_sum": 0.0,
+      "shazam_charts_sum": 2.0,
+      "flag_types": [
+        "performance"
+      ]
+    },
+    {
+      "artist_string": "Coolio, L.V.",
+      "song_count": 1,
+      "median_streams": 1357608774.0,
+      "total_streams": 1357608774.0,
+      "spotify_playlists_sum": 10624.0,
+      "spotify_charts_sum": 17.0,
+      "apple_playlists_sum": 21.0,
+      "apple_charts_sum": 0.0,
+      "deezer_charts_sum": 0.0,
+      "shazam_charts_sum": 0.0,
+      "flag_types": [
+        "performance"
+      ]
+    },
+    {
+      "artist_string": "Daddy Yankee",
+      "song_count": 2,
+      "median_streams": 407857155.5,
+      "total_streams": 815714311.0,
+      "spotify_playlists_sum": 7721.0,
+      "spotify_charts_sum": 18.0,
+      "apple_playlists_sum": 118.0,
+      "apple_charts_sum": 99.0,
+      "deezer_charts_sum": 0.0,
+      "shazam_charts_sum": 455.0,
+      "flag_types": [
+        "catalog_size"
+      ]
+    },
+    {
+      "artist_string": "Daddy Yankee, Bad Bunny",
+      "song_count": 2,
+      "median_streams": 554477537.0,
+      "total_streams": 1108955074.0,
+      "spotify_playlists_sum": 7587.0,
+      "spotify_charts_sum": 21.0,
+      "apple_playlists_sum": 107.0,
+      "apple_charts_sum": 45.0,
+      "deezer_charts_sum": 0.0,
+      "shazam_charts_sum": 0.0,
+      "flag_types": [
+        "catalog_size"
+      ]
+    },
+    {
+      "artist_string": "David Kushner",
+      "song_count": 2,
+      "median_streams": 255989087.0,
+      "total_streams": 511978174.0,
+      "spotify_playlists_sum": 4316.0,
+      "spotify_charts_sum": 98.0,
+      "apple_playlists_sum": 93.0,
+      "apple_charts_sum": 156.0,
+      "deezer_charts_sum": 25.0,
+      "shazam_charts_sum": 1281.0,
+      "flag_types": [
+        "catalog_size"
+      ]
+    },
+    {
+      "artist_string": "Doja Cat",
+      "song_count": 6,
+      "median_streams": 691212362.0,
+      "total_streams": 4702294655.0,
+      "spotify_playlists_sum": 34835.0,
+      "spotify_charts_sum": 0.0,
+      "apple_playlists_sum": 566.0,
+      "apple_charts_sum": 211.0,
+      "deezer_charts_sum": 16.0,
+      "shazam_charts_sum": 30.0,
+      "flag_types": [
+        "catalog_size",
+        "performance"
+      ]
+    },
+    {
+      "artist_string": "Don Omar, Lucenzo",
+      "song_count": 1,
+      "median_streams": 1279434863.0,
+      "total_streams": 1279434863.0,
+      "spotify_playlists_sum": 17138.0,
+      "spotify_charts_sum": 37.0,
+      "apple_playlists_sum": 119.0,
+      "apple_charts_sum": 81.0,
+      "deezer_charts_sum": 1.0,
+      "shazam_charts_sum": 503.0,
+      "flag_types": [
+        "performance"
+      ]
+    },
+    {
+      "artist_string": "Dr. Dre, Snoop Dogg",
+      "song_count": 2,
+      "median_streams": 1026954265.5,
+      "total_streams": 2053908531.0,
+      "spotify_playlists_sum": 65728.0,
+      "spotify_charts_sum": 0.0,
+      "apple_playlists_sum": 283.0,
+      "apple_charts_sum": 118.0,
+      "deezer_charts_sum": 2.0,
+      "shazam_charts_sum": 953.0,
+      "flag_types": [
+        "catalog_size",
+        "performance"
+      ]
+    },
+    {
+      "artist_string": "Drake",
+      "song_count": 4,
+      "median_streams": 183273362.5,
+      "total_streams": 655542929.0,
+      "spotify_playlists_sum": 11188.0,
+      "spotify_charts_sum": 6.0,
+      "apple_playlists_sum": 170.0,
+      "apple_charts_sum": 269.0,
+      "deezer_charts_sum": 0.0,
+      "shazam_charts_sum": 195.0,
+      "flag_types": [
+        "catalog_size"
+      ]
+    },
+    {
+      "artist_string": "Drake, 21 Savage",
+      "song_count": 8,
+      "median_streams": 162638515.0,
+      "total_streams": 2076567740.0,
+      "spotify_playlists_sum": 18924.0,
+      "spotify_charts_sum": 47.0,
+      "apple_playlists_sum": 257.0,
+      "apple_charts_sum": 306.0,
+      "deezer_charts_sum": 1.0,
+      "shazam_charts_sum": 155.0,
+      "flag_types": [
+        "catalog_size",
+        "performance"
+      ]
+    },
+    {
+      "artist_string": "Drake, WizKid, Kyla",
+      "song_count": 1,
+      "median_streams": 2713922350.0,
+      "total_streams": 2713922350.0,
+      "spotify_playlists_sum": 43257.0,
+      "spotify_charts_sum": 24.0,
+      "apple_playlists_sum": 433.0,
+      "apple_charts_sum": 107.0,
+      "deezer_charts_sum": 0.0,
+      "shazam_charts_sum": 26.0,
+      "flag_types": [
+        "performance"
+      ]
+    },
+    {
+      "artist_string": "Dua Lipa",
+      "song_count": 3,
+      "median_streams": 797196073.0,
+      "total_streams": 3227639000.0,
+      "spotify_playlists_sum": 39940.0,
+      "spotify_charts_sum": 101.0,
+      "apple_playlists_sum": 765.0,
+      "apple_charts_sum": 159.0,
+      "deezer_charts_sum": 42.0,
+      "shazam_charts_sum": 9.0,
+      "flag_types": [
+        "catalog_size",
+        "performance"
+      ]
+    },
+    {
+      "artist_string": "Dua Lipa, DaBaby",
+      "song_count": 1,
+      "median_streams": 1802514301.0,
+      "total_streams": 1802514301.0,
+      "spotify_playlists_sum": 15894.0,
+      "spotify_charts_sum": 8.0,
+      "apple_playlists_sum": 198.0,
+      "apple_charts_sum": 13.0,
+      "deezer_charts_sum": 0.0,
+      "shazam_charts_sum": 60.0,
+      "flag_types": [
+        "performance"
+      ]
+    },
+    {
+      "artist_string": "Dua Lipa, Elton John, Pnau",
+      "song_count": 1,
+      "median_streams": 1605224506.0,
+      "total_streams": 1605224506.0,
+      "spotify_playlists_sum": 21097.0,
+      "spotify_charts_sum": 52.0,
+      "apple_playlists_sum": 384.0,
+      "apple_charts_sum": 135.0,
+      "deezer_charts_sum": 37.0,
+      "shazam_charts_sum": 312.0,
+      "flag_types": [
+        "performance"
+      ]
+    },
+    {
+      "artist_string": "Duki",
+      "song_count": 2,
+      "median_streams": 171186965.5,
+      "total_streams": 342373931.0,
+      "spotify_playlists_sum": 1209.0,
+      "spotify_charts_sum": 12.0,
+      "apple_playlists_sum": 25.0,
+      "apple_charts_sum": 19.0,
+      "deezer_charts_sum": 0.0,
+      "shazam_charts_sum": 1.0,
+      "flag_types": [
+        "catalog_size"
+      ]
+    },
+    {
+      "artist_string": "ENHYPEN",
+      "song_count": 3,
+      "median_streams": 77337771.0,
+      "total_streams": 365477661.0,
+      "spotify_playlists_sum": 1056.0,
+      "spotify_charts_sum": 69.0,
+      "apple_playlists_sum": 20.0,
+      "apple_charts_sum": 164.0,
+      "deezer_charts_sum": 0.0,
+      "shazam_charts_sum": 56.0,
+      "flag_types": [
+        "catalog_size"
+      ]
+    },
+    {
+      "artist_string": "Ed Sheeran",
+      "song_count": 9,
+      "median_streams": 1555511105.0,
+      "total_streams": 13908947204.0,
+      "spotify_playlists_sum": 128758.0,
+      "spotify_charts_sum": 94.0,
+      "apple_playlists_sum": 1448.0,
+      "apple_charts_sum": 488.0,
+      "deezer_charts_sum": 43.0,
+      "shazam_charts_sum": 874.0,
+      "flag_types": [
+        "catalog_size",
+        "performance"
+      ]
+    },
+    {
+      "artist_string": "Eminem",
+      "song_count": 4,
+      "median_streams": 1556126797.5,
+      "total_streams": 6183805596.0,
+      "spotify_playlists_sum": 87331.0,
+      "spotify_charts_sum": 152.0,
+      "apple_playlists_sum": 475.0,
+      "apple_charts_sum": 281.0,
+      "deezer_charts_sum": 12.0,
+      "shazam_charts_sum": 272.0,
+      "flag_types": [
+        "catalog_size",
+        "performance"
+      ]
+    },
+    {
+      "artist_string": "Eminem, Dr. Dre",
+      "song_count": 2,
+      "median_streams": 369913706.0,
+      "total_streams": 739827412.0,
+      "spotify_playlists_sum": 20107.0,
+      "spotify_charts_sum": 0.0,
+      "apple_playlists_sum": 86.0,
+      "apple_charts_sum": 15.0,
+      "deezer_charts_sum": 0.0,
+      "shazam_charts_sum": 3.0,
+      "flag_types": [
+        "catalog_size"
+      ]
+    },
+    {
+      "artist_string": "Eminem, Nate Dogg",
+      "song_count": 1,
+      "median_streams": 1695712020.0,
+      "total_streams": 1695712020.0,
+      "spotify_playlists_sum": 22923.0,
+      "spotify_charts_sum": 0.0,
+      "apple_playlists_sum": 78.0,
+      "apple_charts_sum": 46.0,
+      "deezer_charts_sum": 1.0,
+      "shazam_charts_sum": 0.0,
+      "flag_types": [
+        "performance"
+      ]
+    },
+    {
+      "artist_string": "Farruko",
+      "song_count": 1,
+      "median_streams": 1309887447.0,
+      "total_streams": 1309887447.0,
+      "spotify_playlists_sum": 14114.0,
+      "spotify_charts_sum": 17.0,
+      "apple_playlists_sum": 252.0,
+      "apple_charts_sum": 109.0,
+      "deezer_charts_sum": 20.0,
+      "shazam_charts_sum": 0.0,
+      "flag_types": [
+        "performance"
+      ]
+    },
+    {
+      "artist_string": "Feid",
+      "song_count": 8,
+      "median_streams": 232156297.0,
+      "total_streams": 2220740399.0,
+      "spotify_playlists_sum": 14276.0,
+      "spotify_charts_sum": 165.0,
+      "apple_playlists_sum": 212.0,
+      "apple_charts_sum": 303.0,
+      "deezer_charts_sum": 17.0,
+      "shazam_charts_sum": 20.0,
+      "flag_types": [
+        "catalog_size",
+        "performance"
+      ]
+    },
+    {
+      "artist_string": "Fifty Fifty",
+      "song_count": 2,
+      "median_streams": 318238825.0,
+      "total_streams": 636477650.0,
+      "spotify_playlists_sum": 3468.0,
+      "spotify_charts_sum": 87.0,
+      "apple_playlists_sum": 106.0,
+      "apple_charts_sum": 305.0,
+      "deezer_charts_sum": 6.0,
+      "shazam_charts_sum": 320.0,
+      "flag_types": [
+        "catalog_size"
+      ]
+    },
+    {
+      "artist_string": "Frank Ocean",
+      "song_count": 2,
+      "median_streams": 814318398.0,
+      "total_streams": 1628636796.0,
+      "spotify_playlists_sum": 51073.0,
+      "spotify_charts_sum": 41.0,
+      "apple_playlists_sum": 236.0,
+      "apple_charts_sum": 95.0,
+      "deezer_charts_sum": 1.0,
+      "shazam_charts_sum": 43.0,
+      "flag_types": [
+        "catalog_size",
+        "performance"
+      ]
+    },
+    {
+      "artist_string": "Fuerza Regida",
+      "song_count": 2,
+      "median_streams": 127427065.0,
+      "total_streams": 254854130.0,
+      "spotify_playlists_sum": 834.0,
+      "spotify_charts_sum": 54.0,
+      "apple_playlists_sum": 32.0,
+      "apple_charts_sum": 308.0,
+      "deezer_charts_sum": 11.0,
+      "shazam_charts_sum": 268.0,
+      "flag_types": [
+        "catalog_size"
+      ]
+    },
+    {
+      "artist_string": "Future",
+      "song_count": 2,
+      "median_streams": 152482674.5,
+      "total_streams": 304965349.0,
+      "spotify_playlists_sum": 3260.0,
+      "spotify_charts_sum": 0.0,
+      "apple_playlists_sum": 48.0,
+      "apple_charts_sum": 45.0,
+      "deezer_charts_sum": 0.0,
+      "shazam_charts_sum": 0.0,
+      "flag_types": [
+        "catalog_size"
+      ]
+    },
+    {
+      "artist_string": "GODZZ__-, Zakaria",
+      "song_count": 1,
+      "median_streams": 1180896317.0,
+      "total_streams": 1180896317.0,
+      "spotify_playlists_sum": 6955.0,
+      "spotify_charts_sum": 0.0,
+      "apple_playlists_sum": 65.0,
+      "apple_charts_sum": 45.0,
+      "deezer_charts_sum": 0.0,
+      "shazam_charts_sum": 1.0,
+      "flag_types": [
+        "performance"
+      ]
+    },
+    {
+      "artist_string": "Glass Animals",
+      "song_count": 1,
+      "median_streams": 2557975762.0,
+      "total_streams": 2557975762.0,
+      "spotify_playlists_sum": 22543.0,
+      "spotify_charts_sum": 63.0,
+      "apple_playlists_sum": 386.0,
+      "apple_charts_sum": 144.0,
+      "deezer_charts_sum": 28.0,
+      "shazam_charts_sum": 0.0,
+      "flag_types": [
+        "performance"
+      ]
+    },
+    {
+      "artist_string": "Gotye, Kimbra",
+      "song_count": 1,
+      "median_streams": 1457139296.0,
+      "total_streams": 1457139296.0,
+      "spotify_playlists_sum": 42798.0,
+      "spotify_charts_sum": 0.0,
+      "apple_playlists_sum": 217.0,
+      "apple_charts_sum": 136.0,
+      "deezer_charts_sum": 1.0,
+      "shazam_charts_sum": 0.0,
+      "flag_types": [
+        "performance"
+      ]
+    },
+    {
+      "artist_string": "Guns N' Roses",
+      "song_count": 1,
+      "median_streams": 1553497987.0,
+      "total_streams": 1553497987.0,
+      "spotify_playlists_sum": 41231.0,
+      "spotify_charts_sum": 1.0,
+      "apple_playlists_sum": 228.0,
+      "apple_charts_sum": 151.0,
+      "deezer_charts_sum": 3.0,
+      "shazam_charts_sum": 99.0,
+      "flag_types": [
+        "performance"
+      ]
+    },
+    {
+      "artist_string": "Harry Styles",
+      "song_count": 17,
+      "median_streams": 311482393.0,
+      "total_streams": 11608645649.0,
+      "spotify_playlists_sum": 110026.0,
+      "spotify_charts_sum": 185.0,
+      "apple_playlists_sum": 1741.0,
+      "apple_charts_sum": 545.0,
+      "deezer_charts_sum": 76.0,
+      "shazam_charts_sum": 282.0,
+      "flag_types": [
+        "catalog_size",
+        "performance"
+      ]
+    },
+    {
+      "artist_string": "Hotel Ugly",
+      "song_count": 2,
+      "median_streams": 293483972.0,
+      "total_streams": 586967944.0,
+      "spotify_playlists_sum": 2501.0,
+      "spotify_charts_sum": 21.0,
+      "apple_playlists_sum": 3.0,
+      "apple_charts_sum": 54.0,
+      "deezer_charts_sum": 0.0,
+      "shazam_charts_sum": 19.0,
+      "flag_types": [
+        "catalog_size"
+      ]
+    },
+    {
+      "artist_string": "Hozier",
+      "song_count": 1,
+      "median_streams": 2135158446.0,
+      "total_streams": 2135158446.0,
+      "spotify_playlists_sum": 23804.0,
+      "spotify_charts_sum": 31.0,
+      "apple_playlists_sum": 187.0,
+      "apple_charts_sum": 99.0,
+      "deezer_charts_sum": 1.0,
+      "shazam_charts_sum": 0.0,
+      "flag_types": [
+        "performance"
+      ]
+    },
+    {
+      "artist_string": "IVE",
+      "song_count": 4,
+      "median_streams": 256643391.5,
+      "total_streams": 942190597.0,
+      "spotify_playlists_sum": 2407.0,
+      "spotify_charts_sum": 36.0,
+      "apple_playlists_sum": 81.0,
+      "apple_charts_sum": 444.0,
+      "deezer_charts_sum": 0.0,
+      "shazam_charts_sum": 68.0,
+      "flag_types": [
+        "catalog_size"
+      ]
+    },
+    {
+      "artist_string": "Imagine Dragons",
+      "song_count": 3,
+      "median_streams": 1840364617.0,
+      "total_streams": 5272484650.0,
+      "spotify_playlists_sum": 49878.0,
+      "spotify_charts_sum": 80.0,
+      "apple_playlists_sum": 413.0,
+      "apple_charts_sum": 311.0,
+      "deezer_charts_sum": 31.0,
+      "shazam_charts_sum": 197.0,
+      "flag_types": [
+        "catalog_size",
+        "performance"
+      ]
+    },
+    {
+      "artist_string": "Imagine Dragons, League of Legends, Arcane",
+      "song_count": 1,
+      "median_streams": 1223481149.0,
+      "total_streams": 1223481149.0,
+      "spotify_playlists_sum": 824.0,
+      "spotify_charts_sum": 0.0,
+      "apple_playlists_sum": 8.0,
+      "apple_charts_sum": 8.0,
+      "deezer_charts_sum": 2.0,
+      "shazam_charts_sum": 0.0,
+      "flag_types": [
+        "performance"
+      ]
+    },
+    {
+      "artist_string": "Imagine Dragons, League of Legends, JID, Arcane",
+      "song_count": 1,
+      "median_streams": 1223481149.0,
+      "total_streams": 1223481149.0,
+      "spotify_playlists_sum": 6180.0,
+      "spotify_charts_sum": 7.0,
+      "apple_playlists_sum": 122.0,
+      "apple_charts_sum": 88.0,
+      "deezer_charts_sum": 21.0,
+      "shazam_charts_sum": 10.0,
+      "flag_types": [
+        "performance"
+      ]
+    },
+    {
+      "artist_string": "J Balvin, Bad Bunny",
+      "song_count": 1,
+      "median_streams": 1435127549.0,
+      "total_streams": 1435127549.0,
+      "spotify_playlists_sum": 6398.0,
+      "spotify_charts_sum": 31.0,
+      "apple_playlists_sum": 177.0,
+      "apple_charts_sum": 109.0,
+      "deezer_charts_sum": 3.0,
+      "shazam_charts_sum": 5.0,
+      "flag_types": [
+        "performance"
+      ]
+    },
+    {
+      "artist_string": "J. Cole",
+      "song_count": 1,
+      "median_streams": 1791000570.0,
+      "total_streams": 1791000570.0,
+      "spotify_playlists_sum": 21164.0,
+      "spotify_charts_sum": 36.0,
+      "apple_playlists_sum": 80.0,
+      "apple_charts_sum": 65.0,
+      "deezer_charts_sum": 0.0,
+      "shazam_charts_sum": 14.0,
+      "flag_types": [
+        "performance"
+      ]
+    },
+    {
+      "artist_string": "JVKE",
+      "song_count": 2,
+      "median_streams": 548631183.5,
+      "total_streams": 1097262367.0,
+      "spotify_playlists_sum": 6516.0,
+      "spotify_charts_sum": 36.0,
+      "apple_playlists_sum": 86.0,
+      "apple_charts_sum": 63.0,
+      "deezer_charts_sum": 18.0,
+      "shazam_charts_sum": 237.0,
+      "flag_types": [
+        "catalog_size"
+      ]
+    },
+    {
+      "artist_string": "Jack Harlow",
+      "song_count": 3,
+      "median_streams": 193443895.0,
+      "total_streams": 1038470158.0,
+      "spotify_playlists_sum": 13668.0,
+      "spotify_charts_sum": 0.0,
+      "apple_playlists_sum": 240.0,
+      "apple_charts_sum": 32.0,
+      "deezer_charts_sum": 15.0,
+      "shazam_charts_sum": 12.0,
+      "flag_types": [
+        "catalog_size"
+      ]
+    },
+    {
+      "artist_string": "Jack Harlow, Lil Nas X",
+      "song_count": 1,
+      "median_streams": 1814349763.0,
+      "total_streams": 1814349763.0,
+      "spotify_playlists_sum": 13315.0,
+      "spotify_charts_sum": 0.0,
+      "apple_playlists_sum": 300.0,
+      "apple_charts_sum": 47.0,
+      "deezer_charts_sum": 0.0,
+      "shazam_charts_sum": 0.0,
+      "flag_types": [
+        "performance"
+      ]
+    },
+    {
+      "artist_string": "James Arthur",
+      "song_count": 2,
+      "median_streams": 1343172025.0,
+      "total_streams": 2686344050.0,
+      "spotify_playlists_sum": 16516.0,
+      "spotify_charts_sum": 26.0,
+      "apple_playlists_sum": 269.0,
+      "apple_charts_sum": 62.0,
+      "deezer_charts_sum": 0.0,
+      "shazam_charts_sum": 276.0,
+      "flag_types": [
+        "catalog_size",
+        "performance"
+      ]
+    },
+    {
+      "artist_string": "Jasiel Nu\u00ef\u00bf\u00bd\u00ef\u00bf\u00bdez, Peso P",
+      "song_count": 2,
+      "median_streams": 64541909.5,
+      "total_streams": 129083819.0,
+      "spotify_playlists_sum": 258.0,
+      "spotify_charts_sum": 22.0,
+      "apple_playlists_sum": 10.0,
+      "apple_charts_sum": 183.0,
+      "deezer_charts_sum": 3.0,
+      "shazam_charts_sum": 185.0,
+      "flag_types": [
+        "catalog_size"
+      ]
+    },
+    {
+      "artist_string": "Jimin",
+      "song_count": 3,
+      "median_streams": 173627354.0,
+      "total_streams": 705445695.0,
+      "spotify_playlists_sum": 1309.0,
+      "spotify_charts_sum": 100.0,
+      "apple_playlists_sum": 16.0,
+      "apple_charts_sum": 247.0,
+      "deezer_charts_sum": 3.0,
+      "shazam_charts_sum": 43.0,
+      "flag_types": [
+        "catalog_size"
+      ]
+    },
+    {
+      "artist_string": "John Legend",
+      "song_count": 1,
+      "median_streams": 2086124197.0,
+      "total_streams": 2086124197.0,
+      "spotify_playlists_sum": 27221.0,
+      "spotify_charts_sum": 0.0,
+      "apple_playlists_sum": 308.0,
+      "apple_charts_sum": 118.0,
+      "deezer_charts_sum": 2.0,
+      "shazam_charts_sum": 77.0,
+      "flag_types": [
+        "performance"
+      ]
+    },
+    {
+      "artist_string": "Joji",
+      "song_count": 3,
+      "median_streams": 988515741.0,
+      "total_streams": 2357270185.0,
+      "spotify_playlists_sum": 18244.0,
+      "spotify_charts_sum": 6.0,
+      "apple_playlists_sum": 185.0,
+      "apple_charts_sum": 166.0,
+      "deezer_charts_sum": 19.0,
+      "shazam_charts_sum": 32.0,
+      "flag_types": [
+        "catalog_size",
+        "performance"
+      ]
+    },
+    {
+      "artist_string": "Juan Cruz Toledo, Huilen Toledo",
+      "song_count": 1,
+      "median_streams": 1230855859.0,
+      "total_streams": 1230855859.0,
+      "spotify_playlists_sum": 5257.0,
+      "spotify_charts_sum": 6.0,
+      "apple_playlists_sum": 85.0,
+      "apple_charts_sum": 43.0,
+      "deezer_charts_sum": 0.0,
+      "shazam_charts_sum": 0.0,
+      "flag_types": [
+        "performance"
+      ]
+    },
+    {
+      "artist_string": "Juice WRLD",
+      "song_count": 2,
+      "median_streams": 1237051829.5,
+      "total_streams": 2474103659.0,
+      "spotify_playlists_sum": 15724.0,
+      "spotify_charts_sum": 0.0,
+      "apple_playlists_sum": 199.0,
+      "apple_charts_sum": 34.0,
+      "deezer_charts_sum": 0.0,
+      "shazam_charts_sum": 5.0,
+      "flag_types": [
+        "catalog_size",
+        "performance"
+      ]
+    },
+    {
+      "artist_string": "Jung Kook",
+      "song_count": 2,
+      "median_streams": 142394323.0,
+      "total_streams": 284788646.0,
+      "spotify_playlists_sum": 621.0,
+      "spotify_charts_sum": 44.0,
+      "apple_playlists_sum": 6.0,
+      "apple_charts_sum": 220.0,
+      "deezer_charts_sum": 0.0,
+      "shazam_charts_sum": 1.0,
+      "flag_types": [
+        "catalog_size"
+      ]
+    },
+    {
+      "artist_string": "Junior H, Peso Pluma",
+      "song_count": 2,
+      "median_streams": 205168876.5,
+      "total_streams": 410337753.0,
+      "spotify_playlists_sum": 893.0,
+      "spotify_charts_sum": 36.0,
+      "apple_playlists_sum": 29.0,
+      "apple_charts_sum": 224.0,
+      "deezer_charts_sum": 4.0,
+      "shazam_charts_sum": 136.0,
+      "flag_types": [
+        "catalog_size"
+      ]
+    },
+    {
+      "artist_string": "Justin Bieber",
+      "song_count": 3,
+      "median_streams": 1167330737.0,
+      "total_streams": 3919813522.0,
+      "spotify_playlists_sum": 38173.0,
+      "spotify_charts_sum": 29.0,
+      "apple_playlists_sum": 591.0,
+      "apple_charts_sum": 236.0,
+      "deezer_charts_sum": 0.0,
+      "shazam_charts_sum": 36.0,
+      "flag_types": [
+        "catalog_size",
+        "performance"
+      ]
+    },
+    {
+      "artist_string": "Justin Bieber, Daniel Caesar, Giveon",
+      "song_count": 1,
+      "median_streams": 1445941661.0,
+      "total_streams": 1445941661.0,
+      "spotify_playlists_sum": 14140.0,
+      "spotify_charts_sum": 0.0,
+      "apple_playlists_sum": 231.0,
+      "apple_charts_sum": 52.0,
+      "deezer_charts_sum": 6.0,
+      "shazam_charts_sum": 0.0,
+      "flag_types": [
+        "performance"
+      ]
+    },
+    {
+      "artist_string": "Justin Bieber, The Kid Laroi",
+      "song_count": 1,
+      "median_streams": 2665343922.0,
+      "total_streams": 2665343922.0,
+      "spotify_playlists_sum": 17050.0,
+      "spotify_charts_sum": 36.0,
+      "apple_playlists_sum": 492.0,
+      "apple_charts_sum": 99.0,
+      "deezer_charts_sum": 31.0,
+      "shazam_charts_sum": 0.0,
+      "flag_types": [
+        "performance"
+      ]
+    },
+    {
+      "artist_string": "Kanye West",
+      "song_count": 3,
+      "median_streams": 703301727.0,
+      "total_streams": 1967540868.0,
+      "spotify_playlists_sum": 41961.0,
+      "spotify_charts_sum": 41.0,
+      "apple_playlists_sum": 120.0,
+      "apple_charts_sum": 56.0,
+      "deezer_charts_sum": 0.0,
+      "shazam_charts_sum": 2.0,
+      "flag_types": [
+        "catalog_size",
+        "performance"
+      ]
+    },
+    {
+      "artist_string": "Karol G",
+      "song_count": 4,
+      "median_streams": 179885820.0,
+      "total_streams": 1260876433.0,
+      "spotify_playlists_sum": 9265.0,
+      "spotify_charts_sum": 149.0,
+      "apple_playlists_sum": 177.0,
+      "apple_charts_sum": 316.0,
+      "deezer_charts_sum": 33.0,
+      "shazam_charts_sum": 412.0,
+      "flag_types": [
+        "catalog_size"
+      ]
+    },
+    {
+      "artist_string": "Kendrick Lamar",
+      "song_count": 12,
+      "median_streams": 66581581.5,
+      "total_streams": 3033135947.0,
+      "spotify_playlists_sum": 59221.0,
+      "spotify_charts_sum": 1.0,
+      "apple_playlists_sum": 398.0,
+      "apple_charts_sum": 152.0,
+      "deezer_charts_sum": 0.0,
+      "shazam_charts_sum": 263.0,
+      "flag_types": [
+        "catalog_size",
+        "performance"
+      ]
+    },
+    {
+      "artist_string": "LE SSERAFIM",
+      "song_count": 2,
+      "median_streams": 265274786.5,
+      "total_streams": 530549573.0,
+      "spotify_playlists_sum": 1390.0,
+      "spotify_charts_sum": 12.0,
+      "apple_playlists_sum": 41.0,
+      "apple_charts_sum": 170.0,
+      "deezer_charts_sum": 0.0,
+      "shazam_charts_sum": 3.0,
+      "flag_types": [
+        "catalog_size"
+      ]
+    },
+    {
+      "artist_string": "Labrinth",
+      "song_count": 7,
+      "median_streams": 282883169.0,
+      "total_streams": 2312730131.0,
+      "spotify_playlists_sum": 25033.0,
+      "spotify_charts_sum": 10.0,
+      "apple_playlists_sum": 217.0,
+      "apple_charts_sum": 361.0,
+      "deezer_charts_sum": 0.0,
+      "shazam_charts_sum": 35.0,
+      "flag_types": [
+        "catalog_size",
+        "performance"
+      ]
+    },
+    {
+      "artist_string": "Lady Gaga",
+      "song_count": 2,
+      "median_streams": 305413365.0,
+      "total_streams": 610826730.0,
+      "spotify_playlists_sum": 6437.0,
+      "spotify_charts_sum": 0.0,
+      "apple_playlists_sum": 129.0,
+      "apple_charts_sum": 34.0,
+      "deezer_charts_sum": 5.0,
+      "shazam_charts_sum": 839.0,
+      "flag_types": [
+        "catalog_size"
+      ]
+    },
+    {
+      "artist_string": "Lady Gaga, Bradley Cooper",
+      "song_count": 1,
+      "median_streams": 2159346687.0,
+      "total_streams": 2159346687.0,
+      "spotify_playlists_sum": 16636.0,
+      "spotify_charts_sum": 12.0,
+      "apple_playlists_sum": 368.0,
+      "apple_charts_sum": 155.0,
+      "deezer_charts_sum": 6.0,
+      "shazam_charts_sum": 121.0,
+      "flag_types": [
+        "performance"
+      ]
+    },
+    {
+      "artist_string": "Lana Del Rey",
+      "song_count": 3,
+      "median_streams": 284819874.0,
+      "total_streams": 1396024922.0,
+      "spotify_playlists_sum": 31722.0,
+      "spotify_charts_sum": 144.0,
+      "apple_playlists_sum": 162.0,
+      "apple_charts_sum": 370.0,
+      "deezer_charts_sum": 7.0,
+      "shazam_charts_sum": 568.0,
+      "flag_types": [
+        "catalog_size"
+      ]
+    },
+    {
+      "artist_string": "Lewis Capaldi",
+      "song_count": 3,
+      "median_streams": 1608045237.0,
+      "total_streams": 4734698360.0,
+      "spotify_playlists_sum": 28683.0,
+      "spotify_charts_sum": 81.0,
+      "apple_playlists_sum": 738.0,
+      "apple_charts_sum": 350.0,
+      "deezer_charts_sum": 9.0,
+      "shazam_charts_sum": 227.0,
+      "flag_types": [
+        "catalog_size",
+        "performance"
+      ]
+    },
+    {
+      "artist_string": "Lil Baby",
+      "song_count": 2,
+      "median_streams": 93669706.0,
+      "total_streams": 187339412.0,
+      "spotify_playlists_sum": 2107.0,
+      "spotify_charts_sum": 0.0,
+      "apple_playlists_sum": 67.0,
+      "apple_charts_sum": 47.0,
+      "deezer_charts_sum": 0.0,
+      "shazam_charts_sum": 4.0,
+      "flag_types": [
+        "catalog_size"
+      ]
+    },
+    {
+      "artist_string": "Lil Nas X",
+      "song_count": 3,
+      "median_streams": 920797189.0,
+      "total_streams": 2988745319.0,
+      "spotify_playlists_sum": 22908.0,
+      "spotify_charts_sum": 0.0,
+      "apple_playlists_sum": 561.0,
+      "apple_charts_sum": 43.0,
+      "deezer_charts_sum": 0.0,
+      "shazam_charts_sum": 196.0,
+      "flag_types": [
+        "catalog_size",
+        "performance"
+      ]
+    },
+    {
+      "artist_string": "Linkin Park",
+      "song_count": 2,
+      "median_streams": 1492795306.5,
+      "total_streams": 2985590613.0,
+      "spotify_playlists_sum": 45176.0,
+      "spotify_charts_sum": 11.0,
+      "apple_playlists_sum": 102.0,
+      "apple_charts_sum": 0.0,
+      "deezer_charts_sum": 2.0,
+      "shazam_charts_sum": 0.0,
+      "flag_types": [
+        "catalog_size",
+        "performance"
+      ]
+    },
+    {
+      "artist_string": "Lizzo",
+      "song_count": 3,
+      "median_streams": 723894473.0,
+      "total_streams": 1695478069.0,
+      "spotify_playlists_sum": 15035.0,
+      "spotify_charts_sum": 8.0,
+      "apple_playlists_sum": 283.0,
+      "apple_charts_sum": 49.0,
+      "deezer_charts_sum": 23.0,
+      "shazam_charts_sum": 92.0,
+      "flag_types": [
+        "catalog_size",
+        "performance"
+      ]
+    },
+    {
+      "artist_string": "Lord Huron",
+      "song_count": 1,
+      "median_streams": 1410088830.0,
+      "total_streams": 1410088830.0,
+      "spotify_playlists_sum": 18515.0,
+      "spotify_charts_sum": 35.0,
+      "apple_playlists_sum": 70.0,
+      "apple_charts_sum": 82.0,
+      "deezer_charts_sum": 1.0,
+      "shazam_charts_sum": 162.0,
+      "flag_types": [
+        "performance"
+      ]
+    },
+    {
+      "artist_string": "Mambo Kingz, DJ Luian, Anuel Aa",
+      "song_count": 2,
+      "median_streams": 98628647.5,
+      "total_streams": 197257295.0,
+      "spotify_playlists_sum": 1883.0,
+      "spotify_charts_sum": 35.0,
+      "apple_playlists_sum": 19.0,
+      "apple_charts_sum": 54.0,
+      "deezer_charts_sum": 0.0,
+      "shazam_charts_sum": 2.0,
+      "flag_types": [
+        "catalog_size"
+      ]
+    },
+    {
+      "artist_string": "Manuel Turizo",
+      "song_count": 1,
+      "median_streams": 1214083358.0,
+      "total_streams": 1214083358.0,
+      "spotify_playlists_sum": 6804.0,
+      "spotify_charts_sum": 45.0,
+      "apple_playlists_sum": 139.0,
+      "apple_charts_sum": 111.0,
+      "deezer_charts_sum": 15.0,
+      "shazam_charts_sum": 210.0,
+      "flag_types": [
+        "performance"
+      ]
+    },
+    {
+      "artist_string": "Mariah Carey",
+      "song_count": 1,
+      "median_streams": 1449779435.0,
+      "total_streams": 1449779435.0,
+      "spotify_playlists_sum": 25653.0,
+      "spotify_charts_sum": 0.0,
+      "apple_playlists_sum": 387.0,
+      "apple_charts_sum": 132.0,
+      "deezer_charts_sum": 0.0,
+      "shazam_charts_sum": 0.0,
+      "flag_types": [
+        "performance"
+      ]
+    },
+    {
+      "artist_string": "Maroon 5",
+      "song_count": 1,
+      "median_streams": 1759567999.0,
+      "total_streams": 1759567999.0,
+      "spotify_playlists_sum": 9974.0,
+      "spotify_charts_sum": 2.0,
+      "apple_playlists_sum": 272.0,
+      "apple_charts_sum": 67.0,
+      "deezer_charts_sum": 1.0,
+      "shazam_charts_sum": 19.0,
+      "flag_types": [
+        "performance"
+      ]
+    },
+    {
+      "artist_string": "Maroon 5, Wiz Khalifa",
+      "song_count": 1,
+      "median_streams": 1479264469.0,
+      "total_streams": 1479264469.0,
+      "spotify_playlists_sum": 14143.0,
+      "spotify_charts_sum": 4.0,
+      "apple_playlists_sum": 56.0,
+      "apple_charts_sum": 38.0,
+      "deezer_charts_sum": 1.0,
+      "shazam_charts_sum": 0.0,
+      "flag_types": [
+        "performance"
+      ]
+    },
+    {
+      "artist_string": "Michael Bubl\u00ef\u00bf",
+      "song_count": 2,
+      "median_streams": 641903365.5,
+      "total_streams": 1283806731.0,
+      "spotify_playlists_sum": 20008.0,
+      "spotify_charts_sum": 0.0,
+      "apple_playlists_sum": 40.0,
+      "apple_charts_sum": 0.0,
+      "deezer_charts_sum": 0.0,
+      "shazam_charts_sum": 0.0,
+      "flag_types": [
+        "catalog_size"
+      ]
+    },
+    {
+      "artist_string": "Miley Cyrus",
+      "song_count": 2,
+      "median_streams": 943685385.0,
+      "total_streams": 1887370770.0,
+      "spotify_playlists_sum": 15583.0,
+      "spotify_charts_sum": 134.0,
+      "apple_playlists_sum": 365.0,
+      "apple_charts_sum": 263.0,
+      "deezer_charts_sum": 59.0,
+      "shazam_charts_sum": 1123.0,
+      "flag_types": [
+        "catalog_size",
+        "performance"
+      ]
+    },
+    {
+      "artist_string": "Morgan Wallen",
+      "song_count": 11,
+      "median_streams": 95623148.0,
+      "total_streams": 1666199217.0,
+      "spotify_playlists_sum": 8947.0,
+      "spotify_charts_sum": 46.0,
+      "apple_playlists_sum": 181.0,
+      "apple_charts_sum": 532.0,
+      "deezer_charts_sum": 1.0,
+      "shazam_charts_sum": 590.0,
+      "flag_types": [
+        "catalog_size",
+        "performance"
+      ]
+    },
+    {
+      "artist_string": "M\u00ef\u00bf\u00bd\u00ef\u00bf\u00bdne",
+      "song_count": 4,
+      "median_streams": 541364192.0,
+      "total_streams": 2675632206.0,
+      "spotify_playlists_sum": 17282.0,
+      "spotify_charts_sum": 5.0,
+      "apple_playlists_sum": 419.0,
+      "apple_charts_sum": 229.0,
+      "deezer_charts_sum": 24.0,
+      "shazam_charts_sum": 289.0,
+      "flag_types": [
+        "catalog_size",
+        "performance"
+      ]
+    },
+    {
+      "artist_string": "Nat King Cole",
+      "song_count": 2,
+      "median_streams": 258399839.5,
+      "total_streams": 516799679.0,
+      "spotify_playlists_sum": 14799.0,
+      "spotify_charts_sum": 0.0,
+      "apple_playlists_sum": 205.0,
+      "apple_charts_sum": 111.0,
+      "deezer_charts_sum": 0.0,
+      "shazam_charts_sum": 0.0,
+      "flag_types": [
+        "catalog_size"
+      ]
+    },
+    {
+      "artist_string": "NewJeans",
+      "song_count": 6,
+      "median_streams": 314095063.5,
+      "total_streams": 1544567007.0,
+      "spotify_playlists_sum": 5127.0,
+      "spotify_charts_sum": 168.0,
+      "apple_playlists_sum": 133.0,
+      "apple_charts_sum": 877.0,
+      "deezer_charts_sum": 13.0,
+      "shazam_charts_sum": 283.0,
+      "flag_types": [
+        "catalog_size",
+        "performance"
+      ]
+    },
+    {
+      "artist_string": "Nicki Minaj",
+      "song_count": 2,
+      "median_streams": 255052534.5,
+      "total_streams": 510105069.0,
+      "spotify_playlists_sum": 5995.0,
+      "spotify_charts_sum": 0.0,
+      "apple_playlists_sum": 149.0,
+      "apple_charts_sum": 28.0,
+      "deezer_charts_sum": 9.0,
+      "shazam_charts_sum": 23.0,
+      "flag_types": [
+        "catalog_size"
+      ]
+    },
+    {
+      "artist_string": "Nicki Minaj, Lil Baby",
+      "song_count": 2,
+      "median_streams": 73032659.0,
+      "total_streams": 146065318.0,
+      "spotify_playlists_sum": 1911.0,
+      "spotify_charts_sum": 0.0,
+      "apple_playlists_sum": 67.0,
+      "apple_charts_sum": 1.0,
+      "deezer_charts_sum": 0.0,
+      "shazam_charts_sum": 0.0,
+      "flag_types": [
+        "catalog_size"
+      ]
+    },
+    {
+      "artist_string": "Nirvana",
+      "song_count": 2,
+      "median_streams": 1029419894.5,
+      "total_streams": 2058839789.0,
+      "spotify_playlists_sum": 59505.0,
+      "spotify_charts_sum": 9.0,
+      "apple_playlists_sum": 310.0,
+      "apple_charts_sum": 148.0,
+      "deezer_charts_sum": 4.0,
+      "shazam_charts_sum": 203.0,
+      "flag_types": [
+        "catalog_size",
+        "performance"
+      ]
+    },
+    {
+      "artist_string": "Olivia Rodrigo",
+      "song_count": 7,
+      "median_streams": 850608354.0,
+      "total_streams": 7442148916.0,
+      "spotify_playlists_sum": 47197.0,
+      "spotify_charts_sum": 130.0,
+      "apple_playlists_sum": 710.0,
+      "apple_charts_sum": 429.0,
+      "deezer_charts_sum": 15.0,
+      "shazam_charts_sum": 1047.0,
+      "flag_types": [
+        "catalog_size",
+        "performance"
+      ]
+    },
+    {
+      "artist_string": "OneRepublic",
+      "song_count": 2,
+      "median_streams": 1548574801.5,
+      "total_streams": 3097149603.0,
+      "spotify_playlists_sum": 37646.0,
+      "spotify_charts_sum": 119.0,
+      "apple_playlists_sum": 420.0,
+      "apple_charts_sum": 224.0,
+      "deezer_charts_sum": 48.0,
+      "shazam_charts_sum": 485.0,
+      "flag_types": [
+        "catalog_size",
+        "performance"
+      ]
+    },
+    {
+      "artist_string": "Paulo Londra",
+      "song_count": 2,
+      "median_streams": 165113804.5,
+      "total_streams": 330227609.0,
+      "spotify_playlists_sum": 1330.0,
+      "spotify_charts_sum": 0.0,
+      "apple_playlists_sum": 43.0,
+      "apple_charts_sum": 0.0,
+      "deezer_charts_sum": 0.0,
+      "shazam_charts_sum": 0.0,
+      "flag_types": [
+        "catalog_size"
+      ]
+    },
+    {
+      "artist_string": "Peso Pluma",
+      "song_count": 2,
+      "median_streams": 212700029.0,
+      "total_streams": 425400058.0,
+      "spotify_playlists_sum": 781.0,
+      "spotify_charts_sum": 38.0,
+      "apple_playlists_sum": 21.0,
+      "apple_charts_sum": 226.0,
+      "deezer_charts_sum": 5.0,
+      "shazam_charts_sum": 62.0,
+      "flag_types": [
+        "catalog_size"
+      ]
+    },
+    {
+      "artist_string": "Post Malone",
+      "song_count": 3,
+      "median_streams": 172825906.0,
+      "total_streams": 2319942143.0,
+      "spotify_playlists_sum": 22602.0,
+      "spotify_charts_sum": 91.0,
+      "apple_playlists_sum": 483.0,
+      "apple_charts_sum": 196.0,
+      "deezer_charts_sum": 7.0,
+      "shazam_charts_sum": 549.0,
+      "flag_types": [
+        "catalog_size",
+        "performance"
+      ]
+    },
+    {
+      "artist_string": "Post Malone, Swae Lee",
+      "song_count": 1,
+      "median_streams": 2808096550.0,
+      "total_streams": 2808096550.0,
+      "spotify_playlists_sum": 24094.0,
+      "spotify_charts_sum": 78.0,
+      "apple_playlists_sum": 372.0,
+      "apple_charts_sum": 117.0,
+      "deezer_charts_sum": 4.0,
+      "shazam_charts_sum": 69.0,
+      "flag_types": [
+        "performance"
+      ]
+    },
+    {
+      "artist_string": "Queen",
+      "song_count": 1,
+      "median_streams": 2197010679.0,
+      "total_streams": 2197010679.0,
+      "spotify_playlists_sum": 40112.0,
+      "spotify_charts_sum": 3.0,
+      "apple_playlists_sum": 321.0,
+      "apple_charts_sum": 162.0,
+      "deezer_charts_sum": 8.0,
+      "shazam_charts_sum": 17.0,
+      "flag_types": [
+        "performance"
+      ]
+    },
+    {
+      "artist_string": "Quevedo",
+      "song_count": 4,
+      "median_streams": 268880460.5,
+      "total_streams": 977071326.0,
+      "spotify_playlists_sum": 5356.0,
+      "spotify_charts_sum": 134.0,
+      "apple_playlists_sum": 86.0,
+      "apple_charts_sum": 158.0,
+      "deezer_charts_sum": 22.0,
+      "shazam_charts_sum": 206.0,
+      "flag_types": [
+        "catalog_size"
+      ]
+    },
+    {
+      "artist_string": "RAYE, 070 Shake",
+      "song_count": 2,
+      "median_streams": 358322553.0,
+      "total_streams": 716645106.0,
+      "spotify_playlists_sum": 6497.0,
+      "spotify_charts_sum": 25.0,
+      "apple_playlists_sum": 128.0,
+      "apple_charts_sum": 85.0,
+      "deezer_charts_sum": 18.0,
+      "shazam_charts_sum": 356.0,
+      "flag_types": [
+        "catalog_size"
+      ]
+    },
+    {
+      "artist_string": "ROSAL\u00ef\u00bf\u00bd",
+      "song_count": 2,
+      "median_streams": 453679035.0,
+      "total_streams": 907358070.0,
+      "spotify_playlists_sum": 9451.0,
+      "spotify_charts_sum": 33.0,
+      "apple_playlists_sum": 285.0,
+      "apple_charts_sum": 131.0,
+      "deezer_charts_sum": 16.0,
+      "shazam_charts_sum": 114.0,
+      "flag_types": [
+        "catalog_size"
+      ]
+    },
+    {
+      "artist_string": "Radiohead",
+      "song_count": 1,
+      "median_streams": 1271293243.0,
+      "total_streams": 1271293243.0,
+      "spotify_playlists_sum": 36724.0,
+      "spotify_charts_sum": 7.0,
+      "apple_playlists_sum": 146.0,
+      "apple_charts_sum": 72.0,
+      "deezer_charts_sum": 5.0,
+      "shazam_charts_sum": 80.0,
+      "flag_types": [
+        "performance"
+      ]
+    },
+    {
+      "artist_string": "Rauw Alejandro",
+      "song_count": 2,
+      "median_streams": 817301089.5,
+      "total_streams": 1634602179.0,
+      "spotify_playlists_sum": 14611.0,
+      "spotify_charts_sum": 11.0,
+      "apple_playlists_sum": 224.0,
+      "apple_charts_sum": 157.0,
+      "deezer_charts_sum": 6.0,
+      "shazam_charts_sum": 21.0,
+      "flag_types": [
+        "catalog_size",
+        "performance"
+      ]
+    },
+    {
+      "artist_string": "Rauw Alejandro, Bizarrap",
+      "song_count": 2,
+      "median_streams": 60584302.5,
+      "total_streams": 121168605.0,
+      "spotify_playlists_sum": 1875.0,
+      "spotify_charts_sum": 67.0,
+      "apple_playlists_sum": 67.0,
+      "apple_charts_sum": 139.0,
+      "deezer_charts_sum": 8.0,
+      "shazam_charts_sum": 257.0,
+      "flag_types": [
+        "catalog_size"
+      ]
+    },
+    {
+      "artist_string": "Ray Dalton, Ryan Lewis, Macklemore",
+      "song_count": 1,
+      "median_streams": 1953533826.0,
+      "total_streams": 1953533826.0,
+      "spotify_playlists_sum": 6074.0,
+      "spotify_charts_sum": 52.0,
+      "apple_playlists_sum": 201.0,
+      "apple_charts_sum": 44.0,
+      "deezer_charts_sum": 2.0,
+      "shazam_charts_sum": 0.0,
+      "flag_types": [
+        "performance"
+      ]
+    },
+    {
+      "artist_string": "Rihanna, Calvin Harris",
+      "song_count": 1,
+      "median_streams": 1235005533.0,
+      "total_streams": 1235005533.0,
+      "spotify_playlists_sum": 36843.0,
+      "spotify_charts_sum": 21.0,
+      "apple_playlists_sum": 321.0,
+      "apple_charts_sum": 91.0,
+      "deezer_charts_sum": 1.0,
+      "shazam_charts_sum": 58.0,
+      "flag_types": [
+        "performance"
+      ]
+    },
+    {
+      "artist_string": "Rosa Linn",
+      "song_count": 2,
+      "median_streams": 718837031.5,
+      "total_streams": 1437674063.0,
+      "spotify_playlists_sum": 5020.0,
+      "spotify_charts_sum": 18.0,
+      "apple_playlists_sum": 151.0,
+      "apple_charts_sum": 80.0,
+      "deezer_charts_sum": 24.0,
+      "shazam_charts_sum": 353.0,
+      "flag_types": [
+        "catalog_size",
+        "performance"
+      ]
+    },
+    {
+      "artist_string": "Ryan Castro",
+      "song_count": 2,
+      "median_streams": 313013231.5,
+      "total_streams": 626026463.0,
+      "spotify_playlists_sum": 4336.0,
+      "spotify_charts_sum": 2.0,
+      "apple_playlists_sum": 73.0,
+      "apple_charts_sum": 65.0,
+      "deezer_charts_sum": 1.0,
+      "shazam_charts_sum": 24.0,
+      "flag_types": [
+        "catalog_size"
+      ]
+    },
+    {
+      "artist_string": "SZA",
+      "song_count": 19,
+      "median_streams": 98709329.0,
+      "total_streams": 4557811204.0,
+      "spotify_playlists_sum": 44539.0,
+      "spotify_charts_sum": 110.0,
+      "apple_playlists_sum": 680.0,
+      "apple_charts_sum": 1070.0,
+      "deezer_charts_sum": 27.0,
+      "shazam_charts_sum": 446.0,
+      "flag_types": [
+        "catalog_size",
+        "performance"
+      ]
+    },
+    {
+      "artist_string": "SZA, Doja Cat",
+      "song_count": 1,
+      "median_streams": 1575467011.0,
+      "total_streams": 1575467011.0,
+      "spotify_playlists_sum": 15867.0,
+      "spotify_charts_sum": 0.0,
+      "apple_playlists_sum": 382.0,
+      "apple_charts_sum": 65.0,
+      "deezer_charts_sum": 0.0,
+      "shazam_charts_sum": 12.0,
+      "flag_types": [
+        "performance"
+      ]
+    },
+    {
+      "artist_string": "Sam Smith",
+      "song_count": 1,
+      "median_streams": 1606986953.0,
+      "total_streams": 1606986953.0,
+      "spotify_playlists_sum": 17492.0,
+      "spotify_charts_sum": 3.0,
+      "apple_playlists_sum": 136.0,
+      "apple_charts_sum": 24.0,
+      "deezer_charts_sum": 0.0,
+      "shazam_charts_sum": 30.0,
+      "flag_types": [
+        "performance"
+      ]
+    },
+    {
+      "artist_string": "Sam Smith, Kim Petras",
+      "song_count": 1,
+      "median_streams": 1230675890.0,
+      "total_streams": 1230675890.0,
+      "spotify_playlists_sum": 8576.0,
+      "spotify_charts_sum": 42.0,
+      "apple_playlists_sum": 216.0,
+      "apple_charts_sum": 108.0,
+      "deezer_charts_sum": 26.0,
+      "shazam_charts_sum": 154.0,
+      "flag_types": [
+        "performance"
+      ]
+    },
+    {
+      "artist_string": "Sebastian Yatra",
+      "song_count": 2,
+      "median_streams": 338976617.0,
+      "total_streams": 677953234.0,
+      "spotify_playlists_sum": 3972.0,
+      "spotify_charts_sum": 9.0,
+      "apple_playlists_sum": 101.0,
+      "apple_charts_sum": 78.0,
+      "deezer_charts_sum": 5.0,
+      "shazam_charts_sum": 28.0,
+      "flag_types": [
+        "catalog_size"
+      ]
+    },
+    {
+      "artist_string": "Shawn Mendes",
+      "song_count": 3,
+      "median_streams": 287201015.0,
+      "total_streams": 2256812464.0,
+      "spotify_playlists_sum": 16424.0,
+      "spotify_charts_sum": 0.0,
+      "apple_playlists_sum": 360.0,
+      "apple_charts_sum": 76.0,
+      "deezer_charts_sum": 2.0,
+      "shazam_charts_sum": 95.0,
+      "flag_types": [
+        "catalog_size",
+        "performance"
+      ]
+    },
+    {
+      "artist_string": "Shawn Mendes, Camila Cabello",
+      "song_count": 1,
+      "median_streams": 2484812918.0,
+      "total_streams": 2484812918.0,
+      "spotify_playlists_sum": 15010.0,
+      "spotify_charts_sum": 2.0,
+      "apple_playlists_sum": 453.0,
+      "apple_charts_sum": 50.0,
+      "deezer_charts_sum": 1.0,
+      "shazam_charts_sum": 8.0,
+      "flag_types": [
+        "performance"
+      ]
+    },
+    {
+      "artist_string": "Sia",
+      "song_count": 2,
+      "median_streams": 814974810.0,
+      "total_streams": 1629949620.0,
+      "spotify_playlists_sum": 12821.0,
+      "spotify_charts_sum": 13.0,
+      "apple_playlists_sum": 204.0,
+      "apple_charts_sum": 176.0,
+      "deezer_charts_sum": 2.0,
+      "shazam_charts_sum": 0.0,
+      "flag_types": [
+        "catalog_size",
+        "performance"
+      ]
+    },
+    {
+      "artist_string": "Steve Lacy",
+      "song_count": 3,
+      "median_streams": 822633917.0,
+      "total_streams": 1945132459.0,
+      "spotify_playlists_sum": 20230.0,
+      "spotify_charts_sum": 19.0,
+      "apple_playlists_sum": 247.0,
+      "apple_charts_sum": 140.0,
+      "deezer_charts_sum": 16.0,
+      "shazam_charts_sum": 39.0,
+      "flag_types": [
+        "catalog_size",
+        "performance"
+      ]
+    },
+    {
+      "artist_string": "Stray Kids",
+      "song_count": 2,
+      "median_streams": 138865518.0,
+      "total_streams": 277731036.0,
+      "spotify_playlists_sum": 941.0,
+      "spotify_charts_sum": 19.0,
+      "apple_playlists_sum": 15.0,
+      "apple_charts_sum": 289.0,
+      "deezer_charts_sum": 0.0,
+      "shazam_charts_sum": 73.0,
+      "flag_types": [
+        "catalog_size"
+      ]
+    },
+    {
+      "artist_string": "TWICE",
+      "song_count": 2,
+      "median_streams": 267689866.5,
+      "total_streams": 535379733.0,
+      "spotify_playlists_sum": 1765.0,
+      "spotify_charts_sum": 0.0,
+      "apple_playlists_sum": 34.0,
+      "apple_charts_sum": 176.0,
+      "deezer_charts_sum": 1.0,
+      "shazam_charts_sum": 4.0,
+      "flag_types": [
+        "catalog_size"
+      ]
+    },
+    {
+      "artist_string": "Tate McRae",
+      "song_count": 2,
+      "median_streams": 761646014.0,
+      "total_streams": 1523292028.0,
+      "spotify_playlists_sum": 9349.0,
+      "spotify_charts_sum": 0.0,
+      "apple_playlists_sum": 272.0,
+      "apple_charts_sum": 31.0,
+      "deezer_charts_sum": 0.0,
+      "shazam_charts_sum": 13.0,
+      "flag_types": [
+        "catalog_size",
+        "performance"
+      ]
+    },
+    {
+      "artist_string": "Taylor Swift",
+      "song_count": 34,
+      "median_streams": 322967023.5,
+      "total_streams": 14053658300.0,
+      "spotify_playlists_sum": 132974.0,
+      "spotify_charts_sum": 542.0,
+      "apple_playlists_sum": 1796.0,
+      "apple_charts_sum": 1866.0,
+      "deezer_charts_sum": 58.0,
+      "shazam_charts_sum": 1811.0,
+      "flag_types": [
+        "catalog_size",
+        "performance"
+      ]
+    },
+    {
+      "artist_string": "Tears For Fears",
+      "song_count": 1,
+      "median_streams": 1205951614.0,
+      "total_streams": 1205951614.0,
+      "spotify_playlists_sum": 41751.0,
+      "spotify_charts_sum": 25.0,
+      "apple_playlists_sum": 101.0,
+      "apple_charts_sum": 32.0,
+      "deezer_charts_sum": 0.0,
+      "shazam_charts_sum": 666.0,
+      "flag_types": [
+        "performance"
+      ]
+    },
+    {
+      "artist_string": "The Chainsmokers, Coldplay",
+      "song_count": 1,
+      "median_streams": 2204080728.0,
+      "total_streams": 2204080728.0,
+      "spotify_playlists_sum": 23375.0,
+      "spotify_charts_sum": 21.0,
+      "apple_playlists_sum": 336.0,
+      "apple_charts_sum": 188.0,
+      "deezer_charts_sum": 3.0,
+      "shazam_charts_sum": 30.0,
+      "flag_types": [
+        "performance"
+      ]
+    },
+    {
+      "artist_string": "The Chainsmokers, Halsey",
+      "song_count": 1,
+      "median_streams": 2591224264.0,
+      "total_streams": 2591224264.0,
+      "spotify_playlists_sum": 28032.0,
+      "spotify_charts_sum": 0.0,
+      "apple_playlists_sum": 315.0,
+      "apple_charts_sum": 159.0,
+      "deezer_charts_sum": 0.0,
+      "shazam_charts_sum": 44.0,
+      "flag_types": [
+        "performance"
+      ]
+    },
+    {
+      "artist_string": "The Goo Goo Dolls",
+      "song_count": 1,
+      "median_streams": 1284942608.0,
+      "total_streams": 1284942608.0,
+      "spotify_playlists_sum": 13101.0,
+      "spotify_charts_sum": 9.0,
+      "apple_playlists_sum": 137.0,
+      "apple_charts_sum": 5.0,
+      "deezer_charts_sum": 0.0,
+      "shazam_charts_sum": 0.0,
+      "flag_types": [
+        "performance"
+      ]
+    },
+    {
+      "artist_string": "The Kid Laroi",
+      "song_count": 2,
+      "median_streams": 196140054.0,
+      "total_streams": 392280108.0,
+      "spotify_playlists_sum": 3333.0,
+      "spotify_charts_sum": 0.0,
+      "apple_playlists_sum": 109.0,
+      "apple_charts_sum": 13.0,
+      "deezer_charts_sum": 0.0,
+      "shazam_charts_sum": 1.0,
+      "flag_types": [
+        "catalog_size"
+      ]
+    },
+    {
+      "artist_string": "The Killers",
+      "song_count": 1,
+      "median_streams": 1806617704.0,
+      "total_streams": 1806617704.0,
+      "spotify_playlists_sum": 51979.0,
+      "spotify_charts_sum": 15.0,
+      "apple_playlists_sum": 306.0,
+      "apple_charts_sum": 99.0,
+      "deezer_charts_sum": 2.0,
+      "shazam_charts_sum": 120.0,
+      "flag_types": [
+        "performance"
+      ]
+    },
+    {
+      "artist_string": "The Neighbourhood",
+      "song_count": 3,
+      "median_streams": 1127468248.0,
+      "total_streams": 4010009939.0,
+      "spotify_playlists_sum": 30131.0,
+      "spotify_charts_sum": 77.0,
+      "apple_playlists_sum": 241.0,
+      "apple_charts_sum": 259.0,
+      "deezer_charts_sum": 1.0,
+      "shazam_charts_sum": 33.0,
+      "flag_types": [
+        "catalog_size",
+        "performance"
+      ]
+    },
+    {
+      "artist_string": "The Police",
+      "song_count": 1,
+      "median_streams": 1593270737.0,
+      "total_streams": 1593270737.0,
+      "spotify_playlists_sum": 22439.0,
+      "spotify_charts_sum": 19.0,
+      "apple_playlists_sum": 211.0,
+      "apple_charts_sum": 74.0,
+      "deezer_charts_sum": 0.0,
+      "shazam_charts_sum": 129.0,
+      "flag_types": [
+        "performance"
+      ]
+    },
+    {
+      "artist_string": "The Weeknd",
+      "song_count": 22,
+      "median_streams": 263726852.0,
+      "total_streams": 14185552870.0,
+      "spotify_playlists_sum": 144053.0,
+      "spotify_charts_sum": 180.0,
+      "apple_playlists_sum": 1677.0,
+      "apple_charts_sum": 1348.0,
+      "deezer_charts_sum": 23.0,
+      "shazam_charts_sum": 854.0,
+      "flag_types": [
+        "catalog_size",
+        "performance"
+      ]
+    },
+    {
+      "artist_string": "The Weeknd, Daft Punk",
+      "song_count": 1,
+      "median_streams": 2565529693.0,
+      "total_streams": 2565529693.0,
+      "spotify_playlists_sum": 29536.0,
+      "spotify_charts_sum": 79.0,
+      "apple_playlists_sum": 281.0,
+      "apple_charts_sum": 137.0,
+      "deezer_charts_sum": 1.0,
+      "shazam_charts_sum": 140.0,
+      "flag_types": [
+        "performance"
+      ]
+    },
+    {
+      "artist_string": "The Weeknd, Gesaffelstein",
+      "song_count": 2,
+      "median_streams": 696102063.0,
+      "total_streams": 1392204126.0,
+      "spotify_playlists_sum": 11919.0,
+      "spotify_charts_sum": 17.0,
+      "apple_playlists_sum": 140.0,
+      "apple_charts_sum": 215.0,
+      "deezer_charts_sum": 0.0,
+      "shazam_charts_sum": 73.0,
+      "flag_types": [
+        "catalog_size"
+      ]
+    },
+    {
+      "artist_string": "ThxSoMch",
+      "song_count": 2,
+      "median_streams": 302543074.0,
+      "total_streams": 605086148.0,
+      "spotify_playlists_sum": 1202.0,
+      "spotify_charts_sum": 14.0,
+      "apple_playlists_sum": 33.0,
+      "apple_charts_sum": 3.0,
+      "deezer_charts_sum": 0.0,
+      "shazam_charts_sum": 24.0,
+      "flag_types": [
+        "catalog_size"
+      ]
+    },
+    {
+      "artist_string": "Tom Odell",
+      "song_count": 1,
+      "median_streams": 1813673666.0,
+      "total_streams": 1813673666.0,
+      "spotify_playlists_sum": 18371.0,
+      "spotify_charts_sum": 83.0,
+      "apple_playlists_sum": 250.0,
+      "apple_charts_sum": 122.0,
+      "deezer_charts_sum": 19.0,
+      "shazam_charts_sum": 0.0,
+      "flag_types": [
+        "performance"
+      ]
+    },
+    {
+      "artist_string": "Tones and I",
+      "song_count": 1,
+      "median_streams": 2864791672.0,
+      "total_streams": 2864791672.0,
+      "spotify_playlists_sum": 24529.0,
+      "spotify_charts_sum": 0.0,
+      "apple_playlists_sum": 533.0,
+      "apple_charts_sum": 167.0,
+      "deezer_charts_sum": 6.0,
+      "shazam_charts_sum": 0.0,
+      "flag_types": [
+        "performance"
+      ]
+    },
+    {
+      "artist_string": "Troye Sivan",
+      "song_count": 2,
+      "median_streams": 215712244.5,
+      "total_streams": 431424489.0,
+      "spotify_playlists_sum": 2823.0,
+      "spotify_charts_sum": 87.0,
+      "apple_playlists_sum": 123.0,
+      "apple_charts_sum": 160.0,
+      "deezer_charts_sum": 1.0,
+      "shazam_charts_sum": 304.0,
+      "flag_types": [
+        "catalog_size"
+      ]
+    },
+    {
+      "artist_string": "Tyler, The Creator",
+      "song_count": 3,
+      "median_streams": 80758350.0,
+      "total_streams": 600669417.0,
+      "spotify_playlists_sum": 6896.0,
+      "spotify_charts_sum": 0.0,
+      "apple_playlists_sum": 44.0,
+      "apple_charts_sum": 8.0,
+      "deezer_charts_sum": 0.0,
+      "shazam_charts_sum": 34.0,
+      "flag_types": [
+        "catalog_size"
+      ]
+    },
+    {
+      "artist_string": "Vance Joy",
+      "song_count": 1,
+      "median_streams": 2009094673.0,
+      "total_streams": 2009094673.0,
+      "spotify_playlists_sum": 31123.0,
+      "spotify_charts_sum": 55.0,
+      "apple_playlists_sum": 300.0,
+      "apple_charts_sum": 65.0,
+      "deezer_charts_sum": 1.0,
+      "shazam_charts_sum": 0.0,
+      "flag_types": [
+        "performance"
+      ]
+    },
+    {
+      "artist_string": "XXXTENTACION",
+      "song_count": 2,
+      "median_streams": 1111533362.0,
+      "total_streams": 2223066724.0,
+      "spotify_playlists_sum": 7259.0,
+      "spotify_charts_sum": 11.0,
+      "apple_playlists_sum": 18.0,
+      "apple_charts_sum": 10.0,
+      "deezer_charts_sum": 0.0,
+      "shazam_charts_sum": 9.0,
+      "flag_types": [
+        "catalog_size",
+        "performance"
+      ]
+    },
+    {
+      "artist_string": "YEAT",
+      "song_count": 2,
+      "median_streams": 206120329.5,
+      "total_streams": 412240659.0,
+      "spotify_playlists_sum": 2393.0,
+      "spotify_charts_sum": 0.0,
+      "apple_playlists_sum": 12.0,
+      "apple_charts_sum": 1.0,
+      "deezer_charts_sum": 0.0,
+      "shazam_charts_sum": 10.0,
+      "flag_types": [
+        "catalog_size"
+      ]
+    },
+    {
+      "artist_string": "Yandel, Feid",
+      "song_count": 2,
+      "median_streams": 316394655.0,
+      "total_streams": 632789310.0,
+      "spotify_playlists_sum": 3926.0,
+      "spotify_charts_sum": 38.0,
+      "apple_playlists_sum": 53.0,
+      "apple_charts_sum": 75.0,
+      "deezer_charts_sum": 14.0,
+      "shazam_charts_sum": 194.0,
+      "flag_types": [
+        "catalog_size"
+      ]
+    },
+    {
+      "artist_string": "a-ha",
+      "song_count": 1,
+      "median_streams": 1479115056.0,
+      "total_streams": 1479115056.0,
+      "spotify_playlists_sum": 44927.0,
+      "spotify_charts_sum": 17.0,
+      "apple_playlists_sum": 34.0,
+      "apple_charts_sum": 0.0,
+      "deezer_charts_sum": 6.0,
+      "shazam_charts_sum": 0.0,
+      "flag_types": [
+        "performance"
+      ]
+    },
+    {
+      "artist_string": "d4vd",
+      "song_count": 2,
+      "median_streams": 658497585.5,
+      "total_streams": 1316995171.0,
+      "spotify_playlists_sum": 5581.0,
+      "spotify_charts_sum": 46.0,
+      "apple_playlists_sum": 176.0,
+      "apple_charts_sum": 140.0,
+      "deezer_charts_sum": 1.0,
+      "shazam_charts_sum": 93.0,
+      "flag_types": [
+        "catalog_size"
+      ]
+    }
+  ],
+  "driver_classifications": [
+    {
+      "artist_string": "(G)I-DLE",
+      "flag_types": [
+        "catalog_size"
+      ],
+      "song_count": 2,
+      "median_streams": 133491665.0,
+      "total_streams": 266983330.0,
+      "driver_classification": [
+        "one/few songs"
+      ],
+      "naming_artifact_note": "",
+      "verdict": "plausible but concentrated (one/few songs)",
+      "reason": "Anomaly is driven by one/few songs; plausible exceptional hit rather than a broad catalog effect."
+    },
+    {
+      "artist_string": "24kgoldn, Iann Dior",
+      "flag_types": [
+        "performance"
+      ],
+      "song_count": 1,
+      "median_streams": 1699402402.0,
+      "total_streams": 1699402402.0,
+      "driver_classification": [
+        "one/few songs"
+      ],
+      "naming_artifact_note": "contains collaboration separator/marker",
+      "verdict": "aggregation/naming artifact",
+      "reason": "Artist string has ambiguous/duplicate naming and the anomaly is concentrated in one/few songs; grouping likely mixes entities."
+    },
+    {
+      "artist_string": "50 Cent",
+      "flag_types": [
+        "performance"
+      ],
+      "song_count": 1,
+      "median_streams": 1202722675.0,
+      "total_streams": 1202722675.0,
+      "driver_classification": [
+        "one/few songs"
+      ],
+      "naming_artifact_note": "",
+      "verdict": "plausible but concentrated (one/few songs)",
+      "reason": "Anomaly is driven by one/few songs; plausible exceptional hit rather than a broad catalog effect."
+    },
+    {
+      "artist_string": "Adele",
+      "flag_types": [
+        "catalog_size",
+        "performance"
+      ],
+      "song_count": 4,
+      "median_streams": 1284865994.0,
+      "total_streams": 4508746590.0,
+      "driver_classification": [
+        "broad catalog"
+      ],
+      "naming_artifact_note": "",
+      "verdict": "plausible exceptional catalog/performance",
+      "reason": "Anomaly is broad-based across the catalog with no naming ambiguity detected."
+    },
+    {
+      "artist_string": "Alec Benjamin",
+      "flag_types": [
+        "performance"
+      ],
+      "song_count": 1,
+      "median_streams": 1374581173.0,
+      "total_streams": 1374581173.0,
+      "driver_classification": [
+        "one/few songs"
+      ],
+      "naming_artifact_note": "",
+      "verdict": "plausible but concentrated (one/few songs)",
+      "reason": "Anomaly is driven by one/few songs; plausible exceptional hit rather than a broad catalog effect."
+    },
+    {
+      "artist_string": "Arctic Monkeys",
+      "flag_types": [
+        "catalog_size",
+        "performance"
+      ],
+      "song_count": 4,
+      "median_streams": 1282179788.0,
+      "total_streams": 5569806731.0,
+      "driver_classification": [
+        "broad catalog"
+      ],
+      "naming_artifact_note": "",
+      "verdict": "plausible exceptional catalog/performance",
+      "reason": "Anomaly is broad-based across the catalog with no naming ambiguity detected."
+    },
+    {
+      "artist_string": "Ariana Grande",
+      "flag_types": [
+        "catalog_size",
+        "performance"
+      ],
+      "song_count": 2,
+      "median_streams": 1043346468.0,
+      "total_streams": 2086692936.0,
+      "driver_classification": [
+        "one/few songs"
+      ],
+      "naming_artifact_note": "substring of other artist string(s): Ariana Grande, The Weeknd",
+      "verdict": "aggregation/naming artifact",
+      "reason": "Artist string has ambiguous/duplicate naming and the anomaly is concentrated in one/few songs; grouping likely mixes entities."
+    },
+    {
+      "artist_string": "Ariana Grande, The Weeknd",
+      "flag_types": [
+        "catalog_size",
+        "performance"
+      ],
+      "song_count": 2,
+      "median_streams": 870279295.5,
+      "total_streams": 1740558591.0,
+      "driver_classification": [
+        "one/few songs"
+      ],
+      "naming_artifact_note": "contains collaboration separator/marker",
+      "verdict": "aggregation/naming artifact",
+      "reason": "Artist string has ambiguous/duplicate naming and the anomaly is concentrated in one/few songs; grouping likely mixes entities."
+    },
+    {
+      "artist_string": "Avicii",
+      "flag_types": [
+        "catalog_size",
+        "performance"
+      ],
+      "song_count": 2,
+      "median_streams": 1713377373.0,
+      "total_streams": 3426754746.0,
+      "driver_classification": [
+        "one/few songs"
+      ],
+      "naming_artifact_note": "",
+      "verdict": "plausible but concentrated (one/few songs)",
+      "reason": "Anomaly is driven by one/few songs; plausible exceptional hit rather than a broad catalog effect."
+    },
+    {
+      "artist_string": "BLACKPINK",
+      "flag_types": [
+        "catalog_size"
+      ],
+      "song_count": 3,
+      "median_streams": 482175240.0,
+      "total_streams": 1269030423.0,
+      "driver_classification": [
+        "broad catalog"
+      ],
+      "naming_artifact_note": "",
+      "verdict": "plausible exceptional catalog/performance",
+      "reason": "Anomaly is broad-based across the catalog with no naming ambiguity detected."
+    },
+    {
+      "artist_string": "BTS",
+      "flag_types": [
+        "catalog_size",
+        "performance"
+      ],
+      "song_count": 8,
+      "median_streams": 316443895.0,
+      "total_streams": 4389891591.0,
+      "driver_classification": [
+        "broad catalog"
+      ],
+      "naming_artifact_note": "substring of other artist string(s): BTS, Jung Kook, FIFA Sound; Charlie Puth, BTS, Jung Kook; Coldplay, BTS; Halsey, BTS; Snoop Dogg, BTS, Benny Blanco",
+      "verdict": "mixed (possible artifact, broad catalog)",
+      "reason": "Artist string has ambiguous/duplicate naming but the anomaly is broad-based; may reflect a genuine multi-artist entity."
+    },
+    {
+      "artist_string": "Bad Bunny",
+      "flag_types": [
+        "catalog_size",
+        "performance"
+      ],
+      "song_count": 19,
+      "median_streams": 338422004.0,
+      "total_streams": 9997799607.0,
+      "driver_classification": [
+        "broad catalog"
+      ],
+      "naming_artifact_note": "substring of other artist string(s): Arcangel, Bad Bunny; Aventura, Bad Bunny; Bad Bunny, Eladio Carrion; Bad Bunny, Grupo Frontera; Bad Bunny, Jhay Cortez",
+      "verdict": "mixed (possible artifact, broad catalog)",
+      "reason": "Artist string has ambiguous/duplicate naming but the anomaly is broad-based; may reflect a genuine multi-artist entity."
+    },
+    {
+      "artist_string": "Bad Bunny, Jhay Cortez",
+      "flag_types": [
+        "catalog_size",
+        "performance"
+      ],
+      "song_count": 2,
+      "median_streams": 1185796180.0,
+      "total_streams": 2371592360.0,
+      "driver_classification": [
+        "one/few songs"
+      ],
+      "naming_artifact_note": "contains collaboration separator/marker",
+      "verdict": "aggregation/naming artifact",
+      "reason": "Artist string has ambiguous/duplicate naming and the anomaly is concentrated in one/few songs; grouping likely mixes entities."
+    },
+    {
+      "artist_string": "Bad Bunny, Tainy",
+      "flag_types": [
+        "performance"
+      ],
+      "song_count": 1,
+      "median_streams": 1304313953.0,
+      "total_streams": 1304313953.0,
+      "driver_classification": [
+        "one/few songs"
+      ],
+      "naming_artifact_note": "contains collaboration separator/marker; substring of other artist string(s): Julieta Venegas, Bad Bunny, Tainy",
+      "verdict": "aggregation/naming artifact",
+      "reason": "Artist string has ambiguous/duplicate naming and the anomaly is concentrated in one/few songs; grouping likely mixes entities."
+    },
+    {
+      "artist_string": "Beyonc\u00ef\u00bf",
+      "flag_types": [
+        "catalog_size"
+      ],
+      "song_count": 3,
+      "median_streams": 354614964.0,
+      "total_streams": 1122304190.0,
+      "driver_classification": [
+        "one/few songs"
+      ],
+      "naming_artifact_note": "substring of other artist string(s): Kendrick Lamar, Beyonc\u00ef\u00bf",
+      "verdict": "aggregation/naming artifact",
+      "reason": "Artist string has ambiguous/duplicate naming and the anomaly is concentrated in one/few songs; grouping likely mixes entities."
+    },
+    {
+      "artist_string": "Billie Eilish",
+      "flag_types": [
+        "catalog_size",
+        "performance"
+      ],
+      "song_count": 5,
+      "median_streams": 412795151.0,
+      "total_streams": 2616432448.0,
+      "driver_classification": [
+        "broad catalog"
+      ],
+      "naming_artifact_note": "substring of other artist string(s): Billie Eilish, Khalid",
+      "verdict": "mixed (possible artifact, broad catalog)",
+      "reason": "Artist string has ambiguous/duplicate naming but the anomaly is broad-based; may reflect a genuine multi-artist entity."
+    },
+    {
+      "artist_string": "Billie Eilish, Khalid",
+      "flag_types": [
+        "performance"
+      ],
+      "song_count": 1,
+      "median_streams": 2355719893.0,
+      "total_streams": 2355719893.0,
+      "driver_classification": [
+        "one/few songs"
+      ],
+      "naming_artifact_note": "contains collaboration separator/marker",
+      "verdict": "aggregation/naming artifact",
+      "reason": "Artist string has ambiguous/duplicate naming and the anomaly is concentrated in one/few songs; grouping likely mixes entities."
+    },
+    {
+      "artist_string": "Bizarrap, Quevedo",
+      "flag_types": [
+        "performance"
+      ],
+      "song_count": 1,
+      "median_streams": 1356565093.0,
+      "total_streams": 1356565093.0,
+      "driver_classification": [
+        "one/few songs"
+      ],
+      "naming_artifact_note": "contains collaboration separator/marker",
+      "verdict": "aggregation/naming artifact",
+      "reason": "Artist string has ambiguous/duplicate naming and the anomaly is concentrated in one/few songs; grouping likely mixes entities."
+    },
+    {
+      "artist_string": "Bruno Mars",
+      "flag_types": [
+        "catalog_size",
+        "performance"
+      ],
+      "song_count": 4,
+      "median_streams": 1561388326.0,
+      "total_streams": 5846920599.0,
+      "driver_classification": [
+        "broad catalog"
+      ],
+      "naming_artifact_note": "substring of other artist string(s): Bruno Mars, Anderson .Paak, Silk Sonic",
+      "verdict": "mixed (possible artifact, broad catalog)",
+      "reason": "Artist string has ambiguous/duplicate naming but the anomaly is broad-based; may reflect a genuine multi-artist entity."
+    },
+    {
+      "artist_string": "Bruno Mars, Anderson .Paak, Silk Sonic",
+      "flag_types": [
+        "catalog_size",
+        "performance"
+      ],
+      "song_count": 2,
+      "median_streams": 749715500.0,
+      "total_streams": 1499431000.0,
+      "driver_classification": [
+        "one/few songs"
+      ],
+      "naming_artifact_note": "contains collaboration separator/marker",
+      "verdict": "aggregation/naming artifact",
+      "reason": "Artist string has ambiguous/duplicate naming and the anomaly is concentrated in one/few songs; grouping likely mixes entities."
+    },
+    {
+      "artist_string": "Burna Boy",
+      "flag_types": [
+        "catalog_size"
+      ],
+      "song_count": 2,
+      "median_streams": 194736957.0,
+      "total_streams": 389473914.0,
+      "driver_classification": [
+        "one/few songs"
+      ],
+      "naming_artifact_note": "",
+      "verdict": "plausible but concentrated (one/few songs)",
+      "reason": "Anomaly is driven by one/few songs; plausible exceptional hit rather than a broad catalog effect."
+    },
+    {
+      "artist_string": "Calvin Harris, Dua Lipa",
+      "flag_types": [
+        "performance"
+      ],
+      "song_count": 1,
+      "median_streams": 1897517891.0,
+      "total_streams": 1897517891.0,
+      "driver_classification": [
+        "one/few songs"
+      ],
+      "naming_artifact_note": "contains collaboration separator/marker; substring of other artist string(s): Calvin Harris, Dua Lipa, Young Thug",
+      "verdict": "aggregation/naming artifact",
+      "reason": "Artist string has ambiguous/duplicate naming and the anomaly is concentrated in one/few songs; grouping likely mixes entities."
+    },
+    {
+      "artist_string": "Central Cee",
+      "flag_types": [
+        "catalog_size"
+      ],
+      "song_count": 2,
+      "median_streams": 390160602.5,
+      "total_streams": 780321205.0,
+      "driver_classification": [
+        "one/few songs"
+      ],
+      "naming_artifact_note": "substring of other artist string(s): Dave, Central Cee",
+      "verdict": "aggregation/naming artifact",
+      "reason": "Artist string has ambiguous/duplicate naming and the anomaly is concentrated in one/few songs; grouping likely mixes entities."
+    },
+    {
+      "artist_string": "Charlie Puth",
+      "flag_types": [
+        "catalog_size"
+      ],
+      "song_count": 2,
+      "median_streams": 323351736.0,
+      "total_streams": 646703472.0,
+      "driver_classification": [
+        "one/few songs"
+      ],
+      "naming_artifact_note": "substring of other artist string(s): Charlie Puth, BTS, Jung Kook",
+      "verdict": "aggregation/naming artifact",
+      "reason": "Artist string has ambiguous/duplicate naming and the anomaly is concentrated in one/few songs; grouping likely mixes entities."
+    },
+    {
+      "artist_string": "Chencho Corleone, Bad Bunny",
+      "flag_types": [
+        "performance"
+      ],
+      "song_count": 1,
+      "median_streams": 1440757818.0,
+      "total_streams": 1440757818.0,
+      "driver_classification": [
+        "one/few songs"
+      ],
+      "naming_artifact_note": "contains collaboration separator/marker",
+      "verdict": "aggregation/naming artifact",
+      "reason": "Artist string has ambiguous/duplicate naming and the anomaly is concentrated in one/few songs; grouping likely mixes entities."
+    },
+    {
+      "artist_string": "Chris Molitor",
+      "flag_types": [
+        "performance"
+      ],
+      "song_count": 1,
+      "median_streams": 1755214421.0,
+      "total_streams": 1755214421.0,
+      "driver_classification": [
+        "one/few songs"
+      ],
+      "naming_artifact_note": "",
+      "verdict": "plausible but concentrated (one/few songs)",
+      "reason": "Anomaly is driven by one/few songs; plausible exceptional hit rather than a broad catalog effect."
+    },
+    {
+      "artist_string": "Coldplay",
+      "flag_types": [
+        "catalog_size",
+        "performance"
+      ],
+      "song_count": 3,
+      "median_streams": 1592909789.0,
+      "total_streams": 3825176058.0,
+      "driver_classification": [
+        "broad catalog"
+      ],
+      "naming_artifact_note": "substring of other artist string(s): Coldplay, BTS; The Chainsmokers, Coldplay",
+      "verdict": "mixed (possible artifact, broad catalog)",
+      "reason": "Artist string has ambiguous/duplicate naming but the anomaly is broad-based; may reflect a genuine multi-artist entity."
+    },
+    {
+      "artist_string": "Conan Gray",
+      "flag_types": [
+        "performance"
+      ],
+      "song_count": 1,
+      "median_streams": 1301799902.0,
+      "total_streams": 1301799902.0,
+      "driver_classification": [
+        "one/few songs"
+      ],
+      "naming_artifact_note": "",
+      "verdict": "plausible but concentrated (one/few songs)",
+      "reason": "Anomaly is driven by one/few songs; plausible exceptional hit rather than a broad catalog effect."
+    },
+    {
+      "artist_string": "Coolio, L.V.",
+      "flag_types": [
+        "performance"
+      ],
+      "song_count": 1,
+      "median_streams": 1357608774.0,
+      "total_streams": 1357608774.0,
+      "driver_classification": [
+        "one/few songs"
+      ],
+      "naming_artifact_note": "contains collaboration separator/marker",
+      "verdict": "aggregation/naming artifact",
+      "reason": "Artist string has ambiguous/duplicate naming and the anomaly is concentrated in one/few songs; grouping likely mixes entities."
+    },
+    {
+      "artist_string": "Daddy Yankee",
+      "flag_types": [
+        "catalog_size"
+      ],
+      "song_count": 2,
+      "median_streams": 407857155.5,
+      "total_streams": 815714311.0,
+      "driver_classification": [
+        "one/few songs"
+      ],
+      "naming_artifact_note": "substring of other artist string(s): Daddy Yankee, Bad Bunny",
+      "verdict": "aggregation/naming artifact",
+      "reason": "Artist string has ambiguous/duplicate naming and the anomaly is concentrated in one/few songs; grouping likely mixes entities."
+    },
+    {
+      "artist_string": "Daddy Yankee, Bad Bunny",
+      "flag_types": [
+        "catalog_size"
+      ],
+      "song_count": 2,
+      "median_streams": 554477537.0,
+      "total_streams": 1108955074.0,
+      "driver_classification": [
+        "one/few songs"
+      ],
+      "naming_artifact_note": "contains collaboration separator/marker",
+      "verdict": "aggregation/naming artifact",
+      "reason": "Artist string has ambiguous/duplicate naming and the anomaly is concentrated in one/few songs; grouping likely mixes entities."
+    },
+    {
+      "artist_string": "David Kushner",
+      "flag_types": [
+        "catalog_size"
+      ],
+      "song_count": 2,
+      "median_streams": 255989087.0,
+      "total_streams": 511978174.0,
+      "driver_classification": [
+        "one/few songs"
+      ],
+      "naming_artifact_note": "",
+      "verdict": "plausible but concentrated (one/few songs)",
+      "reason": "Anomaly is driven by one/few songs; plausible exceptional hit rather than a broad catalog effect."
+    },
+    {
+      "artist_string": "Doja Cat",
+      "flag_types": [
+        "catalog_size",
+        "performance"
+      ],
+      "song_count": 6,
+      "median_streams": 691212362.0,
+      "total_streams": 4702294655.0,
+      "driver_classification": [
+        "broad catalog"
+      ],
+      "naming_artifact_note": "substring of other artist string(s): Doja Cat, The Weeknd; Post Malone, Doja Cat; SZA, Doja Cat; Tyga, Doja Cat",
+      "verdict": "mixed (possible artifact, broad catalog)",
+      "reason": "Artist string has ambiguous/duplicate naming but the anomaly is broad-based; may reflect a genuine multi-artist entity."
+    },
+    {
+      "artist_string": "Don Omar, Lucenzo",
+      "flag_types": [
+        "performance"
+      ],
+      "song_count": 1,
+      "median_streams": 1279434863.0,
+      "total_streams": 1279434863.0,
+      "driver_classification": [
+        "one/few songs"
+      ],
+      "naming_artifact_note": "contains collaboration separator/marker",
+      "verdict": "aggregation/naming artifact",
+      "reason": "Artist string has ambiguous/duplicate naming and the anomaly is concentrated in one/few songs; grouping likely mixes entities."
+    },
+    {
+      "artist_string": "Dr. Dre, Snoop Dogg",
+      "flag_types": [
+        "catalog_size",
+        "performance"
+      ],
+      "song_count": 2,
+      "median_streams": 1026954265.5,
+      "total_streams": 2053908531.0,
+      "driver_classification": [
+        "one/few songs"
+      ],
+      "naming_artifact_note": "contains collaboration separator/marker",
+      "verdict": "aggregation/naming artifact",
+      "reason": "Artist string has ambiguous/duplicate naming and the anomaly is concentrated in one/few songs; grouping likely mixes entities."
+    },
+    {
+      "artist_string": "Drake",
+      "flag_types": [
+        "catalog_size"
+      ],
+      "song_count": 4,
+      "median_streams": 183273362.5,
+      "total_streams": 655542929.0,
+      "driver_classification": [
+        "broad catalog"
+      ],
+      "naming_artifact_note": "substring of other artist string(s): Drake, 21 Savage; Drake, DJ Khaled, Lil Baby; Drake, Future, Tems; Drake, Future, Young Thug; Drake, Project Pat, 21 Savage",
+      "verdict": "mixed (possible artifact, broad catalog)",
+      "reason": "Artist string has ambiguous/duplicate naming but the anomaly is broad-based; may reflect a genuine multi-artist entity."
+    },
+    {
+      "artist_string": "Drake, 21 Savage",
+      "flag_types": [
+        "catalog_size",
+        "performance"
+      ],
+      "song_count": 8,
+      "median_streams": 162638515.0,
+      "total_streams": 2076567740.0,
+      "driver_classification": [
+        "broad catalog"
+      ],
+      "naming_artifact_note": "contains collaboration separator/marker",
+      "verdict": "mixed (possible artifact, broad catalog)",
+      "reason": "Artist string has ambiguous/duplicate naming but the anomaly is broad-based; may reflect a genuine multi-artist entity."
+    },
+    {
+      "artist_string": "Drake, WizKid, Kyla",
+      "flag_types": [
+        "performance"
+      ],
+      "song_count": 1,
+      "median_streams": 2713922350.0,
+      "total_streams": 2713922350.0,
+      "driver_classification": [
+        "one/few songs"
+      ],
+      "naming_artifact_note": "contains collaboration separator/marker",
+      "verdict": "aggregation/naming artifact",
+      "reason": "Artist string has ambiguous/duplicate naming and the anomaly is concentrated in one/few songs; grouping likely mixes entities."
+    },
+    {
+      "artist_string": "Dua Lipa",
+      "flag_types": [
+        "catalog_size",
+        "performance"
+      ],
+      "song_count": 3,
+      "median_streams": 797196073.0,
+      "total_streams": 3227639000.0,
+      "driver_classification": [
+        "one/few songs"
+      ],
+      "naming_artifact_note": "substring of other artist string(s): Calvin Harris, Dua Lipa; Calvin Harris, Dua Lipa, Young Thug; Dua Lipa, DaBaby; Dua Lipa, Elton John, Pnau; Dua Lipa, Megan Thee Stallion",
+      "verdict": "aggregation/naming artifact",
+      "reason": "Artist string has ambiguous/duplicate naming and the anomaly is concentrated in one/few songs; grouping likely mixes entities."
+    },
+    {
+      "artist_string": "Dua Lipa, DaBaby",
+      "flag_types": [
+        "performance"
+      ],
+      "song_count": 1,
+      "median_streams": 1802514301.0,
+      "total_streams": 1802514301.0,
+      "driver_classification": [
+        "one/few songs"
+      ],
+      "naming_artifact_note": "contains collaboration separator/marker",
+      "verdict": "aggregation/naming artifact",
+      "reason": "Artist string has ambiguous/duplicate naming and the anomaly is concentrated in one/few songs; grouping likely mixes entities."
+    },
+    {
+      "artist_string": "Dua Lipa, Elton John, Pnau",
+      "flag_types": [
+        "performance"
+      ],
+      "song_count": 1,
+      "median_streams": 1605224506.0,
+      "total_streams": 1605224506.0,
+      "driver_classification": [
+        "one/few songs"
+      ],
+      "naming_artifact_note": "contains collaboration separator/marker",
+      "verdict": "aggregation/naming artifact",
+      "reason": "Artist string has ambiguous/duplicate naming and the anomaly is concentrated in one/few songs; grouping likely mixes entities."
+    },
+    {
+      "artist_string": "Duki",
+      "flag_types": [
+        "catalog_size"
+      ],
+      "song_count": 2,
+      "median_streams": 171186965.5,
+      "total_streams": 342373931.0,
+      "driver_classification": [
+        "one/few songs"
+      ],
+      "naming_artifact_note": "substring of other artist string(s): Big One, Duki, Lit Killah, Maria Becerra, FMK, Rusherking, Emilia, Tiago pzk; De La Ghetto, Duki, Quevedo; Duki, NICKI NICOLE, Cris Mj, Standly, Stars Music Chile",
+      "verdict": "aggregation/naming artifact",
+      "reason": "Artist string has ambiguous/duplicate naming and the anomaly is concentrated in one/few songs; grouping likely mixes entities."
+    },
+    {
+      "artist_string": "ENHYPEN",
+      "flag_types": [
+        "catalog_size"
+      ],
+      "song_count": 3,
+      "median_streams": 77337771.0,
+      "total_streams": 365477661.0,
+      "driver_classification": [
+        "one/few songs"
+      ],
+      "naming_artifact_note": "",
+      "verdict": "plausible but concentrated (one/few songs)",
+      "reason": "Anomaly is driven by one/few songs; plausible exceptional hit rather than a broad catalog effect."
+    },
+    {
+      "artist_string": "Ed Sheeran",
+      "flag_types": [
+        "catalog_size",
+        "performance"
+      ],
+      "song_count": 9,
+      "median_streams": 1555511105.0,
+      "total_streams": 13908947204.0,
+      "driver_classification": [
+        "broad catalog"
+      ],
+      "naming_artifact_note": "substring of other artist string(s): Camila Cabello, Ed Sheeran; Ed Sheeran, Elton John; Ed Sheeran, Fireboy DML; Ed Sheeran, J Balvin; Ed Sheeran, Taylor Swift",
+      "verdict": "mixed (possible artifact, broad catalog)",
+      "reason": "Artist string has ambiguous/duplicate naming but the anomaly is broad-based; may reflect a genuine multi-artist entity."
+    },
+    {
+      "artist_string": "Eminem",
+      "flag_types": [
+        "catalog_size",
+        "performance"
+      ],
+      "song_count": 4,
+      "median_streams": 1556126797.5,
+      "total_streams": 6183805596.0,
+      "driver_classification": [
+        "broad catalog"
+      ],
+      "naming_artifact_note": "substring of other artist string(s): Eminem, Dido; Eminem, Dina Rae; Eminem, Dr. Dre; Eminem, Nate Dogg",
+      "verdict": "mixed (possible artifact, broad catalog)",
+      "reason": "Artist string has ambiguous/duplicate naming but the anomaly is broad-based; may reflect a genuine multi-artist entity."
+    },
+    {
+      "artist_string": "Eminem, Dr. Dre",
+      "flag_types": [
+        "catalog_size"
+      ],
+      "song_count": 2,
+      "median_streams": 369913706.0,
+      "total_streams": 739827412.0,
+      "driver_classification": [
+        "one/few songs"
+      ],
+      "naming_artifact_note": "contains collaboration separator/marker",
+      "verdict": "aggregation/naming artifact",
+      "reason": "Artist string has ambiguous/duplicate naming and the anomaly is concentrated in one/few songs; grouping likely mixes entities."
+    },
+    {
+      "artist_string": "Eminem, Nate Dogg",
+      "flag_types": [
+        "performance"
+      ],
+      "song_count": 1,
+      "median_streams": 1695712020.0,
+      "total_streams": 1695712020.0,
+      "driver_classification": [
+        "one/few songs"
+      ],
+      "naming_artifact_note": "contains collaboration separator/marker",
+      "verdict": "aggregation/naming artifact",
+      "reason": "Artist string has ambiguous/duplicate naming and the anomaly is concentrated in one/few songs; grouping likely mixes entities."
+    },
+    {
+      "artist_string": "Farruko",
+      "flag_types": [
+        "performance"
+      ],
+      "song_count": 1,
+      "median_streams": 1309887447.0,
+      "total_streams": 1309887447.0,
+      "driver_classification": [
+        "one/few songs"
+      ],
+      "naming_artifact_note": "",
+      "verdict": "plausible but concentrated (one/few songs)",
+      "reason": "Anomaly is driven by one/few songs; plausible exceptional hit rather than a broad catalog effect."
+    },
+    {
+      "artist_string": "Feid",
+      "flag_types": [
+        "catalog_size",
+        "performance"
+      ],
+      "song_count": 8,
+      "median_streams": 232156297.0,
+      "total_streams": 2220740399.0,
+      "driver_classification": [
+        "broad catalog"
+      ],
+      "naming_artifact_note": "substring of other artist string(s): De La Ghetto, Feid, Polima WestCoast, Paloma Mami, Pailita; Feid, Alejo, Robi; Feid, Mora; Feid, Mora, Saiko, Quevedo; Feid, Myke Towers, Sky Rompiendo",
+      "verdict": "mixed (possible artifact, broad catalog)",
+      "reason": "Artist string has ambiguous/duplicate naming but the anomaly is broad-based; may reflect a genuine multi-artist entity."
+    },
+    {
+      "artist_string": "Fifty Fifty",
+      "flag_types": [
+        "catalog_size"
+      ],
+      "song_count": 2,
+      "median_streams": 318238825.0,
+      "total_streams": 636477650.0,
+      "driver_classification": [
+        "one/few songs"
+      ],
+      "naming_artifact_note": "",
+      "verdict": "plausible but concentrated (one/few songs)",
+      "reason": "Anomaly is driven by one/few songs; plausible exceptional hit rather than a broad catalog effect."
+    },
+    {
+      "artist_string": "Frank Ocean",
+      "flag_types": [
+        "catalog_size",
+        "performance"
+      ],
+      "song_count": 2,
+      "median_streams": 814318398.0,
+      "total_streams": 1628636796.0,
+      "driver_classification": [
+        "one/few songs"
+      ],
+      "naming_artifact_note": "",
+      "verdict": "plausible but concentrated (one/few songs)",
+      "reason": "Anomaly is driven by one/few songs; plausible exceptional hit rather than a broad catalog effect."
+    },
+    {
+      "artist_string": "Fuerza Regida",
+      "flag_types": [
+        "catalog_size"
+      ],
+      "song_count": 2,
+      "median_streams": 127427065.0,
+      "total_streams": 254854130.0,
+      "driver_classification": [
+        "one/few songs"
+      ],
+      "naming_artifact_note": "substring of other artist string(s): Fuerza Regida, Chino Pacas; Fuerza Regida, Grupo Frontera; Fuerza Regida, Natanael Cano; Fuerza Regida, Peso Pluma",
+      "verdict": "aggregation/naming artifact",
+      "reason": "Artist string has ambiguous/duplicate naming and the anomaly is concentrated in one/few songs; grouping likely mixes entities."
+    },
+    {
+      "artist_string": "Future",
+      "flag_types": [
+        "catalog_size"
+      ],
+      "song_count": 2,
+      "median_streams": 152482674.5,
+      "total_streams": 304965349.0,
+      "driver_classification": [
+        "one/few songs"
+      ],
+      "naming_artifact_note": "substring of other artist string(s): Don Toliver, Future, Justin Bieber; Drake, Future, Tems; Drake, Future, Young Thug; Future, Chris Brown, Metro Boomin; Future, Lil Uzi Vert, Metro Boomin",
+      "verdict": "aggregation/naming artifact",
+      "reason": "Artist string has ambiguous/duplicate naming and the anomaly is concentrated in one/few songs; grouping likely mixes entities."
+    },
+    {
+      "artist_string": "GODZZ__-, Zakaria",
+      "flag_types": [
+        "performance"
+      ],
+      "song_count": 1,
+      "median_streams": 1180896317.0,
+      "total_streams": 1180896317.0,
+      "driver_classification": [
+        "one/few songs"
+      ],
+      "naming_artifact_note": "contains collaboration separator/marker",
+      "verdict": "aggregation/naming artifact",
+      "reason": "Artist string has ambiguous/duplicate naming and the anomaly is concentrated in one/few songs; grouping likely mixes entities."
+    },
+    {
+      "artist_string": "Glass Animals",
+      "flag_types": [
+        "performance"
+      ],
+      "song_count": 1,
+      "median_streams": 2557975762.0,
+      "total_streams": 2557975762.0,
+      "driver_classification": [
+        "one/few songs"
+      ],
+      "naming_artifact_note": "",
+      "verdict": "plausible but concentrated (one/few songs)",
+      "reason": "Anomaly is driven by one/few songs; plausible exceptional hit rather than a broad catalog effect."
+    },
+    {
+      "artist_string": "Gotye, Kimbra",
+      "flag_types": [
+        "performance"
+      ],
+      "song_count": 1,
+      "median_streams": 1457139296.0,
+      "total_streams": 1457139296.0,
+      "driver_classification": [
+        "one/few songs"
+      ],
+      "naming_artifact_note": "contains collaboration separator/marker",
+      "verdict": "aggregation/naming artifact",
+      "reason": "Artist string has ambiguous/duplicate naming and the anomaly is concentrated in one/few songs; grouping likely mixes entities."
+    },
+    {
+      "artist_string": "Guns N' Roses",
+      "flag_types": [
+        "performance"
+      ],
+      "song_count": 1,
+      "median_streams": 1553497987.0,
+      "total_streams": 1553497987.0,
+      "driver_classification": [
+        "one/few songs"
+      ],
+      "naming_artifact_note": "",
+      "verdict": "plausible but concentrated (one/few songs)",
+      "reason": "Anomaly is driven by one/few songs; plausible exceptional hit rather than a broad catalog effect."
+    },
+    {
+      "artist_string": "Harry Styles",
+      "flag_types": [
+        "catalog_size",
+        "performance"
+      ],
+      "song_count": 17,
+      "median_streams": 311482393.0,
+      "total_streams": 11608645649.0,
+      "driver_classification": [
+        "broad catalog"
+      ],
+      "naming_artifact_note": "",
+      "verdict": "plausible exceptional catalog/performance",
+      "reason": "Anomaly is broad-based across the catalog with no naming ambiguity detected."
+    },
+    {
+      "artist_string": "Hotel Ugly",
+      "flag_types": [
+        "catalog_size"
+      ],
+      "song_count": 2,
+      "median_streams": 293483972.0,
+      "total_streams": 586967944.0,
+      "driver_classification": [
+        "one/few songs"
+      ],
+      "naming_artifact_note": "",
+      "verdict": "plausible but concentrated (one/few songs)",
+      "reason": "Anomaly is driven by one/few songs; plausible exceptional hit rather than a broad catalog effect."
+    },
+    {
+      "artist_string": "Hozier",
+      "flag_types": [
+        "performance"
+      ],
+      "song_count": 1,
+      "median_streams": 2135158446.0,
+      "total_streams": 2135158446.0,
+      "driver_classification": [
+        "one/few songs"
+      ],
+      "naming_artifact_note": "",
+      "verdict": "plausible but concentrated (one/few songs)",
+      "reason": "Anomaly is driven by one/few songs; plausible exceptional hit rather than a broad catalog effect."
+    },
+    {
+      "artist_string": "IVE",
+      "flag_types": [
+        "catalog_size"
+      ],
+      "song_count": 4,
+      "median_streams": 256643391.5,
+      "total_streams": 942190597.0,
+      "driver_classification": [
+        "broad catalog"
+      ],
+      "naming_artifact_note": "",
+      "verdict": "plausible exceptional catalog/performance",
+      "reason": "Anomaly is broad-based across the catalog with no naming ambiguity detected."
+    },
+    {
+      "artist_string": "Imagine Dragons",
+      "flag_types": [
+        "catalog_size",
+        "performance"
+      ],
+      "song_count": 3,
+      "median_streams": 1840364617.0,
+      "total_streams": 5272484650.0,
+      "driver_classification": [
+        "broad catalog"
+      ],
+      "naming_artifact_note": "substring of other artist string(s): Imagine Dragons, League of Legends, Arcane; Imagine Dragons, League of Legends, JID, Arcane",
+      "verdict": "mixed (possible artifact, broad catalog)",
+      "reason": "Artist string has ambiguous/duplicate naming but the anomaly is broad-based; may reflect a genuine multi-artist entity."
+    },
+    {
+      "artist_string": "Imagine Dragons, League of Legends, Arcane",
+      "flag_types": [
+        "performance"
+      ],
+      "song_count": 1,
+      "median_streams": 1223481149.0,
+      "total_streams": 1223481149.0,
+      "driver_classification": [
+        "one/few songs"
+      ],
+      "naming_artifact_note": "contains collaboration separator/marker",
+      "verdict": "aggregation/naming artifact",
+      "reason": "Artist string has ambiguous/duplicate naming and the anomaly is concentrated in one/few songs; grouping likely mixes entities."
+    },
+    {
+      "artist_string": "Imagine Dragons, League of Legends, JID, Arcane",
+      "flag_types": [
+        "performance"
+      ],
+      "song_count": 1,
+      "median_streams": 1223481149.0,
+      "total_streams": 1223481149.0,
+      "driver_classification": [
+        "one/few songs"
+      ],
+      "naming_artifact_note": "contains collaboration separator/marker",
+      "verdict": "aggregation/naming artifact",
+      "reason": "Artist string has ambiguous/duplicate naming and the anomaly is concentrated in one/few songs; grouping likely mixes entities."
+    },
+    {
+      "artist_string": "J Balvin, Bad Bunny",
+      "flag_types": [
+        "performance"
+      ],
+      "song_count": 1,
+      "median_streams": 1435127549.0,
+      "total_streams": 1435127549.0,
+      "driver_classification": [
+        "one/few songs"
+      ],
+      "naming_artifact_note": "contains collaboration separator/marker",
+      "verdict": "aggregation/naming artifact",
+      "reason": "Artist string has ambiguous/duplicate naming and the anomaly is concentrated in one/few songs; grouping likely mixes entities."
+    },
+    {
+      "artist_string": "J. Cole",
+      "flag_types": [
+        "performance"
+      ],
+      "song_count": 1,
+      "median_streams": 1791000570.0,
+      "total_streams": 1791000570.0,
+      "driver_classification": [
+        "one/few songs"
+      ],
+      "naming_artifact_note": "substring of other artist string(s): J. Cole, Lil Durk; j-hope, J. Cole",
+      "verdict": "aggregation/naming artifact",
+      "reason": "Artist string has ambiguous/duplicate naming and the anomaly is concentrated in one/few songs; grouping likely mixes entities."
+    },
+    {
+      "artist_string": "JVKE",
+      "flag_types": [
+        "catalog_size"
+      ],
+      "song_count": 2,
+      "median_streams": 548631183.5,
+      "total_streams": 1097262367.0,
+      "driver_classification": [
+        "one/few songs"
+      ],
+      "naming_artifact_note": "substring of other artist string(s): Kodak Black, NLE Choppa, Muni Long, JVKE, Jimin",
+      "verdict": "aggregation/naming artifact",
+      "reason": "Artist string has ambiguous/duplicate naming and the anomaly is concentrated in one/few songs; grouping likely mixes entities."
+    },
+    {
+      "artist_string": "Jack Harlow",
+      "flag_types": [
+        "catalog_size"
+      ],
+      "song_count": 3,
+      "median_streams": 193443895.0,
+      "total_streams": 1038470158.0,
+      "driver_classification": [
+        "one/few songs"
+      ],
+      "naming_artifact_note": "substring of other artist string(s): Jack Harlow, Lil Nas X",
+      "verdict": "aggregation/naming artifact",
+      "reason": "Artist string has ambiguous/duplicate naming and the anomaly is concentrated in one/few songs; grouping likely mixes entities."
+    },
+    {
+      "artist_string": "Jack Harlow, Lil Nas X",
+      "flag_types": [
+        "performance"
+      ],
+      "song_count": 1,
+      "median_streams": 1814349763.0,
+      "total_streams": 1814349763.0,
+      "driver_classification": [
+        "one/few songs"
+      ],
+      "naming_artifact_note": "contains collaboration separator/marker",
+      "verdict": "aggregation/naming artifact",
+      "reason": "Artist string has ambiguous/duplicate naming and the anomaly is concentrated in one/few songs; grouping likely mixes entities."
+    },
+    {
+      "artist_string": "James Arthur",
+      "flag_types": [
+        "catalog_size",
+        "performance"
+      ],
+      "song_count": 2,
+      "median_streams": 1343172025.0,
+      "total_streams": 2686344050.0,
+      "driver_classification": [
+        "one/few songs"
+      ],
+      "naming_artifact_note": "",
+      "verdict": "plausible but concentrated (one/few songs)",
+      "reason": "Anomaly is driven by one/few songs; plausible exceptional hit rather than a broad catalog effect."
+    },
+    {
+      "artist_string": "Jasiel Nu\u00ef\u00bf\u00bd\u00ef\u00bf\u00bdez, Peso P",
+      "flag_types": [
+        "catalog_size"
+      ],
+      "song_count": 2,
+      "median_streams": 64541909.5,
+      "total_streams": 129083819.0,
+      "driver_classification": [
+        "one/few songs"
+      ],
+      "naming_artifact_note": "contains collaboration separator/marker",
+      "verdict": "aggregation/naming artifact",
+      "reason": "Artist string has ambiguous/duplicate naming and the anomaly is concentrated in one/few songs; grouping likely mixes entities."
+    },
+    {
+      "artist_string": "Jimin",
+      "flag_types": [
+        "catalog_size"
+      ],
+      "song_count": 3,
+      "median_streams": 173627354.0,
+      "total_streams": 705445695.0,
+      "driver_classification": [
+        "one/few songs"
+      ],
+      "naming_artifact_note": "substring of other artist string(s): HA SUNG WOON, Jimin; Kodak Black, NLE Choppa, Muni Long, JVKE, Jimin; TAEYANG, Jimin",
+      "verdict": "aggregation/naming artifact",
+      "reason": "Artist string has ambiguous/duplicate naming and the anomaly is concentrated in one/few songs; grouping likely mixes entities."
+    },
+    {
+      "artist_string": "John Legend",
+      "flag_types": [
+        "performance"
+      ],
+      "song_count": 1,
+      "median_streams": 2086124197.0,
+      "total_streams": 2086124197.0,
+      "driver_classification": [
+        "one/few songs"
+      ],
+      "naming_artifact_note": "substring of other artist string(s): John Legend, Metro Boomin",
+      "verdict": "aggregation/naming artifact",
+      "reason": "Artist string has ambiguous/duplicate naming and the anomaly is concentrated in one/few songs; grouping likely mixes entities."
+    },
+    {
+      "artist_string": "Joji",
+      "flag_types": [
+        "catalog_size",
+        "performance"
+      ],
+      "song_count": 3,
+      "median_streams": 988515741.0,
+      "total_streams": 2357270185.0,
+      "driver_classification": [
+        "broad catalog"
+      ],
+      "naming_artifact_note": "",
+      "verdict": "plausible exceptional catalog/performance",
+      "reason": "Anomaly is broad-based across the catalog with no naming ambiguity detected."
+    },
+    {
+      "artist_string": "Juan Cruz Toledo, Huilen Toledo",
+      "flag_types": [
+        "performance"
+      ],
+      "song_count": 1,
+      "median_streams": 1230855859.0,
+      "total_streams": 1230855859.0,
+      "driver_classification": [
+        "one/few songs"
+      ],
+      "naming_artifact_note": "contains collaboration separator/marker",
+      "verdict": "aggregation/naming artifact",
+      "reason": "Artist string has ambiguous/duplicate naming and the anomaly is concentrated in one/few songs; grouping likely mixes entities."
+    },
+    {
+      "artist_string": "Juice WRLD",
+      "flag_types": [
+        "catalog_size",
+        "performance"
+      ],
+      "song_count": 2,
+      "median_streams": 1237051829.5,
+      "total_streams": 2474103659.0,
+      "driver_classification": [
+        "one/few songs"
+      ],
+      "naming_artifact_note": "substring of other artist string(s): Marshmello, Juice WRLD",
+      "verdict": "aggregation/naming artifact",
+      "reason": "Artist string has ambiguous/duplicate naming and the anomaly is concentrated in one/few songs; grouping likely mixes entities."
+    },
+    {
+      "artist_string": "Jung Kook",
+      "flag_types": [
+        "catalog_size"
+      ],
+      "song_count": 2,
+      "median_streams": 142394323.0,
+      "total_streams": 284788646.0,
+      "driver_classification": [
+        "one/few songs"
+      ],
+      "naming_artifact_note": "substring of other artist string(s): BTS, Jung Kook, FIFA Sound; Charlie Puth, BTS, Jung Kook; Latto, Jung Kook",
+      "verdict": "aggregation/naming artifact",
+      "reason": "Artist string has ambiguous/duplicate naming and the anomaly is concentrated in one/few songs; grouping likely mixes entities."
+    },
+    {
+      "artist_string": "Junior H, Peso Pluma",
+      "flag_types": [
+        "catalog_size"
+      ],
+      "song_count": 2,
+      "median_streams": 205168876.5,
+      "total_streams": 410337753.0,
+      "driver_classification": [
+        "one/few songs"
+      ],
+      "naming_artifact_note": "contains collaboration separator/marker; substring of other artist string(s): Gabito Ballesteros, Junior H, Peso Pluma",
+      "verdict": "aggregation/naming artifact",
+      "reason": "Artist string has ambiguous/duplicate naming and the anomaly is concentrated in one/few songs; grouping likely mixes entities."
+    },
+    {
+      "artist_string": "Justin Bieber",
+      "flag_types": [
+        "catalog_size",
+        "performance"
+      ],
+      "song_count": 3,
+      "median_streams": 1167330737.0,
+      "total_streams": 3919813522.0,
+      "driver_classification": [
+        "one/few songs"
+      ],
+      "naming_artifact_note": "substring of other artist string(s): Don Toliver, Future, Justin Bieber; Justin Bieber, Daniel Caesar, Giveon; Justin Bieber, Don Toliver; Justin Bieber, The Kid Laroi",
+      "verdict": "aggregation/naming artifact",
+      "reason": "Artist string has ambiguous/duplicate naming and the anomaly is concentrated in one/few songs; grouping likely mixes entities."
+    },
+    {
+      "artist_string": "Justin Bieber, Daniel Caesar, Giveon",
+      "flag_types": [
+        "performance"
+      ],
+      "song_count": 1,
+      "median_streams": 1445941661.0,
+      "total_streams": 1445941661.0,
+      "driver_classification": [
+        "one/few songs"
+      ],
+      "naming_artifact_note": "contains collaboration separator/marker",
+      "verdict": "aggregation/naming artifact",
+      "reason": "Artist string has ambiguous/duplicate naming and the anomaly is concentrated in one/few songs; grouping likely mixes entities."
+    },
+    {
+      "artist_string": "Justin Bieber, The Kid Laroi",
+      "flag_types": [
+        "performance"
+      ],
+      "song_count": 1,
+      "median_streams": 2665343922.0,
+      "total_streams": 2665343922.0,
+      "driver_classification": [
+        "one/few songs"
+      ],
+      "naming_artifact_note": "contains collaboration separator/marker",
+      "verdict": "aggregation/naming artifact",
+      "reason": "Artist string has ambiguous/duplicate naming and the anomaly is concentrated in one/few songs; grouping likely mixes entities."
+    },
+    {
+      "artist_string": "Kanye West",
+      "flag_types": [
+        "catalog_size",
+        "performance"
+      ],
+      "song_count": 3,
+      "median_streams": 703301727.0,
+      "total_streams": 1967540868.0,
+      "driver_classification": [
+        "broad catalog"
+      ],
+      "naming_artifact_note": "substring of other artist string(s): Kanye West, Alicia Keys, Fivio Foreign; Kanye West, Lil Durk, Cardi B; Kanye West, XXXTENTACION",
+      "verdict": "mixed (possible artifact, broad catalog)",
+      "reason": "Artist string has ambiguous/duplicate naming but the anomaly is broad-based; may reflect a genuine multi-artist entity."
+    },
+    {
+      "artist_string": "Karol G",
+      "flag_types": [
+        "catalog_size"
+      ],
+      "song_count": 4,
+      "median_streams": 179885820.0,
+      "total_streams": 1260876433.0,
+      "driver_classification": [
+        "one/few songs"
+      ],
+      "naming_artifact_note": "substring of other artist string(s): Karol G, Becky G; Karol G, Ovy On The Drums; Karol G, Quevedo; Karol G, Romeo Santos; Karol G, Shakira",
+      "verdict": "aggregation/naming artifact",
+      "reason": "Artist string has ambiguous/duplicate naming and the anomaly is concentrated in one/few songs; grouping likely mixes entities."
+    },
+    {
+      "artist_string": "Kendrick Lamar",
+      "flag_types": [
+        "catalog_size",
+        "performance"
+      ],
+      "song_count": 12,
+      "median_streams": 66581581.5,
+      "total_streams": 3033135947.0,
+      "driver_classification": [
+        "one/few songs"
+      ],
+      "naming_artifact_note": "substring of other artist string(s): Kendrick Lamar, Baby Keem; Kendrick Lamar, Beth Gibbons; Kendrick Lamar, Beyonc\u00ef\u00bf; Kendrick Lamar, Blxst, Amanda Reifer; Kendrick Lamar, Ghostface Killah, Summer Walker",
+      "verdict": "aggregation/naming artifact",
+      "reason": "Artist string has ambiguous/duplicate naming and the anomaly is concentrated in one/few songs; grouping likely mixes entities."
+    },
+    {
+      "artist_string": "LE SSERAFIM",
+      "flag_types": [
+        "catalog_size"
+      ],
+      "song_count": 2,
+      "median_streams": 265274786.5,
+      "total_streams": 530549573.0,
+      "driver_classification": [
+        "one/few songs"
+      ],
+      "naming_artifact_note": "substring of other artist string(s): Nile Rodgers, LE SSERAFIM",
+      "verdict": "aggregation/naming artifact",
+      "reason": "Artist string has ambiguous/duplicate naming and the anomaly is concentrated in one/few songs; grouping likely mixes entities."
+    },
+    {
+      "artist_string": "Labrinth",
+      "flag_types": [
+        "catalog_size",
+        "performance"
+      ],
+      "song_count": 7,
+      "median_streams": 282883169.0,
+      "total_streams": 2312730131.0,
+      "driver_classification": [
+        "broad catalog"
+      ],
+      "naming_artifact_note": "substring of other artist string(s): Labrinth, Zendaya",
+      "verdict": "mixed (possible artifact, broad catalog)",
+      "reason": "Artist string has ambiguous/duplicate naming but the anomaly is broad-based; may reflect a genuine multi-artist entity."
+    },
+    {
+      "artist_string": "Lady Gaga",
+      "flag_types": [
+        "catalog_size"
+      ],
+      "song_count": 2,
+      "median_streams": 305413365.0,
+      "total_streams": 610826730.0,
+      "driver_classification": [
+        "one/few songs"
+      ],
+      "naming_artifact_note": "substring of other artist string(s): Lady Gaga, Bradley Cooper",
+      "verdict": "aggregation/naming artifact",
+      "reason": "Artist string has ambiguous/duplicate naming and the anomaly is concentrated in one/few songs; grouping likely mixes entities."
+    },
+    {
+      "artist_string": "Lady Gaga, Bradley Cooper",
+      "flag_types": [
+        "performance"
+      ],
+      "song_count": 1,
+      "median_streams": 2159346687.0,
+      "total_streams": 2159346687.0,
+      "driver_classification": [
+        "one/few songs"
+      ],
+      "naming_artifact_note": "contains collaboration separator/marker",
+      "verdict": "aggregation/naming artifact",
+      "reason": "Artist string has ambiguous/duplicate naming and the anomaly is concentrated in one/few songs; grouping likely mixes entities."
+    },
+    {
+      "artist_string": "Lana Del Rey",
+      "flag_types": [
+        "catalog_size"
+      ],
+      "song_count": 3,
+      "median_streams": 284819874.0,
+      "total_streams": 1396024922.0,
+      "driver_classification": [
+        "one/few songs"
+      ],
+      "naming_artifact_note": "substring of other artist string(s): Lana Del Rey, Taylor Swift; Taylor Swift, Lana Del Rey; The Weeknd, Lana Del Rey",
+      "verdict": "aggregation/naming artifact",
+      "reason": "Artist string has ambiguous/duplicate naming and the anomaly is concentrated in one/few songs; grouping likely mixes entities."
+    },
+    {
+      "artist_string": "Lewis Capaldi",
+      "flag_types": [
+        "catalog_size",
+        "performance"
+      ],
+      "song_count": 3,
+      "median_streams": 1608045237.0,
+      "total_streams": 4734698360.0,
+      "driver_classification": [
+        "one/few songs"
+      ],
+      "naming_artifact_note": "",
+      "verdict": "plausible but concentrated (one/few songs)",
+      "reason": "Anomaly is driven by one/few songs; plausible exceptional hit rather than a broad catalog effect."
+    },
+    {
+      "artist_string": "Lil Baby",
+      "flag_types": [
+        "catalog_size"
+      ],
+      "song_count": 2,
+      "median_streams": 93669706.0,
+      "total_streams": 187339412.0,
+      "driver_classification": [
+        "one/few songs"
+      ],
+      "naming_artifact_note": "substring of other artist string(s): Drake, DJ Khaled, Lil Baby; Gunna, Lil Baby; Nicki Minaj, Lil Baby",
+      "verdict": "aggregation/naming artifact",
+      "reason": "Artist string has ambiguous/duplicate naming and the anomaly is concentrated in one/few songs; grouping likely mixes entities."
+    },
+    {
+      "artist_string": "Lil Nas X",
+      "flag_types": [
+        "catalog_size",
+        "performance"
+      ],
+      "song_count": 3,
+      "median_streams": 920797189.0,
+      "total_streams": 2988745319.0,
+      "driver_classification": [
+        "one/few songs"
+      ],
+      "naming_artifact_note": "contains collaboration separator/marker; substring of other artist string(s): Jack Harlow, Lil Nas X",
+      "verdict": "aggregation/naming artifact",
+      "reason": "Artist string has ambiguous/duplicate naming and the anomaly is concentrated in one/few songs; grouping likely mixes entities."
+    },
+    {
+      "artist_string": "Linkin Park",
+      "flag_types": [
+        "catalog_size",
+        "performance"
+      ],
+      "song_count": 2,
+      "median_streams": 1492795306.5,
+      "total_streams": 2985590613.0,
+      "driver_classification": [
+        "one/few songs"
+      ],
+      "naming_artifact_note": "",
+      "verdict": "plausible but concentrated (one/few songs)",
+      "reason": "Anomaly is driven by one/few songs; plausible exceptional hit rather than a broad catalog effect."
+    },
+    {
+      "artist_string": "Lizzo",
+      "flag_types": [
+        "catalog_size",
+        "performance"
+      ],
+      "song_count": 3,
+      "median_streams": 723894473.0,
+      "total_streams": 1695478069.0,
+      "driver_classification": [
+        "broad catalog"
+      ],
+      "naming_artifact_note": "",
+      "verdict": "plausible exceptional catalog/performance",
+      "reason": "Anomaly is broad-based across the catalog with no naming ambiguity detected."
+    },
+    {
+      "artist_string": "Lord Huron",
+      "flag_types": [
+        "performance"
+      ],
+      "song_count": 1,
+      "median_streams": 1410088830.0,
+      "total_streams": 1410088830.0,
+      "driver_classification": [
+        "one/few songs"
+      ],
+      "naming_artifact_note": "",
+      "verdict": "plausible but concentrated (one/few songs)",
+      "reason": "Anomaly is driven by one/few songs; plausible exceptional hit rather than a broad catalog effect."
+    },
+    {
+      "artist_string": "Mambo Kingz, DJ Luian, Anuel Aa",
+      "flag_types": [
+        "catalog_size"
+      ],
+      "song_count": 2,
+      "median_streams": 98628647.5,
+      "total_streams": 197257295.0,
+      "driver_classification": [
+        "one/few songs"
+      ],
+      "naming_artifact_note": "contains collaboration separator/marker",
+      "verdict": "aggregation/naming artifact",
+      "reason": "Artist string has ambiguous/duplicate naming and the anomaly is concentrated in one/few songs; grouping likely mixes entities."
+    },
+    {
+      "artist_string": "Manuel Turizo",
+      "flag_types": [
+        "performance"
+      ],
+      "song_count": 1,
+      "median_streams": 1214083358.0,
+      "total_streams": 1214083358.0,
+      "driver_classification": [
+        "one/few songs"
+      ],
+      "naming_artifact_note": "substring of other artist string(s): Marshmello, Manuel Turizo; Sebastian Yatra, Manuel Turizo, Be\u00ef\u00bf\u00bd\u00ef",
+      "verdict": "aggregation/naming artifact",
+      "reason": "Artist string has ambiguous/duplicate naming and the anomaly is concentrated in one/few songs; grouping likely mixes entities."
+    },
+    {
+      "artist_string": "Mariah Carey",
+      "flag_types": [
+        "performance"
+      ],
+      "song_count": 1,
+      "median_streams": 1449779435.0,
+      "total_streams": 1449779435.0,
+      "driver_classification": [
+        "one/few songs"
+      ],
+      "naming_artifact_note": "",
+      "verdict": "plausible but concentrated (one/few songs)",
+      "reason": "Anomaly is driven by one/few songs; plausible exceptional hit rather than a broad catalog effect."
+    },
+    {
+      "artist_string": "Maroon 5",
+      "flag_types": [
+        "performance"
+      ],
+      "song_count": 1,
+      "median_streams": 1759567999.0,
+      "total_streams": 1759567999.0,
+      "driver_classification": [
+        "one/few songs"
+      ],
+      "naming_artifact_note": "substring of other artist string(s): Maroon 5, Wiz Khalifa",
+      "verdict": "aggregation/naming artifact",
+      "reason": "Artist string has ambiguous/duplicate naming and the anomaly is concentrated in one/few songs; grouping likely mixes entities."
+    },
+    {
+      "artist_string": "Maroon 5, Wiz Khalifa",
+      "flag_types": [
+        "performance"
+      ],
+      "song_count": 1,
+      "median_streams": 1479264469.0,
+      "total_streams": 1479264469.0,
+      "driver_classification": [
+        "one/few songs"
+      ],
+      "naming_artifact_note": "contains collaboration separator/marker",
+      "verdict": "aggregation/naming artifact",
+      "reason": "Artist string has ambiguous/duplicate naming and the anomaly is concentrated in one/few songs; grouping likely mixes entities."
+    },
+    {
+      "artist_string": "Michael Bubl\u00ef\u00bf",
+      "flag_types": [
+        "catalog_size"
+      ],
+      "song_count": 2,
+      "median_streams": 641903365.5,
+      "total_streams": 1283806731.0,
+      "driver_classification": [
+        "one/few songs"
+      ],
+      "naming_artifact_note": "",
+      "verdict": "plausible but concentrated (one/few songs)",
+      "reason": "Anomaly is driven by one/few songs; plausible exceptional hit rather than a broad catalog effect."
+    },
+    {
+      "artist_string": "Miley Cyrus",
+      "flag_types": [
+        "catalog_size",
+        "performance"
+      ],
+      "song_count": 2,
+      "median_streams": 943685385.0,
+      "total_streams": 1887370770.0,
+      "driver_classification": [
+        "one/few songs"
+      ],
+      "naming_artifact_note": "",
+      "verdict": "plausible but concentrated (one/few songs)",
+      "reason": "Anomaly is driven by one/few songs; plausible exceptional hit rather than a broad catalog effect."
+    },
+    {
+      "artist_string": "Morgan Wallen",
+      "flag_types": [
+        "catalog_size",
+        "performance"
+      ],
+      "song_count": 11,
+      "median_streams": 95623148.0,
+      "total_streams": 1666199217.0,
+      "driver_classification": [
+        "broad catalog"
+      ],
+      "naming_artifact_note": "substring of other artist string(s): Lil Durk, Morgan Wallen; Morgan Wallen, Eric Church",
+      "verdict": "mixed (possible artifact, broad catalog)",
+      "reason": "Artist string has ambiguous/duplicate naming but the anomaly is broad-based; may reflect a genuine multi-artist entity."
+    },
+    {
+      "artist_string": "M\u00ef\u00bf\u00bd\u00ef\u00bf\u00bdne",
+      "flag_types": [
+        "catalog_size",
+        "performance"
+      ],
+      "song_count": 4,
+      "median_streams": 541364192.0,
+      "total_streams": 2675632206.0,
+      "driver_classification": [
+        "one/few songs"
+      ],
+      "naming_artifact_note": "",
+      "verdict": "plausible but concentrated (one/few songs)",
+      "reason": "Anomaly is driven by one/few songs; plausible exceptional hit rather than a broad catalog effect."
+    },
+    {
+      "artist_string": "Nat King Cole",
+      "flag_types": [
+        "catalog_size"
+      ],
+      "song_count": 2,
+      "median_streams": 258399839.5,
+      "total_streams": 516799679.0,
+      "driver_classification": [
+        "one/few songs"
+      ],
+      "naming_artifact_note": "",
+      "verdict": "plausible but concentrated (one/few songs)",
+      "reason": "Anomaly is driven by one/few songs; plausible exceptional hit rather than a broad catalog effect."
+    },
+    {
+      "artist_string": "NewJeans",
+      "flag_types": [
+        "catalog_size",
+        "performance"
+      ],
+      "song_count": 6,
+      "median_streams": 314095063.5,
+      "total_streams": 1544567007.0,
+      "driver_classification": [
+        "broad catalog"
+      ],
+      "naming_artifact_note": "",
+      "verdict": "plausible exceptional catalog/performance",
+      "reason": "Anomaly is broad-based across the catalog with no naming ambiguity detected."
+    },
+    {
+      "artist_string": "Nicki Minaj",
+      "flag_types": [
+        "catalog_size"
+      ],
+      "song_count": 2,
+      "median_streams": 255052534.5,
+      "total_streams": 510105069.0,
+      "driver_classification": [
+        "one/few songs"
+      ],
+      "naming_artifact_note": "substring of other artist string(s): Nicki Minaj, Aqua, Ice Spice; Nicki Minaj, Ice Spice; Nicki Minaj, Lil Baby",
+      "verdict": "aggregation/naming artifact",
+      "reason": "Artist string has ambiguous/duplicate naming and the anomaly is concentrated in one/few songs; grouping likely mixes entities."
+    },
+    {
+      "artist_string": "Nicki Minaj, Lil Baby",
+      "flag_types": [
+        "catalog_size"
+      ],
+      "song_count": 2,
+      "median_streams": 73032659.0,
+      "total_streams": 146065318.0,
+      "driver_classification": [
+        "one/few songs"
+      ],
+      "naming_artifact_note": "contains collaboration separator/marker",
+      "verdict": "aggregation/naming artifact",
+      "reason": "Artist string has ambiguous/duplicate naming and the anomaly is concentrated in one/few songs; grouping likely mixes entities."
+    },
+    {
+      "artist_string": "Nirvana",
+      "flag_types": [
+        "catalog_size",
+        "performance"
+      ],
+      "song_count": 2,
+      "median_streams": 1029419894.5,
+      "total_streams": 2058839789.0,
+      "driver_classification": [
+        "one/few songs"
+      ],
+      "naming_artifact_note": "",
+      "verdict": "plausible but concentrated (one/few songs)",
+      "reason": "Anomaly is driven by one/few songs; plausible exceptional hit rather than a broad catalog effect."
+    },
+    {
+      "artist_string": "Olivia Rodrigo",
+      "flag_types": [
+        "catalog_size",
+        "performance"
+      ],
+      "song_count": 7,
+      "median_streams": 850608354.0,
+      "total_streams": 7442148916.0,
+      "driver_classification": [
+        "broad catalog"
+      ],
+      "naming_artifact_note": "",
+      "verdict": "plausible exceptional catalog/performance",
+      "reason": "Anomaly is broad-based across the catalog with no naming ambiguity detected."
+    },
+    {
+      "artist_string": "OneRepublic",
+      "flag_types": [
+        "catalog_size",
+        "performance"
+      ],
+      "song_count": 2,
+      "median_streams": 1548574801.5,
+      "total_streams": 3097149603.0,
+      "driver_classification": [
+        "one/few songs"
+      ],
+      "naming_artifact_note": "",
+      "verdict": "plausible but concentrated (one/few songs)",
+      "reason": "Anomaly is driven by one/few songs; plausible exceptional hit rather than a broad catalog effect."
+    },
+    {
+      "artist_string": "Paulo Londra",
+      "flag_types": [
+        "catalog_size"
+      ],
+      "song_count": 2,
+      "median_streams": 165113804.5,
+      "total_streams": 330227609.0,
+      "driver_classification": [
+        "one/few songs"
+      ],
+      "naming_artifact_note": "substring of other artist string(s): Bizarrap, Paulo Londra; Feid, Paulo Londra",
+      "verdict": "aggregation/naming artifact",
+      "reason": "Artist string has ambiguous/duplicate naming and the anomaly is concentrated in one/few songs; grouping likely mixes entities."
+    },
+    {
+      "artist_string": "Peso Pluma",
+      "flag_types": [
+        "catalog_size"
+      ],
+      "song_count": 2,
+      "median_streams": 212700029.0,
+      "total_streams": 425400058.0,
+      "driver_classification": [
+        "one/few songs"
+      ],
+      "naming_artifact_note": "substring of other artist string(s): BLESSD, Peso Pluma; Becky G, Peso Pluma; Bizarrap, Peso Pluma; Eslabon Armado, Peso Pluma; Fuerza Regida, Peso Pluma",
+      "verdict": "aggregation/naming artifact",
+      "reason": "Artist string has ambiguous/duplicate naming and the anomaly is concentrated in one/few songs; grouping likely mixes entities."
+    },
+    {
+      "artist_string": "Post Malone",
+      "flag_types": [
+        "catalog_size",
+        "performance"
+      ],
+      "song_count": 3,
+      "median_streams": 172825906.0,
+      "total_streams": 2319942143.0,
+      "driver_classification": [
+        "one/few songs"
+      ],
+      "naming_artifact_note": "substring of other artist string(s): Post Malone, Doja Cat; Post Malone, Roddy Ricch; Post Malone, Swae Lee; The Weeknd, Post Malone",
+      "verdict": "aggregation/naming artifact",
+      "reason": "Artist string has ambiguous/duplicate naming and the anomaly is concentrated in one/few songs; grouping likely mixes entities."
+    },
+    {
+      "artist_string": "Post Malone, Swae Lee",
+      "flag_types": [
+        "performance"
+      ],
+      "song_count": 1,
+      "median_streams": 2808096550.0,
+      "total_streams": 2808096550.0,
+      "driver_classification": [
+        "one/few songs"
+      ],
+      "naming_artifact_note": "contains collaboration separator/marker",
+      "verdict": "aggregation/naming artifact",
+      "reason": "Artist string has ambiguous/duplicate naming and the anomaly is concentrated in one/few songs; grouping likely mixes entities."
+    },
+    {
+      "artist_string": "Queen",
+      "flag_types": [
+        "performance"
+      ],
+      "song_count": 1,
+      "median_streams": 2197010679.0,
+      "total_streams": 2197010679.0,
+      "driver_classification": [
+        "one/few songs"
+      ],
+      "naming_artifact_note": "",
+      "verdict": "plausible but concentrated (one/few songs)",
+      "reason": "Anomaly is driven by one/few songs; plausible exceptional hit rather than a broad catalog effect."
+    },
+    {
+      "artist_string": "Quevedo",
+      "flag_types": [
+        "catalog_size"
+      ],
+      "song_count": 4,
+      "median_streams": 268880460.5,
+      "total_streams": 977071326.0,
+      "driver_classification": [
+        "broad catalog"
+      ],
+      "naming_artifact_note": "substring of other artist string(s): Bizarrap, Quevedo; De La Ghetto, Duki, Quevedo; Feid, Mora, Saiko, Quevedo; Karol G, Quevedo; Myke Towers, Quevedo",
+      "verdict": "mixed (possible artifact, broad catalog)",
+      "reason": "Artist string has ambiguous/duplicate naming but the anomaly is broad-based; may reflect a genuine multi-artist entity."
+    },
+    {
+      "artist_string": "RAYE, 070 Shake",
+      "flag_types": [
+        "catalog_size"
+      ],
+      "song_count": 2,
+      "median_streams": 358322553.0,
+      "total_streams": 716645106.0,
+      "driver_classification": [
+        "one/few songs"
+      ],
+      "naming_artifact_note": "contains collaboration separator/marker",
+      "verdict": "aggregation/naming artifact",
+      "reason": "Artist string has ambiguous/duplicate naming and the anomaly is concentrated in one/few songs; grouping likely mixes entities."
+    },
+    {
+      "artist_string": "ROSAL\u00ef\u00bf\u00bd",
+      "flag_types": [
+        "catalog_size"
+      ],
+      "song_count": 2,
+      "median_streams": 453679035.0,
+      "total_streams": 907358070.0,
+      "driver_classification": [
+        "one/few songs"
+      ],
+      "naming_artifact_note": "substring of other artist string(s): Rauw Alejandro, ROSAL\u00ef\u00bf\u00bd; The Weeknd, ROSAL\u00ef\u00bf\u00bd; Wisin & Yandel, ROSAL\u00ef\u00bf\u00bd",
+      "verdict": "aggregation/naming artifact",
+      "reason": "Artist string has ambiguous/duplicate naming and the anomaly is concentrated in one/few songs; grouping likely mixes entities."
+    },
+    {
+      "artist_string": "Radiohead",
+      "flag_types": [
+        "performance"
+      ],
+      "song_count": 1,
+      "median_streams": 1271293243.0,
+      "total_streams": 1271293243.0,
+      "driver_classification": [
+        "one/few songs"
+      ],
+      "naming_artifact_note": "",
+      "verdict": "plausible but concentrated (one/few songs)",
+      "reason": "Anomaly is driven by one/few songs; plausible exceptional hit rather than a broad catalog effect."
+    },
+    {
+      "artist_string": "Rauw Alejandro",
+      "flag_types": [
+        "catalog_size",
+        "performance"
+      ],
+      "song_count": 2,
+      "median_streams": 817301089.5,
+      "total_streams": 1634602179.0,
+      "driver_classification": [
+        "one/few songs"
+      ],
+      "naming_artifact_note": "substring of other artist string(s): Alvaro Diaz, Rauw Alejandro; Baby Rasta, Rauw Alejandro; Bad Bunny, Rauw Alejandro; Brray, Rauw Alejandro, Lyanno; Chencho Corleone, Rauw Alejandro",
+      "verdict": "aggregation/naming artifact",
+      "reason": "Artist string has ambiguous/duplicate naming and the anomaly is concentrated in one/few songs; grouping likely mixes entities."
+    },
+    {
+      "artist_string": "Rauw Alejandro, Bizarrap",
+      "flag_types": [
+        "catalog_size"
+      ],
+      "song_count": 2,
+      "median_streams": 60584302.5,
+      "total_streams": 121168605.0,
+      "driver_classification": [
+        "one/few songs"
+      ],
+      "naming_artifact_note": "contains collaboration separator/marker",
+      "verdict": "aggregation/naming artifact",
+      "reason": "Artist string has ambiguous/duplicate naming and the anomaly is concentrated in one/few songs; grouping likely mixes entities."
+    },
+    {
+      "artist_string": "Ray Dalton, Ryan Lewis, Macklemore",
+      "flag_types": [
+        "performance"
+      ],
+      "song_count": 1,
+      "median_streams": 1953533826.0,
+      "total_streams": 1953533826.0,
+      "driver_classification": [
+        "one/few songs"
+      ],
+      "naming_artifact_note": "contains collaboration separator/marker",
+      "verdict": "aggregation/naming artifact",
+      "reason": "Artist string has ambiguous/duplicate naming and the anomaly is concentrated in one/few songs; grouping likely mixes entities."
+    },
+    {
+      "artist_string": "Rihanna, Calvin Harris",
+      "flag_types": [
+        "performance"
+      ],
+      "song_count": 1,
+      "median_streams": 1235005533.0,
+      "total_streams": 1235005533.0,
+      "driver_classification": [
+        "one/few songs"
+      ],
+      "naming_artifact_note": "contains collaboration separator/marker",
+      "verdict": "aggregation/naming artifact",
+      "reason": "Artist string has ambiguous/duplicate naming and the anomaly is concentrated in one/few songs; grouping likely mixes entities."
+    },
+    {
+      "artist_string": "Rosa Linn",
+      "flag_types": [
+        "catalog_size",
+        "performance"
+      ],
+      "song_count": 2,
+      "median_streams": 718837031.5,
+      "total_streams": 1437674063.0,
+      "driver_classification": [
+        "one/few songs"
+      ],
+      "naming_artifact_note": "",
+      "verdict": "plausible but concentrated (one/few songs)",
+      "reason": "Anomaly is driven by one/few songs; plausible exceptional hit rather than a broad catalog effect."
+    },
+    {
+      "artist_string": "Ryan Castro",
+      "flag_types": [
+        "catalog_size"
+      ],
+      "song_count": 2,
+      "median_streams": 313013231.5,
+      "total_streams": 626026463.0,
+      "driver_classification": [
+        "one/few songs"
+      ],
+      "naming_artifact_note": "substring of other artist string(s): Sog, Ryan Castro, Peso Pluma",
+      "verdict": "aggregation/naming artifact",
+      "reason": "Artist string has ambiguous/duplicate naming and the anomaly is concentrated in one/few songs; grouping likely mixes entities."
+    },
+    {
+      "artist_string": "SZA",
+      "flag_types": [
+        "catalog_size",
+        "performance"
+      ],
+      "song_count": 19,
+      "median_streams": 98709329.0,
+      "total_streams": 4557811204.0,
+      "driver_classification": [
+        "broad catalog"
+      ],
+      "naming_artifact_note": "substring of other artist string(s): SZA, Doja Cat; SZA, Don Toliver; SZA, Phoebe Bridgers; SZA, Travis Scott",
+      "verdict": "mixed (possible artifact, broad catalog)",
+      "reason": "Artist string has ambiguous/duplicate naming but the anomaly is broad-based; may reflect a genuine multi-artist entity."
+    },
+    {
+      "artist_string": "SZA, Doja Cat",
+      "flag_types": [
+        "performance"
+      ],
+      "song_count": 1,
+      "median_streams": 1575467011.0,
+      "total_streams": 1575467011.0,
+      "driver_classification": [
+        "one/few songs"
+      ],
+      "naming_artifact_note": "contains collaboration separator/marker",
+      "verdict": "aggregation/naming artifact",
+      "reason": "Artist string has ambiguous/duplicate naming and the anomaly is concentrated in one/few songs; grouping likely mixes entities."
+    },
+    {
+      "artist_string": "Sam Smith",
+      "flag_types": [
+        "performance"
+      ],
+      "song_count": 1,
+      "median_streams": 1606986953.0,
+      "total_streams": 1606986953.0,
+      "driver_classification": [
+        "one/few songs"
+      ],
+      "naming_artifact_note": "substring of other artist string(s): Sam Smith, Calvin Harris, Jessie Reyez; Sam Smith, Kim Petras",
+      "verdict": "aggregation/naming artifact",
+      "reason": "Artist string has ambiguous/duplicate naming and the anomaly is concentrated in one/few songs; grouping likely mixes entities."
+    },
+    {
+      "artist_string": "Sam Smith, Kim Petras",
+      "flag_types": [
+        "performance"
+      ],
+      "song_count": 1,
+      "median_streams": 1230675890.0,
+      "total_streams": 1230675890.0,
+      "driver_classification": [
+        "one/few songs"
+      ],
+      "naming_artifact_note": "contains collaboration separator/marker",
+      "verdict": "aggregation/naming artifact",
+      "reason": "Artist string has ambiguous/duplicate naming and the anomaly is concentrated in one/few songs; grouping likely mixes entities."
+    },
+    {
+      "artist_string": "Sebastian Yatra",
+      "flag_types": [
+        "catalog_size"
+      ],
+      "song_count": 2,
+      "median_streams": 338976617.0,
+      "total_streams": 677953234.0,
+      "driver_classification": [
+        "one/few songs"
+      ],
+      "naming_artifact_note": "substring of other artist string(s): Sebastian Yatra, Manuel Turizo, Be\u00ef\u00bf\u00bd\u00ef",
+      "verdict": "aggregation/naming artifact",
+      "reason": "Artist string has ambiguous/duplicate naming and the anomaly is concentrated in one/few songs; grouping likely mixes entities."
+    },
+    {
+      "artist_string": "Shawn Mendes",
+      "flag_types": [
+        "catalog_size",
+        "performance"
+      ],
+      "song_count": 3,
+      "median_streams": 287201015.0,
+      "total_streams": 2256812464.0,
+      "driver_classification": [
+        "one/few songs"
+      ],
+      "naming_artifact_note": "substring of other artist string(s): Shawn Mendes, Camila Cabello",
+      "verdict": "aggregation/naming artifact",
+      "reason": "Artist string has ambiguous/duplicate naming and the anomaly is concentrated in one/few songs; grouping likely mixes entities."
+    },
+    {
+      "artist_string": "Shawn Mendes, Camila Cabello",
+      "flag_types": [
+        "performance"
+      ],
+      "song_count": 1,
+      "median_streams": 2484812918.0,
+      "total_streams": 2484812918.0,
+      "driver_classification": [
+        "one/few songs"
+      ],
+      "naming_artifact_note": "contains collaboration separator/marker",
+      "verdict": "aggregation/naming artifact",
+      "reason": "Artist string has ambiguous/duplicate naming and the anomaly is concentrated in one/few songs; grouping likely mixes entities."
+    },
+    {
+      "artist_string": "Sia",
+      "flag_types": [
+        "catalog_size",
+        "performance"
+      ],
+      "song_count": 2,
+      "median_streams": 814974810.0,
+      "total_streams": 1629949620.0,
+      "driver_classification": [
+        "one/few songs"
+      ],
+      "naming_artifact_note": "",
+      "verdict": "plausible but concentrated (one/few songs)",
+      "reason": "Anomaly is driven by one/few songs; plausible exceptional hit rather than a broad catalog effect."
+    },
+    {
+      "artist_string": "Steve Lacy",
+      "flag_types": [
+        "catalog_size",
+        "performance"
+      ],
+      "song_count": 3,
+      "median_streams": 822633917.0,
+      "total_streams": 1945132459.0,
+      "driver_classification": [
+        "broad catalog"
+      ],
+      "naming_artifact_note": "",
+      "verdict": "plausible exceptional catalog/performance",
+      "reason": "Anomaly is broad-based across the catalog with no naming ambiguity detected."
+    },
+    {
+      "artist_string": "Stray Kids",
+      "flag_types": [
+        "catalog_size"
+      ],
+      "song_count": 2,
+      "median_streams": 138865518.0,
+      "total_streams": 277731036.0,
+      "driver_classification": [
+        "one/few songs"
+      ],
+      "naming_artifact_note": "",
+      "verdict": "plausible but concentrated (one/few songs)",
+      "reason": "Anomaly is driven by one/few songs; plausible exceptional hit rather than a broad catalog effect."
+    },
+    {
+      "artist_string": "TWICE",
+      "flag_types": [
+        "catalog_size"
+      ],
+      "song_count": 2,
+      "median_streams": 267689866.5,
+      "total_streams": 535379733.0,
+      "driver_classification": [
+        "one/few songs"
+      ],
+      "naming_artifact_note": "",
+      "verdict": "plausible but concentrated (one/few songs)",
+      "reason": "Anomaly is driven by one/few songs; plausible exceptional hit rather than a broad catalog effect."
+    },
+    {
+      "artist_string": "Tate McRae",
+      "flag_types": [
+        "catalog_size",
+        "performance"
+      ],
+      "song_count": 2,
+      "median_streams": 761646014.0,
+      "total_streams": 1523292028.0,
+      "driver_classification": [
+        "one/few songs"
+      ],
+      "naming_artifact_note": "",
+      "verdict": "plausible but concentrated (one/few songs)",
+      "reason": "Anomaly is driven by one/few songs; plausible exceptional hit rather than a broad catalog effect."
+    },
+    {
+      "artist_string": "Taylor Swift",
+      "flag_types": [
+        "catalog_size",
+        "performance"
+      ],
+      "song_count": 34,
+      "median_streams": 322967023.5,
+      "total_streams": 14053658300.0,
+      "driver_classification": [
+        "broad catalog"
+      ],
+      "naming_artifact_note": "substring of other artist string(s): Ed Sheeran, Taylor Swift; Lana Del Rey, Taylor Swift; Taylor Swift, Ice Spice; Taylor Swift, Lana Del Rey",
+      "verdict": "mixed (possible artifact, broad catalog)",
+      "reason": "Artist string has ambiguous/duplicate naming but the anomaly is broad-based; may reflect a genuine multi-artist entity."
+    },
+    {
+      "artist_string": "Tears For Fears",
+      "flag_types": [
+        "performance"
+      ],
+      "song_count": 1,
+      "median_streams": 1205951614.0,
+      "total_streams": 1205951614.0,
+      "driver_classification": [
+        "one/few songs"
+      ],
+      "naming_artifact_note": "",
+      "verdict": "plausible but concentrated (one/few songs)",
+      "reason": "Anomaly is driven by one/few songs; plausible exceptional hit rather than a broad catalog effect."
+    },
+    {
+      "artist_string": "The Chainsmokers, Coldplay",
+      "flag_types": [
+        "performance"
+      ],
+      "song_count": 1,
+      "median_streams": 2204080728.0,
+      "total_streams": 2204080728.0,
+      "driver_classification": [
+        "one/few songs"
+      ],
+      "naming_artifact_note": "contains collaboration separator/marker",
+      "verdict": "aggregation/naming artifact",
+      "reason": "Artist string has ambiguous/duplicate naming and the anomaly is concentrated in one/few songs; grouping likely mixes entities."
+    },
+    {
+      "artist_string": "The Chainsmokers, Halsey",
+      "flag_types": [
+        "performance"
+      ],
+      "song_count": 1,
+      "median_streams": 2591224264.0,
+      "total_streams": 2591224264.0,
+      "driver_classification": [
+        "one/few songs"
+      ],
+      "naming_artifact_note": "contains collaboration separator/marker",
+      "verdict": "aggregation/naming artifact",
+      "reason": "Artist string has ambiguous/duplicate naming and the anomaly is concentrated in one/few songs; grouping likely mixes entities."
+    },
+    {
+      "artist_string": "The Goo Goo Dolls",
+      "flag_types": [
+        "performance"
+      ],
+      "song_count": 1,
+      "median_streams": 1284942608.0,
+      "total_streams": 1284942608.0,
+      "driver_classification": [
+        "one/few songs"
+      ],
+      "naming_artifact_note": "",
+      "verdict": "plausible but concentrated (one/few songs)",
+      "reason": "Anomaly is driven by one/few songs; plausible exceptional hit rather than a broad catalog effect."
+    },
+    {
+      "artist_string": "The Kid Laroi",
+      "flag_types": [
+        "catalog_size"
+      ],
+      "song_count": 2,
+      "median_streams": 196140054.0,
+      "total_streams": 392280108.0,
+      "driver_classification": [
+        "one/few songs"
+      ],
+      "naming_artifact_note": "substring of other artist string(s): Justin Bieber, The Kid Laroi",
+      "verdict": "aggregation/naming artifact",
+      "reason": "Artist string has ambiguous/duplicate naming and the anomaly is concentrated in one/few songs; grouping likely mixes entities."
+    },
+    {
+      "artist_string": "The Killers",
+      "flag_types": [
+        "performance"
+      ],
+      "song_count": 1,
+      "median_streams": 1806617704.0,
+      "total_streams": 1806617704.0,
+      "driver_classification": [
+        "one/few songs"
+      ],
+      "naming_artifact_note": "",
+      "verdict": "plausible but concentrated (one/few songs)",
+      "reason": "Anomaly is driven by one/few songs; plausible exceptional hit rather than a broad catalog effect."
+    },
+    {
+      "artist_string": "The Neighbourhood",
+      "flag_types": [
+        "catalog_size",
+        "performance"
+      ],
+      "song_count": 3,
+      "median_streams": 1127468248.0,
+      "total_streams": 4010009939.0,
+      "driver_classification": [
+        "one/few songs"
+      ],
+      "naming_artifact_note": "",
+      "verdict": "plausible but concentrated (one/few songs)",
+      "reason": "Anomaly is driven by one/few songs; plausible exceptional hit rather than a broad catalog effect."
+    },
+    {
+      "artist_string": "The Police",
+      "flag_types": [
+        "performance"
+      ],
+      "song_count": 1,
+      "median_streams": 1593270737.0,
+      "total_streams": 1593270737.0,
+      "driver_classification": [
+        "one/few songs"
+      ],
+      "naming_artifact_note": "",
+      "verdict": "plausible but concentrated (one/few songs)",
+      "reason": "Anomaly is driven by one/few songs; plausible exceptional hit rather than a broad catalog effect."
+    },
+    {
+      "artist_string": "The Weeknd",
+      "flag_types": [
+        "catalog_size",
+        "performance"
+      ],
+      "song_count": 22,
+      "median_streams": 263726852.0,
+      "total_streams": 14185552870.0,
+      "driver_classification": [
+        "broad catalog"
+      ],
+      "naming_artifact_note": "substring of other artist string(s): Ariana Grande, The Weeknd; Doja Cat, The Weeknd; The Weeknd, 21 Savage, Metro Boomin; The Weeknd, Daft Punk; The Weeknd, Future",
+      "verdict": "mixed (possible artifact, broad catalog)",
+      "reason": "Artist string has ambiguous/duplicate naming but the anomaly is broad-based; may reflect a genuine multi-artist entity."
+    },
+    {
+      "artist_string": "The Weeknd, Daft Punk",
+      "flag_types": [
+        "performance"
+      ],
+      "song_count": 1,
+      "median_streams": 2565529693.0,
+      "total_streams": 2565529693.0,
+      "driver_classification": [
+        "one/few songs"
+      ],
+      "naming_artifact_note": "contains collaboration separator/marker",
+      "verdict": "aggregation/naming artifact",
+      "reason": "Artist string has ambiguous/duplicate naming and the anomaly is concentrated in one/few songs; grouping likely mixes entities."
+    },
+    {
+      "artist_string": "The Weeknd, Gesaffelstein",
+      "flag_types": [
+        "catalog_size"
+      ],
+      "song_count": 2,
+      "median_streams": 696102063.0,
+      "total_streams": 1392204126.0,
+      "driver_classification": [
+        "one/few songs"
+      ],
+      "naming_artifact_note": "contains collaboration separator/marker",
+      "verdict": "aggregation/naming artifact",
+      "reason": "Artist string has ambiguous/duplicate naming and the anomaly is concentrated in one/few songs; grouping likely mixes entities."
+    },
+    {
+      "artist_string": "ThxSoMch",
+      "flag_types": [
+        "catalog_size"
+      ],
+      "song_count": 2,
+      "median_streams": 302543074.0,
+      "total_streams": 605086148.0,
+      "driver_classification": [
+        "one/few songs"
+      ],
+      "naming_artifact_note": "",
+      "verdict": "plausible but concentrated (one/few songs)",
+      "reason": "Anomaly is driven by one/few songs; plausible exceptional hit rather than a broad catalog effect."
+    },
+    {
+      "artist_string": "Tom Odell",
+      "flag_types": [
+        "performance"
+      ],
+      "song_count": 1,
+      "median_streams": 1813673666.0,
+      "total_streams": 1813673666.0,
+      "driver_classification": [
+        "one/few songs"
+      ],
+      "naming_artifact_note": "",
+      "verdict": "plausible but concentrated (one/few songs)",
+      "reason": "Anomaly is driven by one/few songs; plausible exceptional hit rather than a broad catalog effect."
+    },
+    {
+      "artist_string": "Tones and I",
+      "flag_types": [
+        "performance"
+      ],
+      "song_count": 1,
+      "median_streams": 2864791672.0,
+      "total_streams": 2864791672.0,
+      "driver_classification": [
+        "one/few songs"
+      ],
+      "naming_artifact_note": "",
+      "verdict": "plausible but concentrated (one/few songs)",
+      "reason": "Anomaly is driven by one/few songs; plausible exceptional hit rather than a broad catalog effect."
+    },
+    {
+      "artist_string": "Troye Sivan",
+      "flag_types": [
+        "catalog_size"
+      ],
+      "song_count": 2,
+      "median_streams": 215712244.5,
+      "total_streams": 431424489.0,
+      "driver_classification": [
+        "one/few songs"
+      ],
+      "naming_artifact_note": "",
+      "verdict": "plausible but concentrated (one/few songs)",
+      "reason": "Anomaly is driven by one/few songs; plausible exceptional hit rather than a broad catalog effect."
+    },
+    {
+      "artist_string": "Tyler, The Creator",
+      "flag_types": [
+        "catalog_size"
+      ],
+      "song_count": 3,
+      "median_streams": 80758350.0,
+      "total_streams": 600669417.0,
+      "driver_classification": [
+        "one/few songs"
+      ],
+      "naming_artifact_note": "contains collaboration separator/marker; substring of other artist string(s): Pharrell Williams, Tyler, The Creator, 21 Savage; The Weeknd, Tyler, The Creator; Tyler, The Creator, Kali Uchis",
+      "verdict": "aggregation/naming artifact",
+      "reason": "Artist string has ambiguous/duplicate naming and the anomaly is concentrated in one/few songs; grouping likely mixes entities."
+    },
+    {
+      "artist_string": "Vance Joy",
+      "flag_types": [
+        "performance"
+      ],
+      "song_count": 1,
+      "median_streams": 2009094673.0,
+      "total_streams": 2009094673.0,
+      "driver_classification": [
+        "one/few songs"
+      ],
+      "naming_artifact_note": "",
+      "verdict": "plausible but concentrated (one/few songs)",
+      "reason": "Anomaly is driven by one/few songs; plausible exceptional hit rather than a broad catalog effect."
+    },
+    {
+      "artist_string": "XXXTENTACION",
+      "flag_types": [
+        "catalog_size",
+        "performance"
+      ],
+      "song_count": 2,
+      "median_streams": 1111533362.0,
+      "total_streams": 2223066724.0,
+      "driver_classification": [
+        "one/few songs"
+      ],
+      "naming_artifact_note": "substring of other artist string(s): Kanye West, XXXTENTACION",
+      "verdict": "aggregation/naming artifact",
+      "reason": "Artist string has ambiguous/duplicate naming and the anomaly is concentrated in one/few songs; grouping likely mixes entities."
+    },
+    {
+      "artist_string": "YEAT",
+      "flag_types": [
+        "catalog_size"
+      ],
+      "song_count": 2,
+      "median_streams": 206120329.5,
+      "total_streams": 412240659.0,
+      "driver_classification": [
+        "one/few songs"
+      ],
+      "naming_artifact_note": "",
+      "verdict": "plausible but concentrated (one/few songs)",
+      "reason": "Anomaly is driven by one/few songs; plausible exceptional hit rather than a broad catalog effect."
+    },
+    {
+      "artist_string": "Yandel, Feid",
+      "flag_types": [
+        "catalog_size"
+      ],
+      "song_count": 2,
+      "median_streams": 316394655.0,
+      "total_streams": 632789310.0,
+      "driver_classification": [
+        "one/few songs"
+      ],
+      "naming_artifact_note": "contains collaboration separator/marker",
+      "verdict": "aggregation/naming artifact",
+      "reason": "Artist string has ambiguous/duplicate naming and the anomaly is concentrated in one/few songs; grouping likely mixes entities."
+    },
+    {
+      "artist_string": "a-ha",
+      "flag_types": [
+        "performance"
+      ],
+      "song_count": 1,
+      "median_streams": 1479115056.0,
+      "total_streams": 1479115056.0,
+      "driver_classification": [
+        "one/few songs"
+      ],
+      "naming_artifact_note": "",
+      "verdict": "plausible but concentrated (one/few songs)",
+      "reason": "Anomaly is driven by one/few songs; plausible exceptional hit rather than a broad catalog effect."
+    },
+    {
+      "artist_string": "d4vd",
+      "flag_types": [
+        "catalog_size"
+      ],
+      "song_count": 2,
+      "median_streams": 658497585.5,
+      "total_streams": 1316995171.0,
+      "driver_classification": [
+        "one/few songs"
+      ],
+      "naming_artifact_note": "",
+      "verdict": "plausible but concentrated (one/few songs)",
+      "reason": "Anomaly is driven by one/few songs; plausible exceptional hit rather than a broad catalog effect."
+    }
+  ],
+  "ambiguous_naming_cases": {
+    "24kgoldn, Iann Dior": "contains collaboration separator/marker",
+    "Ariana Grande": "substring of other artist string(s): Ariana Grande, The Weeknd",
+    "Ariana Grande, The Weeknd": "contains collaboration separator/marker",
+    "BTS": "substring of other artist string(s): BTS, Jung Kook, FIFA Sound; Charlie Puth, BTS, Jung Kook; Coldplay, BTS; Halsey, BTS; Snoop Dogg, BTS, Benny Blanco",
+    "Bad Bunny": "substring of other artist string(s): Arcangel, Bad Bunny; Aventura, Bad Bunny; Bad Bunny, Eladio Carrion; Bad Bunny, Grupo Frontera; Bad Bunny, Jhay Cortez",
+    "Bad Bunny, Jhay Cortez": "contains collaboration separator/marker",
+    "Bad Bunny, Tainy": "contains collaboration separator/marker; substring of other artist string(s): Julieta Venegas, Bad Bunny, Tainy",
+    "Beyonc\u00ef\u00bf": "substring of other artist string(s): Kendrick Lamar, Beyonc\u00ef\u00bf",
+    "Billie Eilish": "substring of other artist string(s): Billie Eilish, Khalid",
+    "Billie Eilish, Khalid": "contains collaboration separator/marker",
+    "Bizarrap, Quevedo": "contains collaboration separator/marker",
+    "Bruno Mars": "substring of other artist string(s): Bruno Mars, Anderson .Paak, Silk Sonic",
+    "Bruno Mars, Anderson .Paak, Silk Sonic": "contains collaboration separator/marker",
+    "Calvin Harris, Dua Lipa": "contains collaboration separator/marker; substring of other artist string(s): Calvin Harris, Dua Lipa, Young Thug",
+    "Central Cee": "substring of other artist string(s): Dave, Central Cee",
+    "Charlie Puth": "substring of other artist string(s): Charlie Puth, BTS, Jung Kook",
+    "Chencho Corleone, Bad Bunny": "contains collaboration separator/marker",
+    "Coldplay": "substring of other artist string(s): Coldplay, BTS; The Chainsmokers, Coldplay",
+    "Coolio, L.V.": "contains collaboration separator/marker",
+    "Daddy Yankee": "substring of other artist string(s): Daddy Yankee, Bad Bunny",
+    "Daddy Yankee, Bad Bunny": "contains collaboration separator/marker",
+    "Doja Cat": "substring of other artist string(s): Doja Cat, The Weeknd; Post Malone, Doja Cat; SZA, Doja Cat; Tyga, Doja Cat",
+    "Don Omar, Lucenzo": "contains collaboration separator/marker",
+    "Dr. Dre, Snoop Dogg": "contains collaboration separator/marker",
+    "Drake": "substring of other artist string(s): Drake, 21 Savage; Drake, DJ Khaled, Lil Baby; Drake, Future, Tems; Drake, Future, Young Thug; Drake, Project Pat, 21 Savage",
+    "Drake, 21 Savage": "contains collaboration separator/marker",
+    "Drake, WizKid, Kyla": "contains collaboration separator/marker",
+    "Dua Lipa": "substring of other artist string(s): Calvin Harris, Dua Lipa; Calvin Harris, Dua Lipa, Young Thug; Dua Lipa, DaBaby; Dua Lipa, Elton John, Pnau; Dua Lipa, Megan Thee Stallion",
+    "Dua Lipa, DaBaby": "contains collaboration separator/marker",
+    "Dua Lipa, Elton John, Pnau": "contains collaboration separator/marker",
+    "Duki": "substring of other artist string(s): Big One, Duki, Lit Killah, Maria Becerra, FMK, Rusherking, Emilia, Tiago pzk; De La Ghetto, Duki, Quevedo; Duki, NICKI NICOLE, Cris Mj, Standly, Stars Music Chile",
+    "Ed Sheeran": "substring of other artist string(s): Camila Cabello, Ed Sheeran; Ed Sheeran, Elton John; Ed Sheeran, Fireboy DML; Ed Sheeran, J Balvin; Ed Sheeran, Taylor Swift",
+    "Eminem": "substring of other artist string(s): Eminem, Dido; Eminem, Dina Rae; Eminem, Dr. Dre; Eminem, Nate Dogg",
+    "Eminem, Dr. Dre": "contains collaboration separator/marker",
+    "Eminem, Nate Dogg": "contains collaboration separator/marker",
+    "Feid": "substring of other artist string(s): De La Ghetto, Feid, Polima WestCoast, Paloma Mami, Pailita; Feid, Alejo, Robi; Feid, Mora; Feid, Mora, Saiko, Quevedo; Feid, Myke Towers, Sky Rompiendo",
+    "Fuerza Regida": "substring of other artist string(s): Fuerza Regida, Chino Pacas; Fuerza Regida, Grupo Frontera; Fuerza Regida, Natanael Cano; Fuerza Regida, Peso Pluma",
+    "Future": "substring of other artist string(s): Don Toliver, Future, Justin Bieber; Drake, Future, Tems; Drake, Future, Young Thug; Future, Chris Brown, Metro Boomin; Future, Lil Uzi Vert, Metro Boomin",
+    "GODZZ__-, Zakaria": "contains collaboration separator/marker",
+    "Gotye, Kimbra": "contains collaboration separator/marker",
+    "Imagine Dragons": "substring of other artist string(s): Imagine Dragons, League of Legends, Arcane; Imagine Dragons, League of Legends, JID, Arcane",
+    "Imagine Dragons, League of Legends, Arcane": "contains collaboration separator/marker",
+    "Imagine Dragons, League of Legends, JID, Arcane": "contains collaboration separator/marker",
+    "J Balvin, Bad Bunny": "contains collaboration separator/marker",
+    "J. Cole": "substring of other artist string(s): J. Cole, Lil Durk; j-hope, J. Cole",
+    "JVKE": "substring of other artist string(s): Kodak Black, NLE Choppa, Muni Long, JVKE, Jimin",
+    "Jack Harlow": "substring of other artist string(s): Jack Harlow, Lil Nas X",
+    "Jack Harlow, Lil Nas X": "contains collaboration separator/marker",
+    "Jasiel Nu\u00ef\u00bf\u00bd\u00ef\u00bf\u00bdez, Peso P": "contains collaboration separator/marker",
+    "Jimin": "substring of other artist string(s): HA SUNG WOON, Jimin; Kodak Black, NLE Choppa, Muni Long, JVKE, Jimin; TAEYANG, Jimin",
+    "John Legend": "substring of other artist string(s): John Legend, Metro Boomin",
+    "Juan Cruz Toledo, Huilen Toledo": "contains collaboration separator/marker",
+    "Juice WRLD": "substring of other artist string(s): Marshmello, Juice WRLD",
+    "Jung Kook": "substring of other artist string(s): BTS, Jung Kook, FIFA Sound; Charlie Puth, BTS, Jung Kook; Latto, Jung Kook",
+    "Junior H, Peso Pluma": "contains collaboration separator/marker; substring of other artist string(s): Gabito Ballesteros, Junior H, Peso Pluma",
+    "Justin Bieber": "substring of other artist string(s): Don Toliver, Future, Justin Bieber; Justin Bieber, Daniel Caesar, Giveon; Justin Bieber, Don Toliver; Justin Bieber, The Kid Laroi",
+    "Justin Bieber, Daniel Caesar, Giveon": "contains collaboration separator/marker",
+    "Justin Bieber, The Kid Laroi": "contains collaboration separator/marker",
+    "Kanye West": "substring of other artist string(s): Kanye West, Alicia Keys, Fivio Foreign; Kanye West, Lil Durk, Cardi B; Kanye West, XXXTENTACION",
+    "Karol G": "substring of other artist string(s): Karol G, Becky G; Karol G, Ovy On The Drums; Karol G, Quevedo; Karol G, Romeo Santos; Karol G, Shakira",
+    "Kendrick Lamar": "substring of other artist string(s): Kendrick Lamar, Baby Keem; Kendrick Lamar, Beth Gibbons; Kendrick Lamar, Beyonc\u00ef\u00bf; Kendrick Lamar, Blxst, Amanda Reifer; Kendrick Lamar, Ghostface Killah, Summer Walker",
+    "LE SSERAFIM": "substring of other artist string(s): Nile Rodgers, LE SSERAFIM",
+    "Labrinth": "substring of other artist string(s): Labrinth, Zendaya",
+    "Lady Gaga": "substring of other artist string(s): Lady Gaga, Bradley Cooper",
+    "Lady Gaga, Bradley Cooper": "contains collaboration separator/marker",
+    "Lana Del Rey": "substring of other artist string(s): Lana Del Rey, Taylor Swift; Taylor Swift, Lana Del Rey; The Weeknd, Lana Del Rey",
+    "Lil Baby": "substring of other artist string(s): Drake, DJ Khaled, Lil Baby; Gunna, Lil Baby; Nicki Minaj, Lil Baby",
+    "Lil Nas X": "contains collaboration separator/marker; substring of other artist string(s): Jack Harlow, Lil Nas X",
+    "Mambo Kingz, DJ Luian, Anuel Aa": "contains collaboration separator/marker",
+    "Manuel Turizo": "substring of other artist string(s): Marshmello, Manuel Turizo; Sebastian Yatra, Manuel Turizo, Be\u00ef\u00bf\u00bd\u00ef",
+    "Maroon 5": "substring of other artist string(s): Maroon 5, Wiz Khalifa",
+    "Maroon 5, Wiz Khalifa": "contains collaboration separator/marker",
+    "Morgan Wallen": "substring of other artist string(s): Lil Durk, Morgan Wallen; Morgan Wallen, Eric Church",
+    "Nicki Minaj": "substring of other artist string(s): Nicki Minaj, Aqua, Ice Spice; Nicki Minaj, Ice Spice; Nicki Minaj, Lil Baby",
+    "Nicki Minaj, Lil Baby": "contains collaboration separator/marker",
+    "Paulo Londra": "substring of other artist string(s): Bizarrap, Paulo Londra; Feid, Paulo Londra",
+    "Peso Pluma": "substring of other artist string(s): BLESSD, Peso Pluma; Becky G, Peso Pluma; Bizarrap, Peso Pluma; Eslabon Armado, Peso Pluma; Fuerza Regida, Peso Pluma",
+    "Post Malone": "substring of other artist string(s): Post Malone, Doja Cat; Post Malone, Roddy Ricch; Post Malone, Swae Lee; The Weeknd, Post Malone",
+    "Post Malone, Swae Lee": "contains collaboration separator/marker",
+    "Quevedo": "substring of other artist string(s): Bizarrap, Quevedo; De La Ghetto, Duki, Quevedo; Feid, Mora, Saiko, Quevedo; Karol G, Quevedo; Myke Towers, Quevedo",
+    "RAYE, 070 Shake": "contains collaboration separator/marker",
+    "ROSAL\u00ef\u00bf\u00bd": "substring of other artist string(s): Rauw Alejandro, ROSAL\u00ef\u00bf\u00bd; The Weeknd, ROSAL\u00ef\u00bf\u00bd; Wisin & Yandel, ROSAL\u00ef\u00bf\u00bd",
+    "Rauw Alejandro": "substring of other artist string(s): Alvaro Diaz, Rauw Alejandro; Baby Rasta, Rauw Alejandro; Bad Bunny, Rauw Alejandro; Brray, Rauw Alejandro, Lyanno; Chencho Corleone, Rauw Alejandro",
+    "Rauw Alejandro, Bizarrap": "contains collaboration separator/marker",
+    "Ray Dalton, Ryan Lewis, Macklemore": "contains collaboration separator/marker",
+    "Rihanna, Calvin Harris": "contains collaboration separator/marker",
+    "Ryan Castro": "substring of other artist string(s): Sog, Ryan Castro, Peso Pluma",
+    "SZA": "substring of other artist string(s): SZA, Doja Cat; SZA, Don Toliver; SZA, Phoebe Bridgers; SZA, Travis Scott",
+    "SZA, Doja Cat": "contains collaboration separator/marker",
+    "Sam Smith": "substring of other artist string(s): Sam Smith, Calvin Harris, Jessie Reyez; Sam Smith, Kim Petras",
+    "Sam Smith, Kim Petras": "contains collaboration separator/marker",
+    "Sebastian Yatra": "substring of other artist string(s): Sebastian Yatra, Manuel Turizo, Be\u00ef\u00bf\u00bd\u00ef",
+    "Shawn Mendes": "substring of other artist string(s): Shawn Mendes, Camila Cabello",
+    "Shawn Mendes, Camila Cabello": "contains collaboration separator/marker",
+    "Taylor Swift": "substring of other artist string(s): Ed Sheeran, Taylor Swift; Lana Del Rey, Taylor Swift; Taylor Swift, Ice Spice; Taylor Swift, Lana Del Rey",
+    "The Chainsmokers, Coldplay": "contains collaboration separator/marker",
+    "The Chainsmokers, Halsey": "contains collaboration separator/marker",
+    "The Kid Laroi": "substring of other artist string(s): Justin Bieber, The Kid Laroi",
+    "The Weeknd": "substring of other artist string(s): Ariana Grande, The Weeknd; Doja Cat, The Weeknd; The Weeknd, 21 Savage, Metro Boomin; The Weeknd, Daft Punk; The Weeknd, Future",
+    "The Weeknd, Daft Punk": "contains collaboration separator/marker",
+    "The Weeknd, Gesaffelstein": "contains collaboration separator/marker",
+    "Tyler, The Creator": "contains collaboration separator/marker; substring of other artist string(s): Pharrell Williams, Tyler, The Creator, 21 Savage; The Weeknd, Tyler, The Creator; Tyler, The Creator, Kali Uchis",
+    "XXXTENTACION": "substring of other artist string(s): Kanye West, XXXTENTACION",
+    "Yandel, Feid": "contains collaboration separator/marker"
+  },
+  "conclusion": "Artist-string grouping is not a canonical identifier; multi-artist strings and collaboration separators can inflate catalog size and aggregate metrics. Flagged artists with broad catalogs and no naming ambiguity are plausible exceptional cases; those with naming issues and one/few-song concentration are likely aggregation/naming artifacts.",
+  "evidence_artifacts": [
+    "output/runs/spotify_plan_01/evidence/R6_T2/artist_level_summary.csv",
+    "output/runs/spotify_plan_01/evidence/R6_T2/flagged_artist_drivers.csv"
+  ],
+  "parsing_summary": {
+    "streams": {
+      "missing_count": 0,
+      "parse_failure_count": 1,
+      "n_rows": 953
+    },
+    "in_deezer_playlists": {
+      "missing_count": 0,
+      "parse_failure_count": 0,
+      "n_rows": 953
+    },
+    "in_shazam_charts": {
+      "missing_count": 50,
+      "parse_failure_count": 0,
+      "n_rows": 953
+    }
+  },
+  "limitations": [
+    "artist(s)_name is treated as an entity key, not a canonical artist ID; multi-artist strings are not split.",
+    "Aggregate platform metrics are sums over the artist string and are sensitive to catalog size.",
+    "Univariate IQR/modified-z flags are sensitive to skew and heavy tails."
+  ],
+  "errors": []
+}

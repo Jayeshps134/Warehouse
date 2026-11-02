@@ -1,0 +1,744 @@
+{
+  "responsibility_id": "R1",
+  "task_id": "T4",
+  "run_id": "spotify_plan_01",
+  "status": "completed",
+  "platform_metric_summaries": [
+    {
+      "variable": "in_spotify_playlists",
+      "count": 953,
+      "mean": 5200.124868835257,
+      "median": 2224.0,
+      "std": 7897.608990375098,
+      "min": 31.0,
+      "max": 52898.0,
+      "zero_count": 0,
+      "skew": 2.9291262419553714
+    },
+    {
+      "variable": "in_spotify_charts",
+      "count": 953,
+      "mean": 12.009443861490032,
+      "median": 3.0,
+      "std": 19.575991636055704,
+      "min": 0.0,
+      "max": 147.0,
+      "zero_count": 405,
+      "skew": 2.5804820731727247
+    },
+    {
+      "variable": "in_apple_playlists",
+      "count": 953,
+      "mean": 67.8121720881427,
+      "median": 34.0,
+      "std": 86.4414929326428,
+      "min": 0.0,
+      "max": 672.0,
+      "zero_count": 23,
+      "skew": 2.47398745357611
+    },
+    {
+      "variable": "in_apple_charts",
+      "count": 953,
+      "mean": 51.9087093389297,
+      "median": 38.0,
+      "std": 50.630240756979966,
+      "min": 0.0,
+      "max": 275.0,
+      "zero_count": 100,
+      "skew": 1.035249172459153
+    },
+    {
+      "variable": "in_deezer_playlists",
+      "count": 874,
+      "mean": 109.74027459954233,
+      "median": 36.5,
+      "std": 178.811406092666,
+      "min": 0.0,
+      "max": 974.0,
+      "zero_count": 24,
+      "skew": 2.620227564090458
+    },
+    {
+      "variable": "in_deezer_charts",
+      "count": 953,
+      "mean": 2.666316894018888,
+      "median": 0.0,
+      "std": 6.035598942337869,
+      "min": 0.0,
+      "max": 58.0,
+      "zero_count": 558,
+      "skew": 3.766095003201424
+    },
+    {
+      "variable": "in_shazam_charts",
+      "count": 896,
+      "mean": 51.176339285714285,
+      "median": 2.0,
+      "std": 126.48785636676817,
+      "min": 0.0,
+      "max": 953.0,
+      "zero_count": 344,
+      "skew": 4.211766434562942
+    },
+    {
+      "variable": "streams",
+      "count": 952,
+      "mean": 514137424.93907565,
+      "median": 290530915.0,
+      "std": 566856949.038883,
+      "min": 2762.0,
+      "max": 3703895074.0,
+      "zero_count": 0,
+      "skew": 2.000591411894878
+    }
+  ],
+  "audio_feature_summaries": [
+    {
+      "variable": "danceability_%",
+      "count": 953,
+      "mean": 66.96956977964324,
+      "median": 69.0,
+      "std": 14.630609874434809,
+      "min": 23.0,
+      "max": 96.0,
+      "zero_count": 0,
+      "skew": -0.4358781336949469
+    },
+    {
+      "variable": "valence_%",
+      "count": 953,
+      "mean": 51.43126967471144,
+      "median": 51.0,
+      "std": 23.48063183989133,
+      "min": 4.0,
+      "max": 97.0,
+      "zero_count": 0,
+      "skew": 0.008223536857626971
+    },
+    {
+      "variable": "energy_%",
+      "count": 953,
+      "mean": 64.2791185729276,
+      "median": 66.0,
+      "std": 16.55052597794523,
+      "min": 9.0,
+      "max": 97.0,
+      "zero_count": 0,
+      "skew": -0.4463992182089164
+    },
+    {
+      "variable": "acousticness_%",
+      "count": 953,
+      "mean": 27.057712486883524,
+      "median": 18.0,
+      "std": 25.99607731020374,
+      "min": 0.0,
+      "max": 97.0,
+      "zero_count": 60,
+      "skew": 0.9524616977684848
+    },
+    {
+      "variable": "instrumentalness_%",
+      "count": 953,
+      "mean": 1.5813221406086044,
+      "median": 0.0,
+      "std": 8.409799926557698,
+      "min": 0.0,
+      "max": 91.0,
+      "zero_count": 866,
+      "skew": 7.124217248314748
+    },
+    {
+      "variable": "liveness_%",
+      "count": 953,
+      "mean": 18.213011542497377,
+      "median": 12.0,
+      "std": 13.711223346148799,
+      "min": 3.0,
+      "max": 97.0,
+      "zero_count": 0,
+      "skew": 2.104280045529731
+    },
+    {
+      "variable": "speechiness_%",
+      "count": 953,
+      "mean": 10.131164742917104,
+      "median": 6.0,
+      "std": 9.912887609763244,
+      "min": 2.0,
+      "max": 64.0,
+      "zero_count": 0,
+      "skew": 1.9346683431950478
+    },
+    {
+      "variable": "bpm",
+      "count": 953,
+      "mean": 122.54039874081847,
+      "median": 121.0,
+      "std": 28.057801508156174,
+      "min": 65.0,
+      "max": 206.0,
+      "zero_count": 0,
+      "skew": 0.41324554805389563
+    }
+  ],
+  "parse_failures": {
+    "platform": {
+      "in_spotify_playlists": 0,
+      "in_spotify_charts": 0,
+      "in_apple_playlists": 0,
+      "in_apple_charts": 0,
+      "in_deezer_playlists": 79,
+      "in_deezer_charts": 0,
+      "in_shazam_charts": 7,
+      "streams": 1
+    },
+    "audio": {
+      "danceability_%": 0,
+      "valence_%": 0,
+      "energy_%": 0,
+      "acousticness_%": 0,
+      "instrumentalness_%": 0,
+      "liveness_%": 0,
+      "speechiness_%": 0,
+      "bpm": 0
+    }
+  },
+  "skew_threshold": 1.0,
+  "floor_zero_fraction_threshold": 0.25,
+  "floor_median_ratio_threshold": 0.05,
+  "ceiling_ratio_threshold": 0.95,
+  "skew_floor_ceiling_diagnostics": [
+    {
+      "variable": "in_spotify_playlists",
+      "skew": 2.9291262419553714,
+      "skew_flag": true,
+      "skew_rationale": "skew=2.929 exceeds |1.0|",
+      "floor_effect_flag": true,
+      "floor_effect_rationale": "median=2224.0 <= 5% of max=52898.0",
+      "ceiling_effect_flag": false,
+      "ceiling_effect_rationale": "no ceiling effect detected",
+      "definition_consistency_flag": true,
+      "definition_check": "non-negative count metric (min>=0)"
+    },
+    {
+      "variable": "in_spotify_charts",
+      "skew": 2.5804820731727247,
+      "skew_flag": true,
+      "skew_rationale": "skew=2.580 exceeds |1.0|",
+      "floor_effect_flag": true,
+      "floor_effect_rationale": "zero_count=405/953 (42.5%) >= 25%; median=3.0 <= 5% of max=147.0",
+      "ceiling_effect_flag": false,
+      "ceiling_effect_rationale": "no ceiling effect detected",
+      "definition_consistency_flag": true,
+      "definition_check": "non-negative count metric (min>=0)"
+    },
+    {
+      "variable": "in_apple_playlists",
+      "skew": 2.47398745357611,
+      "skew_flag": true,
+      "skew_rationale": "skew=2.474 exceeds |1.0|",
+      "floor_effect_flag": false,
+      "floor_effect_rationale": "zero_count=23/953 (2.4%); median=34.0 vs max=672.0",
+      "ceiling_effect_flag": false,
+      "ceiling_effect_rationale": "no ceiling effect detected",
+      "definition_consistency_flag": true,
+      "definition_check": "non-negative count metric (min>=0)"
+    },
+    {
+      "variable": "in_apple_charts",
+      "skew": 1.035249172459153,
+      "skew_flag": true,
+      "skew_rationale": "skew=1.035 exceeds |1.0|",
+      "floor_effect_flag": false,
+      "floor_effect_rationale": "zero_count=100/953 (10.5%); median=38.0 vs max=275.0",
+      "ceiling_effect_flag": false,
+      "ceiling_effect_rationale": "no ceiling effect detected",
+      "definition_consistency_flag": true,
+      "definition_check": "non-negative count metric (min>=0)"
+    },
+    {
+      "variable": "in_deezer_playlists",
+      "skew": 2.620227564090458,
+      "skew_flag": true,
+      "skew_rationale": "skew=2.620 exceeds |1.0|",
+      "floor_effect_flag": true,
+      "floor_effect_rationale": "median=36.5 <= 5% of max=974.0",
+      "ceiling_effect_flag": false,
+      "ceiling_effect_rationale": "no ceiling effect detected",
+      "definition_consistency_flag": true,
+      "definition_check": "non-negative count metric (min>=0)"
+    },
+    {
+      "variable": "in_deezer_charts",
+      "skew": 3.766095003201424,
+      "skew_flag": true,
+      "skew_rationale": "skew=3.766 exceeds |1.0|",
+      "floor_effect_flag": true,
+      "floor_effect_rationale": "zero_count=558/953 (58.6%) >= 25%; median=0.0 <= 5% of max=58.0",
+      "ceiling_effect_flag": false,
+      "ceiling_effect_rationale": "no ceiling effect detected",
+      "definition_consistency_flag": true,
+      "definition_check": "non-negative count metric (min>=0)"
+    },
+    {
+      "variable": "in_shazam_charts",
+      "skew": 4.211766434562942,
+      "skew_flag": true,
+      "skew_rationale": "skew=4.212 exceeds |1.0|",
+      "floor_effect_flag": true,
+      "floor_effect_rationale": "zero_count=344/896 (38.4%) >= 25%; median=2.0 <= 5% of max=953.0",
+      "ceiling_effect_flag": false,
+      "ceiling_effect_rationale": "no ceiling effect detected",
+      "definition_consistency_flag": true,
+      "definition_check": "non-negative count metric (min>=0)"
+    },
+    {
+      "variable": "streams",
+      "skew": 2.000591411894878,
+      "skew_flag": true,
+      "skew_rationale": "skew=2.001 exceeds |1.0|",
+      "floor_effect_flag": false,
+      "floor_effect_rationale": "zero_count=0/952 (0.0%); median=290530915.0 vs max=3703895074.0",
+      "ceiling_effect_flag": false,
+      "ceiling_effect_rationale": "no ceiling effect detected",
+      "definition_consistency_flag": true,
+      "definition_check": "non-negative count metric (min>=0)"
+    },
+    {
+      "variable": "danceability_%",
+      "skew": -0.4358781336949469,
+      "skew_flag": false,
+      "skew_rationale": "skew=-0.4358781336949469 within |1.0|",
+      "floor_effect_flag": false,
+      "floor_effect_rationale": "zero_count=0/953 (0.0%); median=69.0 vs max=96.0",
+      "ceiling_effect_flag": true,
+      "ceiling_effect_rationale": "max=96.0 near upper bound 100",
+      "definition_consistency_flag": true,
+      "definition_check": "percentage within 0-100 (min=23.0, max=96.0)"
+    },
+    {
+      "variable": "valence_%",
+      "skew": 0.008223536857626971,
+      "skew_flag": false,
+      "skew_rationale": "skew=0.008223536857626971 within |1.0|",
+      "floor_effect_flag": false,
+      "floor_effect_rationale": "zero_count=0/953 (0.0%); median=51.0 vs max=97.0",
+      "ceiling_effect_flag": true,
+      "ceiling_effect_rationale": "max=97.0 near upper bound 100",
+      "definition_consistency_flag": true,
+      "definition_check": "percentage within 0-100 (min=4.0, max=97.0)"
+    },
+    {
+      "variable": "energy_%",
+      "skew": -0.4463992182089164,
+      "skew_flag": false,
+      "skew_rationale": "skew=-0.4463992182089164 within |1.0|",
+      "floor_effect_flag": false,
+      "floor_effect_rationale": "zero_count=0/953 (0.0%); median=66.0 vs max=97.0",
+      "ceiling_effect_flag": true,
+      "ceiling_effect_rationale": "max=97.0 near upper bound 100",
+      "definition_consistency_flag": true,
+      "definition_check": "percentage within 0-100 (min=9.0, max=97.0)"
+    },
+    {
+      "variable": "acousticness_%",
+      "skew": 0.9524616977684848,
+      "skew_flag": false,
+      "skew_rationale": "skew=0.9524616977684848 within |1.0|",
+      "floor_effect_flag": false,
+      "floor_effect_rationale": "zero_count=60/953 (6.3%); median=18.0 vs max=97.0",
+      "ceiling_effect_flag": true,
+      "ceiling_effect_rationale": "max=97.0 near upper bound 100",
+      "definition_consistency_flag": true,
+      "definition_check": "percentage within 0-100 (min=0.0, max=97.0)"
+    },
+    {
+      "variable": "instrumentalness_%",
+      "skew": 7.124217248314748,
+      "skew_flag": true,
+      "skew_rationale": "skew=7.124 exceeds |1.0|",
+      "floor_effect_flag": true,
+      "floor_effect_rationale": "zero_count=866/953 (90.9%) >= 25%; median=0.0 <= 5% of max=91.0",
+      "ceiling_effect_flag": false,
+      "ceiling_effect_rationale": "no ceiling effect detected",
+      "definition_consistency_flag": true,
+      "definition_check": "percentage within 0-100 (min=0.0, max=91.0)"
+    },
+    {
+      "variable": "liveness_%",
+      "skew": 2.104280045529731,
+      "skew_flag": true,
+      "skew_rationale": "skew=2.104 exceeds |1.0|",
+      "floor_effect_flag": false,
+      "floor_effect_rationale": "zero_count=0/953 (0.0%); median=12.0 vs max=97.0",
+      "ceiling_effect_flag": true,
+      "ceiling_effect_rationale": "max=97.0 near upper bound 100",
+      "definition_consistency_flag": true,
+      "definition_check": "percentage within 0-100 (min=3.0, max=97.0)"
+    },
+    {
+      "variable": "speechiness_%",
+      "skew": 1.9346683431950478,
+      "skew_flag": true,
+      "skew_rationale": "skew=1.935 exceeds |1.0|",
+      "floor_effect_flag": false,
+      "floor_effect_rationale": "zero_count=0/953 (0.0%); median=6.0 vs max=64.0",
+      "ceiling_effect_flag": false,
+      "ceiling_effect_rationale": "no ceiling effect detected",
+      "definition_consistency_flag": true,
+      "definition_check": "percentage within 0-100 (min=2.0, max=64.0)"
+    },
+    {
+      "variable": "bpm",
+      "skew": 0.41324554805389563,
+      "skew_flag": false,
+      "skew_rationale": "skew=0.41324554805389563 within |1.0|",
+      "floor_effect_flag": false,
+      "floor_effect_rationale": "zero_count=0/953 (0.0%); median=121.0 vs max=206.0",
+      "ceiling_effect_flag": false,
+      "ceiling_effect_rationale": "no ceiling effect detected",
+      "definition_consistency_flag": true,
+      "definition_check": "bpm within plausible range 40-250 (min=65.0, max=206.0)"
+    }
+  ],
+  "flagged_variables": [
+    "acousticness_%",
+    "danceability_%",
+    "energy_%",
+    "in_apple_charts",
+    "in_apple_playlists",
+    "in_deezer_charts",
+    "in_deezer_playlists",
+    "in_shazam_charts",
+    "in_spotify_charts",
+    "in_spotify_playlists",
+    "instrumentalness_%",
+    "liveness_%",
+    "speechiness_%",
+    "streams",
+    "valence_%"
+  ],
+  "comparability": {
+    "platform_units": "counts (playlist/chart appearances, streams) on very different magnitudes",
+    "audio_units": "percentages (0-100) and bpm (beats per minute)",
+    "platform_ranges": {
+      "in_spotify_playlists": {
+        "min": 31.0,
+        "max": 52898.0,
+        "mean": 5200.124868835257,
+        "median": 2224.0
+      },
+      "in_spotify_charts": {
+        "min": 0.0,
+        "max": 147.0,
+        "mean": 12.009443861490032,
+        "median": 3.0
+      },
+      "in_apple_playlists": {
+        "min": 0.0,
+        "max": 672.0,
+        "mean": 67.8121720881427,
+        "median": 34.0
+      },
+      "in_apple_charts": {
+        "min": 0.0,
+        "max": 275.0,
+        "mean": 51.9087093389297,
+        "median": 38.0
+      },
+      "in_deezer_playlists": {
+        "min": 0.0,
+        "max": 974.0,
+        "mean": 109.74027459954233,
+        "median": 36.5
+      },
+      "in_deezer_charts": {
+        "min": 0.0,
+        "max": 58.0,
+        "mean": 2.666316894018888,
+        "median": 0.0
+      },
+      "in_shazam_charts": {
+        "min": 0.0,
+        "max": 953.0,
+        "mean": 51.176339285714285,
+        "median": 2.0
+      },
+      "streams": {
+        "min": 2762.0,
+        "max": 3703895074.0,
+        "mean": 514137424.93907565,
+        "median": 290530915.0
+      }
+    },
+    "audio_ranges": {
+      "danceability_%": {
+        "min": 23.0,
+        "max": 96.0,
+        "mean": 66.96956977964324,
+        "median": 69.0
+      },
+      "valence_%": {
+        "min": 4.0,
+        "max": 97.0,
+        "mean": 51.43126967471144,
+        "median": 51.0
+      },
+      "energy_%": {
+        "min": 9.0,
+        "max": 97.0,
+        "mean": 64.2791185729276,
+        "median": 66.0
+      },
+      "acousticness_%": {
+        "min": 0.0,
+        "max": 97.0,
+        "mean": 27.057712486883524,
+        "median": 18.0
+      },
+      "instrumentalness_%": {
+        "min": 0.0,
+        "max": 91.0,
+        "mean": 1.5813221406086044,
+        "median": 0.0
+      },
+      "liveness_%": {
+        "min": 3.0,
+        "max": 97.0,
+        "mean": 18.213011542497377,
+        "median": 12.0
+      },
+      "speechiness_%": {
+        "min": 2.0,
+        "max": 64.0,
+        "mean": 10.131164742917104,
+        "median": 6.0
+      },
+      "bpm": {
+        "min": 65.0,
+        "max": 206.0,
+        "mean": 122.54039874081847,
+        "median": 121.0
+      }
+    },
+    "platform_combined_span": 3703895074.0,
+    "direct_comparison_appropriate": false,
+    "direct_aggregation_appropriate": false,
+    "direct_modeling_appropriate": false,
+    "normalization_needed": true,
+    "robust_handling_needed": true,
+    "conclusion": "Platform metrics are unbounded counts spanning orders of magnitude and are not directly comparable or aggregatable across platforms without normalization (e.g., log/rank transforms). Audio features are bounded percentages and bpm on different units and cannot be directly compared to platform counts. Robust handling (log transforms, rank-based or robust scaling) is recommended before any cross-platform aggregation or modeling."
+  },
+  "normalization_recommendation": "Apply log/rank transforms or robust scaling to platform count metrics (in_spotify_playlists, in_spotify_charts, in_apple_playlists, in_apple_charts, in_deezer_playlists, in_deezer_charts, in_shazam_charts, streams); keep audio percentages on 0-100 scale and bpm as-is; do not directly compare or aggregate across platforms without normalization.",
+  "profile_evidence_comparison": [
+    {
+      "variable": "in_spotify_playlists",
+      "statistic": "mean",
+      "profile_claim": 5200.12,
+      "observed": 5200.124868835257,
+      "match": "match"
+    },
+    {
+      "variable": "in_spotify_playlists",
+      "statistic": "median",
+      "profile_claim": 2224,
+      "observed": 2224.0,
+      "match": "match"
+    },
+    {
+      "variable": "in_spotify_playlists",
+      "statistic": "max",
+      "profile_claim": 52898,
+      "observed": 52898.0,
+      "match": "match"
+    },
+    {
+      "variable": "in_spotify_charts",
+      "statistic": "median",
+      "profile_claim": 3,
+      "observed": 3.0,
+      "match": "match"
+    },
+    {
+      "variable": "in_spotify_charts",
+      "statistic": "max",
+      "profile_claim": 147,
+      "observed": 147.0,
+      "match": "match"
+    },
+    {
+      "variable": "in_apple_charts",
+      "statistic": "median",
+      "profile_claim": 38,
+      "observed": 38.0,
+      "match": "match"
+    },
+    {
+      "variable": "in_apple_charts",
+      "statistic": "min",
+      "profile_claim": 0,
+      "observed": 0.0,
+      "match": "match"
+    },
+    {
+      "variable": "in_apple_charts",
+      "statistic": "max",
+      "profile_claim": 275,
+      "observed": 275.0,
+      "match": "match"
+    },
+    {
+      "variable": "in_deezer_charts",
+      "statistic": "median",
+      "profile_claim": 0,
+      "observed": 0.0,
+      "match": "match"
+    },
+    {
+      "variable": "in_deezer_charts",
+      "statistic": "max",
+      "profile_claim": 58,
+      "observed": 58.0,
+      "match": "match"
+    },
+    {
+      "variable": "danceability_%",
+      "statistic": "mean",
+      "profile_claim": 66.97,
+      "observed": 66.96956977964324,
+      "match": "match"
+    },
+    {
+      "variable": "danceability_%",
+      "statistic": "median",
+      "profile_claim": 69,
+      "observed": 69.0,
+      "match": "match"
+    },
+    {
+      "variable": "danceability_%",
+      "statistic": "min",
+      "profile_claim": 23,
+      "observed": 23.0,
+      "match": "match"
+    },
+    {
+      "variable": "danceability_%",
+      "statistic": "max",
+      "profile_claim": 96,
+      "observed": 96.0,
+      "match": "match"
+    },
+    {
+      "variable": "acousticness_%",
+      "statistic": "mean",
+      "profile_claim": 27.06,
+      "observed": 27.057712486883524,
+      "match": "match"
+    },
+    {
+      "variable": "acousticness_%",
+      "statistic": "median",
+      "profile_claim": 18,
+      "observed": 18.0,
+      "match": "match"
+    },
+    {
+      "variable": "acousticness_%",
+      "statistic": "min",
+      "profile_claim": 0,
+      "observed": 0.0,
+      "match": "match"
+    },
+    {
+      "variable": "acousticness_%",
+      "statistic": "max",
+      "profile_claim": 97,
+      "observed": 97.0,
+      "match": "match"
+    },
+    {
+      "variable": "instrumentalness_%",
+      "statistic": "mean",
+      "profile_claim": 1.58,
+      "observed": 1.5813221406086044,
+      "match": "match"
+    },
+    {
+      "variable": "instrumentalness_%",
+      "statistic": "median",
+      "profile_claim": 0,
+      "observed": 0.0,
+      "match": "match"
+    },
+    {
+      "variable": "instrumentalness_%",
+      "statistic": "max",
+      "profile_claim": 91,
+      "observed": 91.0,
+      "match": "match"
+    },
+    {
+      "variable": "bpm",
+      "statistic": "min",
+      "profile_claim": 65,
+      "observed": 65.0,
+      "match": "match"
+    },
+    {
+      "variable": "bpm",
+      "statistic": "max",
+      "profile_claim": 206,
+      "observed": 206.0,
+      "match": "match"
+    },
+    {
+      "variable": "bpm",
+      "statistic": "mean",
+      "profile_claim": 122.54,
+      "observed": 122.54039874081847,
+      "match": "match"
+    },
+    {
+      "variable": "bpm",
+      "statistic": "median",
+      "profile_claim": 121,
+      "observed": 121.0,
+      "match": "match"
+    }
+  ],
+  "discrepancies": [],
+  "limitations": [],
+  "errors": [],
+  "evidence_artifacts": [
+    {
+      "artifact_id": "R1_T4_E01",
+      "path": "output/runs/spotify_plan_01/evidence/R1_T4/variable_distribution_summary.csv",
+      "format": "csv",
+      "description": "Complete per-variable distribution summary (count, mean, median, std, min, max, zero_count, skew) for platform metrics and audio-feature variables.",
+      "columns": [
+        "variable",
+        "count",
+        "mean",
+        "median",
+        "std",
+        "min",
+        "max",
+        "zero_count",
+        "skew"
+      ],
+      "record_count": 16,
+      "purpose": "Detailed evidence for scale, skew, and floor-effect conclusions."
+    },
+    {
+      "artifact_id": "R1_T4_E02",
+      "path": "output/runs/spotify_plan_01/evidence/R1_T4/distribution_plots.png",
+      "format": "png",
+      "description": "Distribution histograms for platform playlist/chart/streaming metrics and audio-feature variables.",
+      "columns": [],
+      "purpose": "Visual evidence supporting skew, floor-effect, and comparability conclusions."
+    }
+  ]
+}

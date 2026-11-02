@@ -1,0 +1,1944 @@
+{
+  "responsibility_id": "R2",
+  "task_id": "T4",
+  "run_id": "spotify_plan_01",
+  "status": "completed",
+  "row_count": 953,
+  "no_inference_statement": "No formal inferential tests, model fitting, or causal claims were performed. All results are descriptive bivariate summaries only and are intended solely to prioritize later formal relationship analysis.",
+  "outcomes_screened": [
+    "streams",
+    "in_spotify_charts",
+    "in_apple_charts",
+    "in_deezer_charts",
+    "in_shazam_charts"
+  ],
+  "attributes_screened": {
+    "audio_features": [
+      "bpm",
+      "danceability_%",
+      "valence_%",
+      "energy_%",
+      "acousticness_%",
+      "instrumentalness_%",
+      "liveness_%",
+      "speechiness_%"
+    ],
+    "release_timing": [
+      "released_year",
+      "released_month",
+      "released_day"
+    ],
+    "artist_count": [
+      "artist_count"
+    ],
+    "platform_indicators": [
+      "in_spotify_playlists",
+      "in_spotify_charts",
+      "in_apple_playlists",
+      "in_apple_charts",
+      "in_deezer_playlists",
+      "in_deezer_charts",
+      "in_shazam_charts"
+    ]
+  },
+  "screening_results": [
+    {
+      "attribute": "bpm",
+      "outcome": "streams",
+      "method": "pearson",
+      "statistic": -0.002438,
+      "direction": "none",
+      "n": 952,
+      "missing_note": "n=952 of 953 rows with both attribute and outcome present; attribute missing=0, outcome missing=1"
+    },
+    {
+      "attribute": "bpm",
+      "outcome": "streams",
+      "method": "spearman",
+      "statistic": 0.003626,
+      "direction": "none",
+      "n": 952,
+      "missing_note": "n=952 of 953 rows with both attribute and outcome present; attribute missing=0, outcome missing=1"
+    },
+    {
+      "attribute": "bpm",
+      "outcome": "in_spotify_charts",
+      "method": "pearson",
+      "statistic": 0.034713,
+      "direction": "none",
+      "n": 953,
+      "missing_note": "n=953 of 953 rows with both attribute and outcome present; attribute missing=0, outcome missing=0"
+    },
+    {
+      "attribute": "bpm",
+      "outcome": "in_spotify_charts",
+      "method": "spearman",
+      "statistic": 0.056102,
+      "direction": "positive",
+      "n": 953,
+      "missing_note": "n=953 of 953 rows with both attribute and outcome present; attribute missing=0, outcome missing=0"
+    },
+    {
+      "attribute": "bpm",
+      "outcome": "in_apple_charts",
+      "method": "pearson",
+      "statistic": 0.030962,
+      "direction": "none",
+      "n": 953,
+      "missing_note": "n=953 of 953 rows with both attribute and outcome present; attribute missing=0, outcome missing=0"
+    },
+    {
+      "attribute": "bpm",
+      "outcome": "in_apple_charts",
+      "method": "spearman",
+      "statistic": 0.038948,
+      "direction": "none",
+      "n": 953,
+      "missing_note": "n=953 of 953 rows with both attribute and outcome present; attribute missing=0, outcome missing=0"
+    },
+    {
+      "attribute": "bpm",
+      "outcome": "in_deezer_charts",
+      "method": "pearson",
+      "statistic": 0.028036,
+      "direction": "none",
+      "n": 953,
+      "missing_note": "n=953 of 953 rows with both attribute and outcome present; attribute missing=0, outcome missing=0"
+    },
+    {
+      "attribute": "bpm",
+      "outcome": "in_deezer_charts",
+      "method": "spearman",
+      "statistic": 0.036769,
+      "direction": "none",
+      "n": 953,
+      "missing_note": "n=953 of 953 rows with both attribute and outcome present; attribute missing=0, outcome missing=0"
+    },
+    {
+      "attribute": "bpm",
+      "outcome": "in_shazam_charts",
+      "method": "pearson",
+      "statistic": 0.048743,
+      "direction": "none",
+      "n": 903,
+      "missing_note": "n=903 of 953 rows with both attribute and outcome present; attribute missing=0, outcome missing=50"
+    },
+    {
+      "attribute": "bpm",
+      "outcome": "in_shazam_charts",
+      "method": "spearman",
+      "statistic": 0.054779,
+      "direction": "positive",
+      "n": 903,
+      "missing_note": "n=903 of 953 rows with both attribute and outcome present; attribute missing=0, outcome missing=50"
+    },
+    {
+      "attribute": "danceability_%",
+      "outcome": "streams",
+      "method": "pearson",
+      "statistic": -0.105457,
+      "direction": "negative",
+      "n": 952,
+      "missing_note": "n=952 of 953 rows with both attribute and outcome present; attribute missing=0, outcome missing=1"
+    },
+    {
+      "attribute": "danceability_%",
+      "outcome": "streams",
+      "method": "spearman",
+      "statistic": -0.081668,
+      "direction": "negative",
+      "n": 952,
+      "missing_note": "n=952 of 953 rows with both attribute and outcome present; attribute missing=0, outcome missing=1"
+    },
+    {
+      "attribute": "danceability_%",
+      "outcome": "in_spotify_charts",
+      "method": "pearson",
+      "statistic": 0.030071,
+      "direction": "none",
+      "n": 953,
+      "missing_note": "n=953 of 953 rows with both attribute and outcome present; attribute missing=0, outcome missing=0"
+    },
+    {
+      "attribute": "danceability_%",
+      "outcome": "in_spotify_charts",
+      "method": "spearman",
+      "statistic": 0.037186,
+      "direction": "none",
+      "n": 953,
+      "missing_note": "n=953 of 953 rows with both attribute and outcome present; attribute missing=0, outcome missing=0"
+    },
+    {
+      "attribute": "danceability_%",
+      "outcome": "in_apple_charts",
+      "method": "pearson",
+      "statistic": -0.025204,
+      "direction": "none",
+      "n": 953,
+      "missing_note": "n=953 of 953 rows with both attribute and outcome present; attribute missing=0, outcome missing=0"
+    },
+    {
+      "attribute": "danceability_%",
+      "outcome": "in_apple_charts",
+      "method": "spearman",
+      "statistic": -0.018363,
+      "direction": "none",
+      "n": 953,
+      "missing_note": "n=953 of 953 rows with both attribute and outcome present; attribute missing=0, outcome missing=0"
+    },
+    {
+      "attribute": "danceability_%",
+      "outcome": "in_deezer_charts",
+      "method": "pearson",
+      "statistic": 0.070913,
+      "direction": "positive",
+      "n": 953,
+      "missing_note": "n=953 of 953 rows with both attribute and outcome present; attribute missing=0, outcome missing=0"
+    },
+    {
+      "attribute": "danceability_%",
+      "outcome": "in_deezer_charts",
+      "method": "spearman",
+      "statistic": 0.108498,
+      "direction": "positive",
+      "n": 953,
+      "missing_note": "n=953 of 953 rows with both attribute and outcome present; attribute missing=0, outcome missing=0"
+    },
+    {
+      "attribute": "danceability_%",
+      "outcome": "in_shazam_charts",
+      "method": "pearson",
+      "statistic": -0.005618,
+      "direction": "none",
+      "n": 903,
+      "missing_note": "n=903 of 953 rows with both attribute and outcome present; attribute missing=0, outcome missing=50"
+    },
+    {
+      "attribute": "danceability_%",
+      "outcome": "in_shazam_charts",
+      "method": "spearman",
+      "statistic": 0.00054,
+      "direction": "none",
+      "n": 903,
+      "missing_note": "n=903 of 953 rows with both attribute and outcome present; attribute missing=0, outcome missing=50"
+    },
+    {
+      "attribute": "valence_%",
+      "outcome": "streams",
+      "method": "pearson",
+      "statistic": -0.040831,
+      "direction": "none",
+      "n": 952,
+      "missing_note": "n=952 of 953 rows with both attribute and outcome present; attribute missing=0, outcome missing=1"
+    },
+    {
+      "attribute": "valence_%",
+      "outcome": "streams",
+      "method": "spearman",
+      "statistic": -0.037821,
+      "direction": "none",
+      "n": 952,
+      "missing_note": "n=952 of 953 rows with both attribute and outcome present; attribute missing=0, outcome missing=1"
+    },
+    {
+      "attribute": "valence_%",
+      "outcome": "in_spotify_charts",
+      "method": "pearson",
+      "statistic": 0.035531,
+      "direction": "none",
+      "n": 953,
+      "missing_note": "n=953 of 953 rows with both attribute and outcome present; attribute missing=0, outcome missing=0"
+    },
+    {
+      "attribute": "valence_%",
+      "outcome": "in_spotify_charts",
+      "method": "spearman",
+      "statistic": 0.046598,
+      "direction": "none",
+      "n": 953,
+      "missing_note": "n=953 of 953 rows with both attribute and outcome present; attribute missing=0, outcome missing=0"
+    },
+    {
+      "attribute": "valence_%",
+      "outcome": "in_apple_charts",
+      "method": "pearson",
+      "statistic": 0.047733,
+      "direction": "none",
+      "n": 953,
+      "missing_note": "n=953 of 953 rows with both attribute and outcome present; attribute missing=0, outcome missing=0"
+    },
+    {
+      "attribute": "valence_%",
+      "outcome": "in_apple_charts",
+      "method": "spearman",
+      "statistic": 0.036502,
+      "direction": "none",
+      "n": 953,
+      "missing_note": "n=953 of 953 rows with both attribute and outcome present; attribute missing=0, outcome missing=0"
+    },
+    {
+      "attribute": "valence_%",
+      "outcome": "in_deezer_charts",
+      "method": "pearson",
+      "statistic": 0.076196,
+      "direction": "positive",
+      "n": 953,
+      "missing_note": "n=953 of 953 rows with both attribute and outcome present; attribute missing=0, outcome missing=0"
+    },
+    {
+      "attribute": "valence_%",
+      "outcome": "in_deezer_charts",
+      "method": "spearman",
+      "statistic": 0.12606,
+      "direction": "positive",
+      "n": 953,
+      "missing_note": "n=953 of 953 rows with both attribute and outcome present; attribute missing=0, outcome missing=0"
+    },
+    {
+      "attribute": "valence_%",
+      "outcome": "in_shazam_charts",
+      "method": "pearson",
+      "statistic": -0.005148,
+      "direction": "none",
+      "n": 903,
+      "missing_note": "n=903 of 953 rows with both attribute and outcome present; attribute missing=0, outcome missing=50"
+    },
+    {
+      "attribute": "valence_%",
+      "outcome": "in_shazam_charts",
+      "method": "spearman",
+      "statistic": -0.002206,
+      "direction": "none",
+      "n": 903,
+      "missing_note": "n=903 of 953 rows with both attribute and outcome present; attribute missing=0, outcome missing=50"
+    },
+    {
+      "attribute": "energy_%",
+      "outcome": "streams",
+      "method": "pearson",
+      "statistic": -0.026051,
+      "direction": "none",
+      "n": 952,
+      "missing_note": "n=952 of 953 rows with both attribute and outcome present; attribute missing=0, outcome missing=1"
+    },
+    {
+      "attribute": "energy_%",
+      "outcome": "streams",
+      "method": "spearman",
+      "statistic": -0.032472,
+      "direction": "none",
+      "n": 952,
+      "missing_note": "n=952 of 953 rows with both attribute and outcome present; attribute missing=0, outcome missing=1"
+    },
+    {
+      "attribute": "energy_%",
+      "outcome": "in_spotify_charts",
+      "method": "pearson",
+      "statistic": 0.08192,
+      "direction": "positive",
+      "n": 953,
+      "missing_note": "n=953 of 953 rows with both attribute and outcome present; attribute missing=0, outcome missing=0"
+    },
+    {
+      "attribute": "energy_%",
+      "outcome": "in_spotify_charts",
+      "method": "spearman",
+      "statistic": 0.101403,
+      "direction": "positive",
+      "n": 953,
+      "missing_note": "n=953 of 953 rows with both attribute and outcome present; attribute missing=0, outcome missing=0"
+    },
+    {
+      "attribute": "energy_%",
+      "outcome": "in_apple_charts",
+      "method": "pearson",
+      "statistic": 0.104828,
+      "direction": "positive",
+      "n": 953,
+      "missing_note": "n=953 of 953 rows with both attribute and outcome present; attribute missing=0, outcome missing=0"
+    },
+    {
+      "attribute": "energy_%",
+      "outcome": "in_apple_charts",
+      "method": "spearman",
+      "statistic": 0.108353,
+      "direction": "positive",
+      "n": 953,
+      "missing_note": "n=953 of 953 rows with both attribute and outcome present; attribute missing=0, outcome missing=0"
+    },
+    {
+      "attribute": "energy_%",
+      "outcome": "in_deezer_charts",
+      "method": "pearson",
+      "statistic": 0.094627,
+      "direction": "positive",
+      "n": 953,
+      "missing_note": "n=953 of 953 rows with both attribute and outcome present; attribute missing=0, outcome missing=0"
+    },
+    {
+      "attribute": "energy_%",
+      "outcome": "in_deezer_charts",
+      "method": "spearman",
+      "statistic": 0.137138,
+      "direction": "positive",
+      "n": 953,
+      "missing_note": "n=953 of 953 rows with both attribute and outcome present; attribute missing=0, outcome missing=0"
+    },
+    {
+      "attribute": "energy_%",
+      "outcome": "in_shazam_charts",
+      "method": "pearson",
+      "statistic": 0.05049,
+      "direction": "positive",
+      "n": 903,
+      "missing_note": "n=903 of 953 rows with both attribute and outcome present; attribute missing=0, outcome missing=50"
+    },
+    {
+      "attribute": "energy_%",
+      "outcome": "in_shazam_charts",
+      "method": "spearman",
+      "statistic": 0.072595,
+      "direction": "positive",
+      "n": 903,
+      "missing_note": "n=903 of 953 rows with both attribute and outcome present; attribute missing=0, outcome missing=50"
+    },
+    {
+      "attribute": "acousticness_%",
+      "outcome": "streams",
+      "method": "pearson",
+      "statistic": -0.004485,
+      "direction": "none",
+      "n": 952,
+      "missing_note": "n=952 of 953 rows with both attribute and outcome present; attribute missing=0, outcome missing=1"
+    },
+    {
+      "attribute": "acousticness_%",
+      "outcome": "streams",
+      "method": "spearman",
+      "statistic": -0.060358,
+      "direction": "negative",
+      "n": 952,
+      "missing_note": "n=952 of 953 rows with both attribute and outcome present; attribute missing=0, outcome missing=1"
+    },
+    {
+      "attribute": "acousticness_%",
+      "outcome": "in_spotify_charts",
+      "method": "pearson",
+      "statistic": -0.054987,
+      "direction": "negative",
+      "n": 953,
+      "missing_note": "n=953 of 953 rows with both attribute and outcome present; attribute missing=0, outcome missing=0"
+    },
+    {
+      "attribute": "acousticness_%",
+      "outcome": "in_spotify_charts",
+      "method": "spearman",
+      "statistic": -0.059154,
+      "direction": "negative",
+      "n": 953,
+      "missing_note": "n=953 of 953 rows with both attribute and outcome present; attribute missing=0, outcome missing=0"
+    },
+    {
+      "attribute": "acousticness_%",
+      "outcome": "in_apple_charts",
+      "method": "pearson",
+      "statistic": -0.076793,
+      "direction": "negative",
+      "n": 953,
+      "missing_note": "n=953 of 953 rows with both attribute and outcome present; attribute missing=0, outcome missing=0"
+    },
+    {
+      "attribute": "acousticness_%",
+      "outcome": "in_apple_charts",
+      "method": "spearman",
+      "statistic": -0.080583,
+      "direction": "negative",
+      "n": 953,
+      "missing_note": "n=953 of 953 rows with both attribute and outcome present; attribute missing=0, outcome missing=0"
+    },
+    {
+      "attribute": "acousticness_%",
+      "outcome": "in_deezer_charts",
+      "method": "pearson",
+      "statistic": -0.029361,
+      "direction": "none",
+      "n": 953,
+      "missing_note": "n=953 of 953 rows with both attribute and outcome present; attribute missing=0, outcome missing=0"
+    },
+    {
+      "attribute": "acousticness_%",
+      "outcome": "in_deezer_charts",
+      "method": "spearman",
+      "statistic": -0.024339,
+      "direction": "none",
+      "n": 953,
+      "missing_note": "n=953 of 953 rows with both attribute and outcome present; attribute missing=0, outcome missing=0"
+    },
+    {
+      "attribute": "acousticness_%",
+      "outcome": "in_shazam_charts",
+      "method": "pearson",
+      "statistic": -0.005493,
+      "direction": "none",
+      "n": 903,
+      "missing_note": "n=903 of 953 rows with both attribute and outcome present; attribute missing=0, outcome missing=50"
+    },
+    {
+      "attribute": "acousticness_%",
+      "outcome": "in_shazam_charts",
+      "method": "spearman",
+      "statistic": -0.049113,
+      "direction": "none",
+      "n": 903,
+      "missing_note": "n=903 of 953 rows with both attribute and outcome present; attribute missing=0, outcome missing=50"
+    },
+    {
+      "attribute": "instrumentalness_%",
+      "outcome": "streams",
+      "method": "pearson",
+      "statistic": -0.044902,
+      "direction": "none",
+      "n": 952,
+      "missing_note": "n=952 of 953 rows with both attribute and outcome present; attribute missing=0, outcome missing=1"
+    },
+    {
+      "attribute": "instrumentalness_%",
+      "outcome": "streams",
+      "method": "spearman",
+      "statistic": -0.004567,
+      "direction": "none",
+      "n": 952,
+      "missing_note": "n=952 of 953 rows with both attribute and outcome present; attribute missing=0, outcome missing=1"
+    },
+    {
+      "attribute": "instrumentalness_%",
+      "outcome": "in_spotify_charts",
+      "method": "pearson",
+      "statistic": -0.010146,
+      "direction": "none",
+      "n": 953,
+      "missing_note": "n=953 of 953 rows with both attribute and outcome present; attribute missing=0, outcome missing=0"
+    },
+    {
+      "attribute": "instrumentalness_%",
+      "outcome": "in_spotify_charts",
+      "method": "spearman",
+      "statistic": -0.0323,
+      "direction": "none",
+      "n": 953,
+      "missing_note": "n=953 of 953 rows with both attribute and outcome present; attribute missing=0, outcome missing=0"
+    },
+    {
+      "attribute": "instrumentalness_%",
+      "outcome": "in_apple_charts",
+      "method": "pearson",
+      "statistic": -0.013145,
+      "direction": "none",
+      "n": 953,
+      "missing_note": "n=953 of 953 rows with both attribute and outcome present; attribute missing=0, outcome missing=0"
+    },
+    {
+      "attribute": "instrumentalness_%",
+      "outcome": "in_apple_charts",
+      "method": "spearman",
+      "statistic": -0.042557,
+      "direction": "none",
+      "n": 953,
+      "missing_note": "n=953 of 953 rows with both attribute and outcome present; attribute missing=0, outcome missing=0"
+    },
+    {
+      "attribute": "instrumentalness_%",
+      "outcome": "in_deezer_charts",
+      "method": "pearson",
+      "statistic": 0.005398,
+      "direction": "none",
+      "n": 953,
+      "missing_note": "n=953 of 953 rows with both attribute and outcome present; attribute missing=0, outcome missing=0"
+    },
+    {
+      "attribute": "instrumentalness_%",
+      "outcome": "in_deezer_charts",
+      "method": "spearman",
+      "statistic": -0.03321,
+      "direction": "none",
+      "n": 953,
+      "missing_note": "n=953 of 953 rows with both attribute and outcome present; attribute missing=0, outcome missing=0"
+    },
+    {
+      "attribute": "instrumentalness_%",
+      "outcome": "in_shazam_charts",
+      "method": "pearson",
+      "statistic": 0.040056,
+      "direction": "none",
+      "n": 903,
+      "missing_note": "n=903 of 953 rows with both attribute and outcome present; attribute missing=0, outcome missing=50"
+    },
+    {
+      "attribute": "instrumentalness_%",
+      "outcome": "in_shazam_charts",
+      "method": "spearman",
+      "statistic": -0.024714,
+      "direction": "none",
+      "n": 903,
+      "missing_note": "n=903 of 953 rows with both attribute and outcome present; attribute missing=0, outcome missing=50"
+    },
+    {
+      "attribute": "liveness_%",
+      "outcome": "streams",
+      "method": "pearson",
+      "statistic": -0.048337,
+      "direction": "none",
+      "n": 952,
+      "missing_note": "n=952 of 953 rows with both attribute and outcome present; attribute missing=0, outcome missing=1"
+    },
+    {
+      "attribute": "liveness_%",
+      "outcome": "streams",
+      "method": "spearman",
+      "statistic": -0.059693,
+      "direction": "negative",
+      "n": 952,
+      "missing_note": "n=952 of 953 rows with both attribute and outcome present; attribute missing=0, outcome missing=1"
+    },
+    {
+      "attribute": "liveness_%",
+      "outcome": "in_spotify_charts",
+      "method": "pearson",
+      "statistic": -0.047552,
+      "direction": "none",
+      "n": 953,
+      "missing_note": "n=953 of 953 rows with both attribute and outcome present; attribute missing=0, outcome missing=0"
+    },
+    {
+      "attribute": "liveness_%",
+      "outcome": "in_spotify_charts",
+      "method": "spearman",
+      "statistic": -0.040161,
+      "direction": "none",
+      "n": 953,
+      "missing_note": "n=953 of 953 rows with both attribute and outcome present; attribute missing=0, outcome missing=0"
+    },
+    {
+      "attribute": "liveness_%",
+      "outcome": "in_apple_charts",
+      "method": "pearson",
+      "statistic": -0.018733,
+      "direction": "none",
+      "n": 953,
+      "missing_note": "n=953 of 953 rows with both attribute and outcome present; attribute missing=0, outcome missing=0"
+    },
+    {
+      "attribute": "liveness_%",
+      "outcome": "in_apple_charts",
+      "method": "spearman",
+      "statistic": -0.006746,
+      "direction": "none",
+      "n": 953,
+      "missing_note": "n=953 of 953 rows with both attribute and outcome present; attribute missing=0, outcome missing=0"
+    },
+    {
+      "attribute": "liveness_%",
+      "outcome": "in_deezer_charts",
+      "method": "pearson",
+      "statistic": -0.007568,
+      "direction": "none",
+      "n": 953,
+      "missing_note": "n=953 of 953 rows with both attribute and outcome present; attribute missing=0, outcome missing=0"
+    },
+    {
+      "attribute": "liveness_%",
+      "outcome": "in_deezer_charts",
+      "method": "spearman",
+      "statistic": 0.020446,
+      "direction": "none",
+      "n": 953,
+      "missing_note": "n=953 of 953 rows with both attribute and outcome present; attribute missing=0, outcome missing=0"
+    },
+    {
+      "attribute": "liveness_%",
+      "outcome": "in_shazam_charts",
+      "method": "pearson",
+      "statistic": -0.053146,
+      "direction": "negative",
+      "n": 903,
+      "missing_note": "n=903 of 953 rows with both attribute and outcome present; attribute missing=0, outcome missing=50"
+    },
+    {
+      "attribute": "liveness_%",
+      "outcome": "in_shazam_charts",
+      "method": "spearman",
+      "statistic": -0.029746,
+      "direction": "none",
+      "n": 903,
+      "missing_note": "n=903 of 953 rows with both attribute and outcome present; attribute missing=0, outcome missing=50"
+    },
+    {
+      "attribute": "speechiness_%",
+      "outcome": "streams",
+      "method": "pearson",
+      "statistic": -0.112333,
+      "direction": "negative",
+      "n": 952,
+      "missing_note": "n=952 of 953 rows with both attribute and outcome present; attribute missing=0, outcome missing=1"
+    },
+    {
+      "attribute": "speechiness_%",
+      "outcome": "streams",
+      "method": "spearman",
+      "statistic": -0.107816,
+      "direction": "negative",
+      "n": 952,
+      "missing_note": "n=952 of 953 rows with both attribute and outcome present; attribute missing=0, outcome missing=1"
+    },
+    {
+      "attribute": "speechiness_%",
+      "outcome": "in_spotify_charts",
+      "method": "pearson",
+      "statistic": -0.081765,
+      "direction": "negative",
+      "n": 953,
+      "missing_note": "n=953 of 953 rows with both attribute and outcome present; attribute missing=0, outcome missing=0"
+    },
+    {
+      "attribute": "speechiness_%",
+      "outcome": "in_spotify_charts",
+      "method": "spearman",
+      "statistic": -0.087791,
+      "direction": "negative",
+      "n": 953,
+      "missing_note": "n=953 of 953 rows with both attribute and outcome present; attribute missing=0, outcome missing=0"
+    },
+    {
+      "attribute": "speechiness_%",
+      "outcome": "in_apple_charts",
+      "method": "pearson",
+      "statistic": -0.151539,
+      "direction": "negative",
+      "n": 953,
+      "missing_note": "n=953 of 953 rows with both attribute and outcome present; attribute missing=0, outcome missing=0"
+    },
+    {
+      "attribute": "speechiness_%",
+      "outcome": "in_apple_charts",
+      "method": "spearman",
+      "statistic": -0.118533,
+      "direction": "negative",
+      "n": 953,
+      "missing_note": "n=953 of 953 rows with both attribute and outcome present; attribute missing=0, outcome missing=0"
+    },
+    {
+      "attribute": "speechiness_%",
+      "outcome": "in_deezer_charts",
+      "method": "pearson",
+      "statistic": -0.080555,
+      "direction": "negative",
+      "n": 953,
+      "missing_note": "n=953 of 953 rows with both attribute and outcome present; attribute missing=0, outcome missing=0"
+    },
+    {
+      "attribute": "speechiness_%",
+      "outcome": "in_deezer_charts",
+      "method": "spearman",
+      "statistic": -0.030255,
+      "direction": "none",
+      "n": 953,
+      "missing_note": "n=953 of 953 rows with both attribute and outcome present; attribute missing=0, outcome missing=0"
+    },
+    {
+      "attribute": "speechiness_%",
+      "outcome": "in_shazam_charts",
+      "method": "pearson",
+      "statistic": -0.0555,
+      "direction": "negative",
+      "n": 903,
+      "missing_note": "n=903 of 953 rows with both attribute and outcome present; attribute missing=0, outcome missing=50"
+    },
+    {
+      "attribute": "speechiness_%",
+      "outcome": "in_shazam_charts",
+      "method": "spearman",
+      "statistic": -0.098079,
+      "direction": "negative",
+      "n": 903,
+      "missing_note": "n=903 of 953 rows with both attribute and outcome present; attribute missing=0, outcome missing=50"
+    },
+    {
+      "attribute": "released_year",
+      "outcome": "streams",
+      "method": "pearson",
+      "statistic": -0.230803,
+      "direction": "negative",
+      "n": 952,
+      "missing_note": "n=952 of 953 rows with both attribute and outcome present; attribute missing=0, outcome missing=1"
+    },
+    {
+      "attribute": "released_year",
+      "outcome": "streams",
+      "method": "spearman",
+      "statistic": -0.681517,
+      "direction": "negative",
+      "n": 952,
+      "missing_note": "n=952 of 953 rows with both attribute and outcome present; attribute missing=0, outcome missing=1"
+    },
+    {
+      "attribute": "released_year",
+      "outcome": "in_spotify_charts",
+      "method": "pearson",
+      "statistic": 0.069678,
+      "direction": "positive",
+      "n": 953,
+      "missing_note": "n=953 of 953 rows with both attribute and outcome present; attribute missing=0, outcome missing=0"
+    },
+    {
+      "attribute": "released_year",
+      "outcome": "in_spotify_charts",
+      "method": "spearman",
+      "statistic": 0.146231,
+      "direction": "positive",
+      "n": 953,
+      "missing_note": "n=953 of 953 rows with both attribute and outcome present; attribute missing=0, outcome missing=0"
+    },
+    {
+      "attribute": "released_year",
+      "outcome": "in_apple_charts",
+      "method": "pearson",
+      "statistic": -0.035842,
+      "direction": "none",
+      "n": 953,
+      "missing_note": "n=953 of 953 rows with both attribute and outcome present; attribute missing=0, outcome missing=0"
+    },
+    {
+      "attribute": "released_year",
+      "outcome": "in_apple_charts",
+      "method": "spearman",
+      "statistic": -0.02225,
+      "direction": "none",
+      "n": 953,
+      "missing_note": "n=953 of 953 rows with both attribute and outcome present; attribute missing=0, outcome missing=0"
+    },
+    {
+      "attribute": "released_year",
+      "outcome": "in_deezer_charts",
+      "method": "pearson",
+      "statistic": 0.095389,
+      "direction": "positive",
+      "n": 953,
+      "missing_note": "n=953 of 953 rows with both attribute and outcome present; attribute missing=0, outcome missing=0"
+    },
+    {
+      "attribute": "released_year",
+      "outcome": "in_deezer_charts",
+      "method": "spearman",
+      "statistic": 0.155247,
+      "direction": "positive",
+      "n": 953,
+      "missing_note": "n=953 of 953 rows with both attribute and outcome present; attribute missing=0, outcome missing=0"
+    },
+    {
+      "attribute": "released_year",
+      "outcome": "in_shazam_charts",
+      "method": "pearson",
+      "statistic": 0.019447,
+      "direction": "none",
+      "n": 903,
+      "missing_note": "n=903 of 953 rows with both attribute and outcome present; attribute missing=0, outcome missing=50"
+    },
+    {
+      "attribute": "released_year",
+      "outcome": "in_shazam_charts",
+      "method": "spearman",
+      "statistic": 0.149836,
+      "direction": "positive",
+      "n": 903,
+      "missing_note": "n=903 of 953 rows with both attribute and outcome present; attribute missing=0, outcome missing=50"
+    },
+    {
+      "attribute": "released_month",
+      "outcome": "streams",
+      "method": "pearson",
+      "statistic": -0.024938,
+      "direction": "none",
+      "n": 952,
+      "missing_note": "n=952 of 953 rows with both attribute and outcome present; attribute missing=0, outcome missing=1"
+    },
+    {
+      "attribute": "released_month",
+      "outcome": "streams",
+      "method": "spearman",
+      "statistic": 0.005326,
+      "direction": "none",
+      "n": 952,
+      "missing_note": "n=952 of 953 rows with both attribute and outcome present; attribute missing=0, outcome missing=1"
+    },
+    {
+      "attribute": "released_month",
+      "outcome": "in_spotify_charts",
+      "method": "pearson",
+      "statistic": -0.047623,
+      "direction": "none",
+      "n": 953,
+      "missing_note": "n=953 of 953 rows with both attribute and outcome present; attribute missing=0, outcome missing=0"
+    },
+    {
+      "attribute": "released_month",
+      "outcome": "in_spotify_charts",
+      "method": "spearman",
+      "statistic": -0.030674,
+      "direction": "none",
+      "n": 953,
+      "missing_note": "n=953 of 953 rows with both attribute and outcome present; attribute missing=0, outcome missing=0"
+    },
+    {
+      "attribute": "released_month",
+      "outcome": "in_apple_charts",
+      "method": "pearson",
+      "statistic": -0.019064,
+      "direction": "none",
+      "n": 953,
+      "missing_note": "n=953 of 953 rows with both attribute and outcome present; attribute missing=0, outcome missing=0"
+    },
+    {
+      "attribute": "released_month",
+      "outcome": "in_apple_charts",
+      "method": "spearman",
+      "statistic": -0.009415,
+      "direction": "none",
+      "n": 953,
+      "missing_note": "n=953 of 953 rows with both attribute and outcome present; attribute missing=0, outcome missing=0"
+    },
+    {
+      "attribute": "released_month",
+      "outcome": "in_deezer_charts",
+      "method": "pearson",
+      "statistic": -0.005286,
+      "direction": "none",
+      "n": 953,
+      "missing_note": "n=953 of 953 rows with both attribute and outcome present; attribute missing=0, outcome missing=0"
+    },
+    {
+      "attribute": "released_month",
+      "outcome": "in_deezer_charts",
+      "method": "spearman",
+      "statistic": -0.017028,
+      "direction": "none",
+      "n": 953,
+      "missing_note": "n=953 of 953 rows with both attribute and outcome present; attribute missing=0, outcome missing=0"
+    },
+    {
+      "attribute": "released_month",
+      "outcome": "in_shazam_charts",
+      "method": "pearson",
+      "statistic": -0.091419,
+      "direction": "negative",
+      "n": 903,
+      "missing_note": "n=903 of 953 rows with both attribute and outcome present; attribute missing=0, outcome missing=50"
+    },
+    {
+      "attribute": "released_month",
+      "outcome": "in_shazam_charts",
+      "method": "spearman",
+      "statistic": -0.058997,
+      "direction": "negative",
+      "n": 903,
+      "missing_note": "n=903 of 953 rows with both attribute and outcome present; attribute missing=0, outcome missing=50"
+    },
+    {
+      "attribute": "released_day",
+      "outcome": "streams",
+      "method": "pearson",
+      "statistic": 0.010598,
+      "direction": "none",
+      "n": 952,
+      "missing_note": "n=952 of 953 rows with both attribute and outcome present; attribute missing=0, outcome missing=1"
+    },
+    {
+      "attribute": "released_day",
+      "outcome": "streams",
+      "method": "spearman",
+      "statistic": 0.0098,
+      "direction": "none",
+      "n": 952,
+      "missing_note": "n=952 of 953 rows with both attribute and outcome present; attribute missing=0, outcome missing=1"
+    },
+    {
+      "attribute": "released_day",
+      "outcome": "in_spotify_charts",
+      "method": "pearson",
+      "statistic": 0.021877,
+      "direction": "none",
+      "n": 953,
+      "missing_note": "n=953 of 953 rows with both attribute and outcome present; attribute missing=0, outcome missing=0"
+    },
+    {
+      "attribute": "released_day",
+      "outcome": "in_spotify_charts",
+      "method": "spearman",
+      "statistic": 0.025157,
+      "direction": "none",
+      "n": 953,
+      "missing_note": "n=953 of 953 rows with both attribute and outcome present; attribute missing=0, outcome missing=0"
+    },
+    {
+      "attribute": "released_day",
+      "outcome": "in_apple_charts",
+      "method": "pearson",
+      "statistic": 0.011086,
+      "direction": "none",
+      "n": 953,
+      "missing_note": "n=953 of 953 rows with both attribute and outcome present; attribute missing=0, outcome missing=0"
+    },
+    {
+      "attribute": "released_day",
+      "outcome": "in_apple_charts",
+      "method": "spearman",
+      "statistic": -0.012739,
+      "direction": "none",
+      "n": 953,
+      "missing_note": "n=953 of 953 rows with both attribute and outcome present; attribute missing=0, outcome missing=0"
+    },
+    {
+      "attribute": "released_day",
+      "outcome": "in_deezer_charts",
+      "method": "pearson",
+      "statistic": 0.073288,
+      "direction": "positive",
+      "n": 953,
+      "missing_note": "n=953 of 953 rows with both attribute and outcome present; attribute missing=0, outcome missing=0"
+    },
+    {
+      "attribute": "released_day",
+      "outcome": "in_deezer_charts",
+      "method": "spearman",
+      "statistic": 0.057932,
+      "direction": "positive",
+      "n": 953,
+      "missing_note": "n=953 of 953 rows with both attribute and outcome present; attribute missing=0, outcome missing=0"
+    },
+    {
+      "attribute": "released_day",
+      "outcome": "in_shazam_charts",
+      "method": "pearson",
+      "statistic": 0.020131,
+      "direction": "none",
+      "n": 903,
+      "missing_note": "n=903 of 953 rows with both attribute and outcome present; attribute missing=0, outcome missing=50"
+    },
+    {
+      "attribute": "released_day",
+      "outcome": "in_shazam_charts",
+      "method": "spearman",
+      "statistic": 0.049088,
+      "direction": "none",
+      "n": 903,
+      "missing_note": "n=903 of 953 rows with both attribute and outcome present; attribute missing=0, outcome missing=50"
+    },
+    {
+      "attribute": "artist_count",
+      "outcome": "streams",
+      "method": "pearson",
+      "statistic": -0.136463,
+      "direction": "negative",
+      "n": 952,
+      "missing_note": "n=952 of 953 rows with both attribute and outcome present; attribute missing=0, outcome missing=1"
+    },
+    {
+      "attribute": "artist_count",
+      "outcome": "streams",
+      "method": "spearman",
+      "statistic": -0.155424,
+      "direction": "negative",
+      "n": 952,
+      "missing_note": "n=952 of 953 rows with both attribute and outcome present; attribute missing=0, outcome missing=1"
+    },
+    {
+      "attribute": "artist_count",
+      "outcome": "in_spotify_charts",
+      "method": "pearson",
+      "statistic": -0.018507,
+      "direction": "none",
+      "n": 953,
+      "missing_note": "n=953 of 953 rows with both attribute and outcome present; attribute missing=0, outcome missing=0"
+    },
+    {
+      "attribute": "artist_count",
+      "outcome": "in_spotify_charts",
+      "method": "spearman",
+      "statistic": 0.010451,
+      "direction": "none",
+      "n": 953,
+      "missing_note": "n=953 of 953 rows with both attribute and outcome present; attribute missing=0, outcome missing=0"
+    },
+    {
+      "attribute": "artist_count",
+      "outcome": "in_apple_charts",
+      "method": "pearson",
+      "statistic": -0.088597,
+      "direction": "negative",
+      "n": 953,
+      "missing_note": "n=953 of 953 rows with both attribute and outcome present; attribute missing=0, outcome missing=0"
+    },
+    {
+      "attribute": "artist_count",
+      "outcome": "in_apple_charts",
+      "method": "spearman",
+      "statistic": -0.066119,
+      "direction": "negative",
+      "n": 953,
+      "missing_note": "n=953 of 953 rows with both attribute and outcome present; attribute missing=0, outcome missing=0"
+    },
+    {
+      "attribute": "artist_count",
+      "outcome": "in_deezer_charts",
+      "method": "pearson",
+      "statistic": -0.003732,
+      "direction": "none",
+      "n": 953,
+      "missing_note": "n=953 of 953 rows with both attribute and outcome present; attribute missing=0, outcome missing=0"
+    },
+    {
+      "attribute": "artist_count",
+      "outcome": "in_deezer_charts",
+      "method": "spearman",
+      "statistic": 0.061636,
+      "direction": "positive",
+      "n": 953,
+      "missing_note": "n=953 of 953 rows with both attribute and outcome present; attribute missing=0, outcome missing=0"
+    },
+    {
+      "attribute": "artist_count",
+      "outcome": "in_shazam_charts",
+      "method": "pearson",
+      "statistic": -0.017383,
+      "direction": "none",
+      "n": 903,
+      "missing_note": "n=903 of 953 rows with both attribute and outcome present; attribute missing=0, outcome missing=50"
+    },
+    {
+      "attribute": "artist_count",
+      "outcome": "in_shazam_charts",
+      "method": "spearman",
+      "statistic": -0.036417,
+      "direction": "none",
+      "n": 903,
+      "missing_note": "n=903 of 953 rows with both attribute and outcome present; attribute missing=0, outcome missing=50"
+    },
+    {
+      "attribute": "in_spotify_playlists",
+      "outcome": "streams",
+      "method": "pearson",
+      "statistic": 0.789822,
+      "direction": "positive",
+      "n": 952,
+      "missing_note": "n=952 of 953 rows with both attribute and outcome present; attribute missing=0, outcome missing=1"
+    },
+    {
+      "attribute": "in_spotify_playlists",
+      "outcome": "streams",
+      "method": "spearman",
+      "statistic": 0.831947,
+      "direction": "positive",
+      "n": 952,
+      "missing_note": "n=952 of 953 rows with both attribute and outcome present; attribute missing=0, outcome missing=1"
+    },
+    {
+      "attribute": "in_spotify_playlists",
+      "outcome": "in_spotify_charts",
+      "method": "pearson",
+      "statistic": 0.164331,
+      "direction": "positive",
+      "n": 953,
+      "missing_note": "n=953 of 953 rows with both attribute and outcome present; attribute missing=0, outcome missing=0"
+    },
+    {
+      "attribute": "in_spotify_playlists",
+      "outcome": "in_spotify_charts",
+      "method": "spearman",
+      "statistic": 0.127531,
+      "direction": "positive",
+      "n": 953,
+      "missing_note": "n=953 of 953 rows with both attribute and outcome present; attribute missing=0, outcome missing=0"
+    },
+    {
+      "attribute": "in_spotify_playlists",
+      "outcome": "in_apple_charts",
+      "method": "pearson",
+      "statistic": 0.271317,
+      "direction": "positive",
+      "n": 953,
+      "missing_note": "n=953 of 953 rows with both attribute and outcome present; attribute missing=0, outcome missing=0"
+    },
+    {
+      "attribute": "in_spotify_playlists",
+      "outcome": "in_apple_charts",
+      "method": "spearman",
+      "statistic": 0.261803,
+      "direction": "positive",
+      "n": 953,
+      "missing_note": "n=953 of 953 rows with both attribute and outcome present; attribute missing=0, outcome missing=0"
+    },
+    {
+      "attribute": "in_spotify_playlists",
+      "outcome": "in_deezer_charts",
+      "method": "pearson",
+      "statistic": 0.144342,
+      "direction": "positive",
+      "n": 953,
+      "missing_note": "n=953 of 953 rows with both attribute and outcome present; attribute missing=0, outcome missing=0"
+    },
+    {
+      "attribute": "in_spotify_playlists",
+      "outcome": "in_deezer_charts",
+      "method": "spearman",
+      "statistic": 0.210327,
+      "direction": "positive",
+      "n": 953,
+      "missing_note": "n=953 of 953 rows with both attribute and outcome present; attribute missing=0, outcome missing=0"
+    },
+    {
+      "attribute": "in_spotify_playlists",
+      "outcome": "in_shazam_charts",
+      "method": "pearson",
+      "statistic": 0.081239,
+      "direction": "positive",
+      "n": 903,
+      "missing_note": "n=903 of 953 rows with both attribute and outcome present; attribute missing=0, outcome missing=50"
+    },
+    {
+      "attribute": "in_spotify_playlists",
+      "outcome": "in_shazam_charts",
+      "method": "spearman",
+      "statistic": 0.175765,
+      "direction": "positive",
+      "n": 903,
+      "missing_note": "n=903 of 953 rows with both attribute and outcome present; attribute missing=0, outcome missing=50"
+    },
+    {
+      "attribute": "in_spotify_charts",
+      "outcome": "streams",
+      "method": "pearson",
+      "statistic": 0.245821,
+      "direction": "positive",
+      "n": 952,
+      "missing_note": "n=952 of 953 rows with both attribute and outcome present; attribute missing=0, outcome missing=1"
+    },
+    {
+      "attribute": "in_spotify_charts",
+      "outcome": "streams",
+      "method": "spearman",
+      "statistic": 0.255055,
+      "direction": "positive",
+      "n": 952,
+      "missing_note": "n=952 of 953 rows with both attribute and outcome present; attribute missing=0, outcome missing=1"
+    },
+    {
+      "attribute": "in_spotify_charts",
+      "outcome": "in_spotify_charts",
+      "method": "pearson",
+      "statistic": 1.0,
+      "direction": "positive",
+      "n": 953,
+      "missing_note": "n=953 of 953 rows with both attribute and outcome present; attribute missing=0, outcome missing=0"
+    },
+    {
+      "attribute": "in_spotify_charts",
+      "outcome": "in_spotify_charts",
+      "method": "spearman",
+      "statistic": 1.0,
+      "direction": "positive",
+      "n": 953,
+      "missing_note": "n=953 of 953 rows with both attribute and outcome present; attribute missing=0, outcome missing=0"
+    },
+    {
+      "attribute": "in_spotify_charts",
+      "outcome": "in_apple_charts",
+      "method": "pearson",
+      "statistic": 0.552232,
+      "direction": "positive",
+      "n": 953,
+      "missing_note": "n=953 of 953 rows with both attribute and outcome present; attribute missing=0, outcome missing=0"
+    },
+    {
+      "attribute": "in_spotify_charts",
+      "outcome": "in_apple_charts",
+      "method": "spearman",
+      "statistic": 0.52119,
+      "direction": "positive",
+      "n": 953,
+      "missing_note": "n=953 of 953 rows with both attribute and outcome present; attribute missing=0, outcome missing=0"
+    },
+    {
+      "attribute": "in_spotify_charts",
+      "outcome": "in_deezer_charts",
+      "method": "pearson",
+      "statistic": 0.600205,
+      "direction": "positive",
+      "n": 953,
+      "missing_note": "n=953 of 953 rows with both attribute and outcome present; attribute missing=0, outcome missing=0"
+    },
+    {
+      "attribute": "in_spotify_charts",
+      "outcome": "in_deezer_charts",
+      "method": "spearman",
+      "statistic": 0.588921,
+      "direction": "positive",
+      "n": 953,
+      "missing_note": "n=953 of 953 rows with both attribute and outcome present; attribute missing=0, outcome missing=0"
+    },
+    {
+      "attribute": "in_spotify_charts",
+      "outcome": "in_shazam_charts",
+      "method": "pearson",
+      "statistic": 0.603075,
+      "direction": "positive",
+      "n": 903,
+      "missing_note": "n=903 of 953 rows with both attribute and outcome present; attribute missing=0, outcome missing=50"
+    },
+    {
+      "attribute": "in_spotify_charts",
+      "outcome": "in_shazam_charts",
+      "method": "spearman",
+      "statistic": 0.572814,
+      "direction": "positive",
+      "n": 903,
+      "missing_note": "n=903 of 953 rows with both attribute and outcome present; attribute missing=0, outcome missing=50"
+    },
+    {
+      "attribute": "in_apple_playlists",
+      "outcome": "streams",
+      "method": "pearson",
+      "statistic": 0.772063,
+      "direction": "positive",
+      "n": 952,
+      "missing_note": "n=952 of 953 rows with both attribute and outcome present; attribute missing=0, outcome missing=1"
+    },
+    {
+      "attribute": "in_apple_playlists",
+      "outcome": "streams",
+      "method": "spearman",
+      "statistic": 0.667857,
+      "direction": "positive",
+      "n": 952,
+      "missing_note": "n=952 of 953 rows with both attribute and outcome present; attribute missing=0, outcome missing=1"
+    },
+    {
+      "attribute": "in_apple_playlists",
+      "outcome": "in_spotify_charts",
+      "method": "pearson",
+      "statistic": 0.233354,
+      "direction": "positive",
+      "n": 953,
+      "missing_note": "n=953 of 953 rows with both attribute and outcome present; attribute missing=0, outcome missing=0"
+    },
+    {
+      "attribute": "in_apple_playlists",
+      "outcome": "in_spotify_charts",
+      "method": "spearman",
+      "statistic": 0.205359,
+      "direction": "positive",
+      "n": 953,
+      "missing_note": "n=953 of 953 rows with both attribute and outcome present; attribute missing=0, outcome missing=0"
+    },
+    {
+      "attribute": "in_apple_playlists",
+      "outcome": "in_apple_charts",
+      "method": "pearson",
+      "statistic": 0.414523,
+      "direction": "positive",
+      "n": 953,
+      "missing_note": "n=953 of 953 rows with both attribute and outcome present; attribute missing=0, outcome missing=0"
+    },
+    {
+      "attribute": "in_apple_playlists",
+      "outcome": "in_apple_charts",
+      "method": "spearman",
+      "statistic": 0.446512,
+      "direction": "positive",
+      "n": 953,
+      "missing_note": "n=953 of 953 rows with both attribute and outcome present; attribute missing=0, outcome missing=0"
+    },
+    {
+      "attribute": "in_apple_playlists",
+      "outcome": "in_deezer_charts",
+      "method": "pearson",
+      "statistic": 0.369032,
+      "direction": "positive",
+      "n": 953,
+      "missing_note": "n=953 of 953 rows with both attribute and outcome present; attribute missing=0, outcome missing=0"
+    },
+    {
+      "attribute": "in_apple_playlists",
+      "outcome": "in_deezer_charts",
+      "method": "spearman",
+      "statistic": 0.345093,
+      "direction": "positive",
+      "n": 953,
+      "missing_note": "n=953 of 953 rows with both attribute and outcome present; attribute missing=0, outcome missing=0"
+    },
+    {
+      "attribute": "in_apple_playlists",
+      "outcome": "in_shazam_charts",
+      "method": "pearson",
+      "statistic": 0.15518,
+      "direction": "positive",
+      "n": 903,
+      "missing_note": "n=903 of 953 rows with both attribute and outcome present; attribute missing=0, outcome missing=50"
+    },
+    {
+      "attribute": "in_apple_playlists",
+      "outcome": "in_shazam_charts",
+      "method": "spearman",
+      "statistic": 0.355872,
+      "direction": "positive",
+      "n": 903,
+      "missing_note": "n=903 of 953 rows with both attribute and outcome present; attribute missing=0, outcome missing=50"
+    },
+    {
+      "attribute": "in_apple_charts",
+      "outcome": "streams",
+      "method": "pearson",
+      "statistic": 0.320234,
+      "direction": "positive",
+      "n": 952,
+      "missing_note": "n=952 of 953 rows with both attribute and outcome present; attribute missing=0, outcome missing=1"
+    },
+    {
+      "attribute": "in_apple_charts",
+      "outcome": "streams",
+      "method": "spearman",
+      "statistic": 0.33466,
+      "direction": "positive",
+      "n": 952,
+      "missing_note": "n=952 of 953 rows with both attribute and outcome present; attribute missing=0, outcome missing=1"
+    },
+    {
+      "attribute": "in_apple_charts",
+      "outcome": "in_spotify_charts",
+      "method": "pearson",
+      "statistic": 0.552232,
+      "direction": "positive",
+      "n": 953,
+      "missing_note": "n=953 of 953 rows with both attribute and outcome present; attribute missing=0, outcome missing=0"
+    },
+    {
+      "attribute": "in_apple_charts",
+      "outcome": "in_spotify_charts",
+      "method": "spearman",
+      "statistic": 0.52119,
+      "direction": "positive",
+      "n": 953,
+      "missing_note": "n=953 of 953 rows with both attribute and outcome present; attribute missing=0, outcome missing=0"
+    },
+    {
+      "attribute": "in_apple_charts",
+      "outcome": "in_apple_charts",
+      "method": "pearson",
+      "statistic": 1.0,
+      "direction": "positive",
+      "n": 953,
+      "missing_note": "n=953 of 953 rows with both attribute and outcome present; attribute missing=0, outcome missing=0"
+    },
+    {
+      "attribute": "in_apple_charts",
+      "outcome": "in_apple_charts",
+      "method": "spearman",
+      "statistic": 1.0,
+      "direction": "positive",
+      "n": 953,
+      "missing_note": "n=953 of 953 rows with both attribute and outcome present; attribute missing=0, outcome missing=0"
+    },
+    {
+      "attribute": "in_apple_charts",
+      "outcome": "in_deezer_charts",
+      "method": "pearson",
+      "statistic": 0.383668,
+      "direction": "positive",
+      "n": 953,
+      "missing_note": "n=953 of 953 rows with both attribute and outcome present; attribute missing=0, outcome missing=0"
+    },
+    {
+      "attribute": "in_apple_charts",
+      "outcome": "in_deezer_charts",
+      "method": "spearman",
+      "statistic": 0.41016,
+      "direction": "positive",
+      "n": 953,
+      "missing_note": "n=953 of 953 rows with both attribute and outcome present; attribute missing=0, outcome missing=0"
+    },
+    {
+      "attribute": "in_apple_charts",
+      "outcome": "in_shazam_charts",
+      "method": "pearson",
+      "statistic": 0.434533,
+      "direction": "positive",
+      "n": 903,
+      "missing_note": "n=903 of 953 rows with both attribute and outcome present; attribute missing=0, outcome missing=50"
+    },
+    {
+      "attribute": "in_apple_charts",
+      "outcome": "in_shazam_charts",
+      "method": "spearman",
+      "statistic": 0.559935,
+      "direction": "positive",
+      "n": 903,
+      "missing_note": "n=903 of 953 rows with both attribute and outcome present; attribute missing=0, outcome missing=50"
+    },
+    {
+      "attribute": "in_deezer_playlists",
+      "outcome": "streams",
+      "method": "pearson",
+      "statistic": 0.598131,
+      "direction": "positive",
+      "n": 952,
+      "missing_note": "n=952 of 953 rows with both attribute and outcome present; attribute missing=0, outcome missing=1"
+    },
+    {
+      "attribute": "in_deezer_playlists",
+      "outcome": "streams",
+      "method": "spearman",
+      "statistic": 0.739411,
+      "direction": "positive",
+      "n": 952,
+      "missing_note": "n=952 of 953 rows with both attribute and outcome present; attribute missing=0, outcome missing=1"
+    },
+    {
+      "attribute": "in_deezer_playlists",
+      "outcome": "in_spotify_charts",
+      "method": "pearson",
+      "statistic": 0.088358,
+      "direction": "positive",
+      "n": 953,
+      "missing_note": "n=953 of 953 rows with both attribute and outcome present; attribute missing=0, outcome missing=0"
+    },
+    {
+      "attribute": "in_deezer_playlists",
+      "outcome": "in_spotify_charts",
+      "method": "spearman",
+      "statistic": 0.205768,
+      "direction": "positive",
+      "n": 953,
+      "missing_note": "n=953 of 953 rows with both attribute and outcome present; attribute missing=0, outcome missing=0"
+    },
+    {
+      "attribute": "in_deezer_playlists",
+      "outcome": "in_apple_charts",
+      "method": "pearson",
+      "statistic": 0.173542,
+      "direction": "positive",
+      "n": 953,
+      "missing_note": "n=953 of 953 rows with both attribute and outcome present; attribute missing=0, outcome missing=0"
+    },
+    {
+      "attribute": "in_deezer_playlists",
+      "outcome": "in_apple_charts",
+      "method": "spearman",
+      "statistic": 0.321634,
+      "direction": "positive",
+      "n": 953,
+      "missing_note": "n=953 of 953 rows with both attribute and outcome present; attribute missing=0, outcome missing=0"
+    },
+    {
+      "attribute": "in_deezer_playlists",
+      "outcome": "in_deezer_charts",
+      "method": "pearson",
+      "statistic": 0.066593,
+      "direction": "positive",
+      "n": 953,
+      "missing_note": "n=953 of 953 rows with both attribute and outcome present; attribute missing=0, outcome missing=0"
+    },
+    {
+      "attribute": "in_deezer_playlists",
+      "outcome": "in_deezer_charts",
+      "method": "spearman",
+      "statistic": 0.335219,
+      "direction": "positive",
+      "n": 953,
+      "missing_note": "n=953 of 953 rows with both attribute and outcome present; attribute missing=0, outcome missing=0"
+    },
+    {
+      "attribute": "in_deezer_playlists",
+      "outcome": "in_shazam_charts",
+      "method": "pearson",
+      "statistic": 0.077865,
+      "direction": "positive",
+      "n": 903,
+      "missing_note": "n=903 of 953 rows with both attribute and outcome present; attribute missing=0, outcome missing=50"
+    },
+    {
+      "attribute": "in_deezer_playlists",
+      "outcome": "in_shazam_charts",
+      "method": "spearman",
+      "statistic": 0.296864,
+      "direction": "positive",
+      "n": 903,
+      "missing_note": "n=903 of 953 rows with both attribute and outcome present; attribute missing=0, outcome missing=50"
+    },
+    {
+      "attribute": "in_deezer_charts",
+      "outcome": "streams",
+      "method": "pearson",
+      "statistic": 0.228598,
+      "direction": "positive",
+      "n": 952,
+      "missing_note": "n=952 of 953 rows with both attribute and outcome present; attribute missing=0, outcome missing=1"
+    },
+    {
+      "attribute": "in_deezer_charts",
+      "outcome": "streams",
+      "method": "spearman",
+      "statistic": 0.227719,
+      "direction": "positive",
+      "n": 952,
+      "missing_note": "n=952 of 953 rows with both attribute and outcome present; attribute missing=0, outcome missing=1"
+    },
+    {
+      "attribute": "in_deezer_charts",
+      "outcome": "in_spotify_charts",
+      "method": "pearson",
+      "statistic": 0.600205,
+      "direction": "positive",
+      "n": 953,
+      "missing_note": "n=953 of 953 rows with both attribute and outcome present; attribute missing=0, outcome missing=0"
+    },
+    {
+      "attribute": "in_deezer_charts",
+      "outcome": "in_spotify_charts",
+      "method": "spearman",
+      "statistic": 0.588921,
+      "direction": "positive",
+      "n": 953,
+      "missing_note": "n=953 of 953 rows with both attribute and outcome present; attribute missing=0, outcome missing=0"
+    },
+    {
+      "attribute": "in_deezer_charts",
+      "outcome": "in_apple_charts",
+      "method": "pearson",
+      "statistic": 0.383668,
+      "direction": "positive",
+      "n": 953,
+      "missing_note": "n=953 of 953 rows with both attribute and outcome present; attribute missing=0, outcome missing=0"
+    },
+    {
+      "attribute": "in_deezer_charts",
+      "outcome": "in_apple_charts",
+      "method": "spearman",
+      "statistic": 0.41016,
+      "direction": "positive",
+      "n": 953,
+      "missing_note": "n=953 of 953 rows with both attribute and outcome present; attribute missing=0, outcome missing=0"
+    },
+    {
+      "attribute": "in_deezer_charts",
+      "outcome": "in_deezer_charts",
+      "method": "pearson",
+      "statistic": 1.0,
+      "direction": "positive",
+      "n": 953,
+      "missing_note": "n=953 of 953 rows with both attribute and outcome present; attribute missing=0, outcome missing=0"
+    },
+    {
+      "attribute": "in_deezer_charts",
+      "outcome": "in_deezer_charts",
+      "method": "spearman",
+      "statistic": 1.0,
+      "direction": "positive",
+      "n": 953,
+      "missing_note": "n=953 of 953 rows with both attribute and outcome present; attribute missing=0, outcome missing=0"
+    },
+    {
+      "attribute": "in_deezer_charts",
+      "outcome": "in_shazam_charts",
+      "method": "pearson",
+      "statistic": 0.437729,
+      "direction": "positive",
+      "n": 903,
+      "missing_note": "n=903 of 953 rows with both attribute and outcome present; attribute missing=0, outcome missing=50"
+    },
+    {
+      "attribute": "in_deezer_charts",
+      "outcome": "in_shazam_charts",
+      "method": "spearman",
+      "statistic": 0.458766,
+      "direction": "positive",
+      "n": 903,
+      "missing_note": "n=903 of 953 rows with both attribute and outcome present; attribute missing=0, outcome missing=50"
+    },
+    {
+      "attribute": "in_shazam_charts",
+      "outcome": "streams",
+      "method": "pearson",
+      "statistic": 0.024981,
+      "direction": "none",
+      "n": 902,
+      "missing_note": "n=902 of 953 rows with both attribute and outcome present; attribute missing=50, outcome missing=1"
+    },
+    {
+      "attribute": "in_shazam_charts",
+      "outcome": "streams",
+      "method": "spearman",
+      "statistic": 0.200553,
+      "direction": "positive",
+      "n": 902,
+      "missing_note": "n=902 of 953 rows with both attribute and outcome present; attribute missing=50, outcome missing=1"
+    },
+    {
+      "attribute": "in_shazam_charts",
+      "outcome": "in_spotify_charts",
+      "method": "pearson",
+      "statistic": 0.603075,
+      "direction": "positive",
+      "n": 903,
+      "missing_note": "n=903 of 953 rows with both attribute and outcome present; attribute missing=50, outcome missing=0"
+    },
+    {
+      "attribute": "in_shazam_charts",
+      "outcome": "in_spotify_charts",
+      "method": "spearman",
+      "statistic": 0.572814,
+      "direction": "positive",
+      "n": 903,
+      "missing_note": "n=903 of 953 rows with both attribute and outcome present; attribute missing=50, outcome missing=0"
+    },
+    {
+      "attribute": "in_shazam_charts",
+      "outcome": "in_apple_charts",
+      "method": "pearson",
+      "statistic": 0.434533,
+      "direction": "positive",
+      "n": 903,
+      "missing_note": "n=903 of 953 rows with both attribute and outcome present; attribute missing=50, outcome missing=0"
+    },
+    {
+      "attribute": "in_shazam_charts",
+      "outcome": "in_apple_charts",
+      "method": "spearman",
+      "statistic": 0.559935,
+      "direction": "positive",
+      "n": 903,
+      "missing_note": "n=903 of 953 rows with both attribute and outcome present; attribute missing=50, outcome missing=0"
+    },
+    {
+      "attribute": "in_shazam_charts",
+      "outcome": "in_deezer_charts",
+      "method": "pearson",
+      "statistic": 0.437729,
+      "direction": "positive",
+      "n": 903,
+      "missing_note": "n=903 of 953 rows with both attribute and outcome present; attribute missing=50, outcome missing=0"
+    },
+    {
+      "attribute": "in_shazam_charts",
+      "outcome": "in_deezer_charts",
+      "method": "spearman",
+      "statistic": 0.458766,
+      "direction": "positive",
+      "n": 903,
+      "missing_note": "n=903 of 953 rows with both attribute and outcome present; attribute missing=50, outcome missing=0"
+    },
+    {
+      "attribute": "in_shazam_charts",
+      "outcome": "in_shazam_charts",
+      "method": "pearson",
+      "statistic": 1.0,
+      "direction": "positive",
+      "n": 903,
+      "missing_note": "n=903 of 953 rows with both attribute and outcome present; attribute missing=50, outcome missing=50"
+    },
+    {
+      "attribute": "in_shazam_charts",
+      "outcome": "in_shazam_charts",
+      "method": "spearman",
+      "statistic": 1.0,
+      "direction": "positive",
+      "n": 903,
+      "missing_note": "n=903 of 953 rows with both attribute and outcome present; attribute missing=50, outcome missing=50"
+    }
+  ],
+  "most_pronounced_patterns": [
+    {
+      "attribute": "in_spotify_charts",
+      "outcome": "in_spotify_charts",
+      "pearson": 1.0,
+      "direction": "positive",
+      "n": 953
+    },
+    {
+      "attribute": "in_apple_charts",
+      "outcome": "in_apple_charts",
+      "pearson": 1.0,
+      "direction": "positive",
+      "n": 953
+    },
+    {
+      "attribute": "in_deezer_charts",
+      "outcome": "in_deezer_charts",
+      "pearson": 1.0,
+      "direction": "positive",
+      "n": 953
+    },
+    {
+      "attribute": "in_shazam_charts",
+      "outcome": "in_shazam_charts",
+      "pearson": 1.0,
+      "direction": "positive",
+      "n": 903
+    },
+    {
+      "attribute": "in_spotify_playlists",
+      "outcome": "streams",
+      "pearson": 0.789822,
+      "direction": "positive",
+      "n": 952
+    },
+    {
+      "attribute": "in_apple_playlists",
+      "outcome": "streams",
+      "pearson": 0.772063,
+      "direction": "positive",
+      "n": 952
+    },
+    {
+      "attribute": "in_spotify_charts",
+      "outcome": "in_shazam_charts",
+      "pearson": 0.603075,
+      "direction": "positive",
+      "n": 903
+    },
+    {
+      "attribute": "in_shazam_charts",
+      "outcome": "in_spotify_charts",
+      "pearson": 0.603075,
+      "direction": "positive",
+      "n": 903
+    },
+    {
+      "attribute": "in_spotify_charts",
+      "outcome": "in_deezer_charts",
+      "pearson": 0.600205,
+      "direction": "positive",
+      "n": 953
+    },
+    {
+      "attribute": "in_deezer_charts",
+      "outcome": "in_spotify_charts",
+      "pearson": 0.600205,
+      "direction": "positive",
+      "n": 953
+    }
+  ],
+  "streams_conversion_outcomes": {
+    "converted_count": 952,
+    "failure_count": 1,
+    "example_failures": "BPM110KeyAModeMajorDanceability53Valence75Energy69Acousticness7Instrumentalness0Liveness17Speechiness3"
+  },
+  "all_conversion_reports": [
+    {
+      "field": "streams",
+      "total_rows": 953,
+      "converted_count": 952,
+      "failure_count": 1,
+      "missing_count": 0,
+      "example_failures": "BPM110KeyAModeMajorDanceability53Valence75Energy69Acousticness7Instrumentalness0Liveness17Speechiness3"
+    },
+    {
+      "field": "in_deezer_playlists",
+      "total_rows": 953,
+      "converted_count": 953,
+      "failure_count": 0,
+      "missing_count": 0,
+      "example_failures": ""
+    },
+    {
+      "field": "in_shazam_charts",
+      "total_rows": 953,
+      "converted_count": 903,
+      "failure_count": 0,
+      "missing_count": 50,
+      "example_failures": ""
+    }
+  ],
+  "discrepancies_vs_profile_evidence": [
+    "streams unique observed 948 vs profile 949"
+  ],
+  "checks": [
+    {
+      "name": "screening_table_nonempty",
+      "passed": true,
+      "details": "table_rows=285"
+    },
+    {
+      "name": "grouped_rows_nonempty",
+      "passed": true,
+      "details": "group_rows=400"
+    },
+    {
+      "name": "streams_conversion_tracked",
+      "passed": true,
+      "details": "converted=952, failures=1"
+    }
+  ],
+  "limitations": [
+    "Descriptive bivariate summaries only; NO formal inferential tests, model fitting, or causal claims were performed.",
+    "Results are intended only to prioritize later formal relationship analysis.",
+    "Correlations use pairwise-complete observations; pairwise n varies by pair.",
+    "Platform indicators are engagement indicators, not causal drivers.",
+    "String-typed numeric fields were coerced temporarily for screening only; no cleaned dataset was persisted."
+  ],
+  "errors": [],
+  "evidence_artifacts": [
+    {
+      "artifact_id": "R2_T4_E01",
+      "path": "output/runs/spotify_plan_01/evidence/R2_T4/bivariate_screening_table.csv",
+      "format": "csv",
+      "description": "Full descriptive bivariate screening table for each candidate attribute against each popularity outcome.",
+      "purpose": "Supports the screening conclusions.",
+      "columns": [
+        "attribute",
+        "outcome",
+        "method",
+        "statistic",
+        "direction",
+        "n",
+        "missing_note"
+      ],
+      "record_count": 285
+    },
+    {
+      "artifact_id": "R2_T4_E02",
+      "path": "output/runs/spotify_plan_01/evidence/R2_T4/grouped_medians_by_attribute.csv",
+      "format": "csv",
+      "description": "Grouped medians and means of popularity outcomes by binned or categorical candidate attributes, with group sample sizes.",
+      "purpose": "Supports grouped-summary conclusions.",
+      "columns": [
+        "attribute",
+        "group",
+        "outcome",
+        "n",
+        "median",
+        "mean"
+      ],
+      "record_count": 400
+    },
+    {
+      "artifact_id": "R2_T4_E03",
+      "path": "output/runs/spotify_plan_01/evidence/R2_T4/streams_conversion_failures.csv",
+      "format": "csv",
+      "description": "Record of temporary numeric conversion outcomes for streams (and other string-typed numeric fields) used in T4 screening.",
+      "purpose": "Supports the documented conversion requirement.",
+      "columns": [
+        "field",
+        "total_rows",
+        "converted_count",
+        "failure_count",
+        "example_failures"
+      ],
+      "record_count": 3
+    },
+    {
+      "artifact_id": "R2_T4_E04",
+      "path": "output/runs/spotify_plan_01/evidence/R2_T4/screening_effect_direction_summary.png",
+      "format": "png",
+      "description": "Visual summary of effect directions and relative magnitudes across screened attribute-outcome pairs.",
+      "purpose": "Supports prioritization conclusions."
+    }
+  ]
+}

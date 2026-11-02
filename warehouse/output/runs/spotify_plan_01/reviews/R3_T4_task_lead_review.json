@@ -1,0 +1,742 @@
+{
+  "task_ref": {
+    "run_id": "spotify_plan_01",
+    "responsibility_id": "R3",
+    "task_id": "T4"
+  },
+  "prompt_source": "cto_generated",
+  "prompt_artifact": ".agent/prompts/spotify_plan_01/R3_T4.txt",
+  "ready_to_proceed": true,
+  "final_review": {
+    "review_type": "requirements_coverage_only",
+    "task_ref": {
+      "run_id": "spotify_plan_01",
+      "responsibility_id": "R3",
+      "task_id": "T4"
+    },
+    "review_status": "coverage_complete",
+    "summary": "The T4 result reports all required deliverables: stratified audio-feature vs streams associations across release-year cohorts and artist-count groups with effect sizes and per-stratum sample sizes, explicit consistency/weakness/key-missingness flags, cross-stratum direction/magnitude comparison distinguishing stable vs subgroup-specific vs noise-like features, sample-size limitations, missing key counts, numeric conversion counts, both declared evidence artifacts with required columns, and observational (non-causal) limitations. Identity and deterministic evidence validation report no issues. No missing or incomplete required report fields were found.",
+    "expected_deliverables": [
+      {
+        "name": "Findings JSON at output/runs/spotify_plan_01/findings/R3_T4.json",
+        "requirement": "Pipeline run with --task-id T4 writes compact findings JSON with stratified associations, effect sizes, sample sizes, consistency flags, limitations.",
+        "status": "present",
+        "evidence_refs": [
+          "$.execution.files_created",
+          "$.artifacts",
+          "$.checks[2]"
+        ],
+        "details": "Result reports the findings JSON path and status=completed; deterministic checks report no identity or evidence issues."
+      },
+      {
+        "name": "Evidence artifact R3_T4_E01 stratified_audio_associations.csv",
+        "requirement": "CSV with columns stratum_type, stratum, feature, method, effect_size, n, consistency_flag covering every stratum x feature row.",
+        "status": "present",
+        "evidence_refs": [
+          "$.evidence_artifacts[0]",
+          "$.checks[0]"
+        ],
+        "details": "Reference declares path, format csv, required columns plus extras, record_count 80 (8 strata x 10 features). Deterministic evidence validation reports no issues."
+      },
+      {
+        "name": "Evidence artifact R3_T4_E02 stratum_sample_sizes.csv",
+        "requirement": "CSV with columns stratum_type, stratum, n, missing_key_count for every release-year cohort and artist-count stratum.",
+        "status": "present",
+        "evidence_refs": [
+          "$.evidence_artifacts[1]",
+          "$.checks[1]"
+        ],
+        "details": "Reference declares path, format csv, required columns, record_count 8. Deterministic evidence validation reports no issues."
+      }
+    ],
+    "criteria": [
+      {
+        "criterion_id": "T4-AC1",
+        "source": "task contract acceptance_criteria.T4",
+        "requirement": "Running pipeline.py with --task-id T4 writes output/runs/spotify_plan_01/findings/R3_T4.json containing stratified audio-feature vs streams associations across release-year cohorts and artist-count groups, with effect sizes and sample sizes per stratum.",
+        "status": "present",
+        "evidence_refs": [
+          "$.execution.files_created",
+          "$.findings.release_year_cohorts",
+          "$.findings.artist_count_groups",
+          "$.findings.consistency_summary.per_feature_effects",
+          "$.checks[2]",
+          "$.checks[3]"
+        ],
+        "details": "Cohort and artist-count group definitions with boundaries and n are reported; per-feature effects across strata are reported; execution reports exit_code 0 and findings JSON created.",
+        "required_action": ""
+      },
+      {
+        "criterion_id": "T4-AC2",
+        "source": "task contract acceptance_criteria.T4",
+        "requirement": "The T4 finding explicitly flags associations that are inconsistent, weak, or sensitive to missing key values, and reports sample-size limitations per stratum.",
+        "status": "present",
+        "evidence_refs": [
+          "$.findings.consistency_summary.subgroup_specific_features",
+          "$.findings.consistency_summary.weak_or_noise_features",
+          "$.findings.consistency_summary.key_missingness_sensitive_features",
+          "$.findings.missing_key",
+          "$.limitations"
+        ],
+        "details": "Flags for direction_inconsistent (danceability_%), weak_or_noise (speechiness_%, mode), and key_missingness_sensitive (key) are reported; missing key counts and per-stratum sample-size limitations are reported in limitations.",
+        "required_action": ""
+      },
+      {
+        "criterion_id": "T4-AC3",
+        "source": "task contract acceptance_criteria.T4",
+        "requirement": "The T4 finding compares effect-size direction and magnitude across strata and distinguishes stable associations from subgroup-specific or noise-like relationships.",
+        "status": "present",
+        "evidence_refs": [
+          "$.findings.consistency_summary.stable_features",
+          "$.findings.consistency_summary.subgroup_specific_features",
+          "$.findings.consistency_summary.weak_or_noise_features",
+          "$.findings.consistency_summary.per_feature_effects",
+          "$.findings.consistency_summary.thresholds"
+        ],
+        "details": "Per-feature effect vectors across strata, classification into stable/subgroup-specific/weak_or_noise, and stated thresholds are reported.",
+        "required_action": ""
+      },
+      {
+        "criterion_id": "T4-AC4",
+        "source": "task contract acceptance_criteria.T4",
+        "requirement": "The T4 evidence CSV lists every stratum x audio-feature association row with columns for stratum_type, stratum, feature, method, effect_size, n, and consistency_flag.",
+        "status": "present",
+        "evidence_refs": [
+          "$.evidence_artifacts[0].columns",
+          "$.evidence_artifacts[0].record_count",
+          "$.checks[0]"
+        ],
+        "details": "Declared columns include all required columns; record_count 80 matches 8 strata x 10 features; deterministic evidence validation reports no issues.",
+        "required_action": ""
+      },
+      {
+        "criterion_id": "T4-PROMPT-COHORTS",
+        "source": "task prompt",
+        "requirement": "Report cohort and artist-count group definitions with boundaries and n, and confirm/flag profile evidence (released_year span/median, artist_count range/median, key missingness).",
+        "status": "present",
+        "evidence_refs": [
+          "$.findings.release_year_cohorts",
+          "$.findings.artist_count_groups",
+          "$.findings.missing_key"
+        ],
+        "details": "Observed year min/max/median, artist_count min/max/median, cohort boundaries with n, and key missing count/share are reported.",
+        "required_action": ""
+      },
+      {
+        "criterion_id": "T4-PROMPT-FEATURES",
+        "source": "task prompt",
+        "requirement": "Cover audio features bpm, danceability_%, valence_%, energy_%, acousticness_%, instrumentalness_%, liveness_%, speechiness_%, plus key and mode where available.",
+        "status": "present",
+        "evidence_refs": [
+          "$.findings.audio_features",
+          "$.findings.consistency_summary.per_feature_effects"
+        ],
+        "details": "All ten listed features are reported in audio_features and per_feature_effects.",
+        "required_action": ""
+      },
+      {
+        "criterion_id": "T4-PROMPT-METHODS",
+        "source": "task prompt",
+        "requirement": "Use appropriate correlation/rank-based measures and group comparisons; record method, effect_size, ci_low, ci_high, n, missing counts per feature/stratum; skip/flag strata below stated minimum n.",
+        "status": "present",
+        "evidence_refs": [
+          "$.evidence[0].calculations",
+          "$.evidence_artifacts[0].columns",
+          "$.findings.consistency_summary.thresholds.min_stratum_n",
+          "$.limitations"
+        ],
+        "details": "Spearman with Fisher-z CI and Kruskal-Wallis epsilon-squared reported; E01 columns include method, effect_size, ci_low, ci_high, n, missing_count; min_stratum_n threshold stated; insufficient_n strata flagged in limitations.",
+        "required_action": ""
+      },
+      {
+        "criterion_id": "T4-PROMPT-CONVERSION",
+        "source": "task prompt",
+        "requirement": "Report conversion counts for numeric-coded string fields.",
+        "status": "present",
+        "evidence_refs": [
+          "$.findings.numeric_conversion"
+        ],
+        "details": "Coerced fields, total failures, streams converted count, and streams failures are reported.",
+        "required_action": ""
+      },
+      {
+        "criterion_id": "T4-PROMPT-EVIDENCE-REFS",
+        "source": "task prompt",
+        "requirement": "Findings JSON includes evidence artifact references.",
+        "status": "present",
+        "evidence_refs": [
+          "$.evidence_artifacts"
+        ],
+        "details": "Both declared artifacts are referenced with artifact_id, path, format, description, columns, record_count, and purpose.",
+        "required_action": ""
+      },
+      {
+        "criterion_id": "T4-PROMPT-NONCAUSAL",
+        "source": "task prompt / global acceptance criteria",
+        "requirement": "Avoid causal language and report observational limitations.",
+        "status": "present",
+        "evidence_refs": [
+          "$.findings.observational_statement",
+          "$.limitations[0]"
+        ],
+        "details": "Explicit observational-only statement and limitation are reported.",
+        "required_action": ""
+      },
+      {
+        "criterion_id": "T4-PROMPT-EXECUTION",
+        "source": "task prompt",
+        "requirement": "Report execution metadata: exit_code, files_created, files_modified, functions_added, functions_reused; report checks including T1/T2/T3 preservation and raw data unmodified.",
+        "status": "present",
+        "evidence_refs": [
+          "$.execution",
+          "$.checks[3]",
+          "$.checks[4]",
+          "$.checks[5]"
+        ],
+        "details": "Execution object and checks are reported; these are self-reported claims, not independently verified.",
+        "required_action": ""
+      },
+      {
+        "criterion_id": "T4-COMMON-PATHS",
+        "source": "common rules",
+        "requirement": "Use workspace-relative paths only; write run outputs beneath output/runs/spotify_plan_01/; do not modify raw data; no new third-party deps; no unit tests.",
+        "status": "present",
+        "evidence_refs": [
+          "$.artifacts",
+          "$.execution.files_created",
+          "$.execution.files_modified",
+          "$.checks[5]"
+        ],
+        "details": "All reported paths are workspace-relative under output/runs/spotify_plan_01/ or src/; no test files reported; raw data reported unmodified (self-reported).",
+        "required_action": ""
+      },
+      {
+        "criterion_id": "T4-DATA-OUTPUTS",
+        "source": "contract data_outputs",
+        "requirement": "If contract data_outputs has entries for T4, require processed_datasets reporting.",
+        "status": "not_applicable",
+        "evidence_refs": [],
+        "details": "Contract data_outputs is empty; no processed_datasets requirement applies.",
+        "required_action": ""
+      },
+      {
+        "criterion_id": "T4-IDENTITY",
+        "source": "deterministic pre-checks",
+        "requirement": "Result must identify the correct responsibility and task.",
+        "status": "present",
+        "evidence_refs": [
+          "$.responsibility_id",
+          "$.task_id"
+        ],
+        "details": "Result reports R3/T4; deterministic identity_issues is empty.",
+        "required_action": ""
+      }
+    ],
+    "missing_items": [],
+    "deferred_global_requirements": [
+      "All four task findings R3_T1.json through R3_T4.json exist after a full responsibility run (only T4 reviewed here).",
+      "No task writes to another task's finding/evidence path and no code modifies data/raw/ (cross-task verification deferred).",
+      "Numeric-coded string fields converted to numeric with conversion counts reported in each relevant task finding (T4 reports its own; T1-T3 deferred).",
+      "Every declared evidence artifact exists at declared path with declared format and required columns after the corresponding task run (T4 validated by deterministic report; T1-T3 deferred).",
+      "Findings avoid causal language and note observational limitations across all tasks (T4 satisfies; global check deferred)."
+    ],
+    "repair_instructions": [],
+    "review_errors": [],
+    "independent_code_verification": false,
+    "independent_numeric_verification": false
+  },
+  "review_history": [
+    {
+      "review_type": "requirements_coverage_only",
+      "task_ref": {
+        "run_id": "spotify_plan_01",
+        "responsibility_id": "R3",
+        "task_id": "T4"
+      },
+      "review_status": "needs_changes",
+      "summary": "The T4 result reports the substantive analytical content required by the task prompt and contract: cohort and artist-count group definitions with boundaries and n, per-feature consistency summary with effect sizes and flags, missing-key counts, numeric conversion counts, sample-size limitations, observational limitations, and execution metadata. However, the evidence_artifacts array is malformed: it contains bare path strings rather than JSON objects with artifact_id, path, format, description, columns, record_count, and purpose. The deterministic evidence validation report confirms both required artifacts (R3_T4_E01, R3_T4_E02) are unreferenced and the entries are invalid references. This is a report-completeness gap requiring targeted repair; the underlying work may have been done, but the required artifact references are not properly reported.",
+      "expected_deliverables": [
+        {
+          "name": "Findings JSON at output/runs/spotify_plan_01/findings/R3_T4.json",
+          "requirement": "Compact findings JSON containing cohort and artist-count group definitions with boundaries and n; per-feature consistency summary; explicit flags for inconsistent, weak, or key-missingness-sensitive associations; sample-size limitations per stratum; missing key counts; conversion counts; evidence artifact references; and observational limitations.",
+          "status": "present",
+          "evidence_refs": [
+            "$.findings.release_year_cohorts",
+            "$.findings.artist_count_groups",
+            "$.findings.consistency_summary",
+            "$.findings.missing_key",
+            "$.findings.numeric_conversion",
+            "$.findings.observational_statement",
+            "$.limitations"
+          ],
+          "details": "All required finding sections are reported in the supplied JSON."
+        },
+        {
+          "name": "Evidence artifact R3_T4_E01 reference",
+          "requirement": "Reference to output/runs/spotify_plan_01/evidence/R3_T4/stratified_audio_associations.csv as a JSON object with artifact_id, path, format, description, columns (stratum_type, stratum, feature, method, effect_size, n, consistency_flag), record_count where supplied, and purpose.",
+          "status": "incomplete",
+          "evidence_refs": [
+            "$.evidence_artifacts[0]"
+          ],
+          "details": "The evidence_artifacts array contains a bare path string rather than a structured object. The deterministic evidence validation report flags this as invalid_reference and missing_reference for R3_T4_E01."
+        },
+        {
+          "name": "Evidence artifact R3_T4_E02 reference",
+          "requirement": "Reference to output/runs/spotify_plan_01/evidence/R3_T4/stratum_sample_sizes.csv as a JSON object with artifact_id, path, format, description, columns (stratum_type, stratum, n, missing_key_count), record_count where supplied, and purpose.",
+          "status": "incomplete",
+          "evidence_refs": [
+            "$.evidence_artifacts[1]"
+          ],
+          "details": "The evidence_artifacts array contains a bare path string rather than a structured object. The deterministic evidence validation report flags this as invalid_reference and missing_reference for R3_T4_E02."
+        }
+      ],
+      "criteria": [
+        {
+          "criterion_id": "T4-AC1",
+          "source": "task contract acceptance_criteria.T4[0]",
+          "requirement": "Running pipeline.py with --task-id T4 writes output/runs/spotify_plan_01/findings/R3_T4.json containing stratified audio-feature vs streams associations across release-year cohorts and artist-count groups, with effect sizes and sample sizes per stratum.",
+          "status": "present",
+          "evidence_refs": [
+            "$.findings.release_year_cohorts",
+            "$.findings.artist_count_groups",
+            "$.findings.consistency_summary.per_feature_effects",
+            "$.execution.exit_code"
+          ],
+          "details": "Cohort and artist-count group definitions with n are reported; per-feature effects across strata are reported; execution exit_code 0 is claimed.",
+          "required_action": ""
+        },
+        {
+          "criterion_id": "T4-AC2",
+          "source": "task contract acceptance_criteria.T4[1]",
+          "requirement": "The T4 finding explicitly flags associations that are inconsistent, weak, or sensitive to missing key values, and reports sample-size limitations per stratum.",
+          "status": "present",
+          "evidence_refs": [
+            "$.findings.consistency_summary.subgroup_specific_features",
+            "$.findings.consistency_summary.weak_or_noise_features",
+            "$.findings.consistency_summary.key_missingness_sensitive_features",
+            "$.limitations"
+          ],
+          "details": "Inconsistent (danceability_%), weak/noise (speechiness_%, mode), and key-missingness-sensitive (key) flags are reported; sample-size limitations per stratum are reported in limitations.",
+          "required_action": ""
+        },
+        {
+          "criterion_id": "T4-AC3",
+          "source": "task contract acceptance_criteria.T4[2]",
+          "requirement": "The T4 finding compares effect-size direction and magnitude across strata and distinguishes stable associations from subgroup-specific or noise-like relationships.",
+          "status": "present",
+          "evidence_refs": [
+            "$.findings.consistency_summary.stable_features",
+            "$.findings.consistency_summary.subgroup_specific_features",
+            "$.findings.consistency_summary.weak_or_noise_features",
+            "$.findings.consistency_summary.per_feature_effects"
+          ],
+          "details": "Stable, subgroup-specific, and weak/noise classifications are reported with per-feature effect vectors across strata.",
+          "required_action": ""
+        },
+        {
+          "criterion_id": "T4-AC4",
+          "source": "task contract acceptance_criteria.T4[3]",
+          "requirement": "The T4 evidence CSV lists every stratum × audio-feature association row with columns for stratum_type, stratum, feature, method, effect_size, n, and consistency_flag.",
+          "status": "incomplete",
+          "evidence_refs": [
+            "$.evidence_artifacts[0]",
+            "$.checks[0]"
+          ],
+          "details": "The result claims E01 has the required columns and 80 data rows, but the evidence_artifacts entry is a bare string rather than a structured reference. The deterministic evidence validation report flags R3_T4_E01 as missing_reference and invalid_reference. The required artifact reference is not properly reported.",
+          "required_action": ""
+        },
+        {
+          "criterion_id": "T4-EV-E01",
+          "source": "task contract evidence_artifacts.T4[0]",
+          "requirement": "R3_T4_E01 at output/runs/spotify_plan_01/evidence/R3_T4/stratified_audio_associations.csv must be referenced as a JSON object with artifact_id, path, format, description, required columns, record_count where supplied, and purpose.",
+          "status": "incomplete",
+          "evidence_refs": [
+            "$.evidence_artifacts[0]"
+          ],
+          "details": "Bare path string supplied instead of structured object. Deterministic validation reports invalid_reference and missing_reference.",
+          "required_action": ""
+        },
+        {
+          "criterion_id": "T4-EV-E02",
+          "source": "task contract evidence_artifacts.T4[1]",
+          "requirement": "R3_T4_E02 at output/runs/spotify_plan_01/evidence/R3_T4/stratum_sample_sizes.csv must be referenced as a JSON object with artifact_id, path, format, description, required columns, record_count where supplied, and purpose.",
+          "status": "incomplete",
+          "evidence_refs": [
+            "$.evidence_artifacts[1]"
+          ],
+          "details": "Bare path string supplied instead of structured object. Deterministic validation reports invalid_reference and missing_reference.",
+          "required_action": ""
+        },
+        {
+          "criterion_id": "T4-PROMPT-COHORTS",
+          "source": "task prompt",
+          "requirement": "Report cohort and artist-count group definitions with boundaries and n, and confirm or report discrepancies against the profile evidence (released_year 1930-2023 median ~2022; artist_count 1-8 median 1; key ~95 missing ~9.97%).",
+          "status": "present",
+          "evidence_refs": [
+            "$.findings.release_year_cohorts",
+            "$.findings.artist_count_groups",
+            "$.findings.missing_key"
+          ],
+          "details": "Observed min/max/median for released_year and artist_count are reported; missing key total 95 and share 0.099685 are reported, consistent with profile evidence.",
+          "required_action": ""
+        },
+        {
+          "criterion_id": "T4-PROMPT-CONVERSION",
+          "source": "task prompt step 3 and global acceptance criteria",
+          "requirement": "Report conversion counts for numeric-coded string fields (streams, in_deezer_playlists, in_shazam_charts).",
+          "status": "present",
+          "evidence_refs": [
+            "$.findings.numeric_conversion"
+          ],
+          "details": "Coerced fields, total failures, streams_converted, and streams_failures are reported.",
+          "required_action": ""
+        },
+        {
+          "criterion_id": "T4-PROMPT-NONCAUSAL",
+          "source": "task prompt and global acceptance criteria",
+          "requirement": "Findings avoid causal language and explicitly note observational limitations.",
+          "status": "present",
+          "evidence_refs": [
+            "$.findings.observational_statement",
+            "$.limitations[0]"
+          ],
+          "details": "Observational statement present; limitations include observational-only note.",
+          "required_action": ""
+        },
+        {
+          "criterion_id": "T4-PROMPT-EXECUTION",
+          "source": "task prompt RETURN fields",
+          "requirement": "Return strict JSON with responsibility_id, task_id, status, findings, evidence, evidence_artifacts, checks, execution, artifacts, limitations, errors.",
+          "status": "present",
+          "evidence_refs": [
+            "$.responsibility_id",
+            "$.task_id",
+            "$.status",
+            "$.findings",
+            "$.evidence",
+            "$.evidence_artifacts",
+            "$.checks",
+            "$.execution",
+            "$.artifacts",
+            "$.limitations",
+            "$.errors"
+          ],
+          "details": "All top-level fields are present. The evidence_artifacts field content is malformed (bare strings), which is addressed in the artifact criteria above.",
+          "required_action": ""
+        },
+        {
+          "criterion_id": "T4-IDENTITY",
+          "source": "deterministic_checks_json",
+          "requirement": "No responsibility_id or task_id mismatch.",
+          "status": "present",
+          "evidence_refs": [
+            "$.responsibility_id",
+            "$.task_id"
+          ],
+          "details": "Deterministic checks report no identity issues; result reports R3/T4.",
+          "required_action": ""
+        },
+        {
+          "criterion_id": "T4-DATA-OUTPUTS",
+          "source": "task contract data_outputs",
+          "requirement": "If data_outputs has entries for T4, require processed_datasets reporting.",
+          "status": "not_applicable",
+          "evidence_refs": [],
+          "details": "Contract data_outputs is empty; no processed_datasets requirement applies.",
+          "required_action": ""
+        },
+        {
+          "criterion_id": "T4-GLOBAL-DEFERRED",
+          "source": "global acceptance criteria",
+          "requirement": "All four task findings written; no cross-task path writes; raw data unmodified; every declared evidence artifact exists with required columns; findings avoid causal language.",
+          "status": "not_applicable",
+          "evidence_refs": [],
+          "details": "Global criteria that depend on all tasks (T1-T4 consolidated) are deferred. Current-task obligations such as artifact path reporting are checked separately above.",
+          "required_action": ""
+        }
+      ],
+      "missing_items": [
+        "Structured evidence_artifacts entry for R3_T4_E01 (output/runs/spotify_plan_01/evidence/R3_T4/stratified_audio_associations.csv) with artifact_id, path, format, description, columns, record_count, and purpose.",
+        "Structured evidence_artifacts entry for R3_T4_E02 (output/runs/spotify_plan_01/evidence/R3_T4/stratum_sample_sizes.csv) with artifact_id, path, format, description, columns, record_count, and purpose.",
+        "Required evidence artifact <unknown>: invalid_reference. Each evidence_artifacts entry must be a JSON object.",
+        "Required evidence artifact R3_T4_E01: missing_reference. The finding does not reference the evidence artifact declared by the responsibility contract.",
+        "Required evidence artifact R3_T4_E02: missing_reference. The finding does not reference the evidence artifact declared by the responsibility contract."
+      ],
+      "deferred_global_requirements": [
+        "All four task findings (R3_T1.json through R3_T4.json) written when pipeline.py is run for each task and for a full responsibility run.",
+        "No task writes to another task's finding or evidence path; no code modifies files under data/raw/.",
+        "Every declared evidence artifact exists at its declared path with the declared format and required columns after the corresponding task run (to be confirmed by deterministic validation across all tasks)."
+      ],
+      "repair_instructions": [
+        "Replace the evidence_artifacts array with two JSON objects, one per declared artifact, each containing: artifact_id (R3_T4_E01 / R3_T4_E02), path (exact contract path), format (csv), description, columns (the required columns from the contract), record_count (if known), and purpose.",
+        "For R3_T4_E01, use path output/runs/spotify_plan_01/evidence/R3_T4/stratified_audio_associations.csv and columns [stratum_type, stratum, feature, method, effect_size, n, consistency_flag].",
+        "For R3_T4_E02, use path output/runs/spotify_plan_01/evidence/R3_T4/stratum_sample_sizes.csv and columns [stratum_type, stratum, n, missing_key_count].",
+        "Re-run the deterministic evidence validation after correcting the references so that referenced_artifact_count equals 2 and no missing_reference or invalid_reference issues remain.",
+        "Do not change the substantive findings content; only correct the evidence_artifacts reference structure.",
+        "Resolve this deterministic application check: Required evidence artifact <unknown>: invalid_reference. Each evidence_artifacts entry must be a JSON object.",
+        "Resolve this deterministic application check: Required evidence artifact R3_T4_E01: missing_reference. The finding does not reference the evidence artifact declared by the responsibility contract.",
+        "Resolve this deterministic application check: Required evidence artifact R3_T4_E02: missing_reference. The finding does not reference the evidence artifact declared by the responsibility contract."
+      ],
+      "review_errors": [],
+      "independent_code_verification": false,
+      "independent_numeric_verification": false
+    },
+    {
+      "review_type": "requirements_coverage_only",
+      "task_ref": {
+        "run_id": "spotify_plan_01",
+        "responsibility_id": "R3",
+        "task_id": "T4"
+      },
+      "review_status": "coverage_complete",
+      "summary": "The T4 result reports all required deliverables: stratified audio-feature vs streams associations across release-year cohorts and artist-count groups with effect sizes and per-stratum sample sizes, explicit consistency/weakness/key-missingness flags, cross-stratum direction/magnitude comparison distinguishing stable vs subgroup-specific vs noise-like features, sample-size limitations, missing key counts, numeric conversion counts, both declared evidence artifacts with required columns, and observational (non-causal) limitations. Identity and deterministic evidence validation report no issues. No missing or incomplete required report fields were found.",
+      "expected_deliverables": [
+        {
+          "name": "Findings JSON at output/runs/spotify_plan_01/findings/R3_T4.json",
+          "requirement": "Pipeline run with --task-id T4 writes compact findings JSON with stratified associations, effect sizes, sample sizes, consistency flags, limitations.",
+          "status": "present",
+          "evidence_refs": [
+            "$.execution.files_created",
+            "$.artifacts",
+            "$.checks[2]"
+          ],
+          "details": "Result reports the findings JSON path and status=completed; deterministic checks report no identity or evidence issues."
+        },
+        {
+          "name": "Evidence artifact R3_T4_E01 stratified_audio_associations.csv",
+          "requirement": "CSV with columns stratum_type, stratum, feature, method, effect_size, n, consistency_flag covering every stratum x feature row.",
+          "status": "present",
+          "evidence_refs": [
+            "$.evidence_artifacts[0]",
+            "$.checks[0]"
+          ],
+          "details": "Reference declares path, format csv, required columns plus extras, record_count 80 (8 strata x 10 features). Deterministic evidence validation reports no issues."
+        },
+        {
+          "name": "Evidence artifact R3_T4_E02 stratum_sample_sizes.csv",
+          "requirement": "CSV with columns stratum_type, stratum, n, missing_key_count for every release-year cohort and artist-count stratum.",
+          "status": "present",
+          "evidence_refs": [
+            "$.evidence_artifacts[1]",
+            "$.checks[1]"
+          ],
+          "details": "Reference declares path, format csv, required columns, record_count 8. Deterministic evidence validation reports no issues."
+        }
+      ],
+      "criteria": [
+        {
+          "criterion_id": "T4-AC1",
+          "source": "task contract acceptance_criteria.T4",
+          "requirement": "Running pipeline.py with --task-id T4 writes output/runs/spotify_plan_01/findings/R3_T4.json containing stratified audio-feature vs streams associations across release-year cohorts and artist-count groups, with effect sizes and sample sizes per stratum.",
+          "status": "present",
+          "evidence_refs": [
+            "$.execution.files_created",
+            "$.findings.release_year_cohorts",
+            "$.findings.artist_count_groups",
+            "$.findings.consistency_summary.per_feature_effects",
+            "$.checks[2]",
+            "$.checks[3]"
+          ],
+          "details": "Cohort and artist-count group definitions with boundaries and n are reported; per-feature effects across strata are reported; execution reports exit_code 0 and findings JSON created.",
+          "required_action": ""
+        },
+        {
+          "criterion_id": "T4-AC2",
+          "source": "task contract acceptance_criteria.T4",
+          "requirement": "The T4 finding explicitly flags associations that are inconsistent, weak, or sensitive to missing key values, and reports sample-size limitations per stratum.",
+          "status": "present",
+          "evidence_refs": [
+            "$.findings.consistency_summary.subgroup_specific_features",
+            "$.findings.consistency_summary.weak_or_noise_features",
+            "$.findings.consistency_summary.key_missingness_sensitive_features",
+            "$.findings.missing_key",
+            "$.limitations"
+          ],
+          "details": "Flags for direction_inconsistent (danceability_%), weak_or_noise (speechiness_%, mode), and key_missingness_sensitive (key) are reported; missing key counts and per-stratum sample-size limitations are reported in limitations.",
+          "required_action": ""
+        },
+        {
+          "criterion_id": "T4-AC3",
+          "source": "task contract acceptance_criteria.T4",
+          "requirement": "The T4 finding compares effect-size direction and magnitude across strata and distinguishes stable associations from subgroup-specific or noise-like relationships.",
+          "status": "present",
+          "evidence_refs": [
+            "$.findings.consistency_summary.stable_features",
+            "$.findings.consistency_summary.subgroup_specific_features",
+            "$.findings.consistency_summary.weak_or_noise_features",
+            "$.findings.consistency_summary.per_feature_effects",
+            "$.findings.consistency_summary.thresholds"
+          ],
+          "details": "Per-feature effect vectors across strata, classification into stable/subgroup-specific/weak_or_noise, and stated thresholds are reported.",
+          "required_action": ""
+        },
+        {
+          "criterion_id": "T4-AC4",
+          "source": "task contract acceptance_criteria.T4",
+          "requirement": "The T4 evidence CSV lists every stratum x audio-feature association row with columns for stratum_type, stratum, feature, method, effect_size, n, and consistency_flag.",
+          "status": "present",
+          "evidence_refs": [
+            "$.evidence_artifacts[0].columns",
+            "$.evidence_artifacts[0].record_count",
+            "$.checks[0]"
+          ],
+          "details": "Declared columns include all required columns; record_count 80 matches 8 strata x 10 features; deterministic evidence validation reports no issues.",
+          "required_action": ""
+        },
+        {
+          "criterion_id": "T4-PROMPT-COHORTS",
+          "source": "task prompt",
+          "requirement": "Report cohort and artist-count group definitions with boundaries and n, and confirm/flag profile evidence (released_year span/median, artist_count range/median, key missingness).",
+          "status": "present",
+          "evidence_refs": [
+            "$.findings.release_year_cohorts",
+            "$.findings.artist_count_groups",
+            "$.findings.missing_key"
+          ],
+          "details": "Observed year min/max/median, artist_count min/max/median, cohort boundaries with n, and key missing count/share are reported.",
+          "required_action": ""
+        },
+        {
+          "criterion_id": "T4-PROMPT-FEATURES",
+          "source": "task prompt",
+          "requirement": "Cover audio features bpm, danceability_%, valence_%, energy_%, acousticness_%, instrumentalness_%, liveness_%, speechiness_%, plus key and mode where available.",
+          "status": "present",
+          "evidence_refs": [
+            "$.findings.audio_features",
+            "$.findings.consistency_summary.per_feature_effects"
+          ],
+          "details": "All ten listed features are reported in audio_features and per_feature_effects.",
+          "required_action": ""
+        },
+        {
+          "criterion_id": "T4-PROMPT-METHODS",
+          "source": "task prompt",
+          "requirement": "Use appropriate correlation/rank-based measures and group comparisons; record method, effect_size, ci_low, ci_high, n, missing counts per feature/stratum; skip/flag strata below stated minimum n.",
+          "status": "present",
+          "evidence_refs": [
+            "$.evidence[0].calculations",
+            "$.evidence_artifacts[0].columns",
+            "$.findings.consistency_summary.thresholds.min_stratum_n",
+            "$.limitations"
+          ],
+          "details": "Spearman with Fisher-z CI and Kruskal-Wallis epsilon-squared reported; E01 columns include method, effect_size, ci_low, ci_high, n, missing_count; min_stratum_n threshold stated; insufficient_n strata flagged in limitations.",
+          "required_action": ""
+        },
+        {
+          "criterion_id": "T4-PROMPT-CONVERSION",
+          "source": "task prompt",
+          "requirement": "Report conversion counts for numeric-coded string fields.",
+          "status": "present",
+          "evidence_refs": [
+            "$.findings.numeric_conversion"
+          ],
+          "details": "Coerced fields, total failures, streams converted count, and streams failures are reported.",
+          "required_action": ""
+        },
+        {
+          "criterion_id": "T4-PROMPT-EVIDENCE-REFS",
+          "source": "task prompt",
+          "requirement": "Findings JSON includes evidence artifact references.",
+          "status": "present",
+          "evidence_refs": [
+            "$.evidence_artifacts"
+          ],
+          "details": "Both declared artifacts are referenced with artifact_id, path, format, description, columns, record_count, and purpose.",
+          "required_action": ""
+        },
+        {
+          "criterion_id": "T4-PROMPT-NONCAUSAL",
+          "source": "task prompt / global acceptance criteria",
+          "requirement": "Avoid causal language and report observational limitations.",
+          "status": "present",
+          "evidence_refs": [
+            "$.findings.observational_statement",
+            "$.limitations[0]"
+          ],
+          "details": "Explicit observational-only statement and limitation are reported.",
+          "required_action": ""
+        },
+        {
+          "criterion_id": "T4-PROMPT-EXECUTION",
+          "source": "task prompt",
+          "requirement": "Report execution metadata: exit_code, files_created, files_modified, functions_added, functions_reused; report checks including T1/T2/T3 preservation and raw data unmodified.",
+          "status": "present",
+          "evidence_refs": [
+            "$.execution",
+            "$.checks[3]",
+            "$.checks[4]",
+            "$.checks[5]"
+          ],
+          "details": "Execution object and checks are reported; these are self-reported claims, not independently verified.",
+          "required_action": ""
+        },
+        {
+          "criterion_id": "T4-COMMON-PATHS",
+          "source": "common rules",
+          "requirement": "Use workspace-relative paths only; write run outputs beneath output/runs/spotify_plan_01/; do not modify raw data; no new third-party deps; no unit tests.",
+          "status": "present",
+          "evidence_refs": [
+            "$.artifacts",
+            "$.execution.files_created",
+            "$.execution.files_modified",
+            "$.checks[5]"
+          ],
+          "details": "All reported paths are workspace-relative under output/runs/spotify_plan_01/ or src/; no test files reported; raw data reported unmodified (self-reported).",
+          "required_action": ""
+        },
+        {
+          "criterion_id": "T4-DATA-OUTPUTS",
+          "source": "contract data_outputs",
+          "requirement": "If contract data_outputs has entries for T4, require processed_datasets reporting.",
+          "status": "not_applicable",
+          "evidence_refs": [],
+          "details": "Contract data_outputs is empty; no processed_datasets requirement applies.",
+          "required_action": ""
+        },
+        {
+          "criterion_id": "T4-IDENTITY",
+          "source": "deterministic pre-checks",
+          "requirement": "Result must identify the correct responsibility and task.",
+          "status": "present",
+          "evidence_refs": [
+            "$.responsibility_id",
+            "$.task_id"
+          ],
+          "details": "Result reports R3/T4; deterministic identity_issues is empty.",
+          "required_action": ""
+        }
+      ],
+      "missing_items": [],
+      "deferred_global_requirements": [
+        "All four task findings R3_T1.json through R3_T4.json exist after a full responsibility run (only T4 reviewed here).",
+        "No task writes to another task's finding/evidence path and no code modifies data/raw/ (cross-task verification deferred).",
+        "Numeric-coded string fields converted to numeric with conversion counts reported in each relevant task finding (T4 reports its own; T1-T3 deferred).",
+        "Every declared evidence artifact exists at declared path with declared format and required columns after the corresponding task run (T4 validated by deterministic report; T1-T3 deferred).",
+        "Findings avoid causal language and note observational limitations across all tasks (T4 satisfies; global check deferred)."
+      ],
+      "repair_instructions": [],
+      "review_errors": [],
+      "independent_code_verification": false,
+      "independent_numeric_verification": false
+    }
+  ],
+  "repair_attempts": 1,
+  "review_generation_error": false,
+  "orchestration_error": "",
+  "evidence_validation": {
+    "responsibility_id": "R3",
+    "task_id": "T4",
+    "run_id": "spotify_plan_01",
+    "evidence_dir": "output/runs/spotify_plan_01/evidence/R3_T4",
+    "declared_artifact_count": 2,
+    "referenced_artifact_count": 2,
+    "issues": [],
+    "required_issues": [],
+    "valid": true,
+    "required_valid": true
+  },
+  "evidence_validation_artifact": "output/runs/spotify_plan_01/reviews/R3_T4_evidence_validation.json",
+  "independent_code_verification": false,
+  "independent_numeric_verification": false,
+  "independent_evidence_verification": false
+}

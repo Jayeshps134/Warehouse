@@ -1,0 +1,266 @@
+{
+  "responsibility_id": "R8",
+  "objective": "Evaluate the candidate predictive models produced under R7 against appropriate baselines, assess overfitting and stability, audit target and group leakage, and test generalization across relevant subgroups and data-coverage conditions, using a consistent validation protocol and outcome-appropriate metrics.",
+  "code_structure": [
+    {
+      "path": "src/responsibilities/model_evaluation_validation/__init__.py",
+      "purpose": "Package marker for the model evaluation and validation responsibility."
+    },
+    {
+      "path": "src/responsibilities/model_evaluation_validation/data_loader.py",
+      "purpose": "Responsibility-local loader that assembles the evaluation frame from processed feature files, resolves the R7 outcome and predictor specification, and exposes model artifact references for reuse across T1-T4."
+    },
+    {
+      "path": "src/responsibilities/model_evaluation_validation/evaluation_metrics.py",
+      "purpose": "Outcome-appropriate metric computation (RMSE, MAE, R2 for regression; accuracy, precision, recall, F1, AUC for classification) plus fold-level and resampling variability summaries, reused by T1, T2, and T4."
+    },
+    {
+      "path": "src/responsibilities/model_evaluation_validation/validation_protocol.py",
+      "purpose": "Consistent validation protocol construction: held-out test split, repeated cross-validation folds, and group-aware splits by artist(s)_name and track_name, reused by T1, T2, and T3."
+    },
+    {
+      "path": "src/responsibilities/model_evaluation_validation/baseline_comparison.py",
+      "purpose": "T1 implementation: baseline predictors (mean/median for regression, majority/prior for classification) and candidate-versus-baseline comparison under the shared validation protocol."
+    },
+    {
+      "path": "src/responsibilities/model_evaluation_validation/overfitting_stability.py",
+      "purpose": "T2 implementation: train-versus-validation gap quantification, repeated cross-validation variability, and learning-curve analysis per model and metric."
+    },
+    {
+      "path": "src/responsibilities/model_evaluation_validation/leakage_audit.py",
+      "purpose": "T3 implementation: target-leakage feature audit, leakage-mitigating feature exclusion re-evaluation, and group-aware split comparison against random splits."
+    },
+    {
+      "path": "src/responsibilities/model_evaluation_validation/subgroup_generalization.py",
+      "purpose": "T4 implementation: subgroup evaluation by release timing, artist frequency, and platform-data availability, with sample-size and reliability assessment."
+    },
+    {
+      "path": "src/responsibilities/model_evaluation_validation/pipeline.py",
+      "purpose": "Responsibility-level reproducible entry point accepting --run-id, --responsibility-id, and --task-id; dispatches to the requested task and writes output/runs/<run_id>/findings/R8_<task_id>.json."
+    }
+  ],
+  "shared_files": [
+    "src/responsibilities/model_evaluation_validation/data_loader.py",
+    "src/responsibilities/model_evaluation_validation/evaluation_metrics.py",
+    "src/responsibilities/model_evaluation_validation/validation_protocol.py"
+  ],
+  "task_ownership": {
+    "T1": {
+      "functions": [
+        "build_baseline_predictors",
+        "evaluate_candidate_models_against_baselines",
+        "summarize_baseline_comparison",
+        "run_baseline_comparison"
+      ],
+      "files": [
+        "src/responsibilities/model_evaluation_validation/baseline_comparison.py"
+      ]
+    },
+    "T2": {
+      "functions": [
+        "compute_train_validation_gap",
+        "run_repeated_cv_stability",
+        "compute_learning_curve_gap",
+        "summarize_overfitting_and_stability",
+        "run_overfitting_stability"
+      ],
+      "files": [
+        "src/responsibilities/model_evaluation_validation/overfitting_stability.py"
+      ]
+    },
+    "T3": {
+      "functions": [
+        "audit_target_leakage_features",
+        "reevaluate_without_leaky_features",
+        "compare_random_vs_grouped_splits",
+        "summarize_leakage_sensitivity",
+        "run_leakage_audit"
+      ],
+      "files": [
+        "src/responsibilities/model_evaluation_validation/leakage_audit.py"
+      ]
+    },
+    "T4": {
+      "functions": [
+        "define_evaluation_subgroups",
+        "evaluate_subgroup_performance",
+        "assess_subgroup_sample_reliability",
+        "summarize_subgroup_generalization",
+        "run_subgroup_generalization"
+      ],
+      "files": [
+        "src/responsibilities/model_evaluation_validation/subgroup_generalization.py"
+      ]
+    }
+  },
+  "dependencies": {
+    "T1": [],
+    "T2": [],
+    "T3": [],
+    "T4": []
+  },
+  "acceptance_criteria": {
+    "T1": [
+      "The task writes output/runs/spotify_plan_01/findings/R8_T1.json containing, for each candidate model from R7 and each baseline, outcome-appropriate metric values on the held-out test set or repeated CV folds.",
+      "The finding JSON reports fold-level or resampling variability (e.g., mean, std, min, max across folds) for every reported metric.",
+      "The finding JSON explicitly states the outcome type (regression or classification) and the metric set used, consistent with the R7 outcome selection.",
+      "The evidence CSV lists per-model, per-baseline, per-metric, per-fold values with columns including model, baseline, metric, fold, value.",
+      "The comparison plot visualizes candidate-versus-baseline metric distributions across folds."
+    ],
+    "T2": [
+      "The task writes output/runs/spotify_plan_01/findings/R8_T2.json reporting train-versus-validation performance gaps per model and per metric.",
+      "The finding JSON reports repeated cross-validation variability (std, range) per model and metric, and learning-curve results where feasible.",
+      "The evidence CSV lists per-model, per-metric, per-fold train and validation values with columns including model, metric, fold, split, value.",
+      "The stability plot visualizes train-versus-validation metric distributions per model."
+    ],
+    "T3": [
+      "The task writes output/runs/spotify_plan_01/findings/R8_T3.json listing each audited feature, its leakage-risk classification, and the rationale referencing contemporaneous platform popularity/chart/playlist metrics.",
+      "The finding JSON reports performance with and without potentially leaky features for each candidate model and metric.",
+      "The finding JSON reports performance under random splits versus group-aware splits by artist(s)_name and track_name, with the group definition and split counts.",
+      "The evidence CSV lists per-model, per-metric, per-split-strategy, per-feature-set values with columns including model, metric, split_strategy, feature_set, value.",
+      "The leakage sensitivity plot visualizes performance differences across feature sets and split strategies."
+    ],
+    "T4": [
+      "The task writes output/runs/spotify_plan_01/findings/R8_T4.json reporting subgroup definitions (release-year ranges, artist-frequency groups, platform-data availability groups) with sample sizes.",
+      "The finding JSON reports outcome-appropriate metrics per subgroup for the leading candidate models, with subgroup sample sizes and reliability flags where sample size is too limited.",
+      "The evidence CSV lists per-subgroup, per-model, per-metric values with columns including subgroup_type, subgroup, model, metric, n, value.",
+      "The subgroup performance plot visualizes metric values across subgroups with sample-size annotation."
+    ]
+  },
+  "global_acceptance_criteria": [
+    "All four task findings exist under output/runs/spotify_plan_01/findings/ as R8_T1.json, R8_T2.json, R8_T3.json, and R8_T4.json after a full responsibility run.",
+    "A task-scoped run (--task-id T1|T2|T3|T4) produces only that task's finding and evidence artifacts and does not fail due to missing findings from other tasks.",
+    "All evidence artifacts are written under output/runs/spotify_plan_01/evidence/R8_<task_id>/ and match their declared formats and required columns.",
+    "No raw data files under data/raw/ are modified; any transformed dataset is written to data/processed/ with a descriptive transformation-stating filename.",
+    "The pipeline accepts --run-id, --responsibility-id, and --task-id and is the reproducible entry point for executing and validating each task."
+  ],
+  "common_rules": [
+    "Reuse the R7 model artifacts and outcome definition; do not refit models outside the evaluation protocol.",
+    "Use a single consistent validation protocol across T1, T2, and T4 via validation_protocol.py; T3 additionally uses group-aware splits.",
+    "Keep per-task findings compact; place exhaustive per-fold, per-subgroup, and per-feature records in evidence artifacts.",
+    "Do not create unit tests or test directories; verify through execution results and generated artifacts.",
+    "Use workspace-relative paths only; never write outside output/runs/spotify_plan_01/ for findings and evidence, and data/processed/ for transformed datasets."
+  ],
+  "evidence_artifacts": {
+    "T1": [
+      {
+        "artifact_id": "R8_T1_E01",
+        "path": "output/runs/spotify_plan_01/evidence/R8_T1/candidate_vs_baseline_metrics.csv",
+        "format": "csv",
+        "description": "Per-model, per-baseline, per-metric, per-fold metric values under the consistent validation protocol.",
+        "required_columns": [
+          "model",
+          "baseline",
+          "metric",
+          "fold",
+          "value"
+        ],
+        "purpose": "Detailed supporting evidence for candidate-versus-baseline comparison.",
+        "required": true
+      },
+      {
+        "artifact_id": "R8_T1_E02",
+        "path": "output/runs/spotify_plan_01/evidence/R8_T1/candidate_vs_baseline_plot.png",
+        "format": "png",
+        "description": "Plot of candidate-versus-baseline metric distributions across folds.",
+        "required_columns": [],
+        "purpose": "Visual evidence supporting the baseline comparison conclusion.",
+        "required": true
+      }
+    ],
+    "T2": [
+      {
+        "artifact_id": "R8_T2_E01",
+        "path": "output/runs/spotify_plan_01/evidence/R8_T2/train_validation_gap.csv",
+        "format": "csv",
+        "description": "Per-model, per-metric, per-fold train and validation values with computed gaps.",
+        "required_columns": [
+          "model",
+          "metric",
+          "fold",
+          "split",
+          "value",
+          "gap"
+        ],
+        "purpose": "Detailed supporting evidence for overfitting and stability assessment.",
+        "required": true
+      },
+      {
+        "artifact_id": "R8_T2_E02",
+        "path": "output/runs/spotify_plan_01/evidence/R8_T2/stability_plot.png",
+        "format": "png",
+        "description": "Plot of train-versus-validation metric distributions per model across folds.",
+        "required_columns": [],
+        "purpose": "Visual evidence supporting the stability conclusion.",
+        "required": true
+      }
+    ],
+    "T3": [
+      {
+        "artifact_id": "R8_T3_E01",
+        "path": "output/runs/spotify_plan_01/evidence/R8_T3/leakage_feature_audit.csv",
+        "format": "csv",
+        "description": "Audit of each feature used by R7 models with leakage-risk classification and rationale.",
+        "required_columns": [
+          "feature",
+          "leakage_risk",
+          "rationale"
+        ],
+        "purpose": "Detailed supporting evidence for target-leakage risk assessment.",
+        "required": true
+      },
+      {
+        "artifact_id": "R8_T3_E02",
+        "path": "output/runs/spotify_plan_01/evidence/R8_T3/leakage_sensitivity_metrics.csv",
+        "format": "csv",
+        "description": "Per-model, per-metric, per-split-strategy, per-feature-set performance values.",
+        "required_columns": [
+          "model",
+          "metric",
+          "split_strategy",
+          "feature_set",
+          "value"
+        ],
+        "purpose": "Detailed supporting evidence for leakage-mitigating re-evaluation and grouped-split comparison.",
+        "required": true
+      },
+      {
+        "artifact_id": "R8_T3_E03",
+        "path": "output/runs/spotify_plan_01/evidence/R8_T3/leakage_sensitivity_plot.png",
+        "format": "png",
+        "description": "Plot of performance differences across feature sets and split strategies.",
+        "required_columns": [],
+        "purpose": "Visual evidence supporting the leakage sensitivity conclusion.",
+        "required": true
+      }
+    ],
+    "T4": [
+      {
+        "artifact_id": "R8_T4_E01",
+        "path": "output/runs/spotify_plan_01/evidence/R8_T4/subgroup_performance.csv",
+        "format": "csv",
+        "description": "Per-subgroup, per-model, per-metric performance values with subgroup sample sizes.",
+        "required_columns": [
+          "subgroup_type",
+          "subgroup",
+          "model",
+          "metric",
+          "n",
+          "value"
+        ],
+        "purpose": "Detailed supporting evidence for subgroup generalization assessment.",
+        "required": true
+      },
+      {
+        "artifact_id": "R8_T4_E02",
+        "path": "output/runs/spotify_plan_01/evidence/R8_T4/subgroup_performance_plot.png",
+        "format": "png",
+        "description": "Plot of metric values across subgroups with sample-size annotation.",
+        "required_columns": [],
+        "purpose": "Visual evidence supporting the subgroup generalization conclusion.",
+        "required": true
+      }
+    ]
+  },
+  "data_outputs": {}
+}

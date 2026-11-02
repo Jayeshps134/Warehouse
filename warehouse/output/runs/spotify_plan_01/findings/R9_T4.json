@@ -1,0 +1,173 @@
+{
+  "responsibility_id": "R9",
+  "task_id": "T4",
+  "run_id": "spotify_plan_01",
+  "status": "completed",
+  "model_scope_summary": {
+    "outcomes_used": [
+      "streams",
+      "in_spotify_playlists"
+    ],
+    "model_families": [
+      "streams_ridge_baseline",
+      "streams_random_forest_alternative",
+      "platform_outcome_poisson_baseline",
+      "platform_outcome_random_forest_alternative"
+    ],
+    "target_column_note": "Profile reports target_column = None; the predictive outcome was explicitly selected upstream and is proxy-specific.",
+    "what_models_establish": [
+      "Models were fit and evaluated for outcomes: streams, in_spotify_playlists. Upstream validation performance: streams_ridge_baseline on streams: validation R2 mean=-0.1243; streams_random_forest_alternative on streams: validation R2 mean=0.3755; platform_outcome_poisson_baseline on in_spotify_playlists: validation R2 mean=-0.2999; platform_outcome_random_forest_alternative on in_spotify_playlists: validation R2 mean=0.4330.",
+      "Leakage audit reviewed 47 features; high-risk platform metrics were excluded from R7 predictors."
+    ],
+    "what_models_do_not_establish": [
+      "The models do not establish causal effects of audio features on streams; they characterize predictive association only.",
+      "The models do not establish that platform presence (playlists/charts) causes popularity; platform metrics are observational indicators.",
+      "Because target_column = None in the profile, no canonical popularity outcome exists; the outcome(s) used were selected upstream (streams, in_spotify_playlists) and conclusions are proxy-specific."
+    ],
+    "performance_as_characterized_upstream": [
+      "streams_ridge_baseline on streams: validation R2 mean=-0.1243",
+      "streams_random_forest_alternative on streams: validation R2 mean=0.3755",
+      "platform_outcome_poisson_baseline on in_spotify_playlists: validation R2 mean=-0.2999",
+      "platform_outcome_random_forest_alternative on in_spotify_playlists: validation R2 mean=0.4330"
+    ]
+  },
+  "prioritized_actionable_insights": [
+    {
+      "insight_id": "I01",
+      "priority_rank": 1,
+      "insight_text": "Treat audio/metadata-based prediction of streams as a weak ranking signal (best validation R2=0.3755); do not use it for individual-track stream forecasts.",
+      "supporting_evidence_reference": "R8_T2 evaluation_metrics[streams]",
+      "qualifying_limitation_reference": [
+        "L05",
+        "L03"
+      ]
+    },
+    {
+      "insight_id": "I02",
+      "priority_rank": 2,
+      "insight_text": "Prioritize playlist-inclusion modeling over stream forecasting: in_spotify_playlists validation R2=0.4330 is the stronger predictive target for playlist-oriented decisions.",
+      "supporting_evidence_reference": "R8_T2 evaluation_metrics[in_spotify_playlists]",
+      "qualifying_limitation_reference": [
+        "L05",
+        "L07"
+      ]
+    },
+    {
+      "insight_id": "I03",
+      "priority_rank": 3,
+      "insight_text": "Keep contemporaneous platform metrics (charts/playlists) out of predictor sets; they are target proxies and inflate apparent performance.",
+      "supporting_evidence_reference": "R8_T3 leakage_audit",
+      "qualifying_limitation_reference": [
+        "L07"
+      ]
+    },
+    {
+      "insight_id": "I04",
+      "priority_rank": 4,
+      "insight_text": "Stratify popularity analyses by release era; the 1930-2023 span mixes different streaming regimes and pooled conclusions are not era-comparable.",
+      "supporting_evidence_reference": "R9_T1 limitation L06 (release-year span)",
+      "qualifying_limitation_reference": [
+        "L06"
+      ]
+    }
+  ],
+  "withheld_claims": [
+    {
+      "claim_id": "W01",
+      "withheld_claim": "Audio features (e.g., danceability, energy, bpm) cause higher streams.",
+      "reason_unsupported": "Models estimate predictive association, not causal effects; no experimental or quasi-experimental identification was performed, and streams is a proxy outcome (target_column = None).",
+      "related_limitation_id": "L05"
+    },
+    {
+      "claim_id": "W02",
+      "withheld_claim": "Platform presence (playlist/chart inclusion) causes popularity.",
+      "reason_unsupported": "Platform metrics are observational indicators and contemporaneous proxies of popularity; they are not controlled or experimental outcomes, and their unequal ranges preclude raw cross-platform causal comparison.",
+      "related_limitation_id": "L07"
+    },
+    {
+      "claim_id": "W03",
+      "withheld_claim": "The models can confidently predict individual-track popularity.",
+      "reason_unsupported": "target_column = None means the outcome was selected upstream and is proxy-specific; documented missingness (key 9.97%, in_shazam_charts 5.25%) and text-typed numeric fields (streams, in_deezer_playlists) limit precision, and validation performance is modest.",
+      "related_limitation_id": "L05"
+    },
+    {
+      "claim_id": "W04",
+      "withheld_claim": "Key-based or Shazam-based conclusions generalize to the full catalog.",
+      "reason_unsupported": "key has ~9.97% missing and in_shazam_charts ~5.25% missing; conclusions are restricted to the observed subset and may be biased if missingness is non-random.",
+      "related_limitation_id": "L01"
+    }
+  ],
+  "counts": {
+    "n_insights": 4,
+    "n_withheld_claims": 4,
+    "n_limitations_available": 7
+  },
+  "validation_outcome": {
+    "limitation_reference_check": {
+      "passed": true,
+      "details": "All 4 insights reference limitation IDs within ['L01', 'L02', 'L03', 'L04', 'L05', 'L06', 'L07']."
+    },
+    "withheld_claim_categories_covered": {
+      "audio_features_causal": true,
+      "platform_presence_causal": true,
+      "overconfident_predictive": true
+    }
+  },
+  "upstream_sources": {
+    "modeling": [
+      "T1",
+      "T2",
+      "T3",
+      "T4"
+    ],
+    "evaluation": [
+      "T1",
+      "T2",
+      "T3",
+      "T4"
+    ],
+    "r9_t2_present": true,
+    "r9_t3_present": false
+  },
+  "evidence_artifacts": [
+    {
+      "artifact_id": "R9_T4_E01",
+      "path": "output/runs/spotify_plan_01/evidence/R9_T4/actionable_insights.csv",
+      "format": "csv",
+      "description": "Prioritized actionable insights, each linked to supporting analytical evidence and to the limitation(s) that qualify it.",
+      "columns": [
+        "insight_id",
+        "priority_rank",
+        "insight_text",
+        "supporting_evidence_reference",
+        "qualifying_limitation_reference"
+      ],
+      "purpose": "Detailed tabular evidence supporting the actionable-insight synthesis."
+    },
+    {
+      "artifact_id": "R9_T4_E02",
+      "path": "output/runs/spotify_plan_01/evidence/R9_T4/withheld_claims.csv",
+      "format": "csv",
+      "description": "Explicit list of causal or overconfident predictive claims that must be withheld, with the reason each is unsupported and the related limitation.",
+      "columns": [
+        "claim_id",
+        "withheld_claim",
+        "reason_unsupported",
+        "related_limitation_id"
+      ],
+      "purpose": "Detailed tabular evidence supporting the withheld-claims list."
+    },
+    {
+      "artifact_id": "R9_T4_E03",
+      "path": "output/runs/spotify_plan_01/evidence/R9_T4/predictive_insight_synthesis.md",
+      "format": "md",
+      "description": "Human-readable synthesis presenting the model-scope summary, prioritized actionable insights with evidence and limitation links, and the withheld-claims list.",
+      "columns": [],
+      "purpose": "Narrative evidence supporting the predictive insight synthesis."
+    }
+  ],
+  "limitations": [
+    "R9_T3 not present; segment cross-reference omitted."
+  ],
+  "errors": []
+}

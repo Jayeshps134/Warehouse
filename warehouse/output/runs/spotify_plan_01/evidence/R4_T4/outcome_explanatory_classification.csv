@@ -1,0 +1,221 @@
+variable,scenario,role,leakage_rationale
+streams,predict_streams,outcome,'streams' is the target popularity measure for scenario 'predict_streams'; it defines the label and cannot be a predictor.
+in_spotify_playlists,predict_streams,excluded,"Same-platform (spotify) engagement indicator as the target 'streams'; conceptually overlapping and leakage-prone, so excluded from predictors for 'predict_streams'."
+in_spotify_charts,predict_streams,excluded,"Same-platform (spotify) engagement indicator as the target 'streams'; conceptually overlapping and leakage-prone, so excluded from predictors for 'predict_streams'."
+in_apple_playlists,predict_streams,excluded,Cross-platform (apple) popularity/engagement indicator; excluded from predictors for 'predict_streams' to avoid conceptual overlap and comparability/scale problems with the spotify target.
+in_apple_charts,predict_streams,excluded,Cross-platform (apple) popularity/engagement indicator; excluded from predictors for 'predict_streams' to avoid conceptual overlap and comparability/scale problems with the spotify target.
+in_deezer_playlists,predict_streams,excluded,Cross-platform (deezer) popularity/engagement indicator; excluded from predictors for 'predict_streams' to avoid conceptual overlap and comparability/scale problems with the spotify target.
+in_deezer_charts,predict_streams,excluded,Cross-platform (deezer) popularity/engagement indicator; excluded from predictors for 'predict_streams' to avoid conceptual overlap and comparability/scale problems with the spotify target.
+in_shazam_charts,predict_streams,excluded,Cross-platform (shazam) popularity/engagement indicator; excluded from predictors for 'predict_streams' to avoid conceptual overlap and comparability/scale problems with the spotify target.
+track_name,predict_streams,excluded,Identifier/metadata column; not a valid numeric predictor and carries no generalizable signal (high cardinality).
+artist(s)_name,predict_streams,excluded,Identifier/metadata column; not a valid numeric predictor and carries no generalizable signal (high cardinality).
+release_year,predict_streams,explanatory,"Release-timing feature (T2); known at release time and does not encode the target popularity measure, so leakage-safe."
+release_month,predict_streams,explanatory,"Release-timing feature (T2); known at release time and does not encode the target popularity measure, so leakage-safe."
+release_day,predict_streams,explanatory,"Release-timing feature (T2); known at release time and does not encode the target popularity measure, so leakage-safe."
+quarter,predict_streams,explanatory,"Release-timing feature (T2); known at release time and does not encode the target popularity measure, so leakage-safe."
+season,predict_streams,explanatory,"Release-timing feature (T2); known at release time and does not encode the target popularity measure, so leakage-safe."
+release_age,predict_streams,explanatory,"Release-timing feature (T2); known at release time and does not encode the target popularity measure, so leakage-safe."
+month_sin,predict_streams,explanatory,"Release-timing feature (T2); known at release time and does not encode the target popularity measure, so leakage-safe."
+month_cos,predict_streams,explanatory,"Release-timing feature (T2); known at release time and does not encode the target popularity measure, so leakage-safe."
+bpm__zscore,predict_streams,explanatory,"Audio-attribute feature (T3); intrinsic to the track and does not encode platform popularity, so leakage-safe."
+danceability_%__zscore,predict_streams,explanatory,"Audio-attribute feature (T3); intrinsic to the track and does not encode platform popularity, so leakage-safe."
+valence_%__zscore,predict_streams,explanatory,"Audio-attribute feature (T3); intrinsic to the track and does not encode platform popularity, so leakage-safe."
+energy_%__zscore,predict_streams,explanatory,"Audio-attribute feature (T3); intrinsic to the track and does not encode platform popularity, so leakage-safe."
+acousticness_%__zscore,predict_streams,explanatory,"Audio-attribute feature (T3); intrinsic to the track and does not encode platform popularity, so leakage-safe."
+instrumentalness_%__zscore,predict_streams,explanatory,"Audio-attribute feature (T3); intrinsic to the track and does not encode platform popularity, so leakage-safe."
+instrumentalness_%__log1p,predict_streams,explanatory,"Audio-attribute feature (T3); intrinsic to the track and does not encode platform popularity, so leakage-safe."
+liveness_%__zscore,predict_streams,explanatory,"Audio-attribute feature (T3); intrinsic to the track and does not encode platform popularity, so leakage-safe."
+liveness_%__log1p,predict_streams,explanatory,"Audio-attribute feature (T3); intrinsic to the track and does not encode platform popularity, so leakage-safe."
+speechiness_%__zscore,predict_streams,explanatory,"Audio-attribute feature (T3); intrinsic to the track and does not encode platform popularity, so leakage-safe."
+speechiness_%__log1p,predict_streams,explanatory,"Audio-attribute feature (T3); intrinsic to the track and does not encode platform popularity, so leakage-safe."
+key_A,predict_streams,explanatory,"Audio-attribute feature (T3); intrinsic to the track and does not encode platform popularity, so leakage-safe."
+key_A#,predict_streams,explanatory,"Audio-attribute feature (T3); intrinsic to the track and does not encode platform popularity, so leakage-safe."
+key_B,predict_streams,explanatory,"Audio-attribute feature (T3); intrinsic to the track and does not encode platform popularity, so leakage-safe."
+key_C#,predict_streams,explanatory,"Audio-attribute feature (T3); intrinsic to the track and does not encode platform popularity, so leakage-safe."
+key_D,predict_streams,explanatory,"Audio-attribute feature (T3); intrinsic to the track and does not encode platform popularity, so leakage-safe."
+key_D#,predict_streams,explanatory,"Audio-attribute feature (T3); intrinsic to the track and does not encode platform popularity, so leakage-safe."
+key_E,predict_streams,explanatory,"Audio-attribute feature (T3); intrinsic to the track and does not encode platform popularity, so leakage-safe."
+key_F,predict_streams,explanatory,"Audio-attribute feature (T3); intrinsic to the track and does not encode platform popularity, so leakage-safe."
+key_F#,predict_streams,explanatory,"Audio-attribute feature (T3); intrinsic to the track and does not encode platform popularity, so leakage-safe."
+key_G,predict_streams,explanatory,"Audio-attribute feature (T3); intrinsic to the track and does not encode platform popularity, so leakage-safe."
+key_G#,predict_streams,explanatory,"Audio-attribute feature (T3); intrinsic to the track and does not encode platform popularity, so leakage-safe."
+key_missing,predict_streams,explanatory,"Audio-attribute feature (T3); intrinsic to the track and does not encode platform popularity, so leakage-safe."
+mode_is_major,predict_streams,explanatory,"Audio-attribute feature (T3); intrinsic to the track and does not encode platform popularity, so leakage-safe."
+artist_count,predict_streams,explanatory,"Audio-attribute feature (T3); intrinsic to the track and does not encode platform popularity, so leakage-safe."
+artist_count_is_group,predict_streams,explanatory,"Audio-attribute feature (T3); intrinsic to the track and does not encode platform popularity, so leakage-safe."
+streams,predict_spotify_playlists,excluded,"Same-platform (spotify) engagement indicator as the target 'in_spotify_playlists'; conceptually overlapping and leakage-prone, so excluded from predictors for 'predict_spotify_playlists'."
+in_spotify_playlists,predict_spotify_playlists,outcome,'in_spotify_playlists' is the target popularity measure for scenario 'predict_spotify_playlists'; it defines the label and cannot be a predictor.
+in_spotify_charts,predict_spotify_playlists,excluded,"Same-platform (spotify) engagement indicator as the target 'in_spotify_playlists'; conceptually overlapping and leakage-prone, so excluded from predictors for 'predict_spotify_playlists'."
+in_apple_playlists,predict_spotify_playlists,excluded,Cross-platform (apple) popularity/engagement indicator; excluded from predictors for 'predict_spotify_playlists' to avoid conceptual overlap and comparability/scale problems with the spotify target.
+in_apple_charts,predict_spotify_playlists,excluded,Cross-platform (apple) popularity/engagement indicator; excluded from predictors for 'predict_spotify_playlists' to avoid conceptual overlap and comparability/scale problems with the spotify target.
+in_deezer_playlists,predict_spotify_playlists,excluded,Cross-platform (deezer) popularity/engagement indicator; excluded from predictors for 'predict_spotify_playlists' to avoid conceptual overlap and comparability/scale problems with the spotify target.
+in_deezer_charts,predict_spotify_playlists,excluded,Cross-platform (deezer) popularity/engagement indicator; excluded from predictors for 'predict_spotify_playlists' to avoid conceptual overlap and comparability/scale problems with the spotify target.
+in_shazam_charts,predict_spotify_playlists,excluded,Cross-platform (shazam) popularity/engagement indicator; excluded from predictors for 'predict_spotify_playlists' to avoid conceptual overlap and comparability/scale problems with the spotify target.
+track_name,predict_spotify_playlists,excluded,Identifier/metadata column; not a valid numeric predictor and carries no generalizable signal (high cardinality).
+artist(s)_name,predict_spotify_playlists,excluded,Identifier/metadata column; not a valid numeric predictor and carries no generalizable signal (high cardinality).
+release_year,predict_spotify_playlists,explanatory,"Release-timing feature (T2); known at release time and does not encode the target popularity measure, so leakage-safe."
+release_month,predict_spotify_playlists,explanatory,"Release-timing feature (T2); known at release time and does not encode the target popularity measure, so leakage-safe."
+release_day,predict_spotify_playlists,explanatory,"Release-timing feature (T2); known at release time and does not encode the target popularity measure, so leakage-safe."
+quarter,predict_spotify_playlists,explanatory,"Release-timing feature (T2); known at release time and does not encode the target popularity measure, so leakage-safe."
+season,predict_spotify_playlists,explanatory,"Release-timing feature (T2); known at release time and does not encode the target popularity measure, so leakage-safe."
+release_age,predict_spotify_playlists,explanatory,"Release-timing feature (T2); known at release time and does not encode the target popularity measure, so leakage-safe."
+month_sin,predict_spotify_playlists,explanatory,"Release-timing feature (T2); known at release time and does not encode the target popularity measure, so leakage-safe."
+month_cos,predict_spotify_playlists,explanatory,"Release-timing feature (T2); known at release time and does not encode the target popularity measure, so leakage-safe."
+bpm__zscore,predict_spotify_playlists,explanatory,"Audio-attribute feature (T3); intrinsic to the track and does not encode platform popularity, so leakage-safe."
+danceability_%__zscore,predict_spotify_playlists,explanatory,"Audio-attribute feature (T3); intrinsic to the track and does not encode platform popularity, so leakage-safe."
+valence_%__zscore,predict_spotify_playlists,explanatory,"Audio-attribute feature (T3); intrinsic to the track and does not encode platform popularity, so leakage-safe."
+energy_%__zscore,predict_spotify_playlists,explanatory,"Audio-attribute feature (T3); intrinsic to the track and does not encode platform popularity, so leakage-safe."
+acousticness_%__zscore,predict_spotify_playlists,explanatory,"Audio-attribute feature (T3); intrinsic to the track and does not encode platform popularity, so leakage-safe."
+instrumentalness_%__zscore,predict_spotify_playlists,explanatory,"Audio-attribute feature (T3); intrinsic to the track and does not encode platform popularity, so leakage-safe."
+instrumentalness_%__log1p,predict_spotify_playlists,explanatory,"Audio-attribute feature (T3); intrinsic to the track and does not encode platform popularity, so leakage-safe."
+liveness_%__zscore,predict_spotify_playlists,explanatory,"Audio-attribute feature (T3); intrinsic to the track and does not encode platform popularity, so leakage-safe."
+liveness_%__log1p,predict_spotify_playlists,explanatory,"Audio-attribute feature (T3); intrinsic to the track and does not encode platform popularity, so leakage-safe."
+speechiness_%__zscore,predict_spotify_playlists,explanatory,"Audio-attribute feature (T3); intrinsic to the track and does not encode platform popularity, so leakage-safe."
+speechiness_%__log1p,predict_spotify_playlists,explanatory,"Audio-attribute feature (T3); intrinsic to the track and does not encode platform popularity, so leakage-safe."
+key_A,predict_spotify_playlists,explanatory,"Audio-attribute feature (T3); intrinsic to the track and does not encode platform popularity, so leakage-safe."
+key_A#,predict_spotify_playlists,explanatory,"Audio-attribute feature (T3); intrinsic to the track and does not encode platform popularity, so leakage-safe."
+key_B,predict_spotify_playlists,explanatory,"Audio-attribute feature (T3); intrinsic to the track and does not encode platform popularity, so leakage-safe."
+key_C#,predict_spotify_playlists,explanatory,"Audio-attribute feature (T3); intrinsic to the track and does not encode platform popularity, so leakage-safe."
+key_D,predict_spotify_playlists,explanatory,"Audio-attribute feature (T3); intrinsic to the track and does not encode platform popularity, so leakage-safe."
+key_D#,predict_spotify_playlists,explanatory,"Audio-attribute feature (T3); intrinsic to the track and does not encode platform popularity, so leakage-safe."
+key_E,predict_spotify_playlists,explanatory,"Audio-attribute feature (T3); intrinsic to the track and does not encode platform popularity, so leakage-safe."
+key_F,predict_spotify_playlists,explanatory,"Audio-attribute feature (T3); intrinsic to the track and does not encode platform popularity, so leakage-safe."
+key_F#,predict_spotify_playlists,explanatory,"Audio-attribute feature (T3); intrinsic to the track and does not encode platform popularity, so leakage-safe."
+key_G,predict_spotify_playlists,explanatory,"Audio-attribute feature (T3); intrinsic to the track and does not encode platform popularity, so leakage-safe."
+key_G#,predict_spotify_playlists,explanatory,"Audio-attribute feature (T3); intrinsic to the track and does not encode platform popularity, so leakage-safe."
+key_missing,predict_spotify_playlists,explanatory,"Audio-attribute feature (T3); intrinsic to the track and does not encode platform popularity, so leakage-safe."
+mode_is_major,predict_spotify_playlists,explanatory,"Audio-attribute feature (T3); intrinsic to the track and does not encode platform popularity, so leakage-safe."
+artist_count,predict_spotify_playlists,explanatory,"Audio-attribute feature (T3); intrinsic to the track and does not encode platform popularity, so leakage-safe."
+artist_count_is_group,predict_spotify_playlists,explanatory,"Audio-attribute feature (T3); intrinsic to the track and does not encode platform popularity, so leakage-safe."
+streams,predict_apple_playlists,excluded,Cross-platform (spotify) popularity/engagement indicator; excluded from predictors for 'predict_apple_playlists' to avoid conceptual overlap and comparability/scale problems with the apple target.
+in_spotify_playlists,predict_apple_playlists,excluded,Cross-platform (spotify) popularity/engagement indicator; excluded from predictors for 'predict_apple_playlists' to avoid conceptual overlap and comparability/scale problems with the apple target.
+in_spotify_charts,predict_apple_playlists,excluded,Cross-platform (spotify) popularity/engagement indicator; excluded from predictors for 'predict_apple_playlists' to avoid conceptual overlap and comparability/scale problems with the apple target.
+in_apple_playlists,predict_apple_playlists,outcome,'in_apple_playlists' is the target popularity measure for scenario 'predict_apple_playlists'; it defines the label and cannot be a predictor.
+in_apple_charts,predict_apple_playlists,excluded,"Same-platform (apple) engagement indicator as the target 'in_apple_playlists'; conceptually overlapping and leakage-prone, so excluded from predictors for 'predict_apple_playlists'."
+in_deezer_playlists,predict_apple_playlists,excluded,Cross-platform (deezer) popularity/engagement indicator; excluded from predictors for 'predict_apple_playlists' to avoid conceptual overlap and comparability/scale problems with the apple target.
+in_deezer_charts,predict_apple_playlists,excluded,Cross-platform (deezer) popularity/engagement indicator; excluded from predictors for 'predict_apple_playlists' to avoid conceptual overlap and comparability/scale problems with the apple target.
+in_shazam_charts,predict_apple_playlists,excluded,Cross-platform (shazam) popularity/engagement indicator; excluded from predictors for 'predict_apple_playlists' to avoid conceptual overlap and comparability/scale problems with the apple target.
+track_name,predict_apple_playlists,excluded,Identifier/metadata column; not a valid numeric predictor and carries no generalizable signal (high cardinality).
+artist(s)_name,predict_apple_playlists,excluded,Identifier/metadata column; not a valid numeric predictor and carries no generalizable signal (high cardinality).
+release_year,predict_apple_playlists,explanatory,"Release-timing feature (T2); known at release time and does not encode the target popularity measure, so leakage-safe."
+release_month,predict_apple_playlists,explanatory,"Release-timing feature (T2); known at release time and does not encode the target popularity measure, so leakage-safe."
+release_day,predict_apple_playlists,explanatory,"Release-timing feature (T2); known at release time and does not encode the target popularity measure, so leakage-safe."
+quarter,predict_apple_playlists,explanatory,"Release-timing feature (T2); known at release time and does not encode the target popularity measure, so leakage-safe."
+season,predict_apple_playlists,explanatory,"Release-timing feature (T2); known at release time and does not encode the target popularity measure, so leakage-safe."
+release_age,predict_apple_playlists,explanatory,"Release-timing feature (T2); known at release time and does not encode the target popularity measure, so leakage-safe."
+month_sin,predict_apple_playlists,explanatory,"Release-timing feature (T2); known at release time and does not encode the target popularity measure, so leakage-safe."
+month_cos,predict_apple_playlists,explanatory,"Release-timing feature (T2); known at release time and does not encode the target popularity measure, so leakage-safe."
+bpm__zscore,predict_apple_playlists,explanatory,"Audio-attribute feature (T3); intrinsic to the track and does not encode platform popularity, so leakage-safe."
+danceability_%__zscore,predict_apple_playlists,explanatory,"Audio-attribute feature (T3); intrinsic to the track and does not encode platform popularity, so leakage-safe."
+valence_%__zscore,predict_apple_playlists,explanatory,"Audio-attribute feature (T3); intrinsic to the track and does not encode platform popularity, so leakage-safe."
+energy_%__zscore,predict_apple_playlists,explanatory,"Audio-attribute feature (T3); intrinsic to the track and does not encode platform popularity, so leakage-safe."
+acousticness_%__zscore,predict_apple_playlists,explanatory,"Audio-attribute feature (T3); intrinsic to the track and does not encode platform popularity, so leakage-safe."
+instrumentalness_%__zscore,predict_apple_playlists,explanatory,"Audio-attribute feature (T3); intrinsic to the track and does not encode platform popularity, so leakage-safe."
+instrumentalness_%__log1p,predict_apple_playlists,explanatory,"Audio-attribute feature (T3); intrinsic to the track and does not encode platform popularity, so leakage-safe."
+liveness_%__zscore,predict_apple_playlists,explanatory,"Audio-attribute feature (T3); intrinsic to the track and does not encode platform popularity, so leakage-safe."
+liveness_%__log1p,predict_apple_playlists,explanatory,"Audio-attribute feature (T3); intrinsic to the track and does not encode platform popularity, so leakage-safe."
+speechiness_%__zscore,predict_apple_playlists,explanatory,"Audio-attribute feature (T3); intrinsic to the track and does not encode platform popularity, so leakage-safe."
+speechiness_%__log1p,predict_apple_playlists,explanatory,"Audio-attribute feature (T3); intrinsic to the track and does not encode platform popularity, so leakage-safe."
+key_A,predict_apple_playlists,explanatory,"Audio-attribute feature (T3); intrinsic to the track and does not encode platform popularity, so leakage-safe."
+key_A#,predict_apple_playlists,explanatory,"Audio-attribute feature (T3); intrinsic to the track and does not encode platform popularity, so leakage-safe."
+key_B,predict_apple_playlists,explanatory,"Audio-attribute feature (T3); intrinsic to the track and does not encode platform popularity, so leakage-safe."
+key_C#,predict_apple_playlists,explanatory,"Audio-attribute feature (T3); intrinsic to the track and does not encode platform popularity, so leakage-safe."
+key_D,predict_apple_playlists,explanatory,"Audio-attribute feature (T3); intrinsic to the track and does not encode platform popularity, so leakage-safe."
+key_D#,predict_apple_playlists,explanatory,"Audio-attribute feature (T3); intrinsic to the track and does not encode platform popularity, so leakage-safe."
+key_E,predict_apple_playlists,explanatory,"Audio-attribute feature (T3); intrinsic to the track and does not encode platform popularity, so leakage-safe."
+key_F,predict_apple_playlists,explanatory,"Audio-attribute feature (T3); intrinsic to the track and does not encode platform popularity, so leakage-safe."
+key_F#,predict_apple_playlists,explanatory,"Audio-attribute feature (T3); intrinsic to the track and does not encode platform popularity, so leakage-safe."
+key_G,predict_apple_playlists,explanatory,"Audio-attribute feature (T3); intrinsic to the track and does not encode platform popularity, so leakage-safe."
+key_G#,predict_apple_playlists,explanatory,"Audio-attribute feature (T3); intrinsic to the track and does not encode platform popularity, so leakage-safe."
+key_missing,predict_apple_playlists,explanatory,"Audio-attribute feature (T3); intrinsic to the track and does not encode platform popularity, so leakage-safe."
+mode_is_major,predict_apple_playlists,explanatory,"Audio-attribute feature (T3); intrinsic to the track and does not encode platform popularity, so leakage-safe."
+artist_count,predict_apple_playlists,explanatory,"Audio-attribute feature (T3); intrinsic to the track and does not encode platform popularity, so leakage-safe."
+artist_count_is_group,predict_apple_playlists,explanatory,"Audio-attribute feature (T3); intrinsic to the track and does not encode platform popularity, so leakage-safe."
+streams,predict_deezer_playlists,excluded,Cross-platform (spotify) popularity/engagement indicator; excluded from predictors for 'predict_deezer_playlists' to avoid conceptual overlap and comparability/scale problems with the deezer target.
+in_spotify_playlists,predict_deezer_playlists,excluded,Cross-platform (spotify) popularity/engagement indicator; excluded from predictors for 'predict_deezer_playlists' to avoid conceptual overlap and comparability/scale problems with the deezer target.
+in_spotify_charts,predict_deezer_playlists,excluded,Cross-platform (spotify) popularity/engagement indicator; excluded from predictors for 'predict_deezer_playlists' to avoid conceptual overlap and comparability/scale problems with the deezer target.
+in_apple_playlists,predict_deezer_playlists,excluded,Cross-platform (apple) popularity/engagement indicator; excluded from predictors for 'predict_deezer_playlists' to avoid conceptual overlap and comparability/scale problems with the deezer target.
+in_apple_charts,predict_deezer_playlists,excluded,Cross-platform (apple) popularity/engagement indicator; excluded from predictors for 'predict_deezer_playlists' to avoid conceptual overlap and comparability/scale problems with the deezer target.
+in_deezer_playlists,predict_deezer_playlists,outcome,'in_deezer_playlists' is the target popularity measure for scenario 'predict_deezer_playlists'; it defines the label and cannot be a predictor.
+in_deezer_charts,predict_deezer_playlists,excluded,"Same-platform (deezer) engagement indicator as the target 'in_deezer_playlists'; conceptually overlapping and leakage-prone, so excluded from predictors for 'predict_deezer_playlists'."
+in_shazam_charts,predict_deezer_playlists,excluded,Cross-platform (shazam) popularity/engagement indicator; excluded from predictors for 'predict_deezer_playlists' to avoid conceptual overlap and comparability/scale problems with the deezer target.
+track_name,predict_deezer_playlists,excluded,Identifier/metadata column; not a valid numeric predictor and carries no generalizable signal (high cardinality).
+artist(s)_name,predict_deezer_playlists,excluded,Identifier/metadata column; not a valid numeric predictor and carries no generalizable signal (high cardinality).
+release_year,predict_deezer_playlists,explanatory,"Release-timing feature (T2); known at release time and does not encode the target popularity measure, so leakage-safe."
+release_month,predict_deezer_playlists,explanatory,"Release-timing feature (T2); known at release time and does not encode the target popularity measure, so leakage-safe."
+release_day,predict_deezer_playlists,explanatory,"Release-timing feature (T2); known at release time and does not encode the target popularity measure, so leakage-safe."
+quarter,predict_deezer_playlists,explanatory,"Release-timing feature (T2); known at release time and does not encode the target popularity measure, so leakage-safe."
+season,predict_deezer_playlists,explanatory,"Release-timing feature (T2); known at release time and does not encode the target popularity measure, so leakage-safe."
+release_age,predict_deezer_playlists,explanatory,"Release-timing feature (T2); known at release time and does not encode the target popularity measure, so leakage-safe."
+month_sin,predict_deezer_playlists,explanatory,"Release-timing feature (T2); known at release time and does not encode the target popularity measure, so leakage-safe."
+month_cos,predict_deezer_playlists,explanatory,"Release-timing feature (T2); known at release time and does not encode the target popularity measure, so leakage-safe."
+bpm__zscore,predict_deezer_playlists,explanatory,"Audio-attribute feature (T3); intrinsic to the track and does not encode platform popularity, so leakage-safe."
+danceability_%__zscore,predict_deezer_playlists,explanatory,"Audio-attribute feature (T3); intrinsic to the track and does not encode platform popularity, so leakage-safe."
+valence_%__zscore,predict_deezer_playlists,explanatory,"Audio-attribute feature (T3); intrinsic to the track and does not encode platform popularity, so leakage-safe."
+energy_%__zscore,predict_deezer_playlists,explanatory,"Audio-attribute feature (T3); intrinsic to the track and does not encode platform popularity, so leakage-safe."
+acousticness_%__zscore,predict_deezer_playlists,explanatory,"Audio-attribute feature (T3); intrinsic to the track and does not encode platform popularity, so leakage-safe."
+instrumentalness_%__zscore,predict_deezer_playlists,explanatory,"Audio-attribute feature (T3); intrinsic to the track and does not encode platform popularity, so leakage-safe."
+instrumentalness_%__log1p,predict_deezer_playlists,explanatory,"Audio-attribute feature (T3); intrinsic to the track and does not encode platform popularity, so leakage-safe."
+liveness_%__zscore,predict_deezer_playlists,explanatory,"Audio-attribute feature (T3); intrinsic to the track and does not encode platform popularity, so leakage-safe."
+liveness_%__log1p,predict_deezer_playlists,explanatory,"Audio-attribute feature (T3); intrinsic to the track and does not encode platform popularity, so leakage-safe."
+speechiness_%__zscore,predict_deezer_playlists,explanatory,"Audio-attribute feature (T3); intrinsic to the track and does not encode platform popularity, so leakage-safe."
+speechiness_%__log1p,predict_deezer_playlists,explanatory,"Audio-attribute feature (T3); intrinsic to the track and does not encode platform popularity, so leakage-safe."
+key_A,predict_deezer_playlists,explanatory,"Audio-attribute feature (T3); intrinsic to the track and does not encode platform popularity, so leakage-safe."
+key_A#,predict_deezer_playlists,explanatory,"Audio-attribute feature (T3); intrinsic to the track and does not encode platform popularity, so leakage-safe."
+key_B,predict_deezer_playlists,explanatory,"Audio-attribute feature (T3); intrinsic to the track and does not encode platform popularity, so leakage-safe."
+key_C#,predict_deezer_playlists,explanatory,"Audio-attribute feature (T3); intrinsic to the track and does not encode platform popularity, so leakage-safe."
+key_D,predict_deezer_playlists,explanatory,"Audio-attribute feature (T3); intrinsic to the track and does not encode platform popularity, so leakage-safe."
+key_D#,predict_deezer_playlists,explanatory,"Audio-attribute feature (T3); intrinsic to the track and does not encode platform popularity, so leakage-safe."
+key_E,predict_deezer_playlists,explanatory,"Audio-attribute feature (T3); intrinsic to the track and does not encode platform popularity, so leakage-safe."
+key_F,predict_deezer_playlists,explanatory,"Audio-attribute feature (T3); intrinsic to the track and does not encode platform popularity, so leakage-safe."
+key_F#,predict_deezer_playlists,explanatory,"Audio-attribute feature (T3); intrinsic to the track and does not encode platform popularity, so leakage-safe."
+key_G,predict_deezer_playlists,explanatory,"Audio-attribute feature (T3); intrinsic to the track and does not encode platform popularity, so leakage-safe."
+key_G#,predict_deezer_playlists,explanatory,"Audio-attribute feature (T3); intrinsic to the track and does not encode platform popularity, so leakage-safe."
+key_missing,predict_deezer_playlists,explanatory,"Audio-attribute feature (T3); intrinsic to the track and does not encode platform popularity, so leakage-safe."
+mode_is_major,predict_deezer_playlists,explanatory,"Audio-attribute feature (T3); intrinsic to the track and does not encode platform popularity, so leakage-safe."
+artist_count,predict_deezer_playlists,explanatory,"Audio-attribute feature (T3); intrinsic to the track and does not encode platform popularity, so leakage-safe."
+artist_count_is_group,predict_deezer_playlists,explanatory,"Audio-attribute feature (T3); intrinsic to the track and does not encode platform popularity, so leakage-safe."
+streams,predict_shazam_charts,excluded,Cross-platform (spotify) popularity/engagement indicator; excluded from predictors for 'predict_shazam_charts' to avoid conceptual overlap and comparability/scale problems with the shazam target.
+in_spotify_playlists,predict_shazam_charts,excluded,Cross-platform (spotify) popularity/engagement indicator; excluded from predictors for 'predict_shazam_charts' to avoid conceptual overlap and comparability/scale problems with the shazam target.
+in_spotify_charts,predict_shazam_charts,excluded,Cross-platform (spotify) popularity/engagement indicator; excluded from predictors for 'predict_shazam_charts' to avoid conceptual overlap and comparability/scale problems with the shazam target.
+in_apple_playlists,predict_shazam_charts,excluded,Cross-platform (apple) popularity/engagement indicator; excluded from predictors for 'predict_shazam_charts' to avoid conceptual overlap and comparability/scale problems with the shazam target.
+in_apple_charts,predict_shazam_charts,excluded,Cross-platform (apple) popularity/engagement indicator; excluded from predictors for 'predict_shazam_charts' to avoid conceptual overlap and comparability/scale problems with the shazam target.
+in_deezer_playlists,predict_shazam_charts,excluded,Cross-platform (deezer) popularity/engagement indicator; excluded from predictors for 'predict_shazam_charts' to avoid conceptual overlap and comparability/scale problems with the shazam target.
+in_deezer_charts,predict_shazam_charts,excluded,Cross-platform (deezer) popularity/engagement indicator; excluded from predictors for 'predict_shazam_charts' to avoid conceptual overlap and comparability/scale problems with the shazam target.
+in_shazam_charts,predict_shazam_charts,outcome,'in_shazam_charts' is the target popularity measure for scenario 'predict_shazam_charts'; it defines the label and cannot be a predictor.
+track_name,predict_shazam_charts,excluded,Identifier/metadata column; not a valid numeric predictor and carries no generalizable signal (high cardinality).
+artist(s)_name,predict_shazam_charts,excluded,Identifier/metadata column; not a valid numeric predictor and carries no generalizable signal (high cardinality).
+release_year,predict_shazam_charts,explanatory,"Release-timing feature (T2); known at release time and does not encode the target popularity measure, so leakage-safe."
+release_month,predict_shazam_charts,explanatory,"Release-timing feature (T2); known at release time and does not encode the target popularity measure, so leakage-safe."
+release_day,predict_shazam_charts,explanatory,"Release-timing feature (T2); known at release time and does not encode the target popularity measure, so leakage-safe."
+quarter,predict_shazam_charts,explanatory,"Release-timing feature (T2); known at release time and does not encode the target popularity measure, so leakage-safe."
+season,predict_shazam_charts,explanatory,"Release-timing feature (T2); known at release time and does not encode the target popularity measure, so leakage-safe."
+release_age,predict_shazam_charts,explanatory,"Release-timing feature (T2); known at release time and does not encode the target popularity measure, so leakage-safe."
+month_sin,predict_shazam_charts,explanatory,"Release-timing feature (T2); known at release time and does not encode the target popularity measure, so leakage-safe."
+month_cos,predict_shazam_charts,explanatory,"Release-timing feature (T2); known at release time and does not encode the target popularity measure, so leakage-safe."
+bpm__zscore,predict_shazam_charts,explanatory,"Audio-attribute feature (T3); intrinsic to the track and does not encode platform popularity, so leakage-safe."
+danceability_%__zscore,predict_shazam_charts,explanatory,"Audio-attribute feature (T3); intrinsic to the track and does not encode platform popularity, so leakage-safe."
+valence_%__zscore,predict_shazam_charts,explanatory,"Audio-attribute feature (T3); intrinsic to the track and does not encode platform popularity, so leakage-safe."
+energy_%__zscore,predict_shazam_charts,explanatory,"Audio-attribute feature (T3); intrinsic to the track and does not encode platform popularity, so leakage-safe."
+acousticness_%__zscore,predict_shazam_charts,explanatory,"Audio-attribute feature (T3); intrinsic to the track and does not encode platform popularity, so leakage-safe."
+instrumentalness_%__zscore,predict_shazam_charts,explanatory,"Audio-attribute feature (T3); intrinsic to the track and does not encode platform popularity, so leakage-safe."
+instrumentalness_%__log1p,predict_shazam_charts,explanatory,"Audio-attribute feature (T3); intrinsic to the track and does not encode platform popularity, so leakage-safe."
+liveness_%__zscore,predict_shazam_charts,explanatory,"Audio-attribute feature (T3); intrinsic to the track and does not encode platform popularity, so leakage-safe."
+liveness_%__log1p,predict_shazam_charts,explanatory,"Audio-attribute feature (T3); intrinsic to the track and does not encode platform popularity, so leakage-safe."
+speechiness_%__zscore,predict_shazam_charts,explanatory,"Audio-attribute feature (T3); intrinsic to the track and does not encode platform popularity, so leakage-safe."
+speechiness_%__log1p,predict_shazam_charts,explanatory,"Audio-attribute feature (T3); intrinsic to the track and does not encode platform popularity, so leakage-safe."
+key_A,predict_shazam_charts,explanatory,"Audio-attribute feature (T3); intrinsic to the track and does not encode platform popularity, so leakage-safe."
+key_A#,predict_shazam_charts,explanatory,"Audio-attribute feature (T3); intrinsic to the track and does not encode platform popularity, so leakage-safe."
+key_B,predict_shazam_charts,explanatory,"Audio-attribute feature (T3); intrinsic to the track and does not encode platform popularity, so leakage-safe."
+key_C#,predict_shazam_charts,explanatory,"Audio-attribute feature (T3); intrinsic to the track and does not encode platform popularity, so leakage-safe."
+key_D,predict_shazam_charts,explanatory,"Audio-attribute feature (T3); intrinsic to the track and does not encode platform popularity, so leakage-safe."
+key_D#,predict_shazam_charts,explanatory,"Audio-attribute feature (T3); intrinsic to the track and does not encode platform popularity, so leakage-safe."
+key_E,predict_shazam_charts,explanatory,"Audio-attribute feature (T3); intrinsic to the track and does not encode platform popularity, so leakage-safe."
+key_F,predict_shazam_charts,explanatory,"Audio-attribute feature (T3); intrinsic to the track and does not encode platform popularity, so leakage-safe."
+key_F#,predict_shazam_charts,explanatory,"Audio-attribute feature (T3); intrinsic to the track and does not encode platform popularity, so leakage-safe."
+key_G,predict_shazam_charts,explanatory,"Audio-attribute feature (T3); intrinsic to the track and does not encode platform popularity, so leakage-safe."
+key_G#,predict_shazam_charts,explanatory,"Audio-attribute feature (T3); intrinsic to the track and does not encode platform popularity, so leakage-safe."
+key_missing,predict_shazam_charts,explanatory,"Audio-attribute feature (T3); intrinsic to the track and does not encode platform popularity, so leakage-safe."
+mode_is_major,predict_shazam_charts,explanatory,"Audio-attribute feature (T3); intrinsic to the track and does not encode platform popularity, so leakage-safe."
+artist_count,predict_shazam_charts,explanatory,"Audio-attribute feature (T3); intrinsic to the track and does not encode platform popularity, so leakage-safe."
+artist_count_is_group,predict_shazam_charts,explanatory,"Audio-attribute feature (T3); intrinsic to the track and does not encode platform popularity, so leakage-safe."

@@ -1,0 +1,80 @@
+You are implementing task T1 of responsibility R8 in the warehouse workspace. Do not identify or rediscover the workspace root; operate directly in warehouse/. Do not implement or answer any other task (T2, T3, T4) of R8.
+
+TASK ID: T1
+RESPONSIBILITY ID: R8
+RUN ID: spotify_plan_01
+
+ANALYTICAL OBJECTIVE
+Answer: "How do the candidate predictive models compare with appropriate baseline models on the chosen outcome under a consistent validation protocol?"
+
+Using the model artifacts and target definition produced under R7 (the predictive_modeling responsibility), evaluate each candidate model alongside an appropriate baseline (mean/median predictor for a continuous outcome; majority/prior predictor for a categorical outcome). Apply a consistent held-out test set or repeated cross-validation split, compute outcome-appropriate performance metrics (RMSE, MAE, R2 for regression; accuracy, precision, recall, F1, AUC for classification), and report metric values with fold-level or resampling variability.
+
+Coverage to satisfy:
+- Comparison of candidate models against appropriate baselines.
+- Outcome-appropriate predictive performance metrics.
+- Validation protocol and performance uncertainty (fold-level or resampling variability).
+
+Profile evidence to verify (not to force): the dataset has ~953 rows and 24 columns (modest sample size, so validation must account for it); no predefined target_column/target_type is reported, so metrics must align with whatever outcome R7 selected; the dataset contains both continuous-like popularity measures (e.g., streams) and chart/playlist indicators, so the outcome type (regression vs classification) must be read from R7 artifacts rather than assumed.
+
+OWNERSHIP AND FILES
+You own and must implement these functions in this file:
+- src/responsibilities/model_evaluation_validation/baseline_comparison.py
+  Functions: build_baseline_predictors, evaluate_candidate_models_against_baselines, summarize_baseline_comparison, run_baseline_comparison
+
+You must also create the shared files required by the contract (they do not yet exist in the snapshot; create them directly with write_file, which creates parent directories):
+- src/responsibilities/model_evaluation_validation/__init__.py (package marker)
+- src/responsibilities/model_evaluation_validation/data_loader.py (responsibility-local loader: assemble evaluation frame from processed feature files, resolve the R7 outcome and predictor specification, expose model artifact references)
+- src/responsibilities/model_evaluation_validation/evaluation_metrics.py (outcome-appropriate metric computation plus fold-level/resampling variability summaries)
+- src/responsibilities/model_evaluation_validation/validation_protocol.py (consistent validation protocol: held-out test split, repeated CV folds; group-aware splits are for T3 but the module may expose them for reuse)
+- src/responsibilities/model_evaluation_validation/pipeline.py (responsibility-level entry point accepting --run-id, --responsibility-id, --task-id; dispatches to the requested task and writes output/runs/<run_id>/findings/R8_<task_id>.json)
+
+Do NOT create or implement overfitting_stability.py, leakage_audit.py, or subgroup_generalization.py (those belong to T2/T3/T4). Do not modify raw data under data/raw/. Do not create unit tests or test directories.
+
+REUSE AND DEPENDENCIES
+- Reuse the R7 model artifacts and outcome definition; do not refit models outside the evaluation protocol. Inspect the existing R7 modules to learn the artifact layout and outcome specification before writing the loader:
+  - src/responsibilities/predictive_modeling/data_loader.py (load_analysis_frame, get_predictor_registry, get_candidate_predictor_columns)
+  - src/responsibilities/predictive_modeling/outcome_selection.py (run_outcome_selection and its findings)
+  - src/responsibilities/predictive_modeling/model_family_specification.py
+  - src/responsibilities/predictive_modeling/streams_model_development.py (persist_streams_model_artifacts, fit_regularized_linear_streams_baseline, fit_tree_based_streams_alternative)
+  - src/responsibilities/predictive_modeling/platform_outcome_model_development.py (persist_platform_outcome_model_artifacts, fit_platform_outcome_baseline, fit_platform_outcome_flexible_alternative)
+  - src/responsibilities/predictive_modeling/pipeline.py
+- Inspect the R7 findings JSON files under output/runs/spotify_plan_01/findings/ (e.g., R7_T1.json, R7_T2.json, R7_T3.json, R7_T4.json) to determine the selected outcome, outcome type, predictor set, and where model artifacts were persisted. If R7 findings or artifacts are missing, report this honestly in errors/limitations and set status accordingly; do not fabricate an outcome or refit models.
+- Reuse existing utilities where suitable (e.g., src/responsibilities/predictive_modeling/data_loader.py for frame loading and predictor registry). Put genuinely reusable cross-responsibility utilities in src/common/ only if needed; keep responsibility-only helpers under src/responsibilities/model_evaluation_validation/.
+- Processed feature files available: data/processed/spotify_songs_audio_attribute_features.csv, data/processed/spotify_songs_platform_engagement_numeric.csv, data/processed/spotify_songs_release_timing_features.csv. Raw: data/raw/spotify-songs-2023.csv. Use these paths; do not re-search the workspace for them.
+
+IMPLEMENTATION STEPS
+1. Inspect the specific R7 source files and findings listed above to learn: the selected outcome column, its type (regression vs classification), the predictor columns, the preprocessing used, and the persisted model artifact paths/format. Read only what is needed; do not read entire large datasets to rediscover columns.
+2. Implement data_loader.py: load the evaluation frame (reusing R7's load_analysis_frame or equivalent), resolve the R7 outcome and predictor specification, and expose model artifact references (paths/loaded objects) for reuse across T1-T4. Keep it responsibility-local and importable by T2/T3/T4 later.
+3. Implement evaluation_metrics.py: outcome-appropriate metric computation (RMSE, MAE, R2 for regression; accuracy, precision, recall, F1, AUC for classification) plus fold-level and resampling variability summaries (mean, std, min, max across folds).
+4. Implement validation_protocol.py: build a single consistent validation protocol (held-out test split and/or repeated cross-validation folds) reused by T1, T2, and T4. Use a fixed random seed for reproducibility. Account for the modest sample size (~953 rows) when choosing fold counts.
+5. Implement baseline_comparison.py with the four owned functions:
+   - build_baseline_predictors: mean/median predictor for regression; majority/prior predictor for classification, fit on training folds only.
+   - evaluate_candidate_models_against_baselines: for each R7 candidate model and each baseline, evaluate under the shared validation protocol, producing per-model, per-baseline, per-metric, per-fold values.
+   - summarize_baseline_comparison: aggregate fold-level values into mean/std/min/max per model/baseline/metric and produce the compact comparison summary.
+   - run_baseline_comparison: orchestrate the above, write the finding JSON and evidence artifacts, and return the structured result.
+6. Implement pipeline.py: accept --run-id, --responsibility-id, --task-id; dispatch to run_baseline_comparison when --task-id T1; write output/runs/<run_id>/findings/R8_<task_id>.json. A task-scoped run for T1 must produce only T1's finding and evidence and must not fail due to missing findings from other tasks.
+
+EVIDENCE ARTIFACTS (mandatory, generated from actual execution; do not fabricate records, metadata, coverage, or counts; do not truncate or sample)
+- R8_T1_E01: output/runs/spotify_plan_01/evidence/R8_T1/candidate_vs_baseline_metrics.csv
+  Format: csv. Description: per-model, per-baseline, per-metric, per-fold metric values under the consistent validation protocol. Required columns: model, baseline, metric, fold, value. Purpose: detailed supporting evidence for candidate-versus-baseline comparison. Mandatory. Use deterministic ordering.
+- R8_T1_E02: output/runs/spotify_plan_01/evidence/R8_T1/candidate_vs_baseline_plot.png
+  Format: png. Description: plot of candidate-versus-baseline metric distributions across folds. Purpose: visual evidence supporting the baseline comparison conclusion. Mandatory.
+If a required artifact cannot be generated, report the failure in errors and limitations, do not claim the file exists, and reflect the failure in status.
+
+FINDINGS JSON
+Write output/runs/spotify_plan_01/findings/R8_T1.json. It must contain, for each candidate model from R7 and each baseline, outcome-appropriate metric values on the held-out test set or repeated CV folds; fold-level or resampling variability (mean, std, min, max across folds) for every reported metric; and an explicit statement of the outcome type (regression or classification) and the metric set used, consistent with the R7 outcome selection. Keep the primary finding JSON compact without losing essential conclusions: retain key analytical results, important counts and percentages, main conclusions, important exceptions, missing-value totals, important sparse or absent combinations, validation/check outcomes, limitations, and evidence artifact references. Put exhaustive per-fold records in the evidence CSV. Do not overwrite another task's findings or a prior run.
+
+ACCEPTANCE CRITERIA (verify by execution)
+- output/runs/spotify_plan_01/findings/R8_T1.json exists and contains, for each R7 candidate model and each baseline, outcome-appropriate metric values on the held-out test set or repeated CV folds.
+- The finding JSON reports fold-level or resampling variability (mean, std, min, max across folds) for every reported metric.
+- The finding JSON explicitly states the outcome type (regression or classification) and the metric set used, consistent with the R7 outcome selection.
+- output/runs/spotify_plan_01/evidence/R8_T1/candidate_vs_baseline_metrics.csv exists with columns including model, baseline, metric, fold, value.
+- output/runs/spotify_plan_01/evidence/R8_T1/candidate_vs_baseline_plot.png exists and visualizes candidate-versus-baseline metric distributions across folds.
+
+VALIDATION
+- Run the actual pipeline entry point, e.g.: python -m src.responsibilities.model_evaluation_validation.pipeline --run-id spotify_plan_01 --responsibility-id R8 --task-id T1
+- Inspect the real exit status and confirm the expected files were written. Do not create unit tests or invoke test frameworks. Do not claim a check passed unless it actually ran and passed. If implementation, execution, or validation fails, report that honestly rather than claiming completion.
+- Preserve existing behavior of any shared/reused functions; do not refactor entire modules. Keep all created and modified paths inside warehouse/; write findings and evidence only under output/runs/spotify_plan_01/ and transformed datasets only under data/processed/ with a descriptive transformation-stating filename.
+
+RETURN VALUE
+Return a JSON object with at least these fields: responsibility_id, task_id, status (completed|partial|blocked|failed), findings (object with actual calculated/observed results), evidence (array of source columns, counts, calculations, or output references), evidence_artifacts (array of references to detailed evidence files), checks (array of objects with name, boolean passed, details), execution (object with exit_code, files_created, files_modified, functions_added, functions_reused), artifacts (array of warehouse-relative paths), limitations (array), errors (array). Report the real result of execution and validation.

@@ -1,0 +1,216 @@
+{
+  "responsibility_id": "R7",
+  "task_id": "T1",
+  "run_id": "spotify_plan_01",
+  "recommended_primary_outcome": {
+    "outcome": "streams",
+    "modeling_type": "continuous",
+    "justification": "Streams is the most direct, interpretable measure of track consumption and has full coverage with a numeric analysis-ready representation in the processed platform-engagement CSV. It is a continuous magnitude suitable for regression modeling."
+  },
+  "alternative_outcomes": [
+    {
+      "outcome": "in_spotify_playlists",
+      "modeling_type": "count/rank/ordinal",
+      "justification": "Full coverage, wide non-negative integer range, and interpretable as playlist reach; suitable as a count/ordinal alternative target. Note it is a platform engagement field and must be excluded from predictors when used as a target."
+    },
+    {
+      "outcome": "in_spotify_charts",
+      "modeling_type": "count/rank/ordinal",
+      "justification": "Full coverage and interpretable as chart presence/count; a bounded count/ordinal alternative. Definition ambiguity (appearances vs. rank) is a limitation."
+    }
+  ],
+  "candidate_outcome_comparison": [
+    {
+      "outcome_field": "streams",
+      "interpretability": "Total Spotify stream count; the most direct, business-meaningful measure of track popularity/consumption.",
+      "coverage_missingness": {
+        "non_missing_count": 952,
+        "missing_count": 1,
+        "missing_pct": 0.1049
+      },
+      "unique_count": 948,
+      "observed_min": 2762.0,
+      "observed_max": 3703895074.0,
+      "measurement_scale": "Continuous, non-negative count-like magnitude (large integers).",
+      "ambiguity": "Raw CSV stores streams as str; a numeric analysis-ready representation is available only via the processed platform-engagement CSV.",
+      "predictor_overlap": true
+    },
+    {
+      "outcome_field": "in_spotify_charts",
+      "interpretability": "Number of Spotify chart appearances/positions for the track.",
+      "coverage_missingness": {
+        "non_missing_count": 953,
+        "missing_count": 0,
+        "missing_pct": 0.0
+      },
+      "unique_count": 82,
+      "observed_min": 0.0,
+      "observed_max": 147.0,
+      "measurement_scale": "Count/rank-like integer (bounded small range).",
+      "ambiguity": "Field name suggests chart presence but values are counts; exact definition (appearances vs. peak rank) is ambiguous.",
+      "predictor_overlap": true
+    },
+    {
+      "outcome_field": "in_apple_charts",
+      "interpretability": "Number of Apple Music chart appearances for the track.",
+      "coverage_missingness": {
+        "non_missing_count": 953,
+        "missing_count": 0,
+        "missing_pct": 0.0
+      },
+      "unique_count": 172,
+      "observed_min": 0.0,
+      "observed_max": 275.0,
+      "measurement_scale": "Count/rank-like integer.",
+      "ambiguity": "Same chart-count ambiguity as Spotify charts; platform-specific.",
+      "predictor_overlap": true
+    },
+    {
+      "outcome_field": "in_deezer_charts",
+      "interpretability": "Number of Deezer chart appearances for the track.",
+      "coverage_missingness": {
+        "non_missing_count": 953,
+        "missing_count": 0,
+        "missing_pct": 0.0
+      },
+      "unique_count": 34,
+      "observed_min": 0.0,
+      "observed_max": 58.0,
+      "measurement_scale": "Count/rank-like integer (narrow range).",
+      "ambiguity": "Narrow value range limits discriminative power; definition ambiguous.",
+      "predictor_overlap": true
+    },
+    {
+      "outcome_field": "in_shazam_charts",
+      "interpretability": "Number of Shazam chart appearances for the track.",
+      "coverage_missingness": {
+        "non_missing_count": 903,
+        "missing_count": 50,
+        "missing_pct": 5.2466
+      },
+      "unique_count": 198,
+      "observed_min": 0.0,
+      "observed_max": 1451.0,
+      "measurement_scale": "Count/rank-like integer.",
+      "ambiguity": "Has missing values in the data; definition ambiguous and coverage incomplete, weakening it as a primary target.",
+      "predictor_overlap": true
+    },
+    {
+      "outcome_field": "in_spotify_playlists",
+      "interpretability": "Number of Spotify playlists the track is included in.",
+      "coverage_missingness": {
+        "non_missing_count": 953,
+        "missing_count": 0,
+        "missing_pct": 0.0
+      },
+      "unique_count": 879,
+      "observed_min": 31.0,
+      "observed_max": 52898.0,
+      "measurement_scale": "Count (non-negative integer, wide range).",
+      "ambiguity": "Playlist inclusion count is a platform-engagement measure that is also a plausible predictor; using it as target risks leakage.",
+      "predictor_overlap": true
+    },
+    {
+      "outcome_field": "in_apple_playlists",
+      "interpretability": "Number of Apple Music playlists the track is included in.",
+      "coverage_missingness": {
+        "non_missing_count": 953,
+        "missing_count": 0,
+        "missing_pct": 0.0
+      },
+      "unique_count": 234,
+      "observed_min": 0.0,
+      "observed_max": 672.0,
+      "measurement_scale": "Count (non-negative integer).",
+      "ambiguity": "Platform playlist count; overlaps with predictor space.",
+      "predictor_overlap": true
+    },
+    {
+      "outcome_field": "in_deezer_playlists",
+      "interpretability": "Number of Deezer playlists the track is included in.",
+      "coverage_missingness": {
+        "non_missing_count": 953,
+        "missing_count": 0,
+        "missing_pct": 0.0
+      },
+      "unique_count": 348,
+      "observed_min": 0.0,
+      "observed_max": 12367.0,
+      "measurement_scale": "Count (non-negative integer).",
+      "ambiguity": "Platform playlist count; overlaps with predictor space.",
+      "predictor_overlap": true
+    }
+  ],
+  "no_derived_targets_constructed": true,
+  "streams_conditional_statement": "Streams is treated as a candidate only because a numeric analysis-ready representation is available from prior preparation (processed platform-engagement CSV); the raw CSV stores streams as str.",
+  "key_observed_counts": {
+    "n_rows": 953,
+    "in_shazam_charts_missing_count": 50,
+    "in_shazam_charts_missing_pct": 5.2466,
+    "streams_observed_dtype": "float64",
+    "streams_unique_count": 948
+  },
+  "profile_discrepancy_notes": [
+    "streams: profile reported 949 unique values among 953 rows; observed unique_count=948 among 953 rows (numeric analysis-ready representation from processed CSV).",
+    "streams: profile reported dtype str; observed dtype=float64 in the analysis-ready frame (numeric representation from prior preparation).",
+    "in_shazam_charts: observed missing_count=50 (5.2466%), consistent with profile expectation of ~50 missing (5.25%)."
+  ],
+  "validation_checks": [
+    {
+      "name": "all_candidate_outcomes_evaluated",
+      "passed": true
+    },
+    {
+      "name": "primary_and_alternative_selected",
+      "passed": true
+    },
+    {
+      "name": "no_derived_targets",
+      "passed": true
+    }
+  ],
+  "limitations": [
+    "Chart and playlist field definitions (appearances vs. rank vs. inclusion) are ambiguous.",
+    "Platform engagement fields overlap with the predictor space and must be excluded from predictors when used as targets.",
+    "in_shazam_charts has missing values, limiting its use as a primary target."
+  ],
+  "evidence_artifacts": [
+    {
+      "artifact_id": "R7_T1_E01",
+      "path": "output/runs/spotify_plan_01/evidence/R7_T1/outcome_candidate_comparison.csv",
+      "format": "csv",
+      "description": "Per-candidate-outcome comparison covering every candidate outcome with observed coverage, missingness, unique-value counts, observed ranges, interpretability/scale/ambiguity notes, and predictor-overlap flags.",
+      "columns": [
+        "outcome_field",
+        "observed_dtype",
+        "non_missing_count",
+        "missing_count",
+        "missing_pct",
+        "unique_count",
+        "observed_min",
+        "observed_max",
+        "interpretability_note",
+        "scale_note",
+        "ambiguity_note",
+        "predictor_overlap_flag",
+        "recommended_role"
+      ],
+      "record_count": 8,
+      "purpose": "Detailed supporting evidence for the outcome recommendation and modeling-type assignment."
+    },
+    {
+      "artifact_id": "R7_T1_E02",
+      "path": "output/runs/spotify_plan_01/evidence/R7_T1/outcome_recommendation.json",
+      "format": "json",
+      "description": "Structured recommendation object naming the primary outcome, at least one alternative outcome, each with modeling type, justification summary, and explicit statement that no derived targets were constructed.",
+      "columns": [
+        "primary_outcome",
+        "primary_modeling_type",
+        "primary_justification",
+        "alternative_outcomes",
+        "derived_targets_constructed"
+      ],
+      "purpose": "Machine-readable recommendation supporting the task conclusion."
+    }
+  ]
+}

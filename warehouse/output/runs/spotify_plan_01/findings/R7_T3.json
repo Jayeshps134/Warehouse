@@ -1,0 +1,192 @@
+{
+  "responsibility_id": "R7",
+  "task_id": "T3",
+  "run_id": "spotify_plan_01",
+  "outcome": "streams",
+  "outcome_transform": "log1p applied to streams for model fitting",
+  "fitted_models": [
+    {
+      "model_id": "streams_ridge_baseline",
+      "model_family": "regularized_linear_regression_ridge",
+      "role": "interpretable_baseline",
+      "chosen_hyperparameters": {
+        "alpha": 10.0
+      },
+      "artifact_path": "output/runs/spotify_plan_01/evidence/R7_T3/streams_ridge_baseline.joblib"
+    },
+    {
+      "model_id": "streams_random_forest_alternative",
+      "model_family": "tree_based_ensemble_random_forest",
+      "role": "nonlinear_alternative",
+      "chosen_hyperparameters": {
+        "max_depth": 12,
+        "min_samples_leaf": 2,
+        "n_estimators": 200
+      },
+      "artifact_path": "output/runs/spotify_plan_01/evidence/R7_T3/streams_random_forest_alternative.joblib"
+    }
+  ],
+  "predictor_set": {
+    "grouped_by_source": {
+      "track/artist metadata": [
+        "artist_count_is_group"
+      ],
+      "artist_count": [
+        "artist_count"
+      ],
+      "release timing": [
+        "released_year",
+        "released_month",
+        "released_day",
+        "quarter",
+        "season",
+        "release_age",
+        "month_sin",
+        "month_cos"
+      ],
+      "audio features": [
+        "bpm",
+        "key",
+        "mode",
+        "danceability_pct",
+        "valence_pct",
+        "energy_pct",
+        "acousticness_pct",
+        "instrumentalness_pct",
+        "liveness_pct",
+        "speechiness_pct",
+        "bpm_zscore",
+        "danceability_pct_zscore",
+        "valence_pct_zscore",
+        "energy_pct_zscore",
+        "acousticness_pct_zscore",
+        "instrumentalness_pct_zscore",
+        "liveness_pct_zscore",
+        "speechiness_pct_zscore",
+        "instrumentalness_pct_log1p",
+        "liveness_pct_log1p",
+        "speechiness_pct_log1p",
+        "mode_is_major",
+        "key_a",
+        "key_b",
+        "key_c",
+        "key_d",
+        "key_e",
+        "key_f",
+        "key_g",
+        "key_missing"
+      ],
+      "non-leaking platform indicators": []
+    },
+    "n_predictors": 40,
+    "streams_excluded": true
+  },
+  "leakage_handling": {
+    "excluded_leakage_fields": [
+      "in_spotify_playlists",
+      "in_spotify_charts",
+      "in_apple_playlists",
+      "in_apple_charts",
+      "in_deezer_playlists",
+      "in_deezer_charts",
+      "in_shazam_charts"
+    ],
+    "rationale": "All platform engagement fields (Spotify/Apple/Deezer/Shazam chart and playlist counts) are direct components or contemporaneous proxies of Spotify streams and are excluded from predictors.",
+    "retained_platform_indicators": []
+  },
+  "train_validation_and_selection": {
+    "split": {
+      "test_size": 0.2,
+      "random_state": 42,
+      "n_train": 761,
+      "n_val": 191
+    },
+    "ridge_grid": [
+      0.1,
+      1.0,
+      10.0
+    ],
+    "best_ridge_alpha": 10.0,
+    "rf_grid": [
+      {
+        "n_estimators": 200,
+        "max_depth": null,
+        "min_samples_leaf": 1
+      },
+      {
+        "n_estimators": 200,
+        "max_depth": 12,
+        "min_samples_leaf": 2
+      }
+    ],
+    "best_rf_params": {
+      "max_depth": 12,
+      "min_samples_leaf": 2,
+      "n_estimators": 200
+    },
+    "note": "Validation R^2 used only for hyperparameter selection; not reported as final performance."
+  },
+  "final_performance_deferred": true,
+  "deferral_statement": "Final performance, robustness, overfitting, and generalization assessment are DEFERRED to the evaluation responsibility (T4).",
+  "observed_counts": {
+    "n_rows": 953,
+    "streams_missing_count": 1,
+    "streams_unique_count": 948,
+    "in_shazam_charts_missing_count": 50
+  },
+  "profile_discrepancy_notes": [
+    "streams observed unique_count=948 among 953 rows (profile reported 949).",
+    "streams observed dtype=float64 in analysis-ready frame (profile reported str)."
+  ],
+  "dependency_findings": {
+    "T1": {
+      "path": "output/runs/spotify_plan_01/findings/R7_T1.json",
+      "status": "read"
+    },
+    "T2": {
+      "path": "output/runs/spotify_plan_01/findings/R7_T2.json",
+      "status": "read"
+    }
+  },
+  "evidence_artifacts": [
+    {
+      "artifact_id": "R7_T3_E01",
+      "path": "output/runs/spotify_plan_01/evidence/R7_T3/streams_predictor_set.csv",
+      "format": "csv",
+      "description": "Full predictor list with role/source_group/rationale including excluded-leakage platform fields.",
+      "columns": [
+        "predictor",
+        "source_group",
+        "role",
+        "rationale"
+      ],
+      "purpose": "Detailed supporting evidence for leakage-aware predictor use."
+    },
+    {
+      "artifact_id": "R7_T3_E02",
+      "path": "output/runs/spotify_plan_01/evidence/R7_T3/streams_model_artifacts.json",
+      "format": "json",
+      "description": "Manifest of fitted model artifacts with selection procedure and split.",
+      "columns": [
+        "model_id",
+        "model_family",
+        "artifact_path",
+        "hyperparameter_selection_procedure",
+        "train_validation_split",
+        "final_performance_deferred"
+      ],
+      "purpose": "Machine-readable manifest supporting model artifact documentation and reproducibility."
+    }
+  ],
+  "model_artifact_paths": {
+    "streams_ridge_baseline": "output/runs/spotify_plan_01/evidence/R7_T3/streams_ridge_baseline.joblib",
+    "streams_random_forest_alternative": "output/runs/spotify_plan_01/evidence/R7_T3/streams_random_forest_alternative.joblib"
+  },
+  "limitations": [
+    "Analysis frame contains duplicate one-hot key columns (e.g. key_a repeated); deduplicated in predictor set.",
+    "No non-leaking platform indicators remain after excluding all platform engagement fields.",
+    "Final performance/robustness/generalization not assessed here (deferred to T4).",
+    "Dependency findings status: R7_T1.json read; R7_T2.json read."
+  ],
+  "errors": []
+}

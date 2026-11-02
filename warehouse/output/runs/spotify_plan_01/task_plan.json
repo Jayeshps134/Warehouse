@@ -1,0 +1,610 @@
+[
+  {
+    "responsibility_id": "R1",
+    "tasks": [
+      {
+        "task_id": "T1",
+        "question": "What is the dataset's structural composition, and to what extent do track_name and artist(s)_name support unambiguous song identification and aggregation?",
+        "task": "Inventory the dataset's rows, columns, data types, and duplicate records. Examine track_name and artist(s)_name for duplicate combinations and repeated names, distinguishing exact duplicate records from repeated titles by different artists or other record-level ambiguities where the available text supports it. Report whether records can be treated as unique songs, what aggregation keys are appropriate for song and artist analyses, and how duplication or ambiguous naming may affect downstream counts and comparisons.",
+        "coverage": [
+          "dataset structure and size",
+          "record-level duplication",
+          "suitability of song and artist identifiers for unique identification and aggregation"
+        ],
+        "profile_evidence": [
+          "Dataset profile reports 953 rows and 24 columns with duplicate_rows = 0.",
+          "track_name has 943 unique values across 953 rows, with repeated top categories such as 'Flowers', 'Daylight', 'Die For You', and 'SNAP' each appearing twice, and is marked is_identifier = False.",
+          "artist(s)_name has 645 unique values, with top categories such as Taylor Swift (34), The Weeknd (22), Bad Bunny (19), and SZA (19), indicating repeated artist records.",
+          "No identifier_columns are reported in the dataset profile."
+        ]
+      },
+      {
+        "task_id": "T2",
+        "question": "Which fields have inconsistent storage types, formats, or parseability problems that could affect downstream numerical or temporal analysis?",
+        "task": "Audit data types and value formats for all columns, with particular attention to streams, in_deezer_playlists, and in_shazam_charts, which are profiled as text despite representing numeric quantities, and to released_year, released_month, and released_day, which are separate integer fields without a datetime column. Determine which text fields can be reliably parsed as numbers, identify non-numeric tokens, missing markers, or formatting inconsistencies, and assess whether the three release fields can be combined into valid dates. Report each field requiring conversion or cleaning and any risks to comparability.",
+        "coverage": [
+          "type and format consistency",
+          "parseability of platform popularity and chart metrics",
+          "coherence and usability of release-date fields",
+          "typing and formatting of audio-feature variables"
+        ],
+        "profile_evidence": [
+          "streams is dtype str with 949 unique values and numeric-looking top categories such as '156338624' and '1223481149'.",
+          "in_deezer_playlists is dtype str with 348 unique values, and in_shazam_charts is dtype str with 198 unique values and 50 missing values (5.25%).",
+          "No datetime_columns are reported; released_year, released_month, and released_day are int64 fields with ranges 1930-2023, 1-12, and 1-31 respectively.",
+          "Audio-feature percentage fields and bpm are profiled as int64 variables, while key and mode are string categorical fields."
+        ]
+      },
+      {
+        "task_id": "T3",
+        "question": "What is the completeness and coverage of the available variables, and which missing or structurally absent values could limit downstream comparisons?",
+        "task": "Quantify missingness for every field and examine co-missingness among key fields, especially key and in_shazam_charts. Distinguish missing values from zero values in platform chart and playlist metrics, and discuss whether zeros can be interpreted as no presence versus unavailable or ambiguous data given the documented field meanings. Assess coverage across release years, platforms, artists, and audio features, and report fields with incomplete or uneven coverage and their implications for subgroup and cross-platform analyses.",
+        "coverage": [
+          "variable-level completeness and missingness",
+          "co-occurrence of missing values",
+          "coverage across release periods, platforms, and audio features",
+          "impact of incomplete coverage and zero-coded values on downstream interpretation"
+        ],
+        "profile_evidence": [
+          "key has 95 missing values (9.97%) and in_shazam_charts has 50 missing values (5.25%); all other profiled columns have missing_count = 0.",
+          "in_shazam_charts has 344 zero values and 73 values equal to 1 among its top categories, alongside 50 missing entries.",
+          "Platform metrics include zeros: in_spotify_charts min 0, in_apple_playlists min 0, in_apple_charts min 0, and in_deezer_charts min 0.",
+          "released_year spans 1930-2023 with median 2022 and mean 2018.24, while released_month and released_day span 1-12 and 1-31 respectively."
+        ]
+      },
+      {
+        "task_id": "T4",
+        "question": "Are platform popularity/chart metrics and audio-feature variables on comparable and reliable scales, or do skew, floor effects, or unusual ranges require normalization or special handling?",
+        "task": "Summarize the scale, central tendency, dispersion, zero frequency, and extreme values of platform playlist, chart, and streaming metrics and audio-feature variables. Compare their units and ranges to determine whether direct comparison, aggregation, or modeling across platforms and features is appropriate. Flag severe skew, floor or ceiling effects, or values that appear inconsistent with the documented variable definitions as data-reliability concerns, and document whether normalization or robust handling may be needed, without conducting substantive relationship analysis.",
+        "coverage": [
+          "comparability of platform popularity and chart metrics",
+          "scale and range assessment of audio-feature variables",
+          "identification of reliability concerns such as skew, floor effects, or unusual values"
+        ],
+        "profile_evidence": [
+          "in_spotify_playlists has mean 5200.12, median 2224, std 7897.61, and max 52898, indicating a wide range and strong difference between mean and median.",
+          "Platform chart metrics have many low values: in_spotify_charts median 3 with max 147; in_apple_charts median 38 with min 0 and max 275; in_deezer_charts median 0 with max 58.",
+          "Audio-feature percentage fields have differing ranges and centers: danceability_% mean 66.97 median 69 min 23 max 96; acousticness_% mean 27.06 median 18 min 0 max 97; instrumentalness_% mean 1.58 median 0 max 91.",
+          "bpm ranges from 65 to 206 with mean 122.54 and median 121."
+        ]
+      }
+    ]
+  },
+  {
+    "responsibility_id": "R2",
+    "tasks": [
+      {
+        "task_id": "T1",
+        "question": "How are streaming, playlist inclusion, and chart presence distributed and concentrated across Spotify, Apple Music, Deezer, and Shazam?",
+        "task": "Produce descriptive distribution summaries for the available popularity and engagement metrics: Spotify streams, Spotify playlists/charts, Apple playlists/charts, Deezer playlists/charts, and Shazam charts. Report counts, missingness in the metric used, min/quartiles/median/mean/max, dispersion, zero or low-end prevalence, skew/tail indicators, and concentration among top songs where meaningful. For stored-as-string numeric fields, apply documented temporary numeric conversion for exploratory summaries only and record any conversion failures; do not treat this as final cleaning. Compare distributions across platforms while accounting for different metric scales.",
+        "coverage": [
+          "distributions of streaming and platform popularity metrics",
+          "playlist inclusion and chart presence distributions",
+          "cross-platform popularity scale comparison",
+          "concentration and tail patterns in popularity metrics"
+        ],
+        "profile_evidence": [
+          "The dataset profile contains 953 rows and 24 columns, with platform metrics such as in_spotify_playlists, in_spotify_charts, in_apple_playlists, in_apple_charts, in_deezer_charts, and in_shazam_charts.",
+          "streams is profiled as dtype 'str' with 949 unique values, so exploratory summaries require documented temporary numeric conversion.",
+          "in_deezer_playlists is profiled as dtype 'str' with 348 unique values, and in_shazam_charts is dtype 'str' with 50 missing values (5.25%).",
+          "The profile shows strongly differing scales across platform metrics, for example in_spotify_playlists has mean 5200.12 and median 2224, while in_apple_playlists has mean 67.81 and median 34, and in_deezer_charts has mean 2.67 and median 0."
+        ]
+      },
+      {
+        "task_id": "T2",
+        "question": "What release-timing and artist-participation patterns are present in the song sample?",
+        "task": "Summarize the distributions of released_year, released_month, released_day, and artist_count, including counts, missingness, central tendency, spread, and range. Describe concentration across release periods and collaboration levels, identify the most frequently occurring artists and the distribution of songs per artist, and compare artist-count groups by release timing where sample sizes permit. Highlight notable concentration or sparse periods without making inferential or causal claims.",
+        "coverage": [
+          "release characteristics and temporal distributions",
+          "artist participation and collaboration patterns",
+          "artist-level song frequency patterns"
+        ],
+        "profile_evidence": [
+          "released_year has 50 unique values, ranges from 1930 to 2023, has mean 2018.24 and median 2022, indicating a strong concentration in recent years.",
+          "released_month has 12 unique values and released_day has 31 unique values, both without missingness in the profile.",
+          "artist_count has 8 unique values, mean 1.56, median 1, and maximum 8, indicating variation in collaboration levels.",
+          "artist(s)_name has 645 unique values, with top categories including Taylor Swift (34 songs), The Weeknd (22), Bad Bunny (19), and SZA (19)."
+        ]
+      },
+      {
+        "task_id": "T3",
+        "question": "How are the audio features distributed, and which audio-feature profiles commonly co-occur?",
+        "task": "Summarize marginal distributions of bpm, key, mode, danceability_%, valence_%, energy_%, acousticness_%, instrumentalness_%, liveness_%, and speechiness_% using appropriate descriptive statistics and category frequencies. Examine simple co-occurrence structure among audio features using descriptive pairwise summaries or correlation/rank-correlation matrices, and flag commonly occurring feature ranges or profiles. Report missingness for key and any other relevant field, and avoid formal modeling or causal interpretation.",
+        "coverage": [
+          "audio feature distributions",
+          "key and mode frequency patterns",
+          "descriptive co-occurrence among audio features"
+        ],
+        "profile_evidence": [
+          "The profile includes audio features bpm, key, mode, danceability_%, valence_%, energy_%, acousticness_%, instrumentalness_%, liveness_%, and speechiness_%.",
+          "key has 95 missing values (9.97%), while mode is complete with Major (550) and Minor (403) categories.",
+          "bpm ranges from 65 to 206 with mean 122.54 and median 121; danceability_% has mean 66.97 and median 69; valence_% has mean 51.43 and median 51.",
+          "Other audio features show notable variation, including energy_% mean 64.28, acousticness_% mean 27.06, instrumentalness_% mean 1.58, liveness_% mean 18.21, and speechiness_% mean 10.13."
+        ]
+      },
+      {
+        "task_id": "T4",
+        "question": "Which candidate attributes show the most pronounced preliminary descriptive patterns with streaming and chart performance?",
+        "task": "Screen candidate explanatory attributes—audio features, release timing, artist_count, and available platform playlist/chart indicators—against available popularity measures, especially Spotify streams and chart metrics, using descriptive bivariate summaries such as grouped medians/means, binned trends, and correlation or rank-correlation summaries. Report effect directions, tentative patterns, sample sizes, and missingness caveats. Do not run formal inferential tests, fit models, or claim causality; use the results only to prioritize later formal relationship analysis.",
+        "coverage": [
+          "preliminary relationships between candidate attributes and popularity outcomes",
+          "descriptive screening to inform later statistical and modeling work",
+          "platform engagement indicators as candidate explanatory signals"
+        ],
+        "profile_evidence": [
+          "The profile provides multiple candidate explanatory variables, including released_year, released_month, artist_count, bpm, danceability_%, valence_%, energy_%, acousticness_%, instrumentalness_%, liveness_%, and speechiness_%.",
+          "Available popularity and engagement measures include streams, in_spotify_playlists, in_spotify_charts, in_apple_playlists, in_apple_charts, in_deezer_playlists, in_deezer_charts, and in_shazam_charts.",
+          "streams is profiled as dtype 'str' with 949 unique values and no missingness, so documented temporary numeric conversion is needed for descriptive screening.",
+          "The profile does not specify a target_column or target_type, so this task is framed as exploratory descriptive screening rather than model-based or causal analysis."
+        ]
+      }
+    ]
+  },
+  {
+    "responsibility_id": "R3",
+    "tasks": [
+      {
+        "task_id": "T1",
+        "question": "Which audio features are systematically associated with Spotify streams and platform popularity metrics, and how strong and consistent are these associations?",
+        "task": "Using the songs in the dataset, convert numeric-coded string fields such as streams, in_deezer_playlists, and in_shazam_charts into numeric values for analysis. Quantify associations between audio-feature variables (bpm, key, mode, danceability_%, valence_%, energy_%, acousticness_%, instrumentalness_%, liveness_%, speechiness_%) and popularity or engagement outcomes (streams, in_spotify_playlists, in_spotify_charts, in_apple_playlists, in_apple_charts, in_deezer_playlists, in_deezer_charts, in_shazam_charts). Use appropriate correlation or rank-based association measures for continuous variables and group comparisons for key and mode, report effect sizes with uncertainty where possible, and flag multiple-comparison risk. Summarize which audio-feature associations are non-trivial and consistent across related outcomes, explicitly noting missingness in key and in_shazam_charts.",
+        "coverage": [
+          "Quantify associations between audio-feature variables and streaming or popularity outcomes",
+          "Report effect sizes and uncertainty for audio-feature associations",
+          "Distinguish consistent audio-feature associations from weak or noise-like relationships",
+          "Account for missing key and Shazam chart values in association analysis"
+        ],
+        "profile_evidence": [
+          "The dataset contains 953 rows and includes audio-feature fields such as bpm, danceability_%, valence_%, energy_%, acousticness_%, instrumentalness_%, liveness_%, and speechiness_%.",
+          "Popularity outcomes include streams plus Spotify, Apple, Deezer, and Shazam playlist or chart metrics.",
+          "streams, in_deezer_playlists, and in_shazam_charts are profiled as string dtype fields despite representing numeric or ordinal information, so numeric conversion is required before statistical association analysis.",
+          "key has 95 missing values (9.97%) and in_shazam_charts has 50 missing values (5.25%), which must be acknowledged in association estimates."
+        ]
+      },
+      {
+        "task_id": "T2",
+        "question": "How do release timing and artist participation relate to streaming and platform engagement outcomes?",
+        "task": "Analyze relationships between release-timing fields (released_year, released_month, released_day), artist_count, and outcomes including streams and platform playlist or chart metrics. Treat released_year both continuously and in defensible cohorts supported by the observed distribution; compare outcomes across release-month, release-day, and artist-count groups using effect sizes and uncertainty where appropriate. Assess whether relationships are monotonic, group-specific, or weak, and report any sample-size or distribution limitations. Do not infer causality from observational associations.",
+        "coverage": [
+          "Quantify release-timing associations with popularity and platform engagement outcomes",
+          "Compare outcomes across release cohorts, release months or days, and artist-count groups",
+          "Assess strength and consistency of release and artist-participation associations",
+          "Report limitations from uneven group sizes or sparse release-date combinations"
+        ],
+        "profile_evidence": [
+          "released_year ranges from 1930 to 2023 with median 2022 and mean about 2018.24, indicating uneven representation of older versus recent releases.",
+          "released_month has 12 unique values and released_day has 31 unique values, supporting group comparisons, though group sizes may be uneven.",
+          "artist_count ranges from 1 to 8 with median 1 and mean about 1.56, supporting comparisons between solo and multi-artist songs.",
+          "Outcome variables include streams and multiple platform playlist or chart metrics."
+        ]
+      },
+      {
+        "task_id": "T3",
+        "question": "How strongly are platform playlist inclusion and chart presence metrics related to one another and to Spotify streams, and are these relationships consistent across platforms?",
+        "task": "Quantify pairwise relationships among platform indicators (in_spotify_playlists, in_spotify_charts, in_apple_playlists, in_apple_charts, in_deezer_playlists, in_deezer_charts, in_shazam_charts) and their associations with streams. Convert numeric-coded string fields to numeric values before analysis, account for missing values, and use rank-based or other appropriate association measures when distributions are skewed or chart fields may encode rank/presence semantics. Compare the direction and strength of each platform indicator with streams, identify which cross-platform signals are most consistently associated with streaming outcomes, and report uncertainty and scale or coding caveats.",
+        "coverage": [
+          "Quantify cross-platform relationships among playlist and chart indicators",
+          "Compare platform indicators' associations with Spotify streams",
+          "Account for scale, coding, and missingness differences across platform metrics",
+          "Identify which platform popularity signals are most consistently associated with streaming outcomes"
+        ],
+        "profile_evidence": [
+          "The dataset includes multiple platform indicators: in_spotify_playlists, in_spotify_charts, in_apple_playlists, in_apple_charts, in_deezer_playlists, in_deezer_charts, and in_shazam_charts.",
+          "Platform indicators have very different scales or cardinalities: in_spotify_playlists ranges to 52898, in_apple_playlists ranges to 672, in_spotify_charts ranges to 147, while in_deezer_charts ranges to 58.",
+          "in_deezer_playlists is profiled as string dtype with 348 unique values, and in_shazam_charts is string dtype with 50 missing values, requiring careful handling before association analysis.",
+          "streams is string dtype with 949 unique values, so numeric conversion is needed before relating it to platform indicators."
+        ]
+      },
+      {
+        "task_id": "T4",
+        "question": "Do associations between audio features and Spotify streams remain consistent across release-year cohorts and artist-count groups, or are they driven by specific subgroups?",
+        "task": "Stratify the songs by released_year cohorts supported by the observed distribution and by artist_count groups, then quantify associations between streams and audio features (bpm, danceability_%, valence_%, energy_%, acousticness_%, instrumentalness_%, liveness_%, speechiness_%, plus key and mode where available). Use appropriate correlation or rank-based association measures and group comparisons, compare effect sizes and directions across strata, and report sample-size limitations. Explicitly flag associations that are inconsistent, weak, or sensitive to missing key values, and avoid causal interpretation.",
+        "coverage": [
+          "Assess robustness of audio-feature and streaming associations across release-year cohorts",
+          "Assess consistency of audio-feature associations across artist-count groups",
+          "Distinguish stable associations from subgroup-specific or noise-like relationships",
+          "Report sensitivity to small subgroup sizes and missing audio metadata"
+        ],
+        "profile_evidence": [
+          "released_year spans 1930 to 2023 with median 2022, making release-era stratification feasible but potentially imbalanced.",
+          "artist_count ranges from 1 to 8 with median 1, supporting comparisons between solo and multi-artist songs.",
+          "key has 95 missing values (9.97%), which may affect stratified audio-feature analysis involving key.",
+          "The dataset contains several continuous audio features and streams as a central popularity outcome."
+        ]
+      }
+    ]
+  },
+  {
+    "responsibility_id": "R4",
+    "tasks": [
+      {
+        "task_id": "T1",
+        "question": "Which numeric popularity and engagement measures can be derived from the platform fields, and how comparable are their scales and missing/zero patterns?",
+        "task": "Convert streams, in_deezer_playlists, and in_shazam_charts from string to numeric while preserving missing values and documenting conversion failures; retain platform-specific playlist and chart fields as separate engagement measures rather than immediately collapsing them; produce a candidate outcome/engagement variable table listing units, observed ranges, zero counts, missing counts, and a comparability note for Spotify, Apple Music, Deezer, and Shazam metrics.",
+        "coverage": [
+          "Deriving popularity and engagement measures from platform fields",
+          "Assessing comparability of platform-specific playlist/chart/streaming metrics"
+        ],
+        "profile_evidence": [
+          "streams is stored as dtype str with 949 unique values, indicating numeric conversion is needed before modeling.",
+          "in_deezer_playlists is stored as dtype str with 348 unique values, requiring conversion for analytical use.",
+          "in_shazam_charts is stored as dtype str and has 50 missing values (5.25%), requiring explicit missingness handling.",
+          "Platform engagement fields have very different observed scales, for example in_spotify_playlists ranges up to 52,898 while in_apple_playlists ranges up to 672 and in_deezer_charts up to 58."
+        ]
+      },
+      {
+        "task_id": "T2",
+        "question": "What release-timing features can be derived from released_year, released_month, and released_day to support later modeling without arbitrary date artifacts?",
+        "task": "From released_year, released_month, and released_day, derive release_year, release_month, release_day, quarter, season, release_age relative to the maximum observed release year (2023), and, if useful, cyclical month encodings; validate that derived calendar features are internally consistent and produce a documented release-timing feature specification.",
+        "coverage": [
+          "Release-timing feature derivation",
+          "Calendar/recency representation for modeling"
+        ],
+        "profile_evidence": [
+          "released_year is an int64 field with 50 unique values ranging from 1930 to 2023, with mean 2018.24 and median 2022.",
+          "released_month is an int64 field with 12 unique values from 1 to 12.",
+          "released_day is an int64 field with 31 unique values from 1 to 31.",
+          "There is no dedicated datetime column in the dataset profile, so release-timing features must be derived from the separate year, month, and day fields."
+        ]
+      },
+      {
+        "task_id": "T3",
+        "question": "How should audio features, key, mode, and artist count be represented and encoded for modeling given skew, missingness, and categorical structure?",
+        "task": "Profile bpm and the percentage audio features for skew and collinearity; recommend and, where justified, create scaled or transformed audio-feature representations; encode key with an explicit missing-key category or documented missingness treatment; encode mode and artist_count; produce a documented analysis-ready feature matrix specification for these music attributes.",
+        "coverage": [
+          "Audio-feature representation and scaling/transformation choices",
+          "Categorical encoding of key, mode, and artist_count",
+          "Missingness handling for music attributes"
+        ],
+        "profile_evidence": [
+          "key is a string field with 95 missing values (9.97%), so missingness treatment or an explicit missing category is needed before modeling.",
+          "mode is a categorical string field with two observed values, Major and Minor.",
+          "artist_count is an int64 field with mean 1.56, median 1, and maximum 8, supporting consideration of count handling or categorical encoding.",
+          "Several audio-feature percentage fields are skewed, for example instrumentalness_% has mean 1.58, median 0, and maximum 91, while acousticness_% has mean 27.06, median 18, and maximum 97."
+        ]
+      },
+      {
+        "task_id": "T4",
+        "question": "Which variables should be treated as outcomes, explanatory variables, or exclusions in each modeling scenario to avoid leakage and comparability problems?",
+        "task": "Define candidate target outcomes and feature sets for later modeling; explicitly classify streams and platform playlist/chart fields as potential outcomes versus leakage-prone predictors when predicting a given popularity measure; document same-platform versus cross-platform feature restrictions, excluded variables, and any assumptions needed for comparability; produce a leakage-safe modeling dataset specification.",
+        "coverage": [
+          "Outcome and explanatory variable selection",
+          "Leakage risk assessment and prevention",
+          "Comparability constraints across platform metrics before modeling"
+        ],
+        "profile_evidence": [
+          "No target column is defined in the dataset profile, so outcome selection must be specified explicitly before modeling.",
+          "streams, in_spotify_playlists, in_spotify_charts, in_apple_playlists, in_apple_charts, in_deezer_playlists, in_deezer_charts, and in_shazam_charts are all available platform popularity or engagement indicators.",
+          "The analysis objective includes predictive modeling of music performance, making leakage-safe feature and outcome definitions necessary.",
+          "Platform playlist, chart, and streaming fields may overlap conceptually with popularity outcomes, creating leakage risk if all are used indiscriminately as predictors for the same or closely related outcome."
+        ]
+      }
+    ]
+  },
+  {
+    "responsibility_id": "R5",
+    "tasks": [
+      {
+        "task_id": "T1",
+        "question": "What distinct audio-profile segments exist among the songs, and how do these segments differ in popularity, platform presence, and release characteristics?",
+        "task": "Using the fully populated audio-feature variables bpm, danceability_%, valence_%, energy_%, acousticness_%, instrumentalness_%, liveness_%, and speechiness_%, standardize the features and apply unsupervised clustering to assign each song to an audio-profile segment; select the number of clusters using an internal criterion such as silhouette score over a reasonable range. For each segment, report segment size, centroid/median audio-feature values, numeric streams after conversion if needed, the numeric platform playlist/chart indicators available in the profile, and release year/month. Do not use streams or platform indicators to form the clusters; use them only for post-cluster characterization.",
+        "coverage": [
+          "Audio-profile song segmentation",
+          "Characterization of audio segments by popularity, platform presence, and release timing"
+        ],
+        "profile_evidence": [
+          "The profile lists 953 songs and fully populated numeric audio features: bpm, danceability_%, valence_%, energy_%, acousticness_%, instrumentalness_%, liveness_%, and speechiness_% (all 0% missing).",
+          "Numeric platform indicators include in_spotify_playlists, in_spotify_charts, in_apple_playlists, in_apple_charts, and in_deezer_charts; streams is present but stored as str.",
+          "Release fields released_year, released_month, and released_day have 0% missingness for characterizing segment release timing."
+        ]
+      },
+      {
+        "task_id": "T2",
+        "question": "What cross-platform playlist and chart presence archetypes exist, and how do these archetypes differ in streaming, audio features, and release timing?",
+        "task": "Form song segments from the numeric cross-platform engagement indicators in_spotify_playlists, in_spotify_charts, in_apple_playlists, in_apple_charts, and in_deezer_charts; exclude streams from cluster construction. Standardize these indicators and apply unsupervised clustering to assign each song to a platform-presence archetype. Characterize each archetype by segment size, median/mean platform indicators, numeric streams after conversion if needed, median audio features, and release year/month. Use only the listed numeric indicators for clustering; do not use in_deezer_playlists or in_shazam_charts because the profile reports string dtype and/or missingness for them.",
+        "coverage": [
+          "Cross-platform engagement-based song segmentation",
+          "Characterization of platform-presence archetypes by streaming, audio features, and release timing"
+        ],
+        "profile_evidence": [
+          "The profile provides five fully populated numeric platform engagement indicators: in_spotify_playlists, in_spotify_charts, in_apple_playlists, in_apple_charts, and in_deezer_charts (all 0% missing).",
+          "streams and audio features are available for post-cluster characterization; streams is stored as str and would need numeric conversion for summaries.",
+          "in_deezer_playlists and in_shazam_charts are reported as string columns, with in_shazam_charts also having 50 missing values (5.25%)."
+        ]
+      },
+      {
+        "task_id": "T3",
+        "question": "What artist-level success and style archetypes emerge when songs are aggregated by artist, and how do these artist segments differ in output, streaming, platform presence, and musical attributes?",
+        "task": "Aggregate songs at the artist level using artist(s)_name as the grouping key, treating each full artist-name string as one group. For each artist group, compute song count, median/mean numeric platform playlist/chart indicators (excluding streams), and mean/median audio features. Standardize these artist-level features and apply unsupervised clustering to identify artist archetypes. Characterize each archetype by size, representative artists, output volume, median/mean numeric streams, platform performance, and audio-feature profile. Do not use streams to form the clusters; use streams only for post-cluster characterization.",
+        "coverage": [
+          "Artist-level segmentation",
+          "Characterization of artist archetypes by output, popularity, platform presence, and musical attributes"
+        ],
+        "profile_evidence": [
+          "artist(s)_name has 645 unique values and 0% missingness, with top artists including Taylor Swift (34 songs), The Weeknd (22), Bad Bunny (19), SZA (19), and Harry Styles (17), supporting artist-level aggregation.",
+          "artist_count ranges from 1 to 8 and the dataset contains 953 songs, so artist-level aggregates can capture output volume and collaboration patterns.",
+          "Numeric platform indicators and audio features are available for artist-level aggregate characterization; streams is present but stored as str."
+        ]
+      },
+      {
+        "task_id": "T4",
+        "question": "What collaboration-based song segments exist, and how do they differ in popularity, platform presence, release characteristics, and musical attributes?",
+        "task": "Segment songs using artist_count into interpretable collaboration groups, such as solo (1 artist), two-artist collaborations, and three-or-more-artist collaborations. For each group, report song count, median/mean numeric streams after conversion if needed, median/mean numeric platform playlist/chart indicators, release year/month distributions, and median audio-feature values. Characterize the most distinct collaboration segments descriptively without formal significance testing.",
+        "coverage": [
+          "Artist-participation segmentation",
+          "Characterization of collaboration segments by popularity, platform presence, release characteristics, and musical attributes"
+        ],
+        "profile_evidence": [
+          "artist_count is fully populated and ranges from 1 to 8 with median 1, supporting segmentation into solo and multi-artist collaboration groups.",
+          "streams, numeric platform indicators, release fields, and audio features are available for cross-segment characterization."
+        ]
+      }
+    ]
+  },
+  {
+    "responsibility_id": "R6",
+    "tasks": [
+      {
+        "task_id": "T1",
+        "question": "Which songs are extreme outliers in streaming and platform playlist/chart metrics, and do those extremes appear to be plausible exceptional performance or artifacts of data parsing, missingness, or inconsistent platform measurement?",
+        "task": "Parse numeric-like string fields (`streams`, `in_deezer_playlists`, `in_shazam_charts`) into numeric values while preserving flags for missing or non-parseable entries. Using the song-level table, compute robust outlier flags (e.g., IQR or modified z-score) for `streams`, `in_spotify_playlists`, `in_spotify_charts`, `in_apple_playlists`, `in_apple_charts`, `in_deezer_playlists`, `in_deezer_charts`, and `in_shazam_charts`. Identify songs that are extreme on one or more metrics, report their track name, artist, release year, metric values and outlier directions, and inspect whether flags coincide with missing values, parsing issues, or release-year extremes. Summarize whether the outliers look like exceptional performance versus likely data-quality or measurement artifacts.",
+        "coverage": [
+          "Detection of song-level outliers in streams and platform playlist/chart metrics",
+          "Assessment of whether song outliers reflect exceptional performance or data-quality/measurement issues"
+        ],
+        "profile_evidence": [
+          "The dataset has 953 rows and includes `streams`, `in_spotify_playlists`, `in_spotify_charts`, `in_apple_playlists`, `in_apple_charts`, `in_deezer_playlists`, `in_deezer_charts`, and `in_shazam_charts` as song-level platform performance fields.",
+          "`streams` is stored as `str` with 949 unique values and 0 missing values, so numeric parsing is required before outlier detection.",
+          "`in_deezer_playlists` is stored as `str` with 348 unique values, and `in_shazam_charts` is stored as `str` with 50 missing values (5.25%).",
+          "Platform metrics have wide ranges: `in_spotify_playlists` ranges from 31 to 52,898, `in_spotify_charts` from 0 to 147, `in_apple_playlists` from 0 to 672, `in_apple_charts` from 0 to 275, and `in_deezer_charts` from 0 to 58.",
+          "`released_year` ranges from 1930 to 2023, so extreme song records can also be checked against release-year extremes."
+        ]
+      },
+      {
+        "task_id": "T2",
+        "question": "Which artists are anomalous in catalog size or aggregate performance, and are these anomalies driven by genuine artist-level success or by aggregation/name-string artifacts?",
+        "task": "Build an artist-level summary from `artist(s)_name` and `artist_count` (treating each full artist string as an entity and noting multi-artist records). Compute per-artist song count, median and total numeric streams after parsing `streams`, and aggregate platform playlist/chart presence metrics. Flag artists whose catalog size or aggregate/median performance is extreme relative to the artist-level distribution. For each flagged artist, inspect whether the anomaly is driven by one or a few songs versus a broad catalog, and check for ambiguous or duplicate artist naming (e.g., collaborations or multi-artist strings). Summarize whether each pattern is a plausible exceptional-artist case or an aggregation artifact.",
+        "coverage": [
+          "Detection of artist-level anomalies in catalog size and aggregate performance",
+          "Investigation of whether artist anomalies reflect genuine exceptional catalogs or naming/aggregation artifacts"
+        ],
+        "profile_evidence": [
+          "`artist(s)_name` has 645 unique values across 953 rows, with top categories including Taylor Swift (34 songs), The Weeknd (22), Bad Bunny (19), SZA (19), and Harry Styles (17).",
+          "`artist_count` ranges from 1 to 8, with mean 1.56 and median 1, indicating that some records involve multiple artists and may require careful grouping or naming checks.",
+          "The dataset contains artist-level popularity and engagement fields such as `streams`, `in_spotify_playlists`, `in_spotify_charts`, `in_apple_playlists`, `in_apple_charts`, `in_deezer_charts`, and `in_shazam_charts` that can support aggregate artist comparisons.",
+          "Artist-string grouping can be affected by multi-artist values because `artist(s)_name` is not a single canonical identifier column."
+        ]
+      },
+      {
+        "task_id": "T3",
+        "question": "Which songs have atypical audio-feature profiles, and do these atypical profiles correspond to distinct musical profiles or data-quality issues?",
+        "task": "Using the audio-feature fields (`bpm`, `danceability_%`, `valence_%`, `energy_%`, `acousticness_%`, `instrumentalness_%`, `liveness_%`, `speechiness_%`, and optionally `key`/`mode` with missing handled), apply robust multivariate outlier detection (e.g., Mahalanobis distance or isolation forest) to identify songs with unusual audio profiles. List the most atypical songs, describe their distinguishing audio characteristics, and compare their platform playlist/chart and stream metrics (after parsing numeric strings as needed) with the rest of the dataset. Check whether flagged songs show missing or implausible audio values and summarize whether each anomaly indicates a distinct musical profile or a data-quality issue.",
+        "coverage": [
+          "Detection of atypical audio-feature profiles",
+          "Characterization of anomalous songs as distinct musical profiles versus data-quality issues"
+        ],
+        "profile_evidence": [
+          "The dataset includes multiple numeric audio-feature fields: `bpm`, `danceability_%`, `valence_%`, `energy_%`, `acousticness_%`, `instrumentalness_%`, `liveness_%`, and `speechiness_%`.",
+          "Audio features show broad ranges and skew: `instrumentalness_%` has mean 1.58, median 0, and max 91; `speechiness_%` ranges from 2 to 64; `acousticness_%` ranges from 0 to 97; and `liveness_%` ranges from 3 to 97.",
+          "`danceability_%` ranges from 23 to 96, `valence_%` from 4 to 97, `energy_%` from 9 to 97, and `bpm` from 65 to 206.",
+          "`key` has 95 missing values (9.97%) and `mode` has two categories, so any audio-profile anomaly method must handle missing or categorical audio fields appropriately."
+        ]
+      },
+      {
+        "task_id": "T4",
+        "question": "Which songs show anomalous cross-platform engagement patterns, and are these patterns attributable to platform coverage/measurement differences or exceptional performance?",
+        "task": "After parsing numeric-like string fields (`streams`, `in_deezer_playlists`, `in_shazam_charts`) as needed, construct comparable cross-platform indicators for playlist inclusion and chart presence across Spotify, Apple, Deezer, and Shazam (e.g., within-platform percentiles or normalized ranks). Detect songs with highly inconsistent cross-platform profiles, such as high Spotify streams but low playlist/chart presence, or large discrepancies between platform-specific metrics. List the anomalous songs, show their platform metric values and missingness, and assess whether the inconsistency aligns with known missingness or scale differences in platform fields or instead suggests a genuinely unusual engagement pattern.",
+        "coverage": [
+          "Detection of anomalous cross-platform engagement patterns",
+          "Assessment of whether platform anomalies reflect measurement/coverage differences or exceptional engagement"
+        ],
+        "profile_evidence": [
+          "The dataset contains platform-specific playlist and chart fields for Spotify, Apple Music, Deezer, and Shazam: `in_spotify_playlists`, `in_spotify_charts`, `in_apple_playlists`, `in_apple_charts`, `in_deezer_playlists`, `in_deezer_charts`, and `in_shazam_charts`.",
+          "Platform fields use different scales and ranges: `in_spotify_playlists` ranges from 31 to 52,898, `in_apple_playlists` from 0 to 672, `in_spotify_charts` from 0 to 147, `in_apple_charts` from 0 to 275, and `in_deezer_charts` from 0 to 58.",
+          "`in_shazam_charts` has 50 missing values (5.25%), and `in_deezer_playlists` is stored as `str`, so cross-platform comparisons must account for parsing and missingness.",
+          "Multiple platform-specific metrics are available for the same songs, allowing detection of inconsistent profiles across platforms rather than only univariate outliers."
+        ]
+      }
+    ]
+  },
+  {
+    "responsibility_id": "R7",
+    "tasks": [
+      {
+        "task_id": "T1",
+        "question": "Which available music-performance measures are defensible primary and secondary outcomes for predictive modeling, and what outcome types do they represent?",
+        "task": "Evaluate the candidate performance outcomes supported by the dataset, including Spotify streams, Spotify/Apple/Deezer/Shazam chart metrics, and platform playlist inclusion or count fields. Compare them on interpretability, coverage and missingness, measurement scale, ambiguity of field meaning, and overlap with likely predictor variables. Recommend one primary modeling outcome and at least one alternative outcome, state the corresponding modeling type for each (continuous, count/rank/ordinal, or existing binary indicator only if already available), and justify the recommendation without constructing new derived targets.",
+        "coverage": [
+          "candidate outcome selection for predictive modeling",
+          "justification of modeling target and outcome type"
+        ],
+        "profile_evidence": [
+          "The dataset profile reports target_column=None and target_type=None, so the modeling outcome must be explicitly selected from available fields.",
+          "The profile shows multiple available performance-related fields, including streams, in_spotify_charts, in_apple_charts, in_deezer_charts, in_shazam_charts, and platform playlist inclusion/count fields.",
+          "streams is profiled as dtype str with 949 unique values among 953 rows, while several chart fields are numeric, indicating that outcome candidates differ in representation and modeling suitability.",
+          "in_shazam_charts has 50 missing values (5.25%), which is relevant to outcome coverage and reliability."
+        ]
+      },
+      {
+        "task_id": "T2",
+        "question": "Which candidate model families are appropriate and justifiable for the plausible music-performance outcome types supported by this dataset?",
+        "task": "Specify a small set of candidate model families for the plausible outcome types supported by the dataset: a continuous streaming outcome if streams can be used in numeric form after prior preparation, a count/rank platform chart or playlist outcome, and any existing binary chart indicator only if one is already available. Justify model-family choices using the dataset size, mixed numeric and categorical predictors, potential nonlinearity and interactions, need for an interpretable baseline, missingness in some fields, and the likely measurement scale of the outcome. State required preprocessing and model assumptions at a modeling-specification level and indicate which model families should be developed for each supported outcome type, without fitting models or making final performance claims.",
+        "coverage": [
+          "candidate model family selection and justification",
+          "modeling assumptions and development specification by outcome type"
+        ],
+        "profile_evidence": [
+          "The profile reports 953 rows and 24 columns, implying a moderate-sized dataset for which model complexity and validation strategy should be justified.",
+          "The dataset contains both numerical columns, such as audio features, release fields, artist_count, and platform metrics, and categorical columns such as key and mode.",
+          "Missingness is present in key (9.97%) and in_shazam_charts (5.25%), so model-family specifications must account for incomplete predictors or outcomes.",
+          "The dataset offers multiple possible outcome types, including a streams field profiled as string and several chart fields with different numeric ranges and uniqueness."
+        ]
+      },
+      {
+        "task_id": "T3",
+        "question": "Which predictive model can be developed for Spotify streams using song metadata, release characteristics, artist participation, audio features, and non-leaking platform indicators?",
+        "task": "Develop and fit candidate predictive models for Spotify streams as a continuous outcome, assuming a prior data-preparation step has supplied a numeric analysis-ready representation of streams. Specify and use an interpretable regularized linear regression baseline and at least one nonlinear tree-based alternative appropriate for a moderate-sized mixed-type dataset. Define the candidate predictor set from track/artist metadata, artist_count, release timing, audio features, and only platform indicators that are not direct components or contemporaneous proxies of Spotify streams; exclude streams itself and document any platform fields treated as leakage risks. Use a documented train/validation procedure for model fitting and hyperparameter selection, but defer final performance, robustness, overfitting, and generalization assessment to the evaluation responsibility. Return fitted model specifications or artifacts and the predictor list.",
+        "coverage": [
+          "development of a continuous streaming-outcome model",
+          "leakage-aware predictor use for Spotify streams",
+          "interpretable baseline and nonlinear alternative model specification"
+        ],
+        "profile_evidence": [
+          "The profile includes streams as a performance field with 949 unique values among 953 rows, supporting streams as a candidate continuous outcome if represented numerically.",
+          "Available predictors include track_name, artist(s)_name, artist_count, released_year, released_month, released_day, audio-feature percentages, and platform playlist/chart fields.",
+          "The profile lists several numeric audio features, including bpm, danceability_%, valence_%, energy_%, acousticness_%, instrumentalness_%, liveness_%, and speechiness_%, which can support a mixed-feature predictive model.",
+          "Platform indicators such as in_spotify_playlists and in_spotify_charts are separate fields from streams and require careful role assignment when streams is the outcome."
+        ]
+      },
+      {
+        "task_id": "T4",
+        "question": "How can an existing platform chart or engagement measure be modeled as an alternative music-performance outcome using metadata, release, artist, and audio features?",
+        "task": "Develop candidate predictive models for a non-stream alternative outcome selected from existing platform chart or playlist fields, such as in_spotify_charts, in_apple_charts, in_deezer_charts, or in_shazam_charts. Retain the native count, rank, presence, or order meaning of the selected field and choose an outcome-appropriate model family: for example, regularized regression for a numeric count/rank if defensible, count or negative-binomial regression if the field behaves as a count, ordinal/rank modeling if order is the meaningful scale, or logistic regression only for an already defined binary chart indicator. Fit one interpretable baseline and one flexible alternative using track/artist metadata, release features, audio features, and non-leaking platform indicators. Document target semantics, model assumptions, predictor list, and fitted model artifacts, while deferring final performance, robustness, and generalization assessment to the evaluation responsibility.",
+        "coverage": [
+          "development of an alternative platform chart or engagement outcome model",
+          "outcome-appropriate model family for count, rank, or chart metrics",
+          "model artifact and predictor documentation"
+        ],
+        "profile_evidence": [
+          "The profile lists multiple platform chart fields: in_spotify_charts, in_apple_charts, in_deezer_charts, and in_shazam_charts.",
+          "Chart fields differ in ranges and cardinality, for example in_spotify_charts has 82 unique values ranging from 0 to 147, in_apple_charts has 172 unique values ranging from 0 to 275, and in_deezer_charts has 34 unique values ranging from 0 to 58.",
+          "in_shazam_charts contains 50 missing values (5.25%), making missingness relevant to any model using it as an outcome or predictor.",
+          "The dataset also provides playlist inclusion/count fields and audio-feature variables that can support alternative platform-engagement models."
+        ]
+      }
+    ]
+  },
+  {
+    "responsibility_id": "R8",
+    "tasks": [
+      {
+        "task_id": "T1",
+        "question": "How do the candidate predictive models compare with appropriate baseline models on the chosen outcome under a consistent validation protocol?",
+        "task": "Using the model artifacts and target definition produced under R7, evaluate each candidate model alongside an appropriate baseline (e.g., mean/median predictor for a continuous outcome or majority/prior predictor for a categorical outcome). Apply a consistent held-out test set or repeated cross-validation split, compute outcome-appropriate performance metrics (e.g., RMSE, MAE, R² for regression; accuracy, precision, recall, F1, or AUC for classification), and report metric values with fold-level or resampling variability.",
+        "coverage": [
+          "comparison of candidate models against appropriate baselines",
+          "outcome-appropriate predictive performance metrics",
+          "validation protocol and performance uncertainty"
+        ],
+        "profile_evidence": [
+          "Dataset profile reports 953 rows and 24 columns, so validation should account for a modest sample size.",
+          "No predefined target_column or target_type is reported, so evaluation metrics must be aligned with whatever outcome was selected during modeling (R7).",
+          "The dataset contains both continuous-like popularity measures (e.g., streams) and chart/playlist indicators, supporting regression or classification evaluation depending on the chosen outcome."
+        ]
+      },
+      {
+        "task_id": "T2",
+        "question": "Do the candidate models exhibit overfitting or unstable performance across resampling?",
+        "task": "For each candidate model from R7, compare training-set performance with validation or out-of-fold performance, and run repeated cross-validation or learning-curve analysis where feasible. Quantify the performance gap and the variability of metrics across folds or resamples to assess overfitting, variance, and stability. Report results per model and per outcome metric.",
+        "coverage": [
+          "overfitting assessment",
+          "robustness and stability across resampling",
+          "train-versus-validation performance comparison"
+        ],
+        "profile_evidence": [
+          "The dataset has 953 rows and 24 columns, giving a limited sample for estimating predictive performance.",
+          "Multiple audio-feature, release, artist, and platform variables are available, creating risk of overfitting if models use many predictors relative to sample size.",
+          "The profile shows no predefined target column, so model complexity and validation stability should be checked for the outcome selected under R7."
+        ]
+      },
+      {
+        "task_id": "T3",
+        "question": "Are there target-leakage or group-leakage risks affecting model performance, and how does performance change when those risks are addressed?",
+        "task": "Audit the features used by each R7 model for potential target leakage, especially contemporaneous platform popularity and chart/playlist metrics (e.g., in_spotify_playlists, in_spotify_charts, in_apple_playlists, in_apple_charts, in_deezer_playlists, in_deezer_charts, in_shazam_charts) when the outcome is streams or another popularity measure. Re-evaluate performance with and without potentially leaky features. Additionally, use group-aware train/test splits or grouped cross-validation by artist(s)_name or track_name to prevent repeated songs or artists from appearing in both training and evaluation sets, and compare the resulting performance against standard random splits.",
+        "coverage": [
+          "target leakage risk assessment",
+          "group leakage from repeated artists or tracks",
+          "sensitivity of performance to leakage-mitigating feature exclusion and grouped validation"
+        ],
+        "profile_evidence": [
+          "The profile lists multiple platform engagement metrics (in_spotify_playlists, in_spotify_charts, in_apple_playlists, in_apple_charts, in_deezer_playlists, in_deezer_charts, in_shazam_charts) that are observational and may be contemporaneous with popularity outcomes such as streams.",
+          "The dataset has 953 rows but only 943 unique track_name values and 645 unique artist(s)_name values; top artists include Taylor Swift with 34 songs and The Weeknd with 22 songs, indicating repeated artists/tracks that can cause group leakage in random splits.",
+          "The profile reports streams as a string dtype with 949 unique values, so target preparation must be verified before leakage and validation checks."
+        ]
+      },
+      {
+        "task_id": "T4",
+        "question": "Does model performance generalize across relevant subgroups and data-coverage conditions?",
+        "task": "Evaluate the leading candidate models from R7 on held-out subgroups defined by release timing (e.g., released_year ranges), artist frequency (e.g., artists with multiple songs vs single appearances), and platform-data availability (e.g., records with missing key or missing in_shazam_charts versus complete records). Report outcome-appropriate performance metrics for each subgroup, note sample sizes, and identify where performance or coverage is too limited to support reliable conclusions.",
+        "coverage": [
+          "generalization across temporal and artist subgroups",
+          "performance under data-coverage limitations",
+          "subgroup sample-size and reliability assessment"
+        ],
+        "profile_evidence": [
+          "released_year spans 1930 to 2023 with median 2022, enabling evaluation across older and recent release cohorts.",
+          "Missingness is reported for key (9.97%) and in_shazam_charts (5.25%), creating coverage conditions that may affect model performance and subgroup evaluation.",
+          "artist(s)_name has 645 unique values across 953 rows and top artists appear up to 34 times, so artist-frequency subgroups can be defined and used to assess generalization."
+        ]
+      }
+    ]
+  },
+  {
+    "responsibility_id": "R9",
+    "tasks": [
+      {
+        "task_id": "T1",
+        "question": "Which data-quality and coverage limitations materially constrain the reliability and comparability of conclusions about music popularity, and how should each be documented?",
+        "task": "Consolidate the supplied dataset-profile evidence and any upstream data-quality findings into a structured limitation register. For each material issue — including missing 'key' values (9.97%) and 'in_shazam_charts' values (5.25%), 'streams' and 'in_deezer_playlists' stored as text, the absence of a designated target column, the wide release-year span (1930–2023), and unequal platform metric ranges — state the affected variables, the likely consequence for interpretation or comparability, and the qualifying language that must accompany conclusions depending on them.",
+        "coverage": [
+          "documenting analytical limitations",
+          "interpreting data-quality and coverage issues in terms of their effect on conclusions"
+        ],
+        "profile_evidence": [
+          "Profile reports 'key' missing 95 rows (9.97%) and 'in_shazam_charts' missing 50 rows (5.25%).",
+          "Profile types 'streams' and 'in_deezer_playlists' as str despite their numeric meaning.",
+          "Profile reports target_column = None and target_type = None.",
+          "Profile reports released_year minimum 1930, maximum 2023, and standard deviation approximately 11.1.",
+          "Platform metrics have markedly different ranges, e.g., in_spotify_playlists max 52,898 versus in_deezer_charts max 58."
+        ]
+      },
+      {
+        "task_id": "T2",
+        "question": "What domain-level, non-causal interpretation best summarizes the observed relationships between audio features, platform presence, and streaming or popularity outcomes?",
+        "task": "Synthesize the upstream exploratory and statistical findings into a plain-language narrative reporting the direction and relative strength of associations among audio features (danceability_%, valence_%, energy_%, acousticness_%, bpm, and related attributes), platform playlist/chart indicators, and streams or other popularity measures. For each stated relationship, phrase it explicitly as an association, note whether the evidence appears robust or weak/noisy, and avoid causal wording.",
+        "coverage": [
+          "interpreting statistical findings in domain terms",
+          "distinguishing robust associations from noise",
+          "avoiding unsupported causal claims"
+        ],
+        "profile_evidence": [
+          "Profile includes numerical audio features with full coverage and varied distributions, e.g., danceability_% mean 66.97 with std 14.63, energy_% mean 64.28 with std 16.55, and acousticness_% mean 27.06 with std 26.00.",
+          "Profile includes platform engagement measures such as in_spotify_playlists (mean 5,200.12, median 2,224), in_spotify_charts, in_apple_playlists, in_apple_charts, in_deezer_charts, and streams.",
+          "Dataset overview describes audio characteristics and platform popularity indicators as available for relationship-oriented exploratory analysis."
+        ]
+      },
+      {
+        "task_id": "T3",
+        "question": "How should identified song, artist, and audio-profile segments and anomalies be interpreted as distinct success profiles rather than as merely statistical clusters or unexplained outliers?",
+        "task": "Integrate the upstream segmentation and anomaly-detection results into an interpretive account. Describe each segment's distinguishing profile in popularity, platform presence, release timing, artist participation, and musical attributes; characterize each detected anomaly and classify it as a plausible data-quality artifact versus a genuine exceptional or distinct case, citing the specific evidence behind that classification.",
+        "coverage": [
+          "synthesizing segment findings",
+          "synthesizing anomaly findings",
+          "connecting segments and anomalies to popularity, platform presence, release characteristics, and musical attributes"
+        ],
+        "profile_evidence": [
+          "Profile shows strong artist concentration (Taylor Swift 34, The Weeknd 22, Bad Bunny 19, SZA 19) alongside 645 unique artist names, supporting artist-level segment interpretation.",
+          "artist_count ranges from 1 to 8 with mean 1.56, and mode is split Major 550 / Minor 403, providing dimensions for profiling song and artist segments.",
+          "in_shazam_charts contains 344 zero values plus 50 missing values, relevant to distinguishing data-quality artifacts from genuinely exceptional cases.",
+          "Platform chart metrics contain many zero values, e.g., in_deezer_charts median 0 and max 58, which can inform anomaly interpretation."
+        ]
+      },
+      {
+        "task_id": "T4",
+        "question": "What do the predictive findings establish about music performance, and how should they — alongside the statistical and segment evidence — be translated into qualified, actionable insights while withholding unsupported causal claims?",
+        "task": "Using any upstream modeling and evaluation results, explain in domain terms what the models do and do not establish about music performance, reporting performance and robustness only as characterized by the upstream evaluation. Then derive a prioritized set of actionable insights, each explicitly linked to the analytical evidence supporting it and to the limitation(s) that qualify it. Conclude with an explicit list of causal or overconfident predictive claims that must be withheld, together with the reason each is unsupported.",
+        "coverage": [
+          "interpreting model findings in domain terms",
+          "synthesizing evidence-backed actionable intelligence",
+          "avoiding unsupported causal claims",
+          "connecting predictive findings to documented limitations"
+        ],
+        "profile_evidence": [
+          "Profile reports target_column = None, so any predictive outcome must have been explicitly selected and justified upstream.",
+          "Platform popularity and chart measures are observational indicators rather than controlled or experimental outcomes.",
+          "Documented missingness (key 9.97%, in_shazam_charts 5.25%) and text-typed numeric fields (streams, in_deezer_playlists) limit the precision of claims derived from models using these variables.",
+          "The dataset profile shows no duplicate rows and high track_name uniqueness (943 of 953), supporting song-level interpretation while still requiring limitation-aware conclusions."
+        ]
+      }
+    ]
+  }
+]

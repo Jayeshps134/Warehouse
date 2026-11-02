@@ -1,0 +1,827 @@
+{
+  "task_ref": {
+    "run_id": "spotify_plan_01",
+    "responsibility_id": "R1",
+    "task_id": "T4"
+  },
+  "prompt_source": "cto_generated",
+  "prompt_artifact": ".agent/prompts/spotify_plan_01/R1_T4.txt",
+  "ready_to_proceed": true,
+  "final_review": {
+    "review_type": "requirements_coverage_only",
+    "task_ref": {
+      "run_id": "spotify_plan_01",
+      "responsibility_id": "R1",
+      "task_id": "T4"
+    },
+    "review_status": "coverage_complete",
+    "summary": "The T4 result reports all required deliverables and information. It provides per-variable distribution summaries (count, mean, median, std, min, max, zero_count, skew) for all 8 platform metrics and 8 audio-feature variables, explicit comparison to the profile evidence with no discrepancies, skew/floor/ceiling/definition-consistency diagnostics per variable, a comparability conclusion with normalization/robust-handling recommendation, and no correlation/regression/hypothesis-test content. Both declared evidence artifacts (R1_T4_E01 CSV and R1_T4_E02 PNG) are referenced with artifact_id, path, format, description, columns, record_count, and purpose, and the deterministic evidence validation reports no issues. Identity pre-checks report no mismatches. No data_outputs are declared for T4, so processed_datasets is not required.",
+    "expected_deliverables": [
+      {
+        "name": "Finding JSON output/runs/spotify_plan_01/findings/R1_T4.json",
+        "requirement": "Compact finding JSON retaining per-metric scale/central tendency/dispersion/zero frequency/extremes, profile-evidence comparison, skew/floor/ceiling flags, comparability conclusion, normalization recommendation, discrepancies, limitations, and evidence artifact references.",
+        "status": "present",
+        "evidence_refs": [
+          "$.findings.platform_metric_summaries",
+          "$.findings.audio_feature_summaries",
+          "$.findings.skew_floor_ceiling_diagnostics",
+          "$.findings.comparability",
+          "$.findings.normalization_recommendation",
+          "$.findings.profile_evidence_comparison",
+          "$.findings.discrepancies",
+          "$.findings.limitations",
+          "$.findings.evidence_artifacts",
+          "$.artifacts"
+        ],
+        "details": "All required sections are reported in the findings object and the top-level artifacts list."
+      },
+      {
+        "name": "Evidence artifact R1_T4_E01 (CSV)",
+        "requirement": "output/runs/spotify_plan_01/evidence/R1_T4/variable_distribution_summary.csv with exact columns variable, count, mean, median, std, min, max, zero_count, skew; complete coverage of platform metrics and audio features; deterministic ordering; no truncation.",
+        "status": "present",
+        "evidence_refs": [
+          "$.evidence_artifacts[0]",
+          "$.findings.evidence_artifacts[0]",
+          "$.evidence.counts"
+        ],
+        "details": "Reference reports artifact_id R1_T4_E01, matching path, format csv, exact required columns, record_count 16 (8 platform + 8 audio), and purpose. Deterministic evidence validation reports no issues for this artifact."
+      },
+      {
+        "name": "Evidence artifact R1_T4_E02 (PNG)",
+        "requirement": "output/runs/spotify_plan_01/evidence/R1_T4/distribution_plots.png containing distribution plots for platform metrics and audio features, generated from actual data.",
+        "status": "present",
+        "evidence_refs": [
+          "$.evidence_artifacts[1]",
+          "$.findings.evidence_artifacts[1]",
+          "$.checks[6]"
+        ],
+        "details": "Reference reports artifact_id R1_T4_E02, matching path, format png, description, and purpose. Deterministic evidence validation reports no issues for this artifact."
+      }
+    ],
+    "criteria": [
+      {
+        "criterion_id": "T4-AC1",
+        "source": "task contract acceptance_criteria.T4",
+        "requirement": "Finding JSON reports scale, central tendency, dispersion, zero frequency, and extreme values for each platform playlist/chart/streaming metric and each audio-feature variable, and explicitly compares observed values to the profile evidence.",
+        "status": "present",
+        "evidence_refs": [
+          "$.findings.platform_metric_summaries",
+          "$.findings.audio_feature_summaries",
+          "$.findings.profile_evidence_comparison"
+        ],
+        "details": "8 platform metrics and 8 audio features each report count, mean, median, std, min, max, zero_count, skew. profile_evidence_comparison lists 25 statistic comparisons with match status; discrepancies is empty.",
+        "required_action": ""
+      },
+      {
+        "criterion_id": "T4-AC2",
+        "source": "task contract acceptance_criteria.T4",
+        "requirement": "Finding JSON reports skew and floor/ceiling diagnostics for each metric and flags severe skew, floor effects, or values inconsistent with documented definitions.",
+        "status": "present",
+        "evidence_refs": [
+          "$.findings.skew_threshold",
+          "$.findings.floor_zero_fraction_threshold",
+          "$.findings.floor_median_ratio_threshold",
+          "$.findings.ceiling_ratio_threshold",
+          "$.findings.skew_floor_ceiling_diagnostics",
+          "$.findings.flagged_variables"
+        ],
+        "details": "Stated thresholds are reported; 16 per-variable diagnostic entries include skew_flag, floor_effect_flag, ceiling_effect_flag, and definition_consistency_flag with rationales; flagged_variables lists 11 flagged metrics.",
+        "required_action": ""
+      },
+      {
+        "criterion_id": "T4-AC3",
+        "source": "task contract acceptance_criteria.T4",
+        "requirement": "Finding JSON states whether direct comparison, aggregation, or modeling across platforms and features is appropriate, and documents whether normalization or robust handling may be needed.",
+        "status": "present",
+        "evidence_refs": [
+          "$.findings.comparability",
+          "$.findings.normalization_recommendation"
+        ],
+        "details": "comparability reports direct_comparison_appropriate=false, direct_aggregation_appropriate=false, direct_modeling_appropriate=false, normalization_needed=true, robust_handling_needed=true, with a conclusion; normalization_recommendation documents recommended transforms.",
+        "required_action": ""
+      },
+      {
+        "criterion_id": "T4-AC4",
+        "source": "task contract acceptance_criteria.T4",
+        "requirement": "Finding JSON does not conduct substantive relationship analysis (no correlations, regressions, or hypothesis tests between variables).",
+        "status": "present",
+        "evidence_refs": [
+          "$.findings.limitations",
+          "$.checks[7]"
+        ],
+        "details": "Limitations explicitly state no relationship analysis was performed; checks report no correlation content. No correlation/regression/hypothesis-test fields appear in the findings.",
+        "required_action": ""
+      },
+      {
+        "criterion_id": "T4-AC5",
+        "source": "task contract acceptance_criteria.T4",
+        "requirement": "Evidence artifact R1_T4_E01 (CSV) contains the complete per-variable distribution summary; R1_T4_E02 (PNG) contains distribution plots for platform metrics and audio features.",
+        "status": "present",
+        "evidence_refs": [
+          "$.evidence_artifacts[0]",
+          "$.evidence_artifacts[1]"
+        ],
+        "details": "Both artifacts are referenced with matching paths, formats, and required columns; deterministic evidence validation reports valid=true and required_valid=true with no issues.",
+        "required_action": ""
+      },
+      {
+        "criterion_id": "T4-PARSE",
+        "source": "task prompt implementation steps",
+        "requirement": "Coerce text-typed numeric fields to numeric for platform summaries and record how many values failed to parse.",
+        "status": "present",
+        "evidence_refs": [
+          "$.findings.parse_failures"
+        ],
+        "details": "parse_failures reports per-variable parse failure counts for platform and audio fields (e.g., in_deezer_playlists 79, in_shazam_charts 7, streams 1).",
+        "required_action": ""
+      },
+      {
+        "criterion_id": "T4-RETURN",
+        "source": "task prompt RETURN VALUE",
+        "requirement": "Return JSON with responsibility_id, task_id, status, findings, evidence, evidence_artifacts, checks, execution, artifacts, limitations, errors.",
+        "status": "present",
+        "evidence_refs": [
+          "$.responsibility_id",
+          "$.task_id",
+          "$.status",
+          "$.findings",
+          "$.evidence",
+          "$.evidence_artifacts",
+          "$.checks",
+          "$.execution",
+          "$.artifacts",
+          "$.limitations",
+          "$.errors"
+        ],
+        "details": "All required top-level fields are present; status is 'completed'.",
+        "required_action": ""
+      },
+      {
+        "criterion_id": "T4-IDENTITY",
+        "source": "common rule / deterministic pre-check",
+        "requirement": "Result identifies the correct responsibility and task.",
+        "status": "present",
+        "evidence_refs": [
+          "$.responsibility_id",
+          "$.task_id",
+          "$.run_id"
+        ],
+        "details": "Result reports R1/T4/spotify_plan_01; deterministic identity_issues is empty.",
+        "required_action": ""
+      },
+      {
+        "criterion_id": "T4-DATA-OUTPUTS",
+        "source": "contract data_outputs",
+        "requirement": "If contract data_outputs has entries for T4, require processed_datasets reporting.",
+        "status": "not_applicable",
+        "evidence_refs": [],
+        "details": "Contract data_outputs is empty; no processed datasets are required.",
+        "required_action": ""
+      },
+      {
+        "criterion_id": "T4-NO-RAW-MOD",
+        "source": "task prompt / common rule",
+        "requirement": "Do not modify data/raw/ files; do not write processed datasets.",
+        "status": "present",
+        "evidence_refs": [
+          "$.execution.files_created",
+          "$.execution.files_modified"
+        ],
+        "details": "Reported files_created and files_modified contain no data/raw/ paths and no processed dataset outputs.",
+        "required_action": ""
+      }
+    ],
+    "missing_items": [],
+    "deferred_global_requirements": [
+      "All four task findings exist at output/runs/spotify_plan_01/findings/R1_T1.json through R1_T4.json after a full responsibility run, and each task-scoped run produces only its own finding and declared artifacts.",
+      "pipeline.py accepts --run-id, --responsibility-id, and --task-id, executes only the requested task, and writes findings to output/runs/<run_id>/findings/<responsibility_id>_<task_id>.json.",
+      "No file under data/raw/ is modified, renamed, or deleted; no processed dataset is written because no task transforms raw data.",
+      "All evidence artifacts are written under output/runs/spotify_plan_01/evidence/R1_<task_id>/ and match their declared format and required_columns.",
+      "No unit-test files or test directories are created; verification is through execution results and generated artifacts."
+    ],
+    "repair_instructions": [],
+    "review_errors": [],
+    "independent_code_verification": false,
+    "independent_numeric_verification": false
+  },
+  "review_history": [
+    {
+      "review_type": "requirements_coverage_only",
+      "task_ref": {
+        "run_id": "spotify_plan_01",
+        "responsibility_id": "R1",
+        "task_id": "T4"
+      },
+      "review_status": "needs_changes",
+      "summary": "The result envelope reports the required top-level fields (status, findings, evidence, evidence_artifacts, checks, execution, artifacts, limitations, errors) and claims all five owned functions were added and the pipeline wired. However, the findings object contains only generic descriptions of what was computed rather than the actual per-metric scale/central-tendency/dispersion/zero-frequency/extreme values, the explicit comparison to profile evidence, the skew/floor/ceiling flags, the comparability conclusion, and the normalization recommendation. The evidence_artifacts array is a list of bare path strings rather than objects with artifact_id/path/format/description/columns/purpose, which the deterministic validation flags as invalid_reference and missing_reference for both R1_T4_E01 and R1_T4_E02. The result therefore does not report the required T4 deliverables in reviewable form.",
+      "expected_deliverables": [
+        {
+          "name": "Finding JSON output/runs/spotify_plan_01/findings/R1_T4.json",
+          "requirement": "Compact finding JSON reporting per-metric scale/central tendency/dispersion/zero frequency/extremes, explicit comparison to profile evidence, skew/floor/ceiling flags, comparability conclusion, normalization recommendation, discrepancies, limitations, and evidence artifact references.",
+          "status": "incomplete",
+          "evidence_refs": [
+            "$.findings",
+            "$.artifacts",
+            "$.evidence.output_references"
+          ],
+          "details": "The path is claimed in $.artifacts and $.evidence.output_references, but the supplied findings object only describes categories of content ('Computed per-variable ...', 'Assessed whether ...', 'Documented whether ...') without reporting the actual values, flags, comparison, or conclusion."
+        },
+        {
+          "name": "Evidence artifact R1_T4_E01 (CSV) variable_distribution_summary.csv",
+          "requirement": "Complete per-variable distribution summary with columns variable, count, mean, median, std, min, max, zero_count, skew for all platform metrics and audio-feature variables.",
+          "status": "incomplete",
+          "evidence_refs": [
+            "$.evidence_artifacts[0]",
+            "$.checks[2]",
+            "$.checks[3]"
+          ],
+          "details": "The path is claimed and self-reported checks assert exact columns and 16 rows, but the evidence_artifacts entry is a bare string rather than an object with artifact_id, path, format, description, columns, record_count, and purpose. Deterministic validation reports missing_reference for R1_T4_E01."
+        },
+        {
+          "name": "Evidence artifact R1_T4_E02 (PNG) distribution_plots.png",
+          "requirement": "Distribution plots (histograms or boxplots) covering platform metrics and audio-feature variables, generated from actual data.",
+          "status": "incomplete",
+          "evidence_refs": [
+            "$.evidence_artifacts[1]",
+            "$.checks[4]"
+          ],
+          "details": "The path is claimed and a self-reported check asserts existence and size, but the evidence_artifacts entry is a bare string rather than an object with artifact_id, path, format, description, and purpose. Deterministic validation reports missing_reference for R1_T4_E02."
+        }
+      ],
+      "criteria": [
+        {
+          "criterion_id": "T4-C1",
+          "source": "task contract acceptance_criteria.T4[0]",
+          "requirement": "Finding JSON reports scale, central tendency, dispersion, zero frequency, and extreme values for each platform playlist/chart/streaming metric and each audio-feature variable, and explicitly compares observed values to the profile evidence (e.g., in_spotify_playlists mean 5200.12, median 2224, max 52898; bpm range 65-206).",
+          "status": "incomplete",
+          "evidence_refs": [
+            "$.findings.platform_metric_summaries",
+            "$.findings.audio_feature_summaries",
+            "$.findings.profile_evidence_comparison"
+          ],
+          "details": "The findings only state that summaries were computed and that a comparison was made; no actual per-metric values (mean/median/std/min/max/zero_count/skew) and no explicit side-by-side comparison to the profile evidence values are reported in the supplied JSON.",
+          "required_action": "Report the actual per-variable summary values (at least the key metrics and any flagged ones) and an explicit comparison to each profile-evidence claim (in_spotify_playlists mean/median/max, chart medians/max/min, audio-feature means/medians/min/max, bpm range/mean/median), noting matches and discrepancies."
+        },
+        {
+          "criterion_id": "T4-C2",
+          "source": "task contract acceptance_criteria.T4[1]",
+          "requirement": "Finding JSON reports skew and floor/ceiling diagnostics for each metric and flags severe skew, floor effects, or values inconsistent with documented definitions.",
+          "status": "incomplete",
+          "evidence_refs": [
+            "$.findings.skew_floor_ceiling_flags"
+          ],
+          "details": "The findings only describe that flags were produced with a stated threshold; the actual skew values, the threshold used, the specific flagged metrics, and the out-of-definition checks (percentage outside 0-100, bpm outside plausible range) are not reported.",
+          "required_action": "Report the skew threshold used, the per-metric skew values or at least the list of metrics flagged as severely skewed, the floor/ceiling flags with the metrics affected, and the results of the definition-consistency checks."
+        },
+        {
+          "criterion_id": "T4-C3",
+          "source": "task contract acceptance_criteria.T4[2]",
+          "requirement": "Finding JSON states whether direct comparison, aggregation, or modeling across platforms and features is appropriate, and documents whether normalization or robust handling may be needed.",
+          "status": "incomplete",
+          "evidence_refs": [
+            "$.findings.comparability",
+            "$.findings.normalization_recommendation"
+          ],
+          "details": "The findings only state that an assessment and recommendation were made; the actual conclusion (appropriate vs not appropriate, and which normalization/robust handling is recommended) is not reported.",
+          "required_action": "State the explicit comparability conclusion and the explicit normalization/robust-handling recommendation, including which metrics/features require it."
+        },
+        {
+          "criterion_id": "T4-C4",
+          "source": "task contract acceptance_criteria.T4[3]",
+          "requirement": "Finding JSON does not conduct substantive relationship analysis (no correlations, regressions, or hypothesis tests between variables).",
+          "status": "present",
+          "evidence_refs": [
+            "$.checks[1]",
+            "$.limitations[0]"
+          ],
+          "details": "The result self-reports no correlation/regression/hypothesis content and lists this as a limitation. This is a self-report, not independent verification.",
+          "required_action": ""
+        },
+        {
+          "criterion_id": "T4-C5",
+          "source": "task contract acceptance_criteria.T4[4]",
+          "requirement": "Evidence artifact R1_T4_E01 (CSV) contains the complete per-variable distribution summary; R1_T4_E02 (PNG) contains distribution plots for platform metrics and audio features.",
+          "status": "incomplete",
+          "evidence_refs": [
+            "$.evidence_artifacts",
+            "$.checks[2]",
+            "$.checks[3]",
+            "$.checks[4]"
+          ],
+          "details": "Both artifact paths are claimed and self-reported checks assert column/row coverage and PNG existence, but the evidence_artifacts entries are bare strings, and the deterministic validation reports invalid_reference and missing_reference for both required artifacts.",
+          "required_action": "Replace the bare-string evidence_artifacts entries with objects containing artifact_id, path, format, description, columns (for the CSV), record_count where applicable, and purpose, matching the contract declarations for R1_T4_E01 and R1_T4_E02."
+        },
+        {
+          "criterion_id": "T4-C6",
+          "source": "task prompt OUTPUTS / RETURN VALUE",
+          "requirement": "Result reports discrepancies honestly and includes limitations and errors fields.",
+          "status": "incomplete",
+          "evidence_refs": [
+            "$.findings.discrepancies",
+            "$.limitations",
+            "$.errors"
+          ],
+          "details": "The discrepancies field only states that discrepancies were reported honestly; the actual discrepancies (or an explicit 'none observed') are not reported. Limitations and errors fields are present.",
+          "required_action": ""
+        },
+        {
+          "criterion_id": "T4-C7",
+          "source": "task prompt FILES AND OWNERSHIP / RETURN VALUE",
+          "requirement": "Result reports execution metadata: exit_code, files_created, files_modified, functions_added, functions_reused.",
+          "status": "present",
+          "evidence_refs": [
+            "$.execution"
+          ],
+          "details": "All required execution subfields are present. Note: $.changed_files lists verify_t4.py, which is not among the task's declared files; this is a self-report and outside the coverage scope of this review, but the Coding Agent should confirm it did not create a test/verification file contrary to the task's 'do not create unit tests' instruction.",
+          "required_action": ""
+        },
+        {
+          "criterion_id": "T4-C8",
+          "source": "task contract common_rules / task prompt",
+          "requirement": "Result reports that only the owned file scale_reliability.py was created and pipeline.py was modified without altering T1/T2/T3 behavior, and that no processed datasets or raw-data modifications occurred.",
+          "status": "present",
+          "evidence_refs": [
+            "$.execution.files_created",
+            "$.execution.files_modified",
+            "$.checks[0]"
+          ],
+          "details": "The result claims scale_reliability.py created and pipeline.py modified, with a self-reported check that T4 dispatch was added. No processed dataset is claimed. This is a self-report, not independent verification.",
+          "required_action": ""
+        },
+        {
+          "criterion_id": "T4-C9",
+          "source": "task contract data_outputs",
+          "requirement": "If the current task has data_outputs entries, report them in processed_datasets.",
+          "status": "not_applicable",
+          "evidence_refs": [],
+          "details": "The contract's data_outputs is empty, so no processed_datasets reporting is required.",
+          "required_action": ""
+        }
+      ],
+      "missing_items": [
+        "Actual per-variable distribution values (count, mean, median, std, min, max, zero_count, skew) for platform metrics and audio features in the finding JSON.",
+        "Explicit comparison of observed values to each profile-evidence claim, with discrepancies stated.",
+        "Skew threshold used, per-metric skew flags, floor/ceiling flags, and definition-consistency check results.",
+        "Explicit comparability conclusion and explicit normalization/robust-handling recommendation.",
+        "Structured evidence_artifacts entries (objects with artifact_id, path, format, description, columns, record_count, purpose) for R1_T4_E01 and R1_T4_E02, matching the contract declarations.",
+        "Required evidence artifact <unknown>: invalid_reference. Each evidence_artifacts entry must be a JSON object.",
+        "Required evidence artifact R1_T4_E01: missing_reference. The finding does not reference the evidence artifact declared by the responsibility contract.",
+        "Required evidence artifact R1_T4_E02: missing_reference. The finding does not reference the evidence artifact declared by the responsibility contract."
+      ],
+      "deferred_global_requirements": [
+        "All four task findings exist at output/runs/spotify_plan_01/findings/R1_T1.json through R1_T4.json after a full responsibility run, and each task-scoped run produces only its own finding and declared artifacts.",
+        "pipeline.py accepts --run-id, --responsibility-id, and --task-id, executes only the requested task, and writes findings to output/runs/<run_id>/findings/<responsibility_id>_<task_id>.json.",
+        "No file under data/raw/ is modified, renamed, or deleted; no processed dataset is written.",
+        "All evidence artifacts are written under output/runs/spotify_plan_01/evidence/R1_<task_id>/ and match their declared format and required_columns.",
+        "No unit-test files or test directories are created."
+      ],
+      "repair_instructions": [
+        "In the finding JSON, replace the generic findings descriptions with the actual computed values: for each platform metric and audio-feature variable report count, mean, median, std, min, max, zero_count, and skew (at minimum the key metrics and any flagged ones).",
+        "Add an explicit profile-evidence comparison section that lists each profile claim (in_spotify_playlists mean 5200.12/median 2224/max 52898; in_spotify_charts median 3/max 147; in_apple_charts median 38/min 0/max 275; in_deezer_charts median 0/max 58; danceability_% mean 66.97/median 69/min 23/max 96; acousticness_% mean 27.06/median 18/min 0/max 97; instrumentalness_% mean 1.58/median 0/max 91; bpm range 65-206/mean 122.54/median 121) alongside the observed value and a match/discrepancy note.",
+        "Report the skew threshold used, the list of metrics flagged as severely skewed, the floor/ceiling flags with affected metrics, and the results of the definition-consistency checks (percentage fields outside 0-100, bpm outside plausible range).",
+        "State the explicit comparability conclusion (whether direct comparison/aggregation/modeling across platforms and features is appropriate) and the explicit normalization/robust-handling recommendation, naming the metrics/features affected.",
+        "Replace the evidence_artifacts array of bare strings with objects: for R1_T4_E01 include artifact_id 'R1_T4_E01', path 'output/runs/spotify_plan_01/evidence/R1_T4/variable_distribution_summary.csv', format 'csv', description, columns ['variable','count','mean','median','std','min','max','zero_count','skew'], record_count, and purpose; for R1_T4_E02 include artifact_id 'R1_T4_E02', path 'output/runs/spotify_plan_01/evidence/R1_T4/distribution_plots.png', format 'png', description, and purpose.",
+        "Report the actual discrepancies observed (or explicitly state 'none observed') rather than only stating that discrepancies were reported.",
+        "Confirm whether verify_t4.py was created; the task instructs not to create unit tests or test directories, so if it is a test/verification script it should be removed and not listed in changed_files.",
+        "Resolve this deterministic application check: Required evidence artifact <unknown>: invalid_reference. Each evidence_artifacts entry must be a JSON object.",
+        "Resolve this deterministic application check: Required evidence artifact R1_T4_E01: missing_reference. The finding does not reference the evidence artifact declared by the responsibility contract.",
+        "Resolve this deterministic application check: Required evidence artifact R1_T4_E02: missing_reference. The finding does not reference the evidence artifact declared by the responsibility contract."
+      ],
+      "review_errors": [],
+      "independent_code_verification": false,
+      "independent_numeric_verification": false
+    },
+    {
+      "review_type": "requirements_coverage_only",
+      "task_ref": {
+        "run_id": "spotify_plan_01",
+        "responsibility_id": "R1",
+        "task_id": "T4"
+      },
+      "review_status": "needs_changes",
+      "summary": "The result reports the required distribution summaries, comparability conclusion, normalization recommendation, profile-evidence comparison, and both declared evidence artifacts (deterministic validation reports no issues). However, the skew/floor/ceiling diagnostics are not reported per metric: the result gives only an aggregate count ('21 flags') and a flat flagged_variables list, without per-variable flag details, threshold application per variable, or per-variable definition-consistency results. This fails the T4 acceptance criterion requiring skew and floor/ceiling diagnostics for each metric. Additionally, zero_count is reported as 0 for every variable including in_deezer_charts (median 0) and instrumentalness_% (median 0), which is internally inconsistent with the reported medians and undermines the floor-effect reporting; this is flagged as a reporting inconsistency to be corrected, not a numeric verification.",
+      "expected_deliverables": [
+        {
+          "name": "Finding JSON R1_T4.json",
+          "requirement": "Compact finding JSON at output/runs/spotify_plan_01/findings/R1_T4.json with per-metric distribution summaries, profile-evidence comparison, skew/floor/ceiling flags, comparability conclusion, normalization recommendation, discrepancies, limitations, and evidence references.",
+          "status": "present",
+          "evidence_refs": [
+            "$.findings",
+            "$.evidence.output_references",
+            "$.artifacts"
+          ],
+          "details": "Reported as written; deterministic checks report no identity or evidence issues."
+        },
+        {
+          "name": "Evidence artifact R1_T4_E01 (CSV)",
+          "requirement": "output/runs/spotify_plan_01/evidence/R1_T4/variable_distribution_summary.csv with exact columns variable, count, mean, median, std, min, max, zero_count, skew, covering all platform metrics and audio features without truncation.",
+          "status": "present",
+          "evidence_refs": [
+            "$.evidence_artifacts[0]",
+            "$.findings.evidence_artifacts[0]"
+          ],
+          "details": "Reference includes artifact_id, path, format, description, columns matching contract, record_count 16, and purpose. Deterministic evidence validation reports no issues."
+        },
+        {
+          "name": "Evidence artifact R1_T4_E02 (PNG)",
+          "requirement": "output/runs/spotify_plan_01/evidence/R1_T4/distribution_plots.png with distribution plots for platform metrics and audio features.",
+          "status": "present",
+          "evidence_refs": [
+            "$.evidence_artifacts[1]",
+            "$.findings.evidence_artifacts[1]"
+          ],
+          "details": "Reference includes artifact_id, path, format, description, and purpose. Deterministic evidence validation reports no issues."
+        }
+      ],
+      "criteria": [
+        {
+          "criterion_id": "T4-AC1",
+          "source": "task contract acceptance_criteria.T4",
+          "requirement": "Finding JSON reports scale, central tendency, dispersion, zero frequency, and extreme values for each platform playlist/chart/streaming metric and each audio-feature variable, and explicitly compares observed values to the profile evidence.",
+          "status": "present",
+          "evidence_refs": [
+            "$.findings.platform_metric_summaries",
+            "$.findings.audio_feature_summaries",
+            "$.findings.profile_evidence_comparison"
+          ],
+          "details": "Per-variable count/mean/median/std/min/max/zero_count/skew reported for 8 platform metrics and 8 audio features; profile_evidence_comparison lists each profile claim with observed value and match status.",
+          "required_action": ""
+        },
+        {
+          "criterion_id": "T4-AC2",
+          "source": "task contract acceptance_criteria.T4",
+          "requirement": "Finding JSON reports skew and floor/ceiling diagnostics for each metric and flags severe skew, floor effects, or values inconsistent with documented definitions.",
+          "status": "incomplete",
+          "evidence_refs": [
+            "$.findings.skew_threshold",
+            "$.findings.skew_floor_ceiling_flags",
+            "$.findings.flagged_variables"
+          ],
+          "details": "Only an aggregate statement ('21 flags produced ... using |skew| > 1.0 threshold') and a flat flagged_variables list are provided. There is no per-variable diagnostic record stating, for each metric, whether it was flagged for skew, floor effect, ceiling effect, or definition inconsistency, nor per-variable definition-consistency results (e.g., which percentage fields were checked against 0-100 and which bpm values against a plausible range). The requirement is per-metric diagnostics.",
+          "required_action": "Add a per-variable diagnostics section (e.g., findings.skew_floor_ceiling_diagnostics as a list of objects keyed by variable) reporting for each platform metric and audio feature: skew value, skew_flag (with threshold), floor_effect_flag and rationale, ceiling_effect_flag and rationale, and definition_consistency_flag with the check applied. Keep the aggregate count if desired, but the per-variable detail must be present."
+        },
+        {
+          "criterion_id": "T4-AC3",
+          "source": "task contract acceptance_criteria.T4",
+          "requirement": "Finding JSON states whether direct comparison, aggregation, or modeling across platforms and features is appropriate, and documents whether normalization or robust handling may be needed.",
+          "status": "present",
+          "evidence_refs": [
+            "$.findings.comparability.conclusion",
+            "$.findings.comparability.normalization_recommendation"
+          ],
+          "details": "Explicit conclusion that direct comparison/aggregation/modeling is not appropriate without normalization, with log/rank/robust scaling recommendations.",
+          "required_action": ""
+        },
+        {
+          "criterion_id": "T4-AC4",
+          "source": "task contract acceptance_criteria.T4",
+          "requirement": "Finding JSON does not conduct substantive relationship analysis (no correlations, regressions, or hypothesis tests between variables).",
+          "status": "present",
+          "evidence_refs": [
+            "$.findings.limitations",
+            "$.checks[1]"
+          ],
+          "details": "No correlation/regression/hypothesis-test content reported; limitation explicitly states none performed.",
+          "required_action": ""
+        },
+        {
+          "criterion_id": "T4-AC5",
+          "source": "task contract acceptance_criteria.T4",
+          "requirement": "Evidence artifact R1_T4_E01 (CSV) contains the complete per-variable distribution summary; R1_T4_E02 (PNG) contains distribution plots for platform metrics and audio features.",
+          "status": "present",
+          "evidence_refs": [
+            "$.evidence_artifacts[0]",
+            "$.evidence_artifacts[1]"
+          ],
+          "details": "Both artifacts referenced with contract-matching paths, formats, and columns; deterministic evidence validation reports valid=true and no issues.",
+          "required_action": ""
+        },
+        {
+          "criterion_id": "T4-PROMPT-ZERO",
+          "source": "task prompt",
+          "requirement": "Summarize zero frequency for each platform metric and audio-feature variable; floor effects should be diagnosed using zero_count and median relative to max.",
+          "status": "conflict",
+          "evidence_refs": [
+            "$.findings.platform_metric_summaries.in_deezer_charts.zero_count",
+            "$.findings.platform_metric_summaries.in_deezer_charts.median",
+            "$.findings.audio_feature_summaries.instrumentalness_%.zero_count",
+            "$.findings.audio_feature_summaries.instrumentalness_%.median"
+          ],
+          "details": "zero_count is reported as 0 for every variable, including in_deezer_charts (median 0) and instrumentalness_% (median 0). A median of 0 with zero_count 0 is internally inconsistent and prevents meaningful floor-effect reporting. This is a reporting inconsistency in the result, not an independent numeric verification.",
+          "required_action": "Recompute and report zero_count consistently with the reported medians (or explain the discrepancy), and ensure the floor-effect diagnostics use the corrected zero_count. Do not adjust values to match profile evidence; report actual observed values."
+        },
+        {
+          "criterion_id": "T4-PROMPT-DISCREPANCY",
+          "source": "task prompt",
+          "requirement": "Report any discrepancies honestly rather than adjusting results to match profile evidence.",
+          "status": "present",
+          "evidence_refs": [
+            "$.findings.discrepancies",
+            "$.findings.profile_evidence_comparison"
+          ],
+          "details": "discrepancies is an empty array and all listed comparisons are marked match; this is a reported claim, not independently verified.",
+          "required_action": ""
+        },
+        {
+          "criterion_id": "T4-RETURN",
+          "source": "task prompt RETURN VALUE",
+          "requirement": "Return a JSON object with responsibility_id, task_id, status, findings, evidence, evidence_artifacts, checks, execution, artifacts, limitations, errors.",
+          "status": "present",
+          "evidence_refs": [
+            "$.responsibility_id",
+            "$.task_id",
+            "$.status",
+            "$.findings",
+            "$.evidence",
+            "$.evidence_artifacts",
+            "$.checks",
+            "$.execution",
+            "$.artifacts",
+            "$.limitations",
+            "$.errors"
+          ],
+          "details": "All required top-level fields are present.",
+          "required_action": ""
+        },
+        {
+          "criterion_id": "T4-EXEC",
+          "source": "task prompt EXECUTION",
+          "requirement": "Report execution metadata: exit_code, files_created, files_modified, functions_added, functions_reused.",
+          "status": "present",
+          "evidence_refs": [
+            "$.execution"
+          ],
+          "details": "exit_code 0; files_created lists scale_reliability.py, finding JSON, CSV, PNG; files_modified lists pipeline.py; functions_added lists the five owned functions; functions_reused lists load_spotify_songs.",
+          "required_action": ""
+        },
+        {
+          "criterion_id": "T4-OWNERSHIP",
+          "source": "task contract task_ownership.T4",
+          "requirement": "Implement the five owned functions in scale_reliability.py and wire T4 into pipeline.py without altering other tasks' behavior.",
+          "status": "present",
+          "evidence_refs": [
+            "$.execution.functions_added",
+            "$.execution.files_created",
+            "$.execution.files_modified"
+          ],
+          "details": "Reported as implemented; not independently verified.",
+          "required_action": ""
+        },
+        {
+          "criterion_id": "T4-COMMON-NO-RELATIONSHIP",
+          "source": "common rule",
+          "requirement": "Do not perform substantive relationship analysis in any task.",
+          "status": "present",
+          "evidence_refs": [
+            "$.findings.limitations"
+          ],
+          "details": "No relationship analysis reported.",
+          "required_action": ""
+        },
+        {
+          "criterion_id": "T4-DATA-OUTPUTS",
+          "source": "task contract data_outputs",
+          "requirement": "If data_outputs has entries for the current task, require processed_datasets reporting.",
+          "status": "not_applicable",
+          "evidence_refs": [],
+          "details": "data_outputs is empty; no processed datasets required.",
+          "required_action": ""
+        }
+      ],
+      "missing_items": [
+        "Per-variable skew/floor/ceiling/definition-consistency diagnostics (only an aggregate count and flat flagged_variables list are reported).",
+        "Consistent zero_count reporting: zero_count is 0 for all variables despite medians of 0 for in_deezer_charts and instrumentalness_%, which is internally inconsistent and blocks floor-effect reporting."
+      ],
+      "deferred_global_requirements": [
+        "All four task findings exist at output/runs/spotify_plan_01/findings/R1_T1.json through R1_T4.json after a full responsibility run (deferred until all tasks complete).",
+        "pipeline.py accepts --run-id, --responsibility-id, --task-id and executes only the requested task (partially evidenced by this run; full confirmation deferred).",
+        "No file under data/raw/ is modified and no processed dataset is written (deferred to full-run verification).",
+        "No unit-test files or test directories are created (deferred to full-run verification)."
+      ],
+      "repair_instructions": [
+        "Add a per-variable diagnostics section to the finding JSON (e.g., findings.skew_floor_ceiling_diagnostics) with one entry per platform metric and audio feature, each reporting: variable, skew, skew_flag (with the stated threshold), floor_effect_flag and rationale, ceiling_effect_flag and rationale, and definition_consistency_flag with the check applied (e.g., percentage within 0-100, bpm within plausible range).",
+        "Recompute and report zero_count consistently with the reported medians (in_deezer_charts and instrumentalness_% have median 0 but zero_count 0), and use the corrected zero_count in floor-effect diagnostics. Report actual observed values; do not adjust to match profile evidence.",
+        "Keep the existing per-variable summaries, profile_evidence_comparison, comparability conclusion, normalization recommendation, and both evidence artifact references; no other task's work should be modified."
+      ],
+      "review_errors": [],
+      "independent_code_verification": false,
+      "independent_numeric_verification": false
+    },
+    {
+      "review_type": "requirements_coverage_only",
+      "task_ref": {
+        "run_id": "spotify_plan_01",
+        "responsibility_id": "R1",
+        "task_id": "T4"
+      },
+      "review_status": "coverage_complete",
+      "summary": "The T4 result reports all required deliverables and information. It provides per-variable distribution summaries (count, mean, median, std, min, max, zero_count, skew) for all 8 platform metrics and 8 audio-feature variables, explicit comparison to the profile evidence with no discrepancies, skew/floor/ceiling/definition-consistency diagnostics per variable, a comparability conclusion with normalization/robust-handling recommendation, and no correlation/regression/hypothesis-test content. Both declared evidence artifacts (R1_T4_E01 CSV and R1_T4_E02 PNG) are referenced with artifact_id, path, format, description, columns, record_count, and purpose, and the deterministic evidence validation reports no issues. Identity pre-checks report no mismatches. No data_outputs are declared for T4, so processed_datasets is not required.",
+      "expected_deliverables": [
+        {
+          "name": "Finding JSON output/runs/spotify_plan_01/findings/R1_T4.json",
+          "requirement": "Compact finding JSON retaining per-metric scale/central tendency/dispersion/zero frequency/extremes, profile-evidence comparison, skew/floor/ceiling flags, comparability conclusion, normalization recommendation, discrepancies, limitations, and evidence artifact references.",
+          "status": "present",
+          "evidence_refs": [
+            "$.findings.platform_metric_summaries",
+            "$.findings.audio_feature_summaries",
+            "$.findings.skew_floor_ceiling_diagnostics",
+            "$.findings.comparability",
+            "$.findings.normalization_recommendation",
+            "$.findings.profile_evidence_comparison",
+            "$.findings.discrepancies",
+            "$.findings.limitations",
+            "$.findings.evidence_artifacts",
+            "$.artifacts"
+          ],
+          "details": "All required sections are reported in the findings object and the top-level artifacts list."
+        },
+        {
+          "name": "Evidence artifact R1_T4_E01 (CSV)",
+          "requirement": "output/runs/spotify_plan_01/evidence/R1_T4/variable_distribution_summary.csv with exact columns variable, count, mean, median, std, min, max, zero_count, skew; complete coverage of platform metrics and audio features; deterministic ordering; no truncation.",
+          "status": "present",
+          "evidence_refs": [
+            "$.evidence_artifacts[0]",
+            "$.findings.evidence_artifacts[0]",
+            "$.evidence.counts"
+          ],
+          "details": "Reference reports artifact_id R1_T4_E01, matching path, format csv, exact required columns, record_count 16 (8 platform + 8 audio), and purpose. Deterministic evidence validation reports no issues for this artifact."
+        },
+        {
+          "name": "Evidence artifact R1_T4_E02 (PNG)",
+          "requirement": "output/runs/spotify_plan_01/evidence/R1_T4/distribution_plots.png containing distribution plots for platform metrics and audio features, generated from actual data.",
+          "status": "present",
+          "evidence_refs": [
+            "$.evidence_artifacts[1]",
+            "$.findings.evidence_artifacts[1]",
+            "$.checks[6]"
+          ],
+          "details": "Reference reports artifact_id R1_T4_E02, matching path, format png, description, and purpose. Deterministic evidence validation reports no issues for this artifact."
+        }
+      ],
+      "criteria": [
+        {
+          "criterion_id": "T4-AC1",
+          "source": "task contract acceptance_criteria.T4",
+          "requirement": "Finding JSON reports scale, central tendency, dispersion, zero frequency, and extreme values for each platform playlist/chart/streaming metric and each audio-feature variable, and explicitly compares observed values to the profile evidence.",
+          "status": "present",
+          "evidence_refs": [
+            "$.findings.platform_metric_summaries",
+            "$.findings.audio_feature_summaries",
+            "$.findings.profile_evidence_comparison"
+          ],
+          "details": "8 platform metrics and 8 audio features each report count, mean, median, std, min, max, zero_count, skew. profile_evidence_comparison lists 25 statistic comparisons with match status; discrepancies is empty.",
+          "required_action": ""
+        },
+        {
+          "criterion_id": "T4-AC2",
+          "source": "task contract acceptance_criteria.T4",
+          "requirement": "Finding JSON reports skew and floor/ceiling diagnostics for each metric and flags severe skew, floor effects, or values inconsistent with documented definitions.",
+          "status": "present",
+          "evidence_refs": [
+            "$.findings.skew_threshold",
+            "$.findings.floor_zero_fraction_threshold",
+            "$.findings.floor_median_ratio_threshold",
+            "$.findings.ceiling_ratio_threshold",
+            "$.findings.skew_floor_ceiling_diagnostics",
+            "$.findings.flagged_variables"
+          ],
+          "details": "Stated thresholds are reported; 16 per-variable diagnostic entries include skew_flag, floor_effect_flag, ceiling_effect_flag, and definition_consistency_flag with rationales; flagged_variables lists 11 flagged metrics.",
+          "required_action": ""
+        },
+        {
+          "criterion_id": "T4-AC3",
+          "source": "task contract acceptance_criteria.T4",
+          "requirement": "Finding JSON states whether direct comparison, aggregation, or modeling across platforms and features is appropriate, and documents whether normalization or robust handling may be needed.",
+          "status": "present",
+          "evidence_refs": [
+            "$.findings.comparability",
+            "$.findings.normalization_recommendation"
+          ],
+          "details": "comparability reports direct_comparison_appropriate=false, direct_aggregation_appropriate=false, direct_modeling_appropriate=false, normalization_needed=true, robust_handling_needed=true, with a conclusion; normalization_recommendation documents recommended transforms.",
+          "required_action": ""
+        },
+        {
+          "criterion_id": "T4-AC4",
+          "source": "task contract acceptance_criteria.T4",
+          "requirement": "Finding JSON does not conduct substantive relationship analysis (no correlations, regressions, or hypothesis tests between variables).",
+          "status": "present",
+          "evidence_refs": [
+            "$.findings.limitations",
+            "$.checks[7]"
+          ],
+          "details": "Limitations explicitly state no relationship analysis was performed; checks report no correlation content. No correlation/regression/hypothesis-test fields appear in the findings.",
+          "required_action": ""
+        },
+        {
+          "criterion_id": "T4-AC5",
+          "source": "task contract acceptance_criteria.T4",
+          "requirement": "Evidence artifact R1_T4_E01 (CSV) contains the complete per-variable distribution summary; R1_T4_E02 (PNG) contains distribution plots for platform metrics and audio features.",
+          "status": "present",
+          "evidence_refs": [
+            "$.evidence_artifacts[0]",
+            "$.evidence_artifacts[1]"
+          ],
+          "details": "Both artifacts are referenced with matching paths, formats, and required columns; deterministic evidence validation reports valid=true and required_valid=true with no issues.",
+          "required_action": ""
+        },
+        {
+          "criterion_id": "T4-PARSE",
+          "source": "task prompt implementation steps",
+          "requirement": "Coerce text-typed numeric fields to numeric for platform summaries and record how many values failed to parse.",
+          "status": "present",
+          "evidence_refs": [
+            "$.findings.parse_failures"
+          ],
+          "details": "parse_failures reports per-variable parse failure counts for platform and audio fields (e.g., in_deezer_playlists 79, in_shazam_charts 7, streams 1).",
+          "required_action": ""
+        },
+        {
+          "criterion_id": "T4-RETURN",
+          "source": "task prompt RETURN VALUE",
+          "requirement": "Return JSON with responsibility_id, task_id, status, findings, evidence, evidence_artifacts, checks, execution, artifacts, limitations, errors.",
+          "status": "present",
+          "evidence_refs": [
+            "$.responsibility_id",
+            "$.task_id",
+            "$.status",
+            "$.findings",
+            "$.evidence",
+            "$.evidence_artifacts",
+            "$.checks",
+            "$.execution",
+            "$.artifacts",
+            "$.limitations",
+            "$.errors"
+          ],
+          "details": "All required top-level fields are present; status is 'completed'.",
+          "required_action": ""
+        },
+        {
+          "criterion_id": "T4-IDENTITY",
+          "source": "common rule / deterministic pre-check",
+          "requirement": "Result identifies the correct responsibility and task.",
+          "status": "present",
+          "evidence_refs": [
+            "$.responsibility_id",
+            "$.task_id",
+            "$.run_id"
+          ],
+          "details": "Result reports R1/T4/spotify_plan_01; deterministic identity_issues is empty.",
+          "required_action": ""
+        },
+        {
+          "criterion_id": "T4-DATA-OUTPUTS",
+          "source": "contract data_outputs",
+          "requirement": "If contract data_outputs has entries for T4, require processed_datasets reporting.",
+          "status": "not_applicable",
+          "evidence_refs": [],
+          "details": "Contract data_outputs is empty; no processed datasets are required.",
+          "required_action": ""
+        },
+        {
+          "criterion_id": "T4-NO-RAW-MOD",
+          "source": "task prompt / common rule",
+          "requirement": "Do not modify data/raw/ files; do not write processed datasets.",
+          "status": "present",
+          "evidence_refs": [
+            "$.execution.files_created",
+            "$.execution.files_modified"
+          ],
+          "details": "Reported files_created and files_modified contain no data/raw/ paths and no processed dataset outputs.",
+          "required_action": ""
+        }
+      ],
+      "missing_items": [],
+      "deferred_global_requirements": [
+        "All four task findings exist at output/runs/spotify_plan_01/findings/R1_T1.json through R1_T4.json after a full responsibility run, and each task-scoped run produces only its own finding and declared artifacts.",
+        "pipeline.py accepts --run-id, --responsibility-id, and --task-id, executes only the requested task, and writes findings to output/runs/<run_id>/findings/<responsibility_id>_<task_id>.json.",
+        "No file under data/raw/ is modified, renamed, or deleted; no processed dataset is written because no task transforms raw data.",
+        "All evidence artifacts are written under output/runs/spotify_plan_01/evidence/R1_<task_id>/ and match their declared format and required_columns.",
+        "No unit-test files or test directories are created; verification is through execution results and generated artifacts."
+      ],
+      "repair_instructions": [],
+      "review_errors": [],
+      "independent_code_verification": false,
+      "independent_numeric_verification": false
+    }
+  ],
+  "repair_attempts": 2,
+  "review_generation_error": false,
+  "orchestration_error": "",
+  "evidence_validation": {
+    "responsibility_id": "R1",
+    "task_id": "T4",
+    "run_id": "spotify_plan_01",
+    "evidence_dir": "output/runs/spotify_plan_01/evidence/R1_T4",
+    "declared_artifact_count": 2,
+    "referenced_artifact_count": 2,
+    "issues": [],
+    "required_issues": [],
+    "valid": true,
+    "required_valid": true
+  },
+  "evidence_validation_artifact": "output/runs/spotify_plan_01/reviews/R1_T4_evidence_validation.json",
+  "independent_code_verification": false,
+  "independent_numeric_verification": false,
+  "independent_evidence_verification": false
+}

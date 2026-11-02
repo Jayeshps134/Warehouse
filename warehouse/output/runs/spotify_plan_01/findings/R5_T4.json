@@ -1,0 +1,288 @@
+{
+  "responsibility_id": "R5",
+  "task_id": "T4",
+  "run_id": "spotify_plan_01",
+  "objective": "Descriptively segment songs into collaboration groups by artist_count and characterize each group's streams, platform presence, release timing, and audio profile.",
+  "collaboration_group_definitions": {
+    "solo": "artist_count == 1",
+    "two_artist": "artist_count == 2",
+    "three_or_more": "artist_count >= 3",
+    "unknown": "artist_count missing or non-numeric (retained, not dropped)"
+  },
+  "total_songs": 953,
+  "unknown_artist_count_songs": 0,
+  "group_song_counts": {
+    "solo": 587,
+    "two_artist": 254,
+    "three_or_more": 112
+  },
+  "group_song_counts_sum": 953,
+  "per_group_statistics": [
+    {
+      "collaboration_group": "solo",
+      "song_count": 587,
+      "streams_median": 333619963.0,
+      "streams_mean": 568211662.2098976,
+      "in_spotify_playlists_median": 2483.0,
+      "in_spotify_charts_median": 3.0,
+      "in_apple_playlists_median": 36.0,
+      "in_apple_charts_median": 41.0,
+      "in_deezer_charts_median": 0.0,
+      "released_year_median": 2022.0,
+      "released_month_median": 5.0,
+      "bpm_median": 121.0,
+      "danceability_pct_median": 65.0,
+      "valence_pct_median": 49.0,
+      "energy_pct_median": 63.0,
+      "acousticness_pct_median": 18.0,
+      "instrumentalness_pct_median": 0.0,
+      "liveness_pct_median": 12.0,
+      "speechiness_pct_median": 5.0
+    },
+    {
+      "collaboration_group": "two_artist",
+      "song_count": 254,
+      "streams_median": 249408543.5,
+      "streams_mean": 462480785.79133856,
+      "in_spotify_playlists_median": 1679.5,
+      "in_spotify_charts_median": 4.0,
+      "in_apple_playlists_median": 28.5,
+      "in_apple_charts_median": 43.0,
+      "in_deezer_charts_median": 1.0,
+      "released_year_median": 2022.0,
+      "released_month_median": 5.0,
+      "bpm_median": 120.0,
+      "danceability_pct_median": 73.0,
+      "valence_pct_median": 55.0,
+      "energy_pct_median": 69.0,
+      "acousticness_pct_median": 17.5,
+      "instrumentalness_pct_median": 0.0,
+      "liveness_pct_median": 12.0,
+      "speechiness_pct_median": 7.0
+    },
+    {
+      "collaboration_group": "three_or_more",
+      "song_count": 112,
+      "streams_median": 201274938.5,
+      "streams_mean": 348363168.71428573,
+      "in_spotify_playlists_median": 1660.0,
+      "in_spotify_charts_median": 1.0,
+      "in_apple_playlists_median": 34.0,
+      "in_apple_charts_median": 18.0,
+      "in_deezer_charts_median": 0.0,
+      "released_year_median": 2022.0,
+      "released_month_median": 6.0,
+      "bpm_median": 116.0,
+      "danceability_pct_median": 75.5,
+      "valence_pct_median": 59.0,
+      "energy_pct_median": 69.5,
+      "acousticness_pct_median": 15.5,
+      "instrumentalness_pct_median": 0.0,
+      "liveness_pct_median": 14.0,
+      "speechiness_pct_median": 7.5
+    }
+  ],
+  "release_year_distributions": {
+    "solo": {
+      "1946": 1,
+      "1952": 1,
+      "1957": 2,
+      "1958": 2,
+      "1959": 2,
+      "1963": 3,
+      "1968": 1,
+      "1970": 2,
+      "1973": 1,
+      "1975": 2,
+      "1979": 1,
+      "1982": 2,
+      "1983": 1,
+      "1984": 4,
+      "1985": 2,
+      "1986": 2,
+      "1987": 1,
+      "1991": 2,
+      "1992": 1,
+      "1994": 1,
+      "1997": 1,
+      "1998": 1,
+      "1999": 1,
+      "2000": 4,
+      "2002": 4,
+      "2003": 2,
+      "2004": 4,
+      "2007": 1,
+      "2008": 2,
+      "2010": 6,
+      "2011": 7,
+      "2012": 7,
+      "2013": 11,
+      "2014": 13,
+      "2015": 11,
+      "2016": 13,
+      "2017": 16,
+      "2018": 7,
+      "2019": 27,
+      "2020": 27,
+      "2021": 65,
+      "2022": 243,
+      "2023": 80
+    },
+    "two_artist": {
+      "1950": 1,
+      "1995": 1,
+      "1996": 1,
+      "1999": 4,
+      "2002": 2,
+      "2005": 1,
+      "2010": 1,
+      "2011": 2,
+      "2012": 3,
+      "2013": 1,
+      "2016": 4,
+      "2017": 5,
+      "2018": 3,
+      "2019": 8,
+      "2020": 8,
+      "2021": 32,
+      "2022": 107,
+      "2023": 70
+    },
+    "three_or_more": {
+      "1930": 1,
+      "1942": 1,
+      "1958": 1,
+      "1971": 1,
+      "1995": 1,
+      "2011": 1,
+      "2013": 1,
+      "2016": 1,
+      "2017": 2,
+      "2019": 1,
+      "2020": 2,
+      "2021": 22,
+      "2022": 52,
+      "2023": 25
+    }
+  },
+  "release_month_distributions": {
+    "solo": {
+      "1": 98,
+      "2": 32,
+      "3": 48,
+      "4": 39,
+      "5": 81,
+      "6": 41,
+      "7": 42,
+      "8": 29,
+      "9": 33,
+      "10": 56,
+      "11": 43,
+      "12": 45
+    },
+    "two_artist": {
+      "1": 22,
+      "2": 25,
+      "3": 29,
+      "4": 23,
+      "5": 34,
+      "6": 27,
+      "7": 10,
+      "8": 10,
+      "9": 14,
+      "10": 13,
+      "11": 28,
+      "12": 19
+    },
+    "three_or_more": {
+      "1": 14,
+      "2": 4,
+      "3": 9,
+      "4": 4,
+      "5": 13,
+      "6": 18,
+      "7": 10,
+      "8": 7,
+      "9": 9,
+      "10": 4,
+      "11": 9,
+      "12": 11
+    }
+  },
+  "most_distinct_segments": {
+    "highest_median_streams": {
+      "collaboration_group": "solo",
+      "value": 333619963.0
+    },
+    "lowest_median_streams": {
+      "collaboration_group": "three_or_more",
+      "value": 201274938.5
+    },
+    "highest_platform_presence": {
+      "collaboration_group": "solo",
+      "value": 2563.0
+    },
+    "lowest_platform_presence": {
+      "collaboration_group": "three_or_more",
+      "value": 1713.0
+    },
+    "newest_release_timing": {
+      "collaboration_group": "solo",
+      "value": 2022.0
+    },
+    "oldest_release_timing": {
+      "collaboration_group": "solo",
+      "value": 2022.0
+    },
+    "most_distinct_audio_profile": {
+      "collaboration_group": "three_or_more",
+      "value": 0.625
+    },
+    "least_distinct_audio_profile": {
+      "collaboration_group": "solo",
+      "value": 0.25
+    }
+  },
+  "methodology": "Descriptive segmentation only; no clustering, no significance testing. Streams and platform indicators coerced to numeric via shared loader. Medians/means computed per group; audio profile distinctiveness uses min-max normalized audio-feature medians averaged per group.",
+  "evidence_artifacts": [
+    {
+      "artifact_id": "R5_T4_E01",
+      "path": "output/runs/spotify_plan_01/evidence/R5_T4/collaboration_segment_characterization.csv",
+      "format": "csv",
+      "description": "Per-group characterization table covering every collaboration segment: size, median/mean numeric streams, median numeric platform indicators, release year/month medians, and median audio-feature values.",
+      "columns": [
+        "collaboration_group",
+        "song_count",
+        "streams_median",
+        "streams_mean",
+        "in_spotify_playlists_median",
+        "in_spotify_charts_median",
+        "in_apple_playlists_median",
+        "in_apple_charts_median",
+        "in_deezer_charts_median",
+        "released_year_median",
+        "released_month_median",
+        "bpm_median",
+        "danceability_pct_median",
+        "valence_pct_median",
+        "energy_pct_median",
+        "acousticness_pct_median",
+        "instrumentalness_pct_median",
+        "liveness_pct_median",
+        "speechiness_pct_median"
+      ],
+      "record_count": 3,
+      "purpose": "Detailed per-group evidence supporting the collaboration segmentation conclusions."
+    },
+    {
+      "artifact_id": "R5_T4_E02",
+      "path": "output/runs/spotify_plan_01/evidence/R5_T4/collaboration_group_sizes.png",
+      "format": "png",
+      "description": "Bar chart of song counts per collaboration group.",
+      "columns": [],
+      "record_count": 3,
+      "purpose": "Visual evidence of collaboration group balance."
+    }
+  ],
+  "limitations": []
+}

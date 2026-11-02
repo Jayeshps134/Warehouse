@@ -1,0 +1,196 @@
+{
+  "responsibility_id": "R5",
+  "task_id": "T1",
+  "run_id": "spotify_plan_01",
+  "status": "completed",
+  "objective": "Identify distinct audio-profile segments and characterize them by popularity, platform presence, and release characteristics.",
+  "method": {
+    "features_used_for_clustering": [
+      "bpm",
+      "danceability_%",
+      "valence_%",
+      "energy_%",
+      "acousticness_%",
+      "instrumentalness_%",
+      "liveness_%",
+      "speechiness_%"
+    ],
+    "standardization": "StandardScaler (zero mean, unit variance)",
+    "algorithm": "KMeans (n_init=10, random_state=42)",
+    "k_selection": "silhouette score over candidate k=2..10; highest score selected",
+    "excluded_from_clustering": [
+      "streams",
+      "in_spotify_playlists",
+      "in_spotify_charts",
+      "in_apple_playlists",
+      "in_apple_charts",
+      "in_deezer_charts"
+    ],
+    "exclusion_statement": "Streams and platform indicators (in_spotify_playlists, in_spotify_charts, in_apple_playlists, in_apple_charts, in_deezer_charts) were EXCLUDED from cluster construction and used ONLY for post-cluster characterization."
+  },
+  "selected_k": 2,
+  "silhouette_scores": [
+    {
+      "k": 2,
+      "silhouette_score": 0.22560216409667647
+    },
+    {
+      "k": 3,
+      "silhouette_score": 0.22055740632318166
+    },
+    {
+      "k": 4,
+      "silhouette_score": 0.16725971422594846
+    },
+    {
+      "k": 5,
+      "silhouette_score": 0.18591871297448462
+    },
+    {
+      "k": 6,
+      "silhouette_score": 0.1836325245926606
+    },
+    {
+      "k": 7,
+      "silhouette_score": 0.1702822612402602
+    },
+    {
+      "k": 8,
+      "silhouette_score": 0.16883429146628834
+    },
+    {
+      "k": 9,
+      "silhouette_score": 0.1711960487854046
+    },
+    {
+      "k": 10,
+      "silhouette_score": 0.1674048530494823
+    }
+  ],
+  "n_songs_total": 953,
+  "n_songs_complete_audio_features": 953,
+  "segment_sizes": {
+    "0": 689,
+    "1": 264
+  },
+  "segment_size_sum": 953,
+  "segments": [
+    {
+      "segment_id": 0,
+      "segment_size": 689,
+      "centroids": {
+        "bpm_centroid": 123.01306240928882,
+        "danceability_pct_centroid": 71.60522496371553,
+        "valence_pct_centroid": 58.15965166908563,
+        "energy_pct_centroid": 70.82728592162555,
+        "acousticness_pct_centroid": 17.24383164005805,
+        "instrumentalness_pct_centroid": 0.5007256894049328,
+        "liveness_pct_centroid": 18.664731494920176,
+        "speechiness_pct_centroid": 11.258345428156751
+      },
+      "medians": {
+        "bpm": 121.0,
+        "danceability_%": 73.0,
+        "valence_%": 59.0,
+        "energy_%": 72.0,
+        "acousticness_%": 11.0,
+        "instrumentalness_%": 0.0,
+        "liveness_%": 12.0,
+        "speechiness_%": 7.0
+      },
+      "streams_median": 275086756.5,
+      "platform_medians": {
+        "in_spotify_playlists_median": 2096.0,
+        "in_spotify_charts_median": 4.0,
+        "in_apple_playlists_median": 34.0,
+        "in_apple_charts_median": 40.0,
+        "in_deezer_charts_median": 0.0
+      },
+      "released_year_median": 2022.0,
+      "released_month_median": 5.0
+    },
+    {
+      "segment_id": 1,
+      "segment_size": 264,
+      "centroids": {
+        "bpm_centroid": 121.30681818181819,
+        "danceability_pct_centroid": 54.87121212121212,
+        "valence_pct_centroid": 33.871212121212125,
+        "energy_pct_centroid": 47.18939393939394,
+        "acousticness_pct_centroid": 52.67045454545455,
+        "instrumentalness_pct_centroid": 4.4015151515151505,
+        "liveness_pct_centroid": 17.03409090909091,
+        "speechiness_pct_centroid": 7.189393939393938
+      },
+      "medians": {
+        "bpm": 120.0,
+        "danceability_%": 56.0,
+        "valence_%": 31.0,
+        "energy_%": 47.0,
+        "acousticness_%": 57.0,
+        "instrumentalness_%": 0.0,
+        "liveness_%": 12.0,
+        "speechiness_%": 4.0
+      },
+      "streams_median": 342346410.5,
+      "platform_medians": {
+        "in_spotify_playlists_median": 2483.5,
+        "in_spotify_charts_median": 2.0,
+        "in_apple_playlists_median": 33.0,
+        "in_apple_charts_median": 36.0,
+        "in_deezer_charts_median": 0.0
+      },
+      "released_year_median": 2022.0,
+      "released_month_median": 6.0
+    }
+  ],
+  "checks": [
+    {
+      "name": "total_songs_953",
+      "passed": true,
+      "details": "total_songs=953"
+    },
+    {
+      "name": "audio_features_complete",
+      "passed": true,
+      "details": "complete=953, total=953"
+    },
+    {
+      "name": "streams_numeric",
+      "passed": true,
+      "details": "streams dtype numeric=True"
+    },
+    {
+      "name": "platform_indicators_numeric",
+      "passed": true,
+      "details": "all five numeric=True"
+    },
+    {
+      "name": "segment_sizes_sum_to_complete",
+      "passed": true,
+      "details": "sum=953, complete=953"
+    },
+    {
+      "name": "selected_k_in_range",
+      "passed": true,
+      "details": "selected_k=2"
+    },
+    {
+      "name": "e01_written",
+      "passed": true,
+      "details": "output/runs/spotify_plan_01/evidence/R5_T1/audio_segment_characterization.csv"
+    },
+    {
+      "name": "e02_written",
+      "passed": true,
+      "details": "output/runs/spotify_plan_01/evidence/R5_T1/silhouette_scores.csv"
+    }
+  ],
+  "limitations": [],
+  "errors": [],
+  "evidence_artifacts": {
+    "R5_T1_E01": "output/runs/spotify_plan_01/evidence/R5_T1/audio_segment_characterization.csv",
+    "R5_T1_E02": "output/runs/spotify_plan_01/evidence/R5_T1/silhouette_scores.csv",
+    "R5_T1_E03": "output/runs/spotify_plan_01/evidence/R5_T1/audio_segment_sizes.png"
+  }
+}

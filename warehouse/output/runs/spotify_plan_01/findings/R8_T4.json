@@ -1,0 +1,2686 @@
+{
+  "responsibility_id": "R8",
+  "task_id": "T4",
+  "run_id": "spotify_plan_01",
+  "status": "completed",
+  "validation_protocol": {
+    "protocol": "repeated_k_fold_cross_validation",
+    "n_splits": 5,
+    "n_repeats": 3,
+    "random_state": 42,
+    "total_folds": 15,
+    "held_out_test_size": 0.2,
+    "rationale": "Modest sample (~953 rows): 5-fold repeated 3x yields ~190 validation rows per fold and 15 fold-level metric values per model for variability estimation, while every row is validated multiple times."
+  },
+  "subgroup_definitions": {
+    "metadata": {
+      "n_rows": 953,
+      "released_year_min": 1930.0,
+      "released_year_max": 2023.0,
+      "released_year_boundaries": [
+        "pre-2000",
+        "2000-2009",
+        "2010-2019",
+        "2020+"
+      ],
+      "n_unique_artists": 645,
+      "max_artist_song_count": 34,
+      "key_missing_count": 95,
+      "key_missing_pct": 9.968520461699896,
+      "shazam_missing_count": 50,
+      "shazam_missing_pct": 5.246589716684155,
+      "complete_records_count": 817
+    },
+    "subgroups": [
+      {
+        "subgroup_type": "release_timing",
+        "subgroup": "pre-2000",
+        "n": 49
+      },
+      {
+        "subgroup_type": "release_timing",
+        "subgroup": "2000-2009",
+        "n": 20
+      },
+      {
+        "subgroup_type": "release_timing",
+        "subgroup": "2010-2019",
+        "n": 151
+      },
+      {
+        "subgroup_type": "release_timing",
+        "subgroup": "2020+",
+        "n": 733
+      },
+      {
+        "subgroup_type": "artist_frequency",
+        "subgroup": "multi_song_artist",
+        "n": 412
+      },
+      {
+        "subgroup_type": "artist_frequency",
+        "subgroup": "single_appearance_artist",
+        "n": 541
+      },
+      {
+        "subgroup_type": "platform_data_availability",
+        "subgroup": "key_missing",
+        "n": 95
+      },
+      {
+        "subgroup_type": "platform_data_availability",
+        "subgroup": "key_present",
+        "n": 858
+      },
+      {
+        "subgroup_type": "platform_data_availability",
+        "subgroup": "shazam_missing",
+        "n": 50
+      },
+      {
+        "subgroup_type": "platform_data_availability",
+        "subgroup": "shazam_present",
+        "n": 903
+      },
+      {
+        "subgroup_type": "platform_data_availability",
+        "subgroup": "complete_records",
+        "n": 817
+      }
+    ]
+  },
+  "reliability_flags": [
+    {
+      "subgroup_type": "release_timing",
+      "subgroup": "pre-2000",
+      "n": 49,
+      "min_n_threshold": 30,
+      "reliable": true,
+      "flag": null
+    },
+    {
+      "subgroup_type": "release_timing",
+      "subgroup": "2000-2009",
+      "n": 20,
+      "min_n_threshold": 30,
+      "reliable": false,
+      "flag": "insufficient_sample"
+    },
+    {
+      "subgroup_type": "release_timing",
+      "subgroup": "2010-2019",
+      "n": 151,
+      "min_n_threshold": 30,
+      "reliable": true,
+      "flag": null
+    },
+    {
+      "subgroup_type": "release_timing",
+      "subgroup": "2020+",
+      "n": 733,
+      "min_n_threshold": 30,
+      "reliable": true,
+      "flag": null
+    },
+    {
+      "subgroup_type": "artist_frequency",
+      "subgroup": "multi_song_artist",
+      "n": 412,
+      "min_n_threshold": 30,
+      "reliable": true,
+      "flag": null
+    },
+    {
+      "subgroup_type": "artist_frequency",
+      "subgroup": "single_appearance_artist",
+      "n": 541,
+      "min_n_threshold": 30,
+      "reliable": true,
+      "flag": null
+    },
+    {
+      "subgroup_type": "platform_data_availability",
+      "subgroup": "key_missing",
+      "n": 95,
+      "min_n_threshold": 30,
+      "reliable": true,
+      "flag": null
+    },
+    {
+      "subgroup_type": "platform_data_availability",
+      "subgroup": "key_present",
+      "n": 858,
+      "min_n_threshold": 30,
+      "reliable": true,
+      "flag": null
+    },
+    {
+      "subgroup_type": "platform_data_availability",
+      "subgroup": "shazam_missing",
+      "n": 50,
+      "min_n_threshold": 30,
+      "reliable": true,
+      "flag": null
+    },
+    {
+      "subgroup_type": "platform_data_availability",
+      "subgroup": "shazam_present",
+      "n": 903,
+      "min_n_threshold": 30,
+      "reliable": true,
+      "flag": null
+    },
+    {
+      "subgroup_type": "platform_data_availability",
+      "subgroup": "complete_records",
+      "n": 817,
+      "min_n_threshold": 30,
+      "reliable": true,
+      "flag": null
+    }
+  ],
+  "reliability_threshold": 30,
+  "per_subgroup_metrics": [
+    {
+      "subgroup_type": "artist_frequency",
+      "subgroup": "multi_song_artist",
+      "model": "platform_outcome_poisson_baseline",
+      "metric": "mae",
+      "n": 82,
+      "value": 4653.48109209001
+    },
+    {
+      "subgroup_type": "artist_frequency",
+      "subgroup": "multi_song_artist",
+      "model": "platform_outcome_poisson_baseline",
+      "metric": "r2",
+      "n": 82,
+      "value": 0.11316470206887483
+    },
+    {
+      "subgroup_type": "artist_frequency",
+      "subgroup": "multi_song_artist",
+      "model": "platform_outcome_poisson_baseline",
+      "metric": "rmse",
+      "n": 82,
+      "value": 7246.6556070999395
+    },
+    {
+      "subgroup_type": "artist_frequency",
+      "subgroup": "multi_song_artist",
+      "model": "platform_outcome_random_forest_alternative",
+      "metric": "mae",
+      "n": 82,
+      "value": 3219.970758891679
+    },
+    {
+      "subgroup_type": "artist_frequency",
+      "subgroup": "multi_song_artist",
+      "model": "platform_outcome_random_forest_alternative",
+      "metric": "r2",
+      "n": 82,
+      "value": 0.5169976361959673
+    },
+    {
+      "subgroup_type": "artist_frequency",
+      "subgroup": "multi_song_artist",
+      "model": "platform_outcome_random_forest_alternative",
+      "metric": "rmse",
+      "n": 82,
+      "value": 5388.947269195616
+    },
+    {
+      "subgroup_type": "artist_frequency",
+      "subgroup": "multi_song_artist",
+      "model": "streams_random_forest_alternative",
+      "metric": "mae",
+      "n": 82,
+      "value": 281143209.5521974
+    },
+    {
+      "subgroup_type": "artist_frequency",
+      "subgroup": "multi_song_artist",
+      "model": "streams_random_forest_alternative",
+      "metric": "r2",
+      "n": 82,
+      "value": 0.3914585210265025
+    },
+    {
+      "subgroup_type": "artist_frequency",
+      "subgroup": "multi_song_artist",
+      "model": "streams_random_forest_alternative",
+      "metric": "rmse",
+      "n": 82,
+      "value": 472175784.1629267
+    },
+    {
+      "subgroup_type": "artist_frequency",
+      "subgroup": "multi_song_artist",
+      "model": "streams_ridge_baseline",
+      "metric": "mae",
+      "n": 82,
+      "value": 412243623.5716315
+    },
+    {
+      "subgroup_type": "artist_frequency",
+      "subgroup": "multi_song_artist",
+      "model": "streams_ridge_baseline",
+      "metric": "r2",
+      "n": 82,
+      "value": -0.12723203970118593
+    },
+    {
+      "subgroup_type": "artist_frequency",
+      "subgroup": "multi_song_artist",
+      "model": "streams_ridge_baseline",
+      "metric": "rmse",
+      "n": 82,
+      "value": 641997389.959067
+    },
+    {
+      "subgroup_type": "artist_frequency",
+      "subgroup": "single_appearance_artist",
+      "model": "platform_outcome_poisson_baseline",
+      "metric": "mae",
+      "n": 108,
+      "value": 4696.036272043554
+    },
+    {
+      "subgroup_type": "artist_frequency",
+      "subgroup": "single_appearance_artist",
+      "model": "platform_outcome_poisson_baseline",
+      "metric": "r2",
+      "n": 108,
+      "value": -0.7564499077315621
+    },
+    {
+      "subgroup_type": "artist_frequency",
+      "subgroup": "single_appearance_artist",
+      "model": "platform_outcome_poisson_baseline",
+      "metric": "rmse",
+      "n": 108,
+      "value": 8899.32690884515
+    },
+    {
+      "subgroup_type": "artist_frequency",
+      "subgroup": "single_appearance_artist",
+      "model": "platform_outcome_random_forest_alternative",
+      "metric": "mae",
+      "n": 108,
+      "value": 3540.651093945613
+    },
+    {
+      "subgroup_type": "artist_frequency",
+      "subgroup": "single_appearance_artist",
+      "model": "platform_outcome_random_forest_alternative",
+      "metric": "r2",
+      "n": 108,
+      "value": 0.32376377658180877
+    },
+    {
+      "subgroup_type": "artist_frequency",
+      "subgroup": "single_appearance_artist",
+      "model": "platform_outcome_random_forest_alternative",
+      "metric": "rmse",
+      "n": 108,
+      "value": 6095.300711207728
+    },
+    {
+      "subgroup_type": "artist_frequency",
+      "subgroup": "single_appearance_artist",
+      "model": "streams_random_forest_alternative",
+      "metric": "mae",
+      "n": 108,
+      "value": 247254284.87324607
+    },
+    {
+      "subgroup_type": "artist_frequency",
+      "subgroup": "single_appearance_artist",
+      "model": "streams_random_forest_alternative",
+      "metric": "r2",
+      "n": 108,
+      "value": 0.3470121937143897
+    },
+    {
+      "subgroup_type": "artist_frequency",
+      "subgroup": "single_appearance_artist",
+      "model": "streams_random_forest_alternative",
+      "metric": "rmse",
+      "n": 108,
+      "value": 415980180.5477642
+    },
+    {
+      "subgroup_type": "artist_frequency",
+      "subgroup": "single_appearance_artist",
+      "model": "streams_ridge_baseline",
+      "metric": "mae",
+      "n": 108,
+      "value": 324674998.4508744
+    },
+    {
+      "subgroup_type": "artist_frequency",
+      "subgroup": "single_appearance_artist",
+      "model": "streams_ridge_baseline",
+      "metric": "r2",
+      "n": 108,
+      "value": -0.12723383164485497
+    },
+    {
+      "subgroup_type": "artist_frequency",
+      "subgroup": "single_appearance_artist",
+      "model": "streams_ridge_baseline",
+      "metric": "rmse",
+      "n": 108,
+      "value": 547263152.371457
+    },
+    {
+      "subgroup_type": "platform_data_availability",
+      "subgroup": "complete_records",
+      "model": "platform_outcome_poisson_baseline",
+      "metric": "mae",
+      "n": 163,
+      "value": 4541.3219646170965
+    },
+    {
+      "subgroup_type": "platform_data_availability",
+      "subgroup": "complete_records",
+      "model": "platform_outcome_poisson_baseline",
+      "metric": "r2",
+      "n": 163,
+      "value": -0.3996057217712028
+    },
+    {
+      "subgroup_type": "platform_data_availability",
+      "subgroup": "complete_records",
+      "model": "platform_outcome_poisson_baseline",
+      "metric": "rmse",
+      "n": 163,
+      "value": 8243.53739175171
+    },
+    {
+      "subgroup_type": "platform_data_availability",
+      "subgroup": "complete_records",
+      "model": "platform_outcome_random_forest_alternative",
+      "metric": "mae",
+      "n": 163,
+      "value": 3220.6125377232142
+    },
+    {
+      "subgroup_type": "platform_data_availability",
+      "subgroup": "complete_records",
+      "model": "platform_outcome_random_forest_alternative",
+      "metric": "r2",
+      "n": 163,
+      "value": 0.4596898139708294
+    },
+    {
+      "subgroup_type": "platform_data_availability",
+      "subgroup": "complete_records",
+      "model": "platform_outcome_random_forest_alternative",
+      "metric": "rmse",
+      "n": 163,
+      "value": 5580.750256170355
+    },
+    {
+      "subgroup_type": "platform_data_availability",
+      "subgroup": "complete_records",
+      "model": "streams_random_forest_alternative",
+      "metric": "mae",
+      "n": 163,
+      "value": 238576598.92333478
+    },
+    {
+      "subgroup_type": "platform_data_availability",
+      "subgroup": "complete_records",
+      "model": "streams_random_forest_alternative",
+      "metric": "r2",
+      "n": 163,
+      "value": 0.41201141960610393
+    },
+    {
+      "subgroup_type": "platform_data_availability",
+      "subgroup": "complete_records",
+      "model": "streams_random_forest_alternative",
+      "metric": "rmse",
+      "n": 163,
+      "value": 399059270.87298185
+    },
+    {
+      "subgroup_type": "platform_data_availability",
+      "subgroup": "complete_records",
+      "model": "streams_ridge_baseline",
+      "metric": "mae",
+      "n": 163,
+      "value": 331431654.8956844
+    },
+    {
+      "subgroup_type": "platform_data_availability",
+      "subgroup": "complete_records",
+      "model": "streams_ridge_baseline",
+      "metric": "r2",
+      "n": 163,
+      "value": -0.12242029051606125
+    },
+    {
+      "subgroup_type": "platform_data_availability",
+      "subgroup": "complete_records",
+      "model": "streams_ridge_baseline",
+      "metric": "rmse",
+      "n": 163,
+      "value": 548249205.8149909
+    },
+    {
+      "subgroup_type": "platform_data_availability",
+      "subgroup": "key_missing",
+      "model": "platform_outcome_poisson_baseline",
+      "metric": "mae",
+      "n": 19,
+      "value": 4270.531082210149
+    },
+    {
+      "subgroup_type": "platform_data_availability",
+      "subgroup": "key_missing",
+      "model": "platform_outcome_poisson_baseline",
+      "metric": "r2",
+      "n": 19,
+      "value": -0.24566985963740853
+    },
+    {
+      "subgroup_type": "platform_data_availability",
+      "subgroup": "key_missing",
+      "model": "platform_outcome_poisson_baseline",
+      "metric": "rmse",
+      "n": 19,
+      "value": 6554.983007845522
+    },
+    {
+      "subgroup_type": "platform_data_availability",
+      "subgroup": "key_missing",
+      "model": "platform_outcome_random_forest_alternative",
+      "metric": "mae",
+      "n": 19,
+      "value": 3242.423509988197
+    },
+    {
+      "subgroup_type": "platform_data_availability",
+      "subgroup": "key_missing",
+      "model": "platform_outcome_random_forest_alternative",
+      "metric": "r2",
+      "n": 19,
+      "value": -0.11473759842709981
+    },
+    {
+      "subgroup_type": "platform_data_availability",
+      "subgroup": "key_missing",
+      "model": "platform_outcome_random_forest_alternative",
+      "metric": "rmse",
+      "n": 19,
+      "value": 5366.193036115629
+    },
+    {
+      "subgroup_type": "platform_data_availability",
+      "subgroup": "key_missing",
+      "model": "streams_random_forest_alternative",
+      "metric": "mae",
+      "n": 19,
+      "value": 241763623.20092544
+    },
+    {
+      "subgroup_type": "platform_data_availability",
+      "subgroup": "key_missing",
+      "model": "streams_random_forest_alternative",
+      "metric": "r2",
+      "n": 19,
+      "value": 0.34071957155624966
+    },
+    {
+      "subgroup_type": "platform_data_availability",
+      "subgroup": "key_missing",
+      "model": "streams_random_forest_alternative",
+      "metric": "rmse",
+      "n": 19,
+      "value": 394442977.6748304
+    },
+    {
+      "subgroup_type": "platform_data_availability",
+      "subgroup": "key_missing",
+      "model": "streams_ridge_baseline",
+      "metric": "mae",
+      "n": 19,
+      "value": 332790643.06235987
+    },
+    {
+      "subgroup_type": "platform_data_availability",
+      "subgroup": "key_missing",
+      "model": "streams_ridge_baseline",
+      "metric": "r2",
+      "n": 19,
+      "value": -0.14492465557636985
+    },
+    {
+      "subgroup_type": "platform_data_availability",
+      "subgroup": "key_missing",
+      "model": "streams_ridge_baseline",
+      "metric": "rmse",
+      "n": 19,
+      "value": 516829545.8382951
+    },
+    {
+      "subgroup_type": "platform_data_availability",
+      "subgroup": "key_present",
+      "model": "platform_outcome_poisson_baseline",
+      "metric": "mae",
+      "n": 171,
+      "value": 4705.167976676724
+    },
+    {
+      "subgroup_type": "platform_data_availability",
+      "subgroup": "key_present",
+      "model": "platform_outcome_poisson_baseline",
+      "metric": "r2",
+      "n": 171,
+      "value": -0.310150530298877
+    },
+    {
+      "subgroup_type": "platform_data_availability",
+      "subgroup": "key_present",
+      "model": "platform_outcome_poisson_baseline",
+      "metric": "rmse",
+      "n": 171,
+      "value": 8393.06914867165
+    },
+    {
+      "subgroup_type": "platform_data_availability",
+      "subgroup": "key_present",
+      "model": "platform_outcome_random_forest_alternative",
+      "metric": "mae",
+      "n": 171,
+      "value": 3417.376283035181
+    },
+    {
+      "subgroup_type": "platform_data_availability",
+      "subgroup": "key_present",
+      "model": "platform_outcome_random_forest_alternative",
+      "metric": "r2",
+      "n": 171,
+      "value": 0.4347589762055287
+    },
+    {
+      "subgroup_type": "platform_data_availability",
+      "subgroup": "key_present",
+      "model": "platform_outcome_random_forest_alternative",
+      "metric": "rmse",
+      "n": 171,
+      "value": 5864.727395043958
+    },
+    {
+      "subgroup_type": "platform_data_availability",
+      "subgroup": "key_present",
+      "model": "streams_random_forest_alternative",
+      "metric": "mae",
+      "n": 171,
+      "value": 264431323.53067526
+    },
+    {
+      "subgroup_type": "platform_data_availability",
+      "subgroup": "key_present",
+      "model": "streams_random_forest_alternative",
+      "metric": "r2",
+      "n": 171,
+      "value": 0.37765427615966257
+    },
+    {
+      "subgroup_type": "platform_data_availability",
+      "subgroup": "key_present",
+      "model": "streams_random_forest_alternative",
+      "metric": "rmse",
+      "n": 171,
+      "value": 448076630.27442104
+    },
+    {
+      "subgroup_type": "platform_data_availability",
+      "subgroup": "key_present",
+      "model": "streams_ridge_baseline",
+      "metric": "mae",
+      "n": 171,
+      "value": 365732205.0490283
+    },
+    {
+      "subgroup_type": "platform_data_availability",
+      "subgroup": "key_present",
+      "model": "streams_ridge_baseline",
+      "metric": "r2",
+      "n": 171,
+      "value": -0.12842340875620317
+    },
+    {
+      "subgroup_type": "platform_data_availability",
+      "subgroup": "key_present",
+      "model": "streams_ridge_baseline",
+      "metric": "rmse",
+      "n": 171,
+      "value": 602864615.6369864
+    },
+    {
+      "subgroup_type": "platform_data_availability",
+      "subgroup": "shazam_missing",
+      "model": "platform_outcome_poisson_baseline",
+      "metric": "mae",
+      "n": 10,
+      "value": 8275.932790560946
+    },
+    {
+      "subgroup_type": "platform_data_availability",
+      "subgroup": "shazam_missing",
+      "model": "platform_outcome_poisson_baseline",
+      "metric": "r2",
+      "n": 10,
+      "value": -1.2636222471255636
+    },
+    {
+      "subgroup_type": "platform_data_availability",
+      "subgroup": "shazam_missing",
+      "model": "platform_outcome_poisson_baseline",
+      "metric": "rmse",
+      "n": 10,
+      "value": 11293.391912696186
+    },
+    {
+      "subgroup_type": "platform_data_availability",
+      "subgroup": "shazam_missing",
+      "model": "platform_outcome_random_forest_alternative",
+      "metric": "mae",
+      "n": 10,
+      "value": 7077.521838362191
+    },
+    {
+      "subgroup_type": "platform_data_availability",
+      "subgroup": "shazam_missing",
+      "model": "platform_outcome_random_forest_alternative",
+      "metric": "r2",
+      "n": 10,
+      "value": -0.4815260164411132
+    },
+    {
+      "subgroup_type": "platform_data_availability",
+      "subgroup": "shazam_missing",
+      "model": "platform_outcome_random_forest_alternative",
+      "metric": "rmse",
+      "n": 10,
+      "value": 9266.016016044838
+    },
+    {
+      "subgroup_type": "platform_data_availability",
+      "subgroup": "shazam_missing",
+      "model": "streams_random_forest_alternative",
+      "metric": "mae",
+      "n": 10,
+      "value": 725462641.9410398
+    },
+    {
+      "subgroup_type": "platform_data_availability",
+      "subgroup": "shazam_missing",
+      "model": "streams_random_forest_alternative",
+      "metric": "r2",
+      "n": 10,
+      "value": -1.0625763731726294
+    },
+    {
+      "subgroup_type": "platform_data_availability",
+      "subgroup": "shazam_missing",
+      "model": "streams_random_forest_alternative",
+      "metric": "rmse",
+      "n": 10,
+      "value": 940252543.7162164
+    },
+    {
+      "subgroup_type": "platform_data_availability",
+      "subgroup": "shazam_missing",
+      "model": "streams_ridge_baseline",
+      "metric": "mae",
+      "n": 10,
+      "value": 988876646.756786
+    },
+    {
+      "subgroup_type": "platform_data_availability",
+      "subgroup": "shazam_missing",
+      "model": "streams_ridge_baseline",
+      "metric": "r2",
+      "n": 10,
+      "value": -2.4492007269445306
+    },
+    {
+      "subgroup_type": "platform_data_availability",
+      "subgroup": "shazam_missing",
+      "model": "streams_ridge_baseline",
+      "metric": "rmse",
+      "n": 10,
+      "value": 1206013078.7236354
+    },
+    {
+      "subgroup_type": "platform_data_availability",
+      "subgroup": "shazam_present",
+      "model": "platform_outcome_poisson_baseline",
+      "metric": "mae",
+      "n": 180,
+      "value": 4469.6237854115225
+    },
+    {
+      "subgroup_type": "platform_data_availability",
+      "subgroup": "shazam_present",
+      "model": "platform_outcome_poisson_baseline",
+      "metric": "r2",
+      "n": 180,
+      "value": -0.3825067315028336
+    },
+    {
+      "subgroup_type": "platform_data_availability",
+      "subgroup": "shazam_present",
+      "model": "platform_outcome_poisson_baseline",
+      "metric": "rmse",
+      "n": 180,
+      "value": 8059.426623185534
+    },
+    {
+      "subgroup_type": "platform_data_availability",
+      "subgroup": "shazam_present",
+      "model": "platform_outcome_random_forest_alternative",
+      "metric": "mae",
+      "n": 180,
+      "value": 3185.8631547156024
+    },
+    {
+      "subgroup_type": "platform_data_availability",
+      "subgroup": "shazam_present",
+      "model": "platform_outcome_random_forest_alternative",
+      "metric": "r2",
+      "n": 180,
+      "value": 0.4504261803340183
+    },
+    {
+      "subgroup_type": "platform_data_availability",
+      "subgroup": "shazam_present",
+      "model": "platform_outcome_random_forest_alternative",
+      "metric": "rmse",
+      "n": 180,
+      "value": 5525.367133110544
+    },
+    {
+      "subgroup_type": "platform_data_availability",
+      "subgroup": "shazam_present",
+      "model": "streams_random_forest_alternative",
+      "metric": "mae",
+      "n": 180,
+      "value": 236987177.37387615
+    },
+    {
+      "subgroup_type": "platform_data_availability",
+      "subgroup": "shazam_present",
+      "model": "streams_random_forest_alternative",
+      "metric": "r2",
+      "n": 180,
+      "value": 0.4081109486937842
+    },
+    {
+      "subgroup_type": "platform_data_availability",
+      "subgroup": "shazam_present",
+      "model": "streams_random_forest_alternative",
+      "metric": "rmse",
+      "n": 180,
+      "value": 397591681.24543965
+    },
+    {
+      "subgroup_type": "platform_data_availability",
+      "subgroup": "shazam_present",
+      "model": "streams_ridge_baseline",
+      "metric": "mae",
+      "n": 180,
+      "value": 328665115.16024905
+    },
+    {
+      "subgroup_type": "platform_data_availability",
+      "subgroup": "shazam_present",
+      "model": "streams_ridge_baseline",
+      "metric": "r2",
+      "n": 180,
+      "value": -0.11345333378129883
+    },
+    {
+      "subgroup_type": "platform_data_availability",
+      "subgroup": "shazam_present",
+      "model": "streams_ridge_baseline",
+      "metric": "rmse",
+      "n": 180,
+      "value": 542120914.2747285
+    },
+    {
+      "subgroup_type": "release_timing",
+      "subgroup": "2000-2009",
+      "model": "platform_outcome_poisson_baseline",
+      "metric": "mae",
+      "n": 4,
+      "value": 12459.457365350869
+    },
+    {
+      "subgroup_type": "release_timing",
+      "subgroup": "2000-2009",
+      "model": "platform_outcome_poisson_baseline",
+      "metric": "r2",
+      "n": 4,
+      "value": -14.524791272688253
+    },
+    {
+      "subgroup_type": "release_timing",
+      "subgroup": "2000-2009",
+      "model": "platform_outcome_poisson_baseline",
+      "metric": "rmse",
+      "n": 4,
+      "value": 14087.563294686817
+    },
+    {
+      "subgroup_type": "release_timing",
+      "subgroup": "2000-2009",
+      "model": "platform_outcome_random_forest_alternative",
+      "metric": "mae",
+      "n": 4,
+      "value": 9403.16063642842
+    },
+    {
+      "subgroup_type": "release_timing",
+      "subgroup": "2000-2009",
+      "model": "platform_outcome_random_forest_alternative",
+      "metric": "r2",
+      "n": 4,
+      "value": -4.999418529175171
+    },
+    {
+      "subgroup_type": "release_timing",
+      "subgroup": "2000-2009",
+      "model": "platform_outcome_random_forest_alternative",
+      "metric": "rmse",
+      "n": 4,
+      "value": 11000.982463341616
+    },
+    {
+      "subgroup_type": "release_timing",
+      "subgroup": "2000-2009",
+      "model": "streams_random_forest_alternative",
+      "metric": "mae",
+      "n": 4,
+      "value": 514561362.9163686
+    },
+    {
+      "subgroup_type": "release_timing",
+      "subgroup": "2000-2009",
+      "model": "streams_random_forest_alternative",
+      "metric": "r2",
+      "n": 4,
+      "value": -1.8355547315116092
+    },
+    {
+      "subgroup_type": "release_timing",
+      "subgroup": "2000-2009",
+      "model": "streams_random_forest_alternative",
+      "metric": "rmse",
+      "n": 4,
+      "value": 566445126.1740077
+    },
+    {
+      "subgroup_type": "release_timing",
+      "subgroup": "2000-2009",
+      "model": "streams_ridge_baseline",
+      "metric": "mae",
+      "n": 4,
+      "value": 721807436.3354808
+    },
+    {
+      "subgroup_type": "release_timing",
+      "subgroup": "2000-2009",
+      "model": "streams_ridge_baseline",
+      "metric": "r2",
+      "n": 4,
+      "value": -5.805656625839769
+    },
+    {
+      "subgroup_type": "release_timing",
+      "subgroup": "2000-2009",
+      "model": "streams_ridge_baseline",
+      "metric": "rmse",
+      "n": 4,
+      "value": 784545639.214075
+    },
+    {
+      "subgroup_type": "release_timing",
+      "subgroup": "2010-2019",
+      "model": "platform_outcome_poisson_baseline",
+      "metric": "mae",
+      "n": 30,
+      "value": 8601.351460076845
+    },
+    {
+      "subgroup_type": "release_timing",
+      "subgroup": "2010-2019",
+      "model": "platform_outcome_poisson_baseline",
+      "metric": "r2",
+      "n": 30,
+      "value": -0.38268330966853303
+    },
+    {
+      "subgroup_type": "release_timing",
+      "subgroup": "2010-2019",
+      "model": "platform_outcome_poisson_baseline",
+      "metric": "rmse",
+      "n": 30,
+      "value": 12557.761375034837
+    },
+    {
+      "subgroup_type": "release_timing",
+      "subgroup": "2010-2019",
+      "model": "platform_outcome_random_forest_alternative",
+      "metric": "mae",
+      "n": 30,
+      "value": 8236.964191335665
+    },
+    {
+      "subgroup_type": "release_timing",
+      "subgroup": "2010-2019",
+      "model": "platform_outcome_random_forest_alternative",
+      "metric": "r2",
+      "n": 30,
+      "value": 0.04746013632805765
+    },
+    {
+      "subgroup_type": "release_timing",
+      "subgroup": "2010-2019",
+      "model": "platform_outcome_random_forest_alternative",
+      "metric": "rmse",
+      "n": 30,
+      "value": 10378.607770427767
+    },
+    {
+      "subgroup_type": "release_timing",
+      "subgroup": "2010-2019",
+      "model": "streams_random_forest_alternative",
+      "metric": "mae",
+      "n": 30,
+      "value": 622822138.0643224
+    },
+    {
+      "subgroup_type": "release_timing",
+      "subgroup": "2010-2019",
+      "model": "streams_random_forest_alternative",
+      "metric": "r2",
+      "n": 30,
+      "value": -0.18129594946654795
+    },
+    {
+      "subgroup_type": "release_timing",
+      "subgroup": "2010-2019",
+      "model": "streams_random_forest_alternative",
+      "metric": "rmse",
+      "n": 30,
+      "value": 824421351.9021719
+    },
+    {
+      "subgroup_type": "release_timing",
+      "subgroup": "2010-2019",
+      "model": "streams_ridge_baseline",
+      "metric": "mae",
+      "n": 30,
+      "value": 853107987.0633483
+    },
+    {
+      "subgroup_type": "release_timing",
+      "subgroup": "2010-2019",
+      "model": "streams_ridge_baseline",
+      "metric": "r2",
+      "n": 30,
+      "value": -1.2125886758348128
+    },
+    {
+      "subgroup_type": "release_timing",
+      "subgroup": "2010-2019",
+      "model": "streams_ridge_baseline",
+      "metric": "rmse",
+      "n": 30,
+      "value": 1123381497.065949
+    },
+    {
+      "subgroup_type": "release_timing",
+      "subgroup": "2020+",
+      "model": "platform_outcome_poisson_baseline",
+      "metric": "mae",
+      "n": 146,
+      "value": 2913.286792313876
+    },
+    {
+      "subgroup_type": "release_timing",
+      "subgroup": "2020+",
+      "model": "platform_outcome_poisson_baseline",
+      "metric": "r2",
+      "n": 146,
+      "value": -0.6588274058453751
+    },
+    {
+      "subgroup_type": "release_timing",
+      "subgroup": "2020+",
+      "model": "platform_outcome_poisson_baseline",
+      "metric": "rmse",
+      "n": 146,
+      "value": 3770.2691593608865
+    },
+    {
+      "subgroup_type": "release_timing",
+      "subgroup": "2020+",
+      "model": "platform_outcome_random_forest_alternative",
+      "metric": "mae",
+      "n": 146,
+      "value": 1802.6669188629828
+    },
+    {
+      "subgroup_type": "release_timing",
+      "subgroup": "2020+",
+      "model": "platform_outcome_random_forest_alternative",
+      "metric": "r2",
+      "n": 146,
+      "value": 0.14677738175730207
+    },
+    {
+      "subgroup_type": "release_timing",
+      "subgroup": "2020+",
+      "model": "platform_outcome_random_forest_alternative",
+      "metric": "rmse",
+      "n": 146,
+      "value": 2720.3346453773183
+    },
+    {
+      "subgroup_type": "release_timing",
+      "subgroup": "2020+",
+      "model": "streams_random_forest_alternative",
+      "metric": "mae",
+      "n": 146,
+      "value": 171054854.81418797
+    },
+    {
+      "subgroup_type": "release_timing",
+      "subgroup": "2020+",
+      "model": "streams_random_forest_alternative",
+      "metric": "r2",
+      "n": 146,
+      "value": 0.32627599224516607
+    },
+    {
+      "subgroup_type": "release_timing",
+      "subgroup": "2020+",
+      "model": "streams_random_forest_alternative",
+      "metric": "rmse",
+      "n": 146,
+      "value": 292657875.48697096
+    },
+    {
+      "subgroup_type": "release_timing",
+      "subgroup": "2020+",
+      "model": "streams_ridge_baseline",
+      "metric": "mae",
+      "n": 146,
+      "value": 231060555.3371813
+    },
+    {
+      "subgroup_type": "release_timing",
+      "subgroup": "2020+",
+      "model": "streams_ridge_baseline",
+      "metric": "r2",
+      "n": 146,
+      "value": -0.05471786946059521
+    },
+    {
+      "subgroup_type": "release_timing",
+      "subgroup": "2020+",
+      "model": "streams_ridge_baseline",
+      "metric": "rmse",
+      "n": 146,
+      "value": 366180546.1852207
+    },
+    {
+      "subgroup_type": "release_timing",
+      "subgroup": "pre-2000",
+      "model": "platform_outcome_poisson_baseline",
+      "metric": "mae",
+      "n": 9,
+      "value": 17367.44236042062
+    },
+    {
+      "subgroup_type": "release_timing",
+      "subgroup": "pre-2000",
+      "model": "platform_outcome_poisson_baseline",
+      "metric": "r2",
+      "n": 9,
+      "value": -11.181449366388067
+    },
+    {
+      "subgroup_type": "release_timing",
+      "subgroup": "pre-2000",
+      "model": "platform_outcome_poisson_baseline",
+      "metric": "rmse",
+      "n": 9,
+      "value": 22997.108443086658
+    },
+    {
+      "subgroup_type": "release_timing",
+      "subgroup": "pre-2000",
+      "model": "platform_outcome_random_forest_alternative",
+      "metric": "mae",
+      "n": 9,
+      "value": 9664.67027646308
+    },
+    {
+      "subgroup_type": "release_timing",
+      "subgroup": "pre-2000",
+      "model": "platform_outcome_random_forest_alternative",
+      "metric": "r2",
+      "n": 9,
+      "value": -0.0491648637270803
+    },
+    {
+      "subgroup_type": "release_timing",
+      "subgroup": "pre-2000",
+      "model": "platform_outcome_random_forest_alternative",
+      "metric": "rmse",
+      "n": 9,
+      "value": 12090.579313013779
+    },
+    {
+      "subgroup_type": "release_timing",
+      "subgroup": "pre-2000",
+      "model": "streams_random_forest_alternative",
+      "metric": "mae",
+      "n": 9,
+      "value": 409087928.4530885
+    },
+    {
+      "subgroup_type": "release_timing",
+      "subgroup": "pre-2000",
+      "model": "streams_random_forest_alternative",
+      "metric": "r2",
+      "n": 9,
+      "value": -0.04297242986320238
+    },
+    {
+      "subgroup_type": "release_timing",
+      "subgroup": "pre-2000",
+      "model": "streams_random_forest_alternative",
+      "metric": "rmse",
+      "n": 9,
+      "value": 519928346.38465345
+    },
+    {
+      "subgroup_type": "release_timing",
+      "subgroup": "pre-2000",
+      "model": "streams_ridge_baseline",
+      "metric": "mae",
+      "n": 9,
+      "value": 717830988.1949973
+    },
+    {
+      "subgroup_type": "release_timing",
+      "subgroup": "pre-2000",
+      "model": "streams_ridge_baseline",
+      "metric": "r2",
+      "n": 9,
+      "value": -2.9914827893536495
+    },
+    {
+      "subgroup_type": "release_timing",
+      "subgroup": "pre-2000",
+      "model": "streams_ridge_baseline",
+      "metric": "rmse",
+      "n": 9,
+      "value": 841625919.28538
+    }
+  ],
+  "outcome_specifications": [
+    {
+      "outcome": "streams",
+      "outcome_type": "regression",
+      "target_semantics": "continuous (streams count, log1p-transformed for fitting)",
+      "transform": "log1p",
+      "n_predictors": 40,
+      "candidate_models": [
+        "streams_ridge_baseline",
+        "streams_random_forest_alternative"
+      ],
+      "metrics": [
+        "rmse",
+        "mae",
+        "r2"
+      ],
+      "summary": {
+        "primary_metric": "r2",
+        "per_subgroup": {
+          "release_timing": {
+            "pre-2000": {
+              "streams_ridge_baseline": {
+                "rmse": {
+                  "mean": 841625919.28538,
+                  "std": 362332027.7133588,
+                  "min": 475197226.3472474,
+                  "max": 1909140053.9331608,
+                  "n_folds": 15,
+                  "n_mean": 9.6
+                },
+                "mae": {
+                  "mean": 717830988.1949973,
+                  "std": 283905756.29267997,
+                  "min": 395660520.92780775,
+                  "max": 1506466375.7581804,
+                  "n_folds": 15,
+                  "n_mean": 9.6
+                },
+                "r2": {
+                  "mean": -2.9914827893536495,
+                  "std": 6.137356791037408,
+                  "min": -24.241569231759684,
+                  "max": 0.020778512650301395,
+                  "n_folds": 15,
+                  "n_mean": 9.6
+                }
+              },
+              "streams_random_forest_alternative": {
+                "rmse": {
+                  "mean": 519928346.38465345,
+                  "std": 159236816.28736764,
+                  "min": 266285355.68467814,
+                  "max": 897410735.3349948,
+                  "n_folds": 15,
+                  "n_mean": 9.6
+                },
+                "mae": {
+                  "mean": 409087928.4530885,
+                  "std": 123385042.77293737,
+                  "min": 220036007.20772374,
+                  "max": 699011049.4440275,
+                  "n_folds": 15,
+                  "n_mean": 9.6
+                },
+                "r2": {
+                  "mean": -0.04297242986320238,
+                  "std": 0.40753053034173004,
+                  "min": -0.8868644632634939,
+                  "max": 0.470247120645783,
+                  "n_folds": 15,
+                  "n_mean": 9.6
+                }
+              }
+            },
+            "2000-2009": {
+              "streams_ridge_baseline": {
+                "rmse": {
+                  "mean": 784545639.214075,
+                  "std": 229499063.3805297,
+                  "min": 425421442.75182784,
+                  "max": 1141761388.213519,
+                  "n_folds": 15,
+                  "n_mean": 4.0
+                },
+                "mae": {
+                  "mean": 721807436.3354808,
+                  "std": 247370460.8810146,
+                  "min": 369925539.7129984,
+                  "max": 1141761388.213519,
+                  "n_folds": 15,
+                  "n_mean": 4.0
+                },
+                "r2": {
+                  "mean": -5.805656625839769,
+                  "std": 9.924259064982955,
+                  "min": -30.33473583263616,
+                  "max": 0.23034005407193026,
+                  "n_folds": 14,
+                  "n_mean": 4.0
+                }
+              },
+              "streams_random_forest_alternative": {
+                "rmse": {
+                  "mean": 566445126.1740077,
+                  "std": 119248056.29579505,
+                  "min": 428908526.52902555,
+                  "max": 821978101.6780335,
+                  "n_folds": 15,
+                  "n_mean": 4.0
+                },
+                "mae": {
+                  "mean": 514561362.9163686,
+                  "std": 130570865.92006767,
+                  "min": 309650907.9063681,
+                  "max": 811693737.9309268,
+                  "n_folds": 15,
+                  "n_mean": 4.0
+                },
+                "r2": {
+                  "mean": -1.8355547315116092,
+                  "std": 2.888388282855729,
+                  "min": -8.923399337981754,
+                  "max": 0.21686947611392715,
+                  "n_folds": 14,
+                  "n_mean": 4.0
+                }
+              }
+            },
+            "2010-2019": {
+              "streams_ridge_baseline": {
+                "rmse": {
+                  "mean": 1123381497.065949,
+                  "std": 118162675.93726473,
+                  "min": 928946622.1849482,
+                  "max": 1310208415.3206334,
+                  "n_folds": 15,
+                  "n_mean": 30.2
+                },
+                "mae": {
+                  "mean": 853107987.0633483,
+                  "std": 99431789.41208965,
+                  "min": 722432325.5673404,
+                  "max": 1048371995.3590012,
+                  "n_folds": 15,
+                  "n_mean": 30.2
+                },
+                "r2": {
+                  "mean": -1.2125886758348128,
+                  "std": 0.2927083995625753,
+                  "min": -1.7613877348987992,
+                  "max": -0.8129585679216114,
+                  "n_folds": 15,
+                  "n_mean": 30.2
+                }
+              },
+              "streams_random_forest_alternative": {
+                "rmse": {
+                  "mean": 824421351.9021719,
+                  "std": 109369993.796854,
+                  "min": 676191747.9580464,
+                  "max": 981341484.3311511,
+                  "n_folds": 15,
+                  "n_mean": 30.2
+                },
+                "mae": {
+                  "mean": 622822138.0643224,
+                  "std": 88216886.845018,
+                  "min": 506947100.5624649,
+                  "max": 742465454.3792566,
+                  "n_folds": 15,
+                  "n_mean": 30.2
+                },
+                "r2": {
+                  "mean": -0.18129594946654795,
+                  "std": 0.13188493625548148,
+                  "min": -0.5123276160958121,
+                  "max": 0.009986013245117387,
+                  "n_folds": 15,
+                  "n_mean": 30.2
+                }
+              }
+            },
+            "2020+": {
+              "streams_ridge_baseline": {
+                "rmse": {
+                  "mean": 366180546.1852207,
+                  "std": 50935223.17757499,
+                  "min": 274063979.28582615,
+                  "max": 453351751.24980223,
+                  "n_folds": 15,
+                  "n_mean": 146.6
+                },
+                "mae": {
+                  "mean": 231060555.3371813,
+                  "std": 20921048.094270278,
+                  "min": 191218685.55327165,
+                  "max": 269843940.6855769,
+                  "n_folds": 15,
+                  "n_mean": 146.6
+                },
+                "r2": {
+                  "mean": -0.05471786946059521,
+                  "std": 0.045595064324477616,
+                  "min": -0.12803828704543707,
+                  "max": 0.011241900384209025,
+                  "n_folds": 15,
+                  "n_mean": 146.6
+                }
+              },
+              "streams_random_forest_alternative": {
+                "rmse": {
+                  "mean": 292657875.48697096,
+                  "std": 51396015.754249014,
+                  "min": 213746196.51273707,
+                  "max": 362413839.69281065,
+                  "n_folds": 15,
+                  "n_mean": 146.6
+                },
+                "mae": {
+                  "mean": 171054854.81418797,
+                  "std": 24781455.859739896,
+                  "min": 131772961.39549698,
+                  "max": 215699858.09571424,
+                  "n_folds": 15,
+                  "n_mean": 146.6
+                },
+                "r2": {
+                  "mean": 0.32627599224516607,
+                  "std": 0.10909702263499953,
+                  "min": 0.11998522197713435,
+                  "max": 0.50893191029294,
+                  "n_folds": 15,
+                  "n_mean": 146.6
+                }
+              }
+            }
+          },
+          "artist_frequency": {
+            "multi_song_artist": {
+              "streams_ridge_baseline": {
+                "rmse": {
+                  "mean": 641997389.959067,
+                  "std": 106725341.72577061,
+                  "min": 445957680.9939146,
+                  "max": 864805617.2909682,
+                  "n_folds": 15,
+                  "n_mean": 82.4
+                },
+                "mae": {
+                  "mean": 412243623.5716315,
+                  "std": 64083110.41324713,
+                  "min": 312009534.1281877,
+                  "max": 558886323.2898973,
+                  "n_folds": 15,
+                  "n_mean": 82.4
+                },
+                "r2": {
+                  "mean": -0.12723203970118593,
+                  "std": 0.1203144207510536,
+                  "min": -0.2889680767044944,
+                  "max": 0.09458839926560114,
+                  "n_folds": 15,
+                  "n_mean": 82.4
+                }
+              },
+              "streams_random_forest_alternative": {
+                "rmse": {
+                  "mean": 472175784.1629267,
+                  "std": 86244292.0807287,
+                  "min": 311894354.72983456,
+                  "max": 648997564.4098138,
+                  "n_folds": 15,
+                  "n_mean": 82.4
+                },
+                "mae": {
+                  "mean": 281143209.5521974,
+                  "std": 46845862.10507214,
+                  "min": 196720807.23209885,
+                  "max": 375473645.877569,
+                  "n_folds": 15,
+                  "n_mean": 82.4
+                },
+                "r2": {
+                  "mean": 0.3914585210265025,
+                  "std": 0.08194435391136576,
+                  "min": 0.2507232870584176,
+                  "max": 0.5453778579524584,
+                  "n_folds": 15,
+                  "n_mean": 82.4
+                }
+              }
+            },
+            "single_appearance_artist": {
+              "streams_ridge_baseline": {
+                "rmse": {
+                  "mean": 547263152.371457,
+                  "std": 87400802.75466481,
+                  "min": 396834015.8104916,
+                  "max": 670164641.6299273,
+                  "n_folds": 15,
+                  "n_mean": 108.0
+                },
+                "mae": {
+                  "mean": 324674998.4508744,
+                  "std": 37383673.88795018,
+                  "min": 263938672.31810334,
+                  "max": 374704269.38696706,
+                  "n_folds": 15,
+                  "n_mean": 108.0
+                },
+                "r2": {
+                  "mean": -0.12723383164485497,
+                  "std": 0.20903686932692023,
+                  "min": -0.6967692263973868,
+                  "max": 0.12720989817412676,
+                  "n_folds": 15,
+                  "n_mean": 108.0
+                }
+              },
+              "streams_random_forest_alternative": {
+                "rmse": {
+                  "mean": 415980180.5477642,
+                  "std": 48299710.228637606,
+                  "min": 331098991.96121925,
+                  "max": 492903090.0128324,
+                  "n_folds": 15,
+                  "n_mean": 108.0
+                },
+                "mae": {
+                  "mean": 247254284.87324607,
+                  "std": 26571801.910554443,
+                  "min": 208675840.05375925,
+                  "max": 314717148.7332594,
+                  "n_folds": 15,
+                  "n_mean": 108.0
+                },
+                "r2": {
+                  "mean": 0.3470121937143897,
+                  "std": 0.0639378627228834,
+                  "min": 0.23486271124139202,
+                  "max": 0.4218021244633675,
+                  "n_folds": 15,
+                  "n_mean": 108.0
+                }
+              }
+            }
+          },
+          "platform_data_availability": {
+            "key_missing": {
+              "streams_ridge_baseline": {
+                "rmse": {
+                  "mean": 516829545.8382951,
+                  "std": 117102270.20424175,
+                  "min": 306538799.8140435,
+                  "max": 715772157.35086,
+                  "n_folds": 15,
+                  "n_mean": 19.0
+                },
+                "mae": {
+                  "mean": 332790643.06235987,
+                  "std": 82300989.34410262,
+                  "min": 208120540.5544549,
+                  "max": 495031528.5300241,
+                  "n_folds": 15,
+                  "n_mean": 19.0
+                },
+                "r2": {
+                  "mean": -0.14492465557636985,
+                  "std": 0.3062756321749024,
+                  "min": -0.627791156568531,
+                  "max": 0.3931666764774625,
+                  "n_folds": 15,
+                  "n_mean": 19.0
+                }
+              },
+              "streams_random_forest_alternative": {
+                "rmse": {
+                  "mean": 394442977.6748304,
+                  "std": 133632805.2138329,
+                  "min": 153928430.98990965,
+                  "max": 628547675.9266328,
+                  "n_folds": 15,
+                  "n_mean": 19.0
+                },
+                "mae": {
+                  "mean": 241763623.20092544,
+                  "std": 92646590.03626569,
+                  "min": 96147064.10294993,
+                  "max": 407113348.57403004,
+                  "n_folds": 15,
+                  "n_mean": 19.0
+                },
+                "r2": {
+                  "mean": 0.34071957155624966,
+                  "std": 0.24773288574572186,
+                  "min": 0.014455434848963722,
+                  "max": 0.8696692864360482,
+                  "n_folds": 15,
+                  "n_mean": 19.0
+                }
+              }
+            },
+            "key_present": {
+              "streams_ridge_baseline": {
+                "rmse": {
+                  "mean": 602864615.6369864,
+                  "std": 50393005.97928962,
+                  "min": 510831927.14278233,
+                  "max": 684533183.5542403,
+                  "n_folds": 15,
+                  "n_mean": 171.4
+                },
+                "mae": {
+                  "mean": 365732205.0490283,
+                  "std": 24446905.77063243,
+                  "min": 325344696.51630855,
+                  "max": 405034495.1561759,
+                  "n_folds": 15,
+                  "n_mean": 171.4
+                },
+                "r2": {
+                  "mean": -0.12842340875620317,
+                  "std": 0.12267277692479521,
+                  "min": -0.4936162190711224,
+                  "max": 0.001729166044356134,
+                  "n_folds": 15,
+                  "n_mean": 171.4
+                }
+              },
+              "streams_random_forest_alternative": {
+                "rmse": {
+                  "mean": 448076630.27442104,
+                  "std": 37358315.626089275,
+                  "min": 400931672.53158474,
+                  "max": 511808077.60337263,
+                  "n_folds": 15,
+                  "n_mean": 171.4
+                },
+                "mae": {
+                  "mean": 264431323.53067526,
+                  "std": 21648501.844350122,
+                  "min": 228414750.1335919,
+                  "max": 303896733.64920986,
+                  "n_folds": 15,
+                  "n_mean": 171.4
+                },
+                "r2": {
+                  "mean": 0.37765427615966257,
+                  "std": 0.050506262155221957,
+                  "min": 0.27843227633704304,
+                  "max": 0.45757053432059347,
+                  "n_folds": 15,
+                  "n_mean": 171.4
+                }
+              }
+            },
+            "shazam_missing": {
+              "streams_ridge_baseline": {
+                "rmse": {
+                  "mean": 1206013078.7236354,
+                  "std": 237331319.64560747,
+                  "min": 731851620.1501071,
+                  "max": 1576863857.7508345,
+                  "n_folds": 15,
+                  "n_mean": 10.0
+                },
+                "mae": {
+                  "mean": 988876646.756786,
+                  "std": 223255569.95116445,
+                  "min": 559936738.5643898,
+                  "max": 1423138777.891875,
+                  "n_folds": 15,
+                  "n_mean": 10.0
+                },
+                "r2": {
+                  "mean": -2.4492007269445306,
+                  "std": 1.440482349435847,
+                  "min": -5.597346950629065,
+                  "max": -0.8720333167381866,
+                  "n_folds": 15,
+                  "n_mean": 10.0
+                }
+              },
+              "streams_random_forest_alternative": {
+                "rmse": {
+                  "mean": 940252543.7162164,
+                  "std": 188427884.84374076,
+                  "min": 576011086.9887573,
+                  "max": 1241647868.9130704,
+                  "n_folds": 15,
+                  "n_mean": 10.0
+                },
+                "mae": {
+                  "mean": 725462641.9410398,
+                  "std": 156602614.51298943,
+                  "min": 450603913.98321867,
+                  "max": 1040213850.7486298,
+                  "n_folds": 15,
+                  "n_mean": 10.0
+                },
+                "r2": {
+                  "mean": -1.0625763731726294,
+                  "std": 0.7932976742968747,
+                  "min": -3.0905134094711544,
+                  "max": -0.29713883457240353,
+                  "n_folds": 15,
+                  "n_mean": 10.0
+                }
+              }
+            },
+            "shazam_present": {
+              "streams_ridge_baseline": {
+                "rmse": {
+                  "mean": 542120914.2747285,
+                  "std": 34112061.426857345,
+                  "min": 476622953.7434622,
+                  "max": 596220845.1231521,
+                  "n_folds": 15,
+                  "n_mean": 180.4
+                },
+                "mae": {
+                  "mean": 328665115.16024905,
+                  "std": 17393794.542653456,
+                  "min": 299253096.94485396,
+                  "max": 355338395.9254072,
+                  "n_folds": 15,
+                  "n_mean": 180.4
+                },
+                "r2": {
+                  "mean": -0.11345333378129883,
+                  "std": 0.19707398755962985,
+                  "min": -0.75753776077063,
+                  "max": 0.05041988483623483,
+                  "n_folds": 15,
+                  "n_mean": 180.4
+                }
+              },
+              "streams_random_forest_alternative": {
+                "rmse": {
+                  "mean": 397591681.24543965,
+                  "std": 37742537.20511502,
+                  "min": 319013085.39031607,
+                  "max": 465670252.57984316,
+                  "n_folds": 15,
+                  "n_mean": 180.4
+                },
+                "mae": {
+                  "mean": 236987177.37387615,
+                  "std": 22995157.119252935,
+                  "min": 198940617.81364903,
+                  "max": 292493930.3204867,
+                  "n_folds": 15,
+                  "n_mean": 180.4
+                },
+                "r2": {
+                  "mean": 0.4081109486937842,
+                  "std": 0.06006261393884747,
+                  "min": 0.2955800990705897,
+                  "max": 0.509848997424386,
+                  "n_folds": 15,
+                  "n_mean": 180.4
+                }
+              }
+            },
+            "complete_records": {
+              "streams_ridge_baseline": {
+                "rmse": {
+                  "mean": 548249205.8149909,
+                  "std": 34091000.18275722,
+                  "min": 488940283.80603975,
+                  "max": 592446240.2559407,
+                  "n_folds": 15,
+                  "n_mean": 163.2
+                },
+                "mae": {
+                  "mean": 331431654.8956844,
+                  "std": 16267539.63228588,
+                  "min": 304194620.448695,
+                  "max": 354966053.2487317,
+                  "n_folds": 15,
+                  "n_mean": 163.2
+                },
+                "r2": {
+                  "mean": -0.12242029051606125,
+                  "std": 0.1917204430127988,
+                  "min": -0.7599609362562048,
+                  "max": 0.027549227866787263,
+                  "n_folds": 15,
+                  "n_mean": 163.2
+                }
+              },
+              "streams_random_forest_alternative": {
+                "rmse": {
+                  "mean": 399059270.87298185,
+                  "std": 38551662.38524134,
+                  "min": 319982466.19450575,
+                  "max": 479378279.15061307,
+                  "n_folds": 15,
+                  "n_mean": 163.2
+                },
+                "mae": {
+                  "mean": 238576598.92333478,
+                  "std": 21325423.92208751,
+                  "min": 198969147.42150703,
+                  "max": 280716343.2035077,
+                  "n_folds": 15,
+                  "n_mean": 163.2
+                },
+                "r2": {
+                  "mean": 0.41201141960610393,
+                  "std": 0.058805318499208975,
+                  "min": 0.31555084775002606,
+                  "max": 0.49693793863240987,
+                  "n_folds": 15,
+                  "n_mean": 163.2
+                }
+              }
+            }
+          }
+        },
+        "degradation": [
+          {
+            "subgroup_type": "release_timing",
+            "model": "streams_random_forest_alternative",
+            "metric": "r2",
+            "best_subgroup": "2020+",
+            "best_value": 0.32627599224516607,
+            "worst_subgroup": "2010-2019",
+            "worst_value": -0.18129594946654795,
+            "gap": 0.507571941711714
+          },
+          {
+            "subgroup_type": "release_timing",
+            "model": "streams_ridge_baseline",
+            "metric": "r2",
+            "best_subgroup": "2020+",
+            "best_value": -0.05471786946059521,
+            "worst_subgroup": "pre-2000",
+            "worst_value": -2.9914827893536495,
+            "gap": 2.9367649198930543
+          },
+          {
+            "subgroup_type": "artist_frequency",
+            "model": "streams_random_forest_alternative",
+            "metric": "r2",
+            "best_subgroup": "multi_song_artist",
+            "best_value": 0.3914585210265025,
+            "worst_subgroup": "single_appearance_artist",
+            "worst_value": 0.3470121937143897,
+            "gap": 0.04444632731211284
+          },
+          {
+            "subgroup_type": "artist_frequency",
+            "model": "streams_ridge_baseline",
+            "metric": "r2",
+            "best_subgroup": "multi_song_artist",
+            "best_value": -0.12723203970118593,
+            "worst_subgroup": "single_appearance_artist",
+            "worst_value": -0.12723383164485497,
+            "gap": 1.7919436690327917e-06
+          },
+          {
+            "subgroup_type": "platform_data_availability",
+            "model": "streams_random_forest_alternative",
+            "metric": "r2",
+            "best_subgroup": "complete_records",
+            "best_value": 0.41201141960610393,
+            "worst_subgroup": "shazam_missing",
+            "worst_value": -1.0625763731726294,
+            "gap": 1.4745877927787334
+          },
+          {
+            "subgroup_type": "platform_data_availability",
+            "model": "streams_ridge_baseline",
+            "metric": "r2",
+            "best_subgroup": "shazam_present",
+            "best_value": -0.11345333378129883,
+            "worst_subgroup": "shazam_missing",
+            "worst_value": -2.4492007269445306,
+            "gap": 2.3357473931632318
+          }
+        ],
+        "insufficient_subgroups": [
+          {
+            "subgroup_type": "release_timing",
+            "subgroup": "2000-2009",
+            "model": "streams_random_forest_alternative",
+            "metric": "r2",
+            "n": 20
+          },
+          {
+            "subgroup_type": "release_timing",
+            "subgroup": "2000-2009",
+            "model": "streams_ridge_baseline",
+            "metric": "r2",
+            "n": 20
+          }
+        ],
+        "conclusions": [
+          "Largest r2 gap across subgroups: release_timing for model streams_ridge_baseline between 2020+ (-0.0547) and pre-2000 (-2.9915), gap 2.9368.",
+          "Subgroups with insufficient sample for reliable conclusions: release_timing/2000-2009."
+        ]
+      }
+    },
+    {
+      "outcome": "in_spotify_playlists",
+      "outcome_type": "regression",
+      "target_semantics": "count (non-negative integer playlist inclusion count)",
+      "transform": "none",
+      "n_predictors": 40,
+      "candidate_models": [
+        "platform_outcome_poisson_baseline",
+        "platform_outcome_random_forest_alternative"
+      ],
+      "metrics": [
+        "rmse",
+        "mae",
+        "r2"
+      ],
+      "summary": {
+        "primary_metric": "r2",
+        "per_subgroup": {
+          "release_timing": {
+            "pre-2000": {
+              "platform_outcome_poisson_baseline": {
+                "rmse": {
+                  "mean": 22997.108443086658,
+                  "std": 17276.91398485266,
+                  "min": 11930.859052979542,
+                  "max": 64248.8828197287,
+                  "n_folds": 15,
+                  "n_mean": 9.8
+                },
+                "mae": {
+                  "mean": 17367.44236042062,
+                  "std": 10646.815910230926,
+                  "min": 9476.57766857759,
+                  "max": 45686.894261089816,
+                  "n_folds": 15,
+                  "n_mean": 9.8
+                },
+                "r2": {
+                  "mean": -11.181449366388067,
+                  "std": 36.533007026722665,
+                  "min": -142.56943666785455,
+                  "max": 0.1545436686002286,
+                  "n_folds": 15,
+                  "n_mean": 9.8
+                }
+              },
+              "platform_outcome_random_forest_alternative": {
+                "rmse": {
+                  "mean": 12090.579313013779,
+                  "std": 3411.33281625318,
+                  "min": 7685.854851078095,
+                  "max": 18484.752404008657,
+                  "n_folds": 15,
+                  "n_mean": 9.8
+                },
+                "mae": {
+                  "mean": 9664.67027646308,
+                  "std": 3142.003725440799,
+                  "min": 6126.156682605009,
+                  "max": 16389.692974283196,
+                  "n_folds": 15,
+                  "n_mean": 9.8
+                },
+                "r2": {
+                  "mean": -0.0491648637270803,
+                  "std": 0.8020577530235782,
+                  "min": -2.769128890580407,
+                  "max": 0.6424830939548924,
+                  "n_folds": 15,
+                  "n_mean": 9.8
+                }
+              }
+            },
+            "2000-2009": {
+              "platform_outcome_poisson_baseline": {
+                "rmse": {
+                  "mean": 14087.563294686817,
+                  "std": 6329.722367864316,
+                  "min": 4128.990602904311,
+                  "max": 23205.011768549368,
+                  "n_folds": 15,
+                  "n_mean": 4.0
+                },
+                "mae": {
+                  "mean": 12459.457365350869,
+                  "std": 6517.876195463971,
+                  "min": 3246.570863519235,
+                  "max": 23195.541864058498,
+                  "n_folds": 15,
+                  "n_mean": 4.0
+                },
+                "r2": {
+                  "mean": -14.524791272688253,
+                  "std": 47.07040923524605,
+                  "min": -177.77811341584425,
+                  "max": 0.08757021416327038,
+                  "n_folds": 14,
+                  "n_mean": 4.0
+                }
+              },
+              "platform_outcome_random_forest_alternative": {
+                "rmse": {
+                  "mean": 11000.982463341616,
+                  "std": 3642.6457486432755,
+                  "min": 3661.885780380942,
+                  "max": 15777.230177573003,
+                  "n_folds": 15,
+                  "n_mean": 4.0
+                },
+                "mae": {
+                  "mean": 9403.16063642842,
+                  "std": 3127.4305416369675,
+                  "min": 3622.120586244045,
+                  "max": 14070.630264654661,
+                  "n_folds": 15,
+                  "n_mean": 4.0
+                },
+                "r2": {
+                  "mean": -4.999418529175171,
+                  "std": 14.28478296447948,
+                  "min": -54.21857995536171,
+                  "max": 0.28233584857117244,
+                  "n_folds": 14,
+                  "n_mean": 4.0
+                }
+              }
+            },
+            "2010-2019": {
+              "platform_outcome_poisson_baseline": {
+                "rmse": {
+                  "mean": 12557.761375034837,
+                  "std": 2077.311669959451,
+                  "min": 9395.797621849475,
+                  "max": 16017.233740087586,
+                  "n_folds": 15,
+                  "n_mean": 30.2
+                },
+                "mae": {
+                  "mean": 8601.351460076845,
+                  "std": 1453.4376685549234,
+                  "min": 6339.407944647162,
+                  "max": 11180.872474158583,
+                  "n_folds": 15,
+                  "n_mean": 30.2
+                },
+                "r2": {
+                  "mean": -0.38268330966853303,
+                  "std": 0.18219573370220263,
+                  "min": -0.7903353025187125,
+                  "max": -0.17902409965202004,
+                  "n_folds": 15,
+                  "n_mean": 30.2
+                }
+              },
+              "platform_outcome_random_forest_alternative": {
+                "rmse": {
+                  "mean": 10378.607770427767,
+                  "std": 1764.8882964380048,
+                  "min": 7789.595022930332,
+                  "max": 13783.537322169255,
+                  "n_folds": 15,
+                  "n_mean": 30.2
+                },
+                "mae": {
+                  "mean": 8236.964191335665,
+                  "std": 1461.2765399882624,
+                  "min": 5994.575643370938,
+                  "max": 11101.453345167316,
+                  "n_folds": 15,
+                  "n_mean": 30.2
+                },
+                "r2": {
+                  "mean": 0.04746013632805765,
+                  "std": 0.1889019195030282,
+                  "min": -0.3976816125622309,
+                  "max": 0.3199139066084995,
+                  "n_folds": 15,
+                  "n_mean": 30.2
+                }
+              }
+            },
+            "2020+": {
+              "platform_outcome_poisson_baseline": {
+                "rmse": {
+                  "mean": 3770.2691593608865,
+                  "std": 231.14722688437482,
+                  "min": 3425.90384039214,
+                  "max": 4169.73672275126,
+                  "n_folds": 15,
+                  "n_mean": 146.6
+                },
+                "mae": {
+                  "mean": 2913.286792313876,
+                  "std": 130.01366653562027,
+                  "min": 2731.8353302344553,
+                  "max": 3157.8498233937858,
+                  "n_folds": 15,
+                  "n_mean": 146.6
+                },
+                "r2": {
+                  "mean": -0.6588274058453751,
+                  "std": 0.34308613313266645,
+                  "min": -1.2585799294344544,
+                  "max": -0.3112699653020796,
+                  "n_folds": 15,
+                  "n_mean": 146.6
+                }
+              },
+              "platform_outcome_random_forest_alternative": {
+                "rmse": {
+                  "mean": 2720.3346453773183,
+                  "std": 260.6481229350641,
+                  "min": 2269.3440729885856,
+                  "max": 3159.1109938376026,
+                  "n_folds": 15,
+                  "n_mean": 146.6
+                },
+                "mae": {
+                  "mean": 1802.6669188629828,
+                  "std": 111.08647627153579,
+                  "min": 1607.21097654839,
+                  "max": 2040.134777773627,
+                  "n_folds": 15,
+                  "n_mean": 146.6
+                },
+                "r2": {
+                  "mean": 0.14677738175730207,
+                  "std": 0.13500618051709748,
+                  "min": -0.1781549831988698,
+                  "max": 0.361777461005111,
+                  "n_folds": 15,
+                  "n_mean": 146.6
+                }
+              }
+            }
+          },
+          "artist_frequency": {
+            "multi_song_artist": {
+              "platform_outcome_poisson_baseline": {
+                "rmse": {
+                  "mean": 7246.6556070999395,
+                  "std": 1376.7087280525377,
+                  "min": 5006.806861065864,
+                  "max": 9802.732303480732,
+                  "n_folds": 15,
+                  "n_mean": 82.4
+                },
+                "mae": {
+                  "mean": 4653.48109209001,
+                  "std": 652.1727369926641,
+                  "min": 3476.413042943883,
+                  "max": 5743.632963515759,
+                  "n_folds": 15,
+                  "n_mean": 82.4
+                },
+                "r2": {
+                  "mean": 0.11316470206887483,
+                  "std": 0.192827898409049,
+                  "min": -0.31256357069339513,
+                  "max": 0.30232918222536054,
+                  "n_folds": 15,
+                  "n_mean": 82.4
+                }
+              },
+              "platform_outcome_random_forest_alternative": {
+                "rmse": {
+                  "mean": 5388.947269195616,
+                  "std": 1338.0524609065228,
+                  "min": 3567.457934572528,
+                  "max": 8482.724482436262,
+                  "n_folds": 15,
+                  "n_mean": 82.4
+                },
+                "mae": {
+                  "mean": 3219.970758891679,
+                  "std": 661.4725598565503,
+                  "min": 2403.0919152014876,
+                  "max": 4801.999118489646,
+                  "n_folds": 15,
+                  "n_mean": 82.4
+                },
+                "r2": {
+                  "mean": 0.5169976361959673,
+                  "std": 0.11125691670085486,
+                  "min": 0.30274238591617886,
+                  "max": 0.6965429410088925,
+                  "n_folds": 15,
+                  "n_mean": 82.4
+                }
+              }
+            },
+            "single_appearance_artist": {
+              "platform_outcome_poisson_baseline": {
+                "rmse": {
+                  "mean": 8899.32690884515,
+                  "std": 2995.448622986521,
+                  "min": 6293.607621318693,
+                  "max": 15735.944551035078,
+                  "n_folds": 15,
+                  "n_mean": 108.2
+                },
+                "mae": {
+                  "mean": 4696.036272043554,
+                  "std": 533.2755560407662,
+                  "min": 3832.6207341184536,
+                  "max": 5748.624218908178,
+                  "n_folds": 15,
+                  "n_mean": 108.2
+                },
+                "r2": {
+                  "mean": -0.7564499077315621,
+                  "std": 1.7376238413929772,
+                  "min": -5.1399076693106025,
+                  "max": 0.2506533252434806,
+                  "n_folds": 15,
+                  "n_mean": 108.2
+                }
+              },
+              "platform_outcome_random_forest_alternative": {
+                "rmse": {
+                  "mean": 6095.300711207728,
+                  "std": 721.5342904954973,
+                  "min": 5024.9105102296935,
+                  "max": 7898.841771858733,
+                  "n_folds": 15,
+                  "n_mean": 108.2
+                },
+                "mae": {
+                  "mean": 3540.651093945613,
+                  "std": 458.98182164585137,
+                  "min": 2686.526630883474,
+                  "max": 4560.42912239872,
+                  "n_folds": 15,
+                  "n_mean": 108.2
+                },
+                "r2": {
+                  "mean": 0.32376377658180877,
+                  "std": 0.17229614899648105,
+                  "min": -0.057903180531174714,
+                  "max": 0.5112697814553032,
+                  "n_folds": 15,
+                  "n_mean": 108.2
+                }
+              }
+            }
+          },
+          "platform_data_availability": {
+            "key_missing": {
+              "platform_outcome_poisson_baseline": {
+                "rmse": {
+                  "mean": 6554.983007845522,
+                  "std": 2298.721750938857,
+                  "min": 3568.275003968309,
+                  "max": 11039.715706450623,
+                  "n_folds": 15,
+                  "n_mean": 19.0
+                },
+                "mae": {
+                  "mean": 4270.531082210149,
+                  "std": 1063.8659201879855,
+                  "min": 2723.3838251179777,
+                  "max": 5999.12175647338,
+                  "n_folds": 15,
+                  "n_mean": 19.0
+                },
+                "r2": {
+                  "mean": -0.24566985963740853,
+                  "std": 0.8416087144498835,
+                  "min": -2.5145277485335966,
+                  "max": 0.39655775103741886,
+                  "n_folds": 15,
+                  "n_mean": 19.0
+                }
+              },
+              "platform_outcome_random_forest_alternative": {
+                "rmse": {
+                  "mean": 5366.193036115629,
+                  "std": 1663.5941394274537,
+                  "min": 2136.094116245486,
+                  "max": 7628.437233192475,
+                  "n_folds": 15,
+                  "n_mean": 19.0
+                },
+                "mae": {
+                  "mean": 3242.423509988197,
+                  "std": 922.3568880092675,
+                  "min": 1764.3868741646356,
+                  "max": 4799.434348070484,
+                  "n_folds": 15,
+                  "n_mean": 19.0
+                },
+                "r2": {
+                  "mean": -0.11473759842709981,
+                  "std": 1.767666904958786,
+                  "min": -6.381533965176707,
+                  "max": 0.6468663257443585,
+                  "n_folds": 15,
+                  "n_mean": 19.0
+                }
+              }
+            },
+            "key_present": {
+              "platform_outcome_poisson_baseline": {
+                "rmse": {
+                  "mean": 8393.06914867165,
+                  "std": 2292.025985863384,
+                  "min": 6289.334273279091,
+                  "max": 13505.295832646272,
+                  "n_folds": 15,
+                  "n_mean": 171.6
+                },
+                "mae": {
+                  "mean": 4705.167976676724,
+                  "std": 433.65405164603055,
+                  "min": 4086.566006736398,
+                  "max": 5356.5961821497685,
+                  "n_folds": 15,
+                  "n_mean": 171.6
+                },
+                "r2": {
+                  "mean": -0.310150530298877,
+                  "std": 1.0207820443988145,
+                  "min": -2.845426592742382,
+                  "max": 0.23858169258985706,
+                  "n_folds": 15,
+                  "n_mean": 171.6
+                }
+              },
+              "platform_outcome_random_forest_alternative": {
+                "rmse": {
+                  "mean": 5864.727395043958,
+                  "std": 746.8006725878138,
+                  "min": 4904.513896498891,
+                  "max": 7357.43980876372,
+                  "n_folds": 15,
+                  "n_mean": 171.6
+                },
+                "mae": {
+                  "mean": 3417.376283035181,
+                  "std": 441.9513087871664,
+                  "min": 2885.574427380355,
+                  "max": 4208.01708525256,
+                  "n_folds": 15,
+                  "n_mean": 171.6
+                },
+                "r2": {
+                  "mean": 0.4347589762055287,
+                  "std": 0.06469100060124269,
+                  "min": 0.3318293553461311,
+                  "max": 0.5326728137053467,
+                  "n_folds": 15,
+                  "n_mean": 171.6
+                }
+              }
+            },
+            "shazam_missing": {
+              "platform_outcome_poisson_baseline": {
+                "rmse": {
+                  "mean": 11293.391912696186,
+                  "std": 2858.449248931612,
+                  "min": 6683.64152163288,
+                  "max": 15610.323090596721,
+                  "n_folds": 15,
+                  "n_mean": 10.0
+                },
+                "mae": {
+                  "mean": 8275.932790560946,
+                  "std": 1998.5383933631326,
+                  "min": 6160.491047507958,
+                  "max": 13842.818818427046,
+                  "n_folds": 15,
+                  "n_mean": 10.0
+                },
+                "r2": {
+                  "mean": -1.2636222471255636,
+                  "std": 1.2799953087522828,
+                  "min": -5.187833692604566,
+                  "max": -0.31150769476400386,
+                  "n_folds": 15,
+                  "n_mean": 10.0
+                }
+              },
+              "platform_outcome_random_forest_alternative": {
+                "rmse": {
+                  "mean": 9266.016016044838,
+                  "std": 2363.6289184259094,
+                  "min": 4708.96960681561,
+                  "max": 13456.301853229435,
+                  "n_folds": 15,
+                  "n_mean": 10.0
+                },
+                "mae": {
+                  "mean": 7077.521838362191,
+                  "std": 1611.6505302320793,
+                  "min": 3868.3490141280563,
+                  "max": 9651.136201086734,
+                  "n_folds": 15,
+                  "n_mean": 10.0
+                },
+                "r2": {
+                  "mean": -0.4815260164411132,
+                  "std": 0.6903921284309977,
+                  "min": -2.5033853932900754,
+                  "max": 0.1833333221600847,
+                  "n_folds": 15,
+                  "n_mean": 10.0
+                }
+              }
+            },
+            "shazam_present": {
+              "platform_outcome_poisson_baseline": {
+                "rmse": {
+                  "mean": 8059.426623185534,
+                  "std": 2216.8140443692355,
+                  "min": 6184.474082488521,
+                  "max": 12956.248355139343,
+                  "n_folds": 15,
+                  "n_mean": 180.6
+                },
+                "mae": {
+                  "mean": 4469.6237854115225,
+                  "std": 367.88320936254735,
+                  "min": 4032.8057422286056,
+                  "max": 5190.079381750786,
+                  "n_folds": 15,
+                  "n_mean": 180.6
+                },
+                "r2": {
+                  "mean": -0.3825067315028336,
+                  "std": 1.2148225965677482,
+                  "min": -3.461906426931437,
+                  "max": 0.282190684381189,
+                  "n_folds": 15,
+                  "n_mean": 180.6
+                }
+              },
+              "platform_outcome_random_forest_alternative": {
+                "rmse": {
+                  "mean": 5525.367133110544,
+                  "std": 768.0258568272168,
+                  "min": 4466.058453331997,
+                  "max": 7120.2234863239555,
+                  "n_folds": 15,
+                  "n_mean": 180.6
+                },
+                "mae": {
+                  "mean": 3185.8631547156024,
+                  "std": 426.56526562397556,
+                  "min": 2486.1145010027926,
+                  "max": 3968.8050313919052,
+                  "n_folds": 15,
+                  "n_mean": 180.6
+                },
+                "r2": {
+                  "mean": 0.4504261803340183,
+                  "std": 0.06598524873838021,
+                  "min": 0.27387281664712393,
+                  "max": 0.5482499802285552,
+                  "n_folds": 15,
+                  "n_mean": 180.6
+                }
+              }
+            },
+            "complete_records": {
+              "platform_outcome_poisson_baseline": {
+                "rmse": {
+                  "mean": 8243.53739175171,
+                  "std": 2372.7274731378848,
+                  "min": 6260.053119463607,
+                  "max": 13401.556467404263,
+                  "n_folds": 15,
+                  "n_mean": 163.4
+                },
+                "mae": {
+                  "mean": 4541.3219646170965,
+                  "std": 408.45710475213764,
+                  "min": 3993.207528193218,
+                  "max": 5242.13595459003,
+                  "n_folds": 15,
+                  "n_mean": 163.4
+                },
+                "r2": {
+                  "mean": -0.3996057217712028,
+                  "std": 1.2467762637062045,
+                  "min": -3.570930401492216,
+                  "max": 0.2625229531751043,
+                  "n_folds": 15,
+                  "n_mean": 163.4
+                }
+              },
+              "platform_outcome_random_forest_alternative": {
+                "rmse": {
+                  "mean": 5580.750256170355,
+                  "std": 792.7994154803184,
+                  "min": 4577.575072461545,
+                  "max": 7191.235215550004,
+                  "n_folds": 15,
+                  "n_mean": 163.4
+                },
+                "mae": {
+                  "mean": 3220.6125377232142,
+                  "std": 454.96569310215847,
+                  "min": 2527.323790183607,
+                  "max": 4071.658585398514,
+                  "n_folds": 15,
+                  "n_mean": 163.4
+                },
+                "r2": {
+                  "mean": 0.4596898139708294,
+                  "std": 0.053227548088683095,
+                  "min": 0.36254755532056215,
+                  "max": 0.5524037000017253,
+                  "n_folds": 15,
+                  "n_mean": 163.4
+                }
+              }
+            }
+          }
+        },
+        "degradation": [
+          {
+            "subgroup_type": "release_timing",
+            "model": "platform_outcome_poisson_baseline",
+            "metric": "r2",
+            "best_subgroup": "2010-2019",
+            "best_value": -0.38268330966853303,
+            "worst_subgroup": "pre-2000",
+            "worst_value": -11.181449366388067,
+            "gap": 10.798766056719534
+          },
+          {
+            "subgroup_type": "release_timing",
+            "model": "platform_outcome_random_forest_alternative",
+            "metric": "r2",
+            "best_subgroup": "2020+",
+            "best_value": 0.14677738175730207,
+            "worst_subgroup": "pre-2000",
+            "worst_value": -0.0491648637270803,
+            "gap": 0.19594224548438238
+          },
+          {
+            "subgroup_type": "artist_frequency",
+            "model": "platform_outcome_poisson_baseline",
+            "metric": "r2",
+            "best_subgroup": "multi_song_artist",
+            "best_value": 0.11316470206887483,
+            "worst_subgroup": "single_appearance_artist",
+            "worst_value": -0.7564499077315621,
+            "gap": 0.8696146098004369
+          },
+          {
+            "subgroup_type": "artist_frequency",
+            "model": "platform_outcome_random_forest_alternative",
+            "metric": "r2",
+            "best_subgroup": "multi_song_artist",
+            "best_value": 0.5169976361959673,
+            "worst_subgroup": "single_appearance_artist",
+            "worst_value": 0.32376377658180877,
+            "gap": 0.1932338596141585
+          },
+          {
+            "subgroup_type": "platform_data_availability",
+            "model": "platform_outcome_poisson_baseline",
+            "metric": "r2",
+            "best_subgroup": "key_missing",
+            "best_value": -0.24566985963740853,
+            "worst_subgroup": "shazam_missing",
+            "worst_value": -1.2636222471255636,
+            "gap": 1.017952387488155
+          },
+          {
+            "subgroup_type": "platform_data_availability",
+            "model": "platform_outcome_random_forest_alternative",
+            "metric": "r2",
+            "best_subgroup": "complete_records",
+            "best_value": 0.4596898139708294,
+            "worst_subgroup": "shazam_missing",
+            "worst_value": -0.4815260164411132,
+            "gap": 0.9412158304119427
+          }
+        ],
+        "insufficient_subgroups": [
+          {
+            "subgroup_type": "release_timing",
+            "subgroup": "2000-2009",
+            "model": "platform_outcome_poisson_baseline",
+            "metric": "r2",
+            "n": 20
+          },
+          {
+            "subgroup_type": "release_timing",
+            "subgroup": "2000-2009",
+            "model": "platform_outcome_random_forest_alternative",
+            "metric": "r2",
+            "n": 20
+          }
+        ],
+        "conclusions": [
+          "Largest r2 gap across subgroups: release_timing for model platform_outcome_poisson_baseline between 2010-2019 (-0.3827) and pre-2000 (-11.1814), gap 10.7988.",
+          "Subgroups with insufficient sample for reliable conclusions: release_timing/2000-2009."
+        ]
+      }
+    }
+  ],
+  "metric_set": [
+    "rmse",
+    "mae",
+    "r2"
+  ],
+  "n_fold_records": 1980,
+  "evidence_artifacts": [
+    {
+      "artifact_id": "R8_T4_E01",
+      "path": "output/runs/spotify_plan_01/evidence/R8_T4/subgroup_performance.csv",
+      "format": "csv",
+      "description": "Per-subgroup, per-model, per-metric performance values with subgroup sample sizes.",
+      "columns": [
+        "subgroup_type",
+        "subgroup",
+        "model",
+        "metric",
+        "n",
+        "value"
+      ],
+      "record_count": 1980,
+      "purpose": "Supports the subgroup generalization conclusion."
+    },
+    {
+      "artifact_id": "R8_T4_E02",
+      "path": "output/runs/spotify_plan_01/evidence/R8_T4/subgroup_performance_plot.png",
+      "format": "png",
+      "description": "Plot of metric values across subgroups with sample-size annotation.",
+      "purpose": "Visual evidence supporting the subgroup generalization conclusion."
+    }
+  ],
+  "limitations": [
+    "Models refit inside each CV training fold using R7 hyperparameters; subgroup metrics computed on held-out fold rows only.",
+    "Subgroup sample sizes are per-fold held-out counts; small subgroups yield unstable metrics.",
+    "Modest overall sample (~953 rows) limits precision of subgroup estimates."
+  ],
+  "errors": []
+}

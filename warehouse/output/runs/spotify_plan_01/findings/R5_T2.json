@@ -1,0 +1,188 @@
+{
+  "responsibility_id": "R5",
+  "task_id": "T2",
+  "status": "completed",
+  "selected_number_of_archetypes": 2,
+  "candidate_k_range": [
+    2,
+    10
+  ],
+  "silhouette_scores": [
+    {
+      "k": 2,
+      "silhouette_score": 0.5164467130079459
+    },
+    {
+      "k": 3,
+      "silhouette_score": 0.505762111230803
+    },
+    {
+      "k": 4,
+      "silhouette_score": 0.37267134595456364
+    },
+    {
+      "k": 5,
+      "silhouette_score": 0.3683221762597797
+    },
+    {
+      "k": 6,
+      "silhouette_score": 0.3781493106555732
+    },
+    {
+      "k": 7,
+      "silhouette_score": 0.38557493468043497
+    },
+    {
+      "k": 8,
+      "silhouette_score": 0.3949311060442405
+    },
+    {
+      "k": 9,
+      "silhouette_score": 0.40000379773516903
+    },
+    {
+      "k": 10,
+      "silhouette_score": 0.412560513561741
+    }
+  ],
+  "clustering_columns_used": [
+    "in_spotify_playlists",
+    "in_spotify_charts",
+    "in_apple_playlists",
+    "in_apple_charts",
+    "in_deezer_charts"
+  ],
+  "clustering_columns_excluded": [
+    "in_deezer_playlists",
+    "in_shazam_charts"
+  ],
+  "streams_usage": "streams used only for post-cluster characterization, not clustering",
+  "song_counts": {
+    "total": 953,
+    "included": 953,
+    "excluded": 0
+  },
+  "per_archetype": [
+    {
+      "archetype_id": 0,
+      "size": 764,
+      "platform_indicators_median": {
+        "in_spotify_playlists": 1612.5,
+        "in_spotify_charts": 1.0,
+        "in_apple_playlists": 24.0,
+        "in_apple_charts": 21.5,
+        "in_deezer_charts": 0.0
+      },
+      "platform_indicators_mean": {
+        "in_spotify_playlists": 2801.761780104712,
+        "in_spotify_charts": 6.964659685863874,
+        "in_apple_playlists": 39.24083769633508,
+        "in_apple_charts": 38.02748691099477,
+        "in_deezer_charts": 1.057591623036649
+      }
+    },
+    {
+      "archetype_id": 1,
+      "size": 189,
+      "platform_indicators_median": {
+        "in_spotify_playlists": 10195.0,
+        "in_spotify_charts": 28.0,
+        "in_apple_playlists": 161.0,
+        "in_apple_charts": 107.0,
+        "in_deezer_charts": 6.0
+      },
+      "platform_indicators_mean": {
+        "in_spotify_playlists": 14895.095238095239,
+        "in_spotify_charts": 32.402116402116405,
+        "in_apple_playlists": 183.3068783068783,
+        "in_apple_charts": 108.02116402116403,
+        "in_deezer_charts": 9.16931216931217
+      }
+    }
+  ],
+  "archetype_sizes_sum": 953,
+  "characterization": [
+    {
+      "archetype_id": 0,
+      "archetype_size": 764,
+      "in_spotify_playlists_median": 1612.5,
+      "in_spotify_charts_median": 1.0,
+      "in_apple_playlists_median": 24.0,
+      "in_apple_charts_median": 21.5,
+      "in_deezer_charts_median": 0.0,
+      "streams_median": 236857112.0,
+      "bpm_median": 121.0,
+      "danceability_pct_median": 69.0,
+      "valence_pct_median": 51.0,
+      "energy_pct_median": 65.0,
+      "acousticness_pct_median": 18.0,
+      "instrumentalness_pct_median": 0.0,
+      "liveness_pct_median": 13.0,
+      "speechiness_pct_median": 6.0,
+      "released_year_median": 2022.0,
+      "released_month_median": 6.0
+    },
+    {
+      "archetype_id": 1,
+      "archetype_size": 189,
+      "in_spotify_playlists_median": 10195.0,
+      "in_spotify_charts_median": 28.0,
+      "in_apple_playlists_median": 161.0,
+      "in_apple_charts_median": 107.0,
+      "in_deezer_charts_median": 6.0,
+      "streams_median": 1163620694.0,
+      "bpm_median": 120.0,
+      "danceability_pct_median": 70.0,
+      "valence_pct_median": 53.0,
+      "energy_pct_median": 67.0,
+      "acousticness_pct_median": 15.0,
+      "instrumentalness_pct_median": 0.0,
+      "liveness_pct_median": 11.0,
+      "speechiness_pct_median": 5.0,
+      "released_year_median": 2020.0,
+      "released_month_median": 5.0
+    }
+  ],
+  "evidence_artifacts": [
+    {
+      "artifact_id": "R5_T2_E01",
+      "path": "output/runs/spotify_plan_01/evidence/R5_T2/platform_archetype_characterization.csv",
+      "format": "csv",
+      "description": "Per-archetype characterization table covering every platform-presence archetype: size, median platform indicators, numeric streams summary, median audio features, and release year/month summaries.",
+      "columns": [
+        "archetype_id",
+        "archetype_size",
+        "in_spotify_playlists_median",
+        "in_spotify_charts_median",
+        "in_apple_playlists_median",
+        "in_apple_charts_median",
+        "in_deezer_charts_median",
+        "streams_median",
+        "bpm_median",
+        "danceability_pct_median",
+        "valence_pct_median",
+        "energy_pct_median",
+        "acousticness_pct_median",
+        "instrumentalness_pct_median",
+        "liveness_pct_median",
+        "speechiness_pct_median",
+        "released_year_median",
+        "released_month_median"
+      ],
+      "record_count": 2,
+      "purpose": "Detailed per-archetype evidence supporting the platform-presence archetype conclusions."
+    },
+    {
+      "artifact_id": "R5_T2_E02",
+      "path": "output/runs/spotify_plan_01/evidence/R5_T2/silhouette_scores.csv",
+      "format": "csv",
+      "description": "Silhouette score for each candidate cluster count evaluated during k selection.",
+      "columns": [
+        "k",
+        "silhouette_score"
+      ],
+      "record_count": 9,
+      "purpose": "Documents the internal criterion used to select the number of platform-presence archetypes."
+    }
+  ]
+}

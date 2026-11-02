@@ -1,0 +1,468 @@
+{
+  "responsibility_id": "R6",
+  "task_id": "T4",
+  "run_id": "spotify_plan_01",
+  "status": "completed",
+  "dataset": {
+    "path": "data/raw/spotify-songs-2023.csv",
+    "n_rows": 953,
+    "n_columns": 48
+  },
+  "n_flagged_inconsistent_songs": 7,
+  "anomalous_songs": [
+    {
+      "track_name": "What Was I Made For? [From The Motion Picture \"Barbie\"]",
+      "artist": "Billie Eilish",
+      "inconsistency_score": 1.0729809223333735,
+      "inconsistency_direction": "high_cross_platform_dispersion",
+      "n_platforms_available": 7,
+      "streams_presence_gap": -0.7903384646646505,
+      "shazam_missing": false,
+      "deezer_parse_failure": false,
+      "platform_metric_values": {
+        "in_spotify_playlists": 873.0,
+        "in_spotify_charts": 104.0,
+        "in_apple_playlists": 80.0,
+        "in_apple_charts": 227.0,
+        "in_deezer_playlists": 95.0,
+        "in_deezer_charts": 24.0,
+        "in_shazam_charts": 1173.0
+      },
+      "within_platform_pct": {
+        "spotify_playlists_pct": 0.24894957983193278,
+        "spotify_charts_pct": 0.9947478991596639,
+        "apple_playlists_pct": 0.7216386554621849,
+        "apple_charts_pct": 0.9968487394957983,
+        "deezer_playlists_pct": 0.6607142857142857,
+        "deezer_charts_pct": 0.9852941176470589,
+        "shazam_charts_pct": 0.9977827050997783
+      }
+    },
+    {
+      "track_name": "Rush",
+      "artist": "Troye Sivan",
+      "inconsistency_score": 0.9772275441766354,
+      "inconsistency_direction": "high_cross_platform_dispersion",
+      "n_platforms_available": 7,
+      "streams_presence_gap": -0.706676933085516,
+      "shazam_missing": false,
+      "deezer_parse_failure": false,
+      "platform_metric_values": {
+        "in_spotify_playlists": 864.0,
+        "in_spotify_charts": 78.0,
+        "in_apple_playlists": 71.0,
+        "in_apple_charts": 135.0,
+        "in_deezer_playlists": 50.0,
+        "in_deezer_charts": 1.0,
+        "in_shazam_charts": 294.0
+      },
+      "within_platform_pct": {
+        "spotify_playlists_pct": 0.24369747899159663,
+        "spotify_charts_pct": 0.9816176470588235,
+        "apple_playlists_pct": 0.6911764705882353,
+        "apple_charts_pct": 0.944327731092437,
+        "deezer_playlists_pct": 0.5257352941176471,
+        "deezer_charts_pct": 0.657563025210084,
+        "shazam_charts_pct": 0.9467849223946785
+      }
+    },
+    {
+      "track_name": "S91",
+      "artist": "Karol G",
+      "inconsistency_score": 0.9756301774173091,
+      "inconsistency_direction": "high_cross_platform_dispersion",
+      "n_platforms_available": 7,
+      "streams_presence_gap": -0.6654700910350081,
+      "shazam_missing": false,
+      "deezer_parse_failure": false,
+      "platform_metric_values": {
+        "in_spotify_playlists": 525.0,
+        "in_spotify_charts": 41.0,
+        "in_apple_playlists": 34.0,
+        "in_apple_charts": 115.0,
+        "in_deezer_playlists": 39.0,
+        "in_deezer_charts": 6.0,
+        "in_shazam_charts": 216.0
+      },
+      "within_platform_pct": {
+        "spotify_playlists_pct": 0.12710084033613445,
+        "spotify_charts_pct": 0.9196428571428571,
+        "apple_playlists_pct": 0.49842436974789917,
+        "apple_charts_pct": 0.8834033613445378,
+        "deezer_playlists_pct": 0.4721638655462185,
+        "deezer_charts_pct": 0.8597689075630253,
+        "shazam_charts_pct": 0.934589800443459
+      }
+    },
+    {
+      "track_name": "Barbie World (with Aqua) [From Barbie The Album]",
+      "artist": "Nicki Minaj, Aqua, Ice Spice",
+      "inconsistency_score": 0.964665381947577,
+      "inconsistency_direction": "high_cross_platform_dispersion",
+      "n_platforms_available": 7,
+      "streams_presence_gap": -0.7064359868955451,
+      "shazam_missing": false,
+      "deezer_parse_failure": false,
+      "platform_metric_values": {
+        "in_spotify_playlists": 1117.0,
+        "in_spotify_charts": 80.0,
+        "in_apple_playlists": 82.0,
+        "in_apple_charts": 145.0,
+        "in_deezer_playlists": 65.0,
+        "in_deezer_charts": 16.0,
+        "in_shazam_charts": 1133.0
+      },
+      "within_platform_pct": {
+        "spotify_playlists_pct": 0.32037815126050423,
+        "spotify_charts_pct": 0.9847689075630253,
+        "apple_playlists_pct": 0.7331932773109243,
+        "apple_charts_pct": 0.9548319327731093,
+        "deezer_playlists_pct": 0.5877100840336135,
+        "deezer_charts_pct": 0.9574579831932774,
+        "shazam_charts_pct": 0.9955654101995566
+      }
+    },
+    {
+      "track_name": "TULUM",
+      "artist": "Peso Pluma, Grupo Frontera",
+      "inconsistency_score": 0.9533289223210781,
+      "inconsistency_direction": "high_cross_platform_dispersion",
+      "n_platforms_available": 7,
+      "streams_presence_gap": -0.566628352607769,
+      "shazam_missing": false,
+      "deezer_parse_failure": false,
+      "platform_metric_values": {
+        "in_spotify_playlists": 266.0,
+        "in_spotify_charts": 34.0,
+        "in_apple_playlists": 20.0,
+        "in_apple_charts": 185.0,
+        "in_deezer_playlists": 13.0,
+        "in_deezer_charts": 8.0,
+        "in_shazam_charts": 197.0
+      },
+      "within_platform_pct": {
+        "spotify_playlists_pct": 0.04779411764705882,
+        "spotify_charts_pct": 0.8797268907563025,
+        "apple_playlists_pct": 0.3492647058823529,
+        "apple_charts_pct": 0.9810924369747899,
+        "deezer_playlists_pct": 0.2421218487394958,
+        "deezer_charts_pct": 0.8807773109243697,
+        "shazam_charts_pct": 0.9168514412416852
+      }
+    },
+    {
+      "track_name": "Super Shy",
+      "artist": "NewJeans",
+      "inconsistency_score": 0.9401992025549775,
+      "inconsistency_direction": "high_cross_platform_dispersion",
+      "n_platforms_available": 7,
+      "streams_presence_gap": -0.5943665943788387,
+      "shazam_missing": false,
+      "deezer_parse_failure": false,
+      "platform_metric_values": {
+        "in_spotify_playlists": 422.0,
+        "in_spotify_charts": 55.0,
+        "in_apple_playlists": 37.0,
+        "in_apple_charts": 202.0,
+        "in_deezer_playlists": 21.0,
+        "in_deezer_charts": 5.0,
+        "in_shazam_charts": 168.0
+      },
+      "within_platform_pct": {
+        "spotify_playlists_pct": 0.10504201680672269,
+        "spotify_charts_pct": 0.9595588235294118,
+        "apple_playlists_pct": 0.5194327731092437,
+        "apple_charts_pct": 0.9873949579831933,
+        "deezer_playlists_pct": 0.33718487394957986,
+        "deezer_charts_pct": 0.8408613445378151,
+        "shazam_charts_pct": 0.8968957871396895
+      }
+    },
+    {
+      "track_name": "New Jeans",
+      "artist": "NewJeans",
+      "inconsistency_score": 0.9374111747502023,
+      "inconsistency_direction": "high_cross_platform_dispersion",
+      "n_platforms_available": 7,
+      "streams_presence_gap": -0.5164062662843086,
+      "shazam_missing": false,
+      "deezer_parse_failure": false,
+      "platform_metric_values": {
+        "in_spotify_playlists": 77.0,
+        "in_spotify_charts": 35.0,
+        "in_apple_playlists": 8.0,
+        "in_apple_charts": 166.0,
+        "in_deezer_playlists": 4.0,
+        "in_deezer_charts": 4.0,
+        "in_shazam_charts": 34.0
+      },
+      "within_platform_pct": {
+        "spotify_playlists_pct": 0.004201680672268907,
+        "spotify_charts_pct": 0.8891806722689075,
+        "apple_playlists_pct": 0.16334033613445378,
+        "apple_charts_pct": 0.9732142857142857,
+        "deezer_playlists_pct": 0.08403361344537816,
+        "deezer_charts_pct": 0.821953781512605,
+        "shazam_charts_pct": 0.7378048780487805
+      }
+    }
+  ],
+  "conclusion": "7 of 953 songs (0.73%) show inconsistent cross-platform profiles. Flagged songs are not over-represented among missing/parse-failure rows, so the inconsistencies are more consistent with genuinely unusual cross-platform engagement than with measurement artifacts.",
+  "interpretation": {
+    "conclusion": "7 of 953 songs (0.73%) show inconsistent cross-platform profiles. Flagged songs are not over-represented among missing/parse-failure rows, so the inconsistencies are more consistent with genuinely unusual cross-platform engagement than with measurement artifacts.",
+    "verdict": "genuinely_unusual_engagement",
+    "n_flagged": 7,
+    "n_total": 953,
+    "flagged_share_pct": 0.7345225603357818,
+    "direction_counts": {
+      "high_cross_platform_dispersion": 7
+    },
+    "shazam_missing_share_flagged": 0.0,
+    "shazam_missing_share_all": 0.05246589716684155,
+    "deezer_fail_share_flagged": 0.0,
+    "deezer_fail_share_all": 0.0
+  },
+  "normalization_method": "Within-platform average-rank percentile: for each platform metric, valid (non-missing, non-parse-failure) values are ranked and mapped to pct = (rank - 1) / (n_valid - 1) in [0, 1]. Missing/invalid rows get NaN (never 0). A Spotify-streams percentile (streams_pct) is derived the same way. This makes platforms with very different raw scales comparable on a common 0-1 rank scale.",
+  "scale_summary": {
+    "in_spotify_playlists": {
+      "pct_column": "spotify_playlists_pct",
+      "n_valid": 953,
+      "n_missing": 0,
+      "n_parse_failure": 0,
+      "raw_min": 31.0,
+      "raw_max": 52898.0,
+      "raw_median": 2224.0
+    },
+    "in_spotify_charts": {
+      "pct_column": "spotify_charts_pct",
+      "n_valid": 953,
+      "n_missing": 0,
+      "n_parse_failure": 0,
+      "raw_min": 0.0,
+      "raw_max": 147.0,
+      "raw_median": 3.0
+    },
+    "in_apple_playlists": {
+      "pct_column": "apple_playlists_pct",
+      "n_valid": 953,
+      "n_missing": 0,
+      "n_parse_failure": 0,
+      "raw_min": 0.0,
+      "raw_max": 672.0,
+      "raw_median": 34.0
+    },
+    "in_apple_charts": {
+      "pct_column": "apple_charts_pct",
+      "n_valid": 953,
+      "n_missing": 0,
+      "n_parse_failure": 0,
+      "raw_min": 0.0,
+      "raw_max": 275.0,
+      "raw_median": 38.0
+    },
+    "in_deezer_playlists": {
+      "pct_column": "deezer_playlists_pct",
+      "n_valid": 953,
+      "n_missing": 0,
+      "n_parse_failure": 0,
+      "raw_min": 0.0,
+      "raw_max": 12367.0,
+      "raw_median": 44.0
+    },
+    "in_deezer_charts": {
+      "pct_column": "deezer_charts_pct",
+      "n_valid": 953,
+      "n_missing": 0,
+      "n_parse_failure": 0,
+      "raw_min": 0.0,
+      "raw_max": 58.0,
+      "raw_median": 0.0
+    },
+    "in_shazam_charts": {
+      "pct_column": "shazam_charts_pct",
+      "n_valid": 903,
+      "n_missing": 50,
+      "n_parse_failure": 0,
+      "raw_min": 0.0,
+      "raw_max": 1451.0,
+      "raw_median": 2.0
+    },
+    "streams": {
+      "pct_column": "streams_pct",
+      "n_valid": 952,
+      "n_missing": 0,
+      "n_parse_failure": 1,
+      "raw_min": 2762.0,
+      "raw_max": 3703895074.0,
+      "raw_median": 290530915.0
+    }
+  },
+  "assessment": {
+    "n_total": 953,
+    "n_flagged": 7,
+    "flagged_share": 0.007345225603357817,
+    "shazam_missing_all": 50,
+    "shazam_missing_share_all": 0.05246589716684155,
+    "shazam_missing_flagged": 0,
+    "shazam_missing_share_flagged": 0.0,
+    "deezer_fail_all": 0,
+    "deezer_fail_share_all": 0.0,
+    "deezer_fail_flagged": 0,
+    "deezer_fail_share_flagged": 0.0,
+    "raw_max_ratio_across_platforms": 63860259.89655172,
+    "scale_summary": {
+      "in_spotify_playlists": {
+        "pct_column": "spotify_playlists_pct",
+        "n_valid": 953,
+        "n_missing": 0,
+        "n_parse_failure": 0,
+        "raw_min": 31.0,
+        "raw_max": 52898.0,
+        "raw_median": 2224.0
+      },
+      "in_spotify_charts": {
+        "pct_column": "spotify_charts_pct",
+        "n_valid": 953,
+        "n_missing": 0,
+        "n_parse_failure": 0,
+        "raw_min": 0.0,
+        "raw_max": 147.0,
+        "raw_median": 3.0
+      },
+      "in_apple_playlists": {
+        "pct_column": "apple_playlists_pct",
+        "n_valid": 953,
+        "n_missing": 0,
+        "n_parse_failure": 0,
+        "raw_min": 0.0,
+        "raw_max": 672.0,
+        "raw_median": 34.0
+      },
+      "in_apple_charts": {
+        "pct_column": "apple_charts_pct",
+        "n_valid": 953,
+        "n_missing": 0,
+        "n_parse_failure": 0,
+        "raw_min": 0.0,
+        "raw_max": 275.0,
+        "raw_median": 38.0
+      },
+      "in_deezer_playlists": {
+        "pct_column": "deezer_playlists_pct",
+        "n_valid": 953,
+        "n_missing": 0,
+        "n_parse_failure": 0,
+        "raw_min": 0.0,
+        "raw_max": 12367.0,
+        "raw_median": 44.0
+      },
+      "in_deezer_charts": {
+        "pct_column": "deezer_charts_pct",
+        "n_valid": 953,
+        "n_missing": 0,
+        "n_parse_failure": 0,
+        "raw_min": 0.0,
+        "raw_max": 58.0,
+        "raw_median": 0.0
+      },
+      "in_shazam_charts": {
+        "pct_column": "shazam_charts_pct",
+        "n_valid": 903,
+        "n_missing": 50,
+        "n_parse_failure": 0,
+        "raw_min": 0.0,
+        "raw_max": 1451.0,
+        "raw_median": 2.0
+      },
+      "streams": {
+        "pct_column": "streams_pct",
+        "n_valid": 952,
+        "n_missing": 0,
+        "n_parse_failure": 1,
+        "raw_min": 2762.0,
+        "raw_max": 3703895074.0,
+        "raw_median": 290530915.0
+      }
+    },
+    "verdict": "genuinely_unusual_engagement"
+  },
+  "parsing_summary": {
+    "streams": {
+      "missing_count": 0,
+      "parse_failure_count": 1,
+      "n_rows": 953
+    },
+    "in_deezer_playlists": {
+      "missing_count": 0,
+      "parse_failure_count": 0,
+      "n_rows": 953
+    },
+    "in_shazam_charts": {
+      "missing_count": 50,
+      "parse_failure_count": 0,
+      "n_rows": 953
+    }
+  },
+  "missingness_handling": {
+    "in_shazam_charts": "Missing values are flagged (shazam_missing) and excluded from the Shazam percentile and from dispersion/mean; never treated as zero.",
+    "in_deezer_playlists": "Non-parseable values are flagged (deezer_parse_failure) and excluded from the Deezer percentile and from dispersion/mean; never coerced to zero.",
+    "flagged_alignment": {
+      "shazam_missing_share_flagged": 0.0,
+      "shazam_missing_share_all": 0.05246589716684155,
+      "deezer_fail_share_flagged": 0.0,
+      "deezer_fail_share_all": 0.0
+    }
+  },
+  "evidence_artifacts": [
+    {
+      "artifact_id": "R6_T4_E01",
+      "path": "output/runs/spotify_plan_01/evidence/R6_T4/cross_platform_indicators.csv",
+      "format": "csv",
+      "description": "Per-song within-platform percentile indicators, inconsistency score/flag and missingness flags for all songs.",
+      "columns": [
+        "track_name",
+        "artist",
+        "spotify_playlists_pct",
+        "spotify_charts_pct",
+        "apple_playlists_pct",
+        "apple_charts_pct",
+        "deezer_playlists_pct",
+        "deezer_charts_pct",
+        "shazam_charts_pct",
+        "inconsistency_score",
+        "inconsistency_flag",
+        "shazam_missing",
+        "deezer_parse_failure"
+      ],
+      "record_count": 953,
+      "purpose": "Exhaustive supporting evidence for cross-platform inconsistency detection."
+    },
+    {
+      "artifact_id": "R6_T4_E02",
+      "path": "output/runs/spotify_plan_01/evidence/R6_T4/flagged_song_platform_metrics.csv",
+      "format": "csv",
+      "description": "Long-format per-platform raw/parsed values, percentiles and scale bounds for each flagged song.",
+      "columns": [
+        "track_name",
+        "artist",
+        "platform",
+        "raw_value",
+        "parsed_value",
+        "is_missing",
+        "is_parse_failure",
+        "within_platform_pct",
+        "platform_scale_min",
+        "platform_scale_max"
+      ],
+      "record_count": 49,
+      "purpose": "Supports the assessment of whether inconsistencies reflect measurement/coverage differences or exceptional engagement."
+    }
+  ],
+  "limitations": [
+    "Within-platform percentiles are rank-based and comparable in [0,1] but do not reflect absolute magnitude differences across platforms.",
+    "Platform playlist/chart counts measure different underlying quantities (playlist inclusions vs chart appearances) and are not directly equivalent even after normalization.",
+    "Songs with fewer than 4 available platform percentiles are not scored; missingness is excluded from dispersion rather than imputed.",
+    "The inconsistency flag uses a modified z-score threshold (3.5) on a composite score and is descriptive, not a formal statistical test."
+  ],
+  "errors": []
+}

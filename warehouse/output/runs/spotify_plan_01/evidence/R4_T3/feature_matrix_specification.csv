@@ -1,0 +1,27 @@
+feature,encoding,dtype,missingness_treatment,justification
+bpm__zscore,zscore_standardization,float64,none (source has no missing values),Standardized for scale-sensitive models; percentage features are bounded 0-100 and bpm has a wide range.
+danceability_%__zscore,zscore_standardization,float64,none (source has no missing values),Standardized for scale-sensitive models; percentage features are bounded 0-100 and bpm has a wide range.
+valence_%__zscore,zscore_standardization,float64,none (source has no missing values),Standardized for scale-sensitive models; percentage features are bounded 0-100 and bpm has a wide range.
+energy_%__zscore,zscore_standardization,float64,none (source has no missing values),Standardized for scale-sensitive models; percentage features are bounded 0-100 and bpm has a wide range.
+acousticness_%__zscore,zscore_standardization,float64,none (source has no missing values),Standardized for scale-sensitive models; percentage features are bounded 0-100 and bpm has a wide range.
+instrumentalness_%__zscore,zscore_standardization,float64,none (source has no missing values),Standardized for scale-sensitive models; percentage features are bounded 0-100 and bpm has a wide range.
+instrumentalness_%__log1p,log1p,float64,none (source has no missing values),Skew 7.124 exceeds threshold 1.0; log1p reduces right-skew for linear models.
+liveness_%__zscore,zscore_standardization,float64,none (source has no missing values),Standardized for scale-sensitive models; percentage features are bounded 0-100 and bpm has a wide range.
+liveness_%__log1p,log1p,float64,none (source has no missing values),Skew 2.104 exceeds threshold 1.0; log1p reduces right-skew for linear models.
+speechiness_%__zscore,zscore_standardization,float64,none (source has no missing values),Standardized for scale-sensitive models; percentage features are bounded 0-100 and bpm has a wide range.
+speechiness_%__log1p,log1p,float64,none (source has no missing values),Skew 1.935 exceeds threshold 1.0; log1p reduces right-skew for linear models.
+key_A,one_hot,int64,missing mapped to key_missing,Categorical key; missing preserved as explicit category.
+key_A#,one_hot,int64,missing mapped to key_missing,Categorical key; missing preserved as explicit category.
+key_B,one_hot,int64,missing mapped to key_missing,Categorical key; missing preserved as explicit category.
+key_C#,one_hot,int64,missing mapped to key_missing,Categorical key; missing preserved as explicit category.
+key_D,one_hot,int64,missing mapped to key_missing,Categorical key; missing preserved as explicit category.
+key_D#,one_hot,int64,missing mapped to key_missing,Categorical key; missing preserved as explicit category.
+key_E,one_hot,int64,missing mapped to key_missing,Categorical key; missing preserved as explicit category.
+key_F,one_hot,int64,missing mapped to key_missing,Categorical key; missing preserved as explicit category.
+key_F#,one_hot,int64,missing mapped to key_missing,Categorical key; missing preserved as explicit category.
+key_G,one_hot,int64,missing mapped to key_missing,Categorical key; missing preserved as explicit category.
+key_G#,one_hot,int64,missing mapped to key_missing,Categorical key; missing preserved as explicit category.
+key_missing,one_hot,int64,explicit key_missing category,Categorical key; missing preserved as explicit category.
+mode_is_major,binary,int64,unknown mapped to 0 (Minor) with documented count,Mode is binary Major/Minor.
+artist_count,raw_count,float64,none (source has no missing values),"Integer count, mean 1.56, median 1, max 8."
+artist_count_is_group,binary,int64,missing treated as solo (1),Captures solo vs collaboration structure.

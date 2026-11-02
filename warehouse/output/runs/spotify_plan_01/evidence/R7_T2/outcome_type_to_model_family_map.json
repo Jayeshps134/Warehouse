@@ -1,0 +1,59 @@
+{
+  "outcome_type": "continuous_streaming_outcome",
+  "supported": true,
+  "model_families": [
+    "regularized_linear_regression",
+    "tree_based_ensemble"
+  ],
+  "notes": "streams has a numeric analysis-ready representation in the processed platform-engagement CSV; supported as the primary continuous outcome.",
+  "outcome_types": [
+    {
+      "outcome_type": "continuous_streaming_outcome",
+      "supported": true,
+      "outcome_fields": [
+        "streams"
+      ],
+      "model_families": [
+        "regularized_linear_regression",
+        "tree_based_ensemble"
+      ],
+      "notes": "streams has a numeric analysis-ready representation in the processed platform-engagement CSV; supported as the primary continuous outcome."
+    },
+    {
+      "outcome_type": "count_rank_platform_outcome",
+      "supported": true,
+      "outcome_fields": [
+        "in_spotify_playlists",
+        "in_spotify_charts"
+      ],
+      "model_families": [
+        "regularized_count_regression",
+        "ordinal_rank_model"
+      ],
+      "notes": "in_spotify_playlists (wide count) and in_spotify_charts (bounded count) are available as count/rank/ordinal alternatives per T1."
+    },
+    {
+      "outcome_type": "binary_chart_indicator",
+      "supported": false,
+      "outcome_fields": [],
+      "model_families": [],
+      "notes": "No pre-existing binary chart indicator is available in the data; this outcome type is NOT supported and no derived binary target is constructed."
+    }
+  ],
+  "t1_consistency": {
+    "primary_outcome": "streams",
+    "primary_modeling_type": "continuous",
+    "alternative_outcomes": [
+      {
+        "outcome": "in_spotify_playlists",
+        "modeling_type": "count/rank/ordinal",
+        "justification": "Full coverage, wide non-negative integer range, and interpretable as playlist reach; suitable as a count/ordinal alternative target. Note it is a platform engagement field and must be excluded from predictors when used as a target."
+      },
+      {
+        "outcome": "in_spotify_charts",
+        "modeling_type": "count/rank/ordinal",
+        "justification": "Full coverage and interpretable as chart presence/count; a bounded count/ordinal alternative. Definition ambiguity (appearances vs. rank) is a limitation."
+      }
+    ]
+  }
+}

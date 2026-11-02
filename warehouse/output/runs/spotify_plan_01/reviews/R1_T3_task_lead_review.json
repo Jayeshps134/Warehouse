@@ -1,0 +1,659 @@
+{
+  "task_ref": {
+    "run_id": "spotify_plan_01",
+    "responsibility_id": "R1",
+    "task_id": "T3"
+  },
+  "prompt_source": "cto_generated",
+  "prompt_artifact": ".agent/prompts/spotify_plan_01/R1_T3.txt",
+  "ready_to_proceed": true,
+  "final_review": {
+    "review_type": "requirements_coverage_only",
+    "task_ref": {
+      "run_id": "spotify_plan_01",
+      "responsibility_id": "R1",
+      "task_id": "T3"
+    },
+    "review_status": "coverage_complete",
+    "summary": "The T3 result reports all required deliverables: per-column missingness with confirmation of the key (95, 9.97%) and in_shazam_charts (50, 5.25%) profile claims, co-missingness breakdown, zero counts and zero-vs-missing interpretation, coverage across release years/platforms/artists/audio features, fields with incomplete coverage and downstream implications, both required evidence artifacts with matching paths/columns, checks, execution metadata, limitations, and errors. Deterministic pre-checks and evidence validation report no identity or artifact issues. No applicable required criterion is missing, incomplete, ambiguous, or conflicting.",
+    "expected_deliverables": [
+      {
+        "name": "Primary finding JSON R1_T3.json",
+        "requirement": "Finding JSON at output/runs/spotify_plan_01/findings/R1_T3.json with required T3 findings.",
+        "status": "present",
+        "evidence_refs": [
+          "$.artifacts",
+          "$.findings"
+        ],
+        "details": "Result reports the finding path in $.artifacts and includes the required findings content."
+      },
+      {
+        "name": "Evidence artifact R1_T3_E01",
+        "requirement": "CSV per_field_missingness.csv with columns column, missing_count, missing_pct, zero_count, non_null_count for all 24 columns.",
+        "status": "present",
+        "evidence_refs": [
+          "$.evidence_artifacts[0]",
+          "$.checks"
+        ],
+        "details": "Reference declares artifact_id R1_T3_E01, path output/runs/spotify_plan_01/evidence/R1_T3/per_field_missingness.csv, format csv, required columns, record_count 24, and purpose. Deterministic evidence validation reports no issues."
+      },
+      {
+        "name": "Evidence artifact R1_T3_E02",
+        "requirement": "CSV coverage_by_release_year.csv with columns released_year, row_count, key_missing_count, in_shazam_charts_missing_count, platform_metric_zero_count.",
+        "status": "present",
+        "evidence_refs": [
+          "$.evidence_artifacts[1]",
+          "$.checks"
+        ],
+        "details": "Reference declares artifact_id R1_T3_E02, path output/runs/spotify_plan_01/evidence/R1_T3/coverage_by_release_year.csv, format csv, required columns, record_count 50, and purpose. Deterministic evidence validation reports no issues."
+      }
+    ],
+    "criteria": [
+      {
+        "criterion_id": "T3-AC1",
+        "source": "task contract acceptance_criteria.T3",
+        "requirement": "Finding JSON reports missing counts and percentages for every column, and explicitly confirms or corrects the profile evidence for key (95 missing, 9.97%) and in_shazam_charts (50 missing, 5.25%).",
+        "status": "present",
+        "evidence_refs": [
+          "$.findings.profile_claim_verification",
+          "$.findings.missing_marker_rule",
+          "$.evidence_artifacts[0]"
+        ],
+        "details": "Result reports observed missing counts/percentages for key and in_shazam_charts with confirmed=true, states the missing-marker rule, and references the complete per-field missingness artifact for all 24 columns.",
+        "required_action": ""
+      },
+      {
+        "criterion_id": "T3-AC2",
+        "source": "task contract acceptance_criteria.T3",
+        "requirement": "Finding JSON reports co-missingness between key and in_shazam_charts (count of rows missing both, missing only one, missing neither).",
+        "status": "present",
+        "evidence_refs": [
+          "$.findings.co_missingness"
+        ],
+        "details": "Reports missing_both, missing_only_key, missing_only_in_shazam_charts, missing_neither, and per-field missing counts.",
+        "required_action": ""
+      },
+      {
+        "criterion_id": "T3-AC3",
+        "source": "task contract acceptance_criteria.T3",
+        "requirement": "Finding JSON reports zero counts for in_shazam_charts and for the platform chart/playlist metrics, and states whether zeros can be interpreted as no presence versus unavailable data given documented field meanings.",
+        "status": "present",
+        "evidence_refs": [
+          "$.findings.zero_vs_missing"
+        ],
+        "details": "Reports zero counts for in_shazam_charts and platform metrics, missing counts, and an interpretation distinguishing no-presence zeros from unavailable/missing values with ambiguity caveat.",
+        "required_action": ""
+      },
+      {
+        "criterion_id": "T3-AC4",
+        "source": "task contract acceptance_criteria.T3",
+        "requirement": "Finding JSON reports coverage across release years, platforms, artists, and audio features, and identifies fields with incomplete or uneven coverage and their downstream implications.",
+        "status": "present",
+        "evidence_refs": [
+          "$.findings.coverage.release_year_coverage",
+          "$.findings.coverage.platform_coverage",
+          "$.findings.coverage.top_artists",
+          "$.findings.coverage.audio_feature_coverage",
+          "$.findings.fields_with_incomplete_coverage",
+          "$.findings.downstream_implications"
+        ],
+        "details": "Reports per-year coverage, platform coverage, top-artist coverage, audio-feature coverage, fields with incomplete coverage, and downstream implications.",
+        "required_action": ""
+      },
+      {
+        "criterion_id": "T3-AC5",
+        "source": "task contract acceptance_criteria.T3",
+        "requirement": "Evidence artifact R1_T3_E01 (CSV) contains the complete per-field missingness table; R1_T3_E02 (CSV) contains the complete coverage-by-release-year table.",
+        "status": "present",
+        "evidence_refs": [
+          "$.evidence_artifacts[0]",
+          "$.evidence_artifacts[1]"
+        ],
+        "details": "Both artifacts are declared with matching paths, formats, required columns, record counts, and purposes. Deterministic evidence validation reports valid=true and required_valid=true with no issues.",
+        "required_action": ""
+      },
+      {
+        "criterion_id": "T3-PROMPT-RETURN",
+        "source": "task prompt RETURN VALUE",
+        "requirement": "Return a strict JSON object with responsibility_id, task_id, status, findings, evidence, evidence_artifacts, checks, execution, artifacts, limitations, errors.",
+        "status": "present",
+        "evidence_refs": [
+          "$.responsibility_id",
+          "$.task_id",
+          "$.status",
+          "$.findings",
+          "$.evidence",
+          "$.evidence_artifacts",
+          "$.checks",
+          "$.execution",
+          "$.artifacts",
+          "$.limitations",
+          "$.errors"
+        ],
+        "details": "All required top-level fields are present; responsibility_id R1 and task_id T3 match the task reference.",
+        "required_action": ""
+      },
+      {
+        "criterion_id": "T3-PROMPT-EXEC",
+        "source": "task prompt EXECUTION AND VALIDATION",
+        "requirement": "Report execution exit status and confirm the finding JSON and both evidence CSVs were written with required columns and completeness.",
+        "status": "present",
+        "evidence_refs": [
+          "$.execution.exit_code",
+          "$.execution.files_created",
+          "$.checks"
+        ],
+        "details": "Reports exit_code 0, files_created for both evidence CSVs, and checks for required columns and row counts. These are self-reported claims; not independently verified.",
+        "required_action": ""
+      },
+      {
+        "criterion_id": "T3-PROMPT-CONSTRAINTS",
+        "source": "task prompt CONSTRAINTS",
+        "requirement": "No substantive relationship analysis; no writes to other tasks' paths; no raw data modification; no processed datasets; no unit tests; no extra dependencies.",
+        "status": "present",
+        "evidence_refs": [
+          "$.limitations",
+          "$.checks",
+          "$.execution.files_modified",
+          "$.artifacts"
+        ],
+        "details": "Result reports descriptive-only analysis, no files_modified, no test files, and artifacts limited to T3 paths. These are self-reported claims.",
+        "required_action": ""
+      },
+      {
+        "criterion_id": "T3-COMMON-COMPACT",
+        "source": "common_rules",
+        "requirement": "Keep primary finding JSON compact; move exhaustive tables and listings to declared evidence artifacts.",
+        "status": "present",
+        "evidence_refs": [
+          "$.findings",
+          "$.evidence_artifacts"
+        ],
+        "details": "Primary JSON retains key conclusions and references exhaustive tables to the two evidence CSVs.",
+        "required_action": ""
+      },
+      {
+        "criterion_id": "T3-DATA-OUTPUTS",
+        "source": "task contract data_outputs",
+        "requirement": "If data_outputs has entries for the current task, require processed_datasets reporting.",
+        "status": "not_applicable",
+        "evidence_refs": [],
+        "details": "Contract data_outputs is empty; no processed dataset reporting is required.",
+        "required_action": ""
+      },
+      {
+        "criterion_id": "T3-IDENTITY",
+        "source": "deterministic_checks_json",
+        "requirement": "No responsibility_id or task_id mismatch.",
+        "status": "present",
+        "evidence_refs": [
+          "$.responsibility_id",
+          "$.task_id"
+        ],
+        "details": "Deterministic pre-checks report no identity issues; result identifies R1/T3.",
+        "required_action": ""
+      }
+    ],
+    "missing_items": [],
+    "deferred_global_requirements": [
+      "All four task findings exist at output/runs/spotify_plan_01/findings/R1_T1.json through R1_T4.json after a full responsibility run, and each task-scoped run produces only its own finding and declared artifacts.",
+      "pipeline.py accepts --run-id, --responsibility-id, and --task-id, executes only the requested task, and writes findings to output/runs/<run_id>/findings/<responsibility_id>_<task_id>.json.",
+      "No file under data/raw/ is modified, renamed, or deleted; no processed dataset is written because no task transforms raw data.",
+      "All evidence artifacts are written under output/runs/spotify_plan_01/evidence/R1_<task_id>/ and match their declared format and required_columns.",
+      "No unit-test files or test directories are created; verification is through execution results and generated artifacts."
+    ],
+    "repair_instructions": [],
+    "review_errors": [],
+    "independent_code_verification": false,
+    "independent_numeric_verification": false
+  },
+  "review_history": [
+    {
+      "review_type": "requirements_coverage_only",
+      "task_ref": {
+        "run_id": "spotify_plan_01",
+        "responsibility_id": "R1",
+        "task_id": "T3"
+      },
+      "review_status": "needs_changes",
+      "summary": "The T3 result reports most required analytical content (per-field missingness, profile-claim confirmation for key and in_shazam_charts, co-missingness breakdown, zero-vs-missing interpretation, and coverage across release years/platforms/artists/audio features). However, the evidence_artifacts array is a list of bare path strings rather than structured reference objects, so the deterministic evidence validation reports both required artifacts (R1_T3_E01, R1_T3_E02) as missing_reference and invalid_reference. The result also does not report the required artifact reference fields (artifact_id, path, format, description, columns, record_count, purpose). Additionally, the coverage section is thin: artist coverage is described only as 'summarized in finding JSON' without actually listing top artists and their missingness, and the release-year coverage is deferred to E02 without any per-year summary in the primary JSON. These are report-completeness gaps, not judgments of correctness.",
+      "expected_deliverables": [
+        {
+          "name": "Primary finding JSON at output/runs/spotify_plan_01/findings/R1_T3.json",
+          "requirement": "Compact finding JSON reporting per-column missingness, profile-claim confirmation/correction for key and in_shazam_charts, co-missingness breakdown, zero counts and zero-vs-missing interpretation, coverage across release years/platforms/artists/audio features, fields with incomplete/uneven coverage and downstream implications, checks, limitations, and evidence artifact references.",
+          "status": "incomplete",
+          "evidence_refs": [
+            "$.findings",
+            "$.findings.profile_claim_verification",
+            "$.findings.co_missingness",
+            "$.findings.zero_vs_missing",
+            "$.findings.coverage",
+            "$.findings.fields_with_incomplete_coverage",
+            "$.findings.downstream_implications"
+          ],
+          "details": "Most required content is present, but artist coverage is not actually reported (only a pointer to 'finding JSON'), and release-year coverage is deferred to E02 without any per-year summary in the primary JSON."
+        },
+        {
+          "name": "Evidence artifact R1_T3_E01: output/runs/spotify_plan_01/evidence/R1_T3/per_field_missingness.csv",
+          "requirement": "CSV with required columns column, missing_count, missing_pct, zero_count, non_null_count; complete per-field missingness for all 24 columns; referenced in the finding with artifact_id, path, format, description, columns, record_count, purpose.",
+          "status": "incomplete",
+          "evidence_refs": [
+            "$.evidence_artifacts",
+            "$.evidence[0]",
+            "$.checks[1]",
+            "$.checks[2]"
+          ],
+          "details": "The result claims the artifact was created and lists its path as a bare string in $.evidence_artifacts, but does not provide a structured reference object with artifact_id, format, description, columns, record_count, and purpose. Deterministic validation reports missing_reference and invalid_reference for this artifact."
+        },
+        {
+          "name": "Evidence artifact R1_T3_E02: output/runs/spotify_plan_01/evidence/R1_T3/coverage_by_release_year.csv",
+          "requirement": "CSV with required columns released_year, row_count, key_missing_count, in_shazam_charts_missing_count, platform_metric_zero_count; complete coverage table by release year; referenced in the finding with artifact_id, path, format, description, columns, record_count, purpose.",
+          "status": "incomplete",
+          "evidence_refs": [
+            "$.evidence_artifacts",
+            "$.evidence[1]",
+            "$.checks[3]"
+          ],
+          "details": "The result claims the artifact was created and lists its path as a bare string in $.evidence_artifacts, but does not provide a structured reference object with artifact_id, format, description, columns, record_count, and purpose. Deterministic validation reports missing_reference and invalid_reference for this artifact."
+        }
+      ],
+      "criteria": [
+        {
+          "criterion_id": "T3-AC1",
+          "source": "task contract acceptance_criteria.T3[0]",
+          "requirement": "Finding JSON reports missing counts and percentages for every column, and explicitly confirms or corrects the profile evidence for key (95 missing, 9.97%) and in_shazam_charts (50 missing, 5.25%).",
+          "status": "present",
+          "evidence_refs": [
+            "$.findings.profile_claim_verification.key",
+            "$.findings.profile_claim_verification.in_shazam_charts",
+            "$.findings.profile_claim_verification.other_columns_with_missing",
+            "$.checks[2]"
+          ],
+          "details": "Both profile claims are explicitly confirmed with observed counts and percentages; other_columns_with_missing is reported as empty. Per-column counts/percentages for all 24 columns are deferred to E01, which is acceptable if E01 is properly referenced.",
+          "required_action": ""
+        },
+        {
+          "criterion_id": "T3-AC2",
+          "source": "task contract acceptance_criteria.T3[1]",
+          "requirement": "Finding JSON reports co-missingness between key and in_shazam_charts (count of rows missing both, missing only one, missing neither).",
+          "status": "present",
+          "evidence_refs": [
+            "$.findings.co_missingness"
+          ],
+          "details": "Reports missing_both=9, missing_only_key=86, missing_only_in_shazam_charts=41, missing_neither=817, plus per_field_missing.",
+          "required_action": ""
+        },
+        {
+          "criterion_id": "T3-AC3",
+          "source": "task contract acceptance_criteria.T3[2]",
+          "requirement": "Finding JSON reports zero counts for in_shazam_charts and for the platform chart/playlist metrics, and states whether zeros can be interpreted as no presence versus unavailable data given documented field meanings.",
+          "status": "present",
+          "evidence_refs": [
+            "$.findings.zero_vs_missing.zero_counts",
+            "$.findings.zero_vs_missing.missing_counts",
+            "$.findings.zero_vs_missing.interpretation"
+          ],
+          "details": "Zero counts are reported for in_shazam_charts and all platform metrics, and an interpretation distinguishing no-presence from unavailable/ambiguous is provided.",
+          "required_action": ""
+        },
+        {
+          "criterion_id": "T3-AC4",
+          "source": "task contract acceptance_criteria.T3[3]",
+          "requirement": "Finding JSON reports coverage across release years, platforms, artists, and audio features, and identifies fields with incomplete or uneven coverage and their downstream implications.",
+          "status": "incomplete",
+          "evidence_refs": [
+            "$.findings.coverage.release_year_coverage",
+            "$.findings.coverage.platforms",
+            "$.findings.coverage.artists",
+            "$.findings.coverage.audio_features",
+            "$.findings.fields_with_incomplete_coverage",
+            "$.findings.downstream_implications"
+          ],
+          "details": "Release-year, platform, and audio-feature coverage are reported (release-year only as a pointer to E02 plus one example year). Artist coverage is not actually reported: the field says 'Top artists by record count with their missingness summarized in finding JSON' but no such summary is present. Fields with incomplete coverage and downstream implications are reported.",
+          "required_action": ""
+        },
+        {
+          "criterion_id": "T3-AC5",
+          "source": "task contract acceptance_criteria.T3[4]",
+          "requirement": "Evidence artifact R1_T3_E01 (CSV) contains the complete per-field missingness table; R1_T3_E02 (CSV) contains the complete coverage-by-release-year table.",
+          "status": "incomplete",
+          "evidence_refs": [
+            "$.evidence_artifacts",
+            "$.evidence",
+            "$.checks[1]",
+            "$.checks[2]",
+            "$.checks[3]"
+          ],
+          "details": "The result claims both artifacts were created with the required columns and row counts, but the evidence_artifacts array is a list of bare path strings rather than structured reference objects. Deterministic validation reports invalid_reference and missing_reference for both required artifacts, so the required artifact references are not properly reported.",
+          "required_action": ""
+        },
+        {
+          "criterion_id": "T3-EVID-REF",
+          "source": "task prompt EVIDENCE ARTIFACTS + common rule on evidence references",
+          "requirement": "Each evidence artifact reference must include artifact_id, path, format, description, columns where applicable, record_count where supplied, and purpose, and must match the contract declaration (path, format, required columns).",
+          "status": "missing",
+          "evidence_refs": [
+            "$.evidence_artifacts",
+            "$.evidence"
+          ],
+          "details": "evidence_artifacts is an array of strings, not objects. No artifact_id, format, description, columns, record_count, or purpose fields are reported. Deterministic validation flags invalid_reference for each entry and missing_reference for R1_T3_E01 and R1_T3_E02.",
+          "required_action": ""
+        },
+        {
+          "criterion_id": "T3-RETURN",
+          "source": "task prompt RETURN VALUE",
+          "requirement": "Return a strict JSON object with at least responsibility_id, task_id, status, findings, evidence, evidence_artifacts, checks, execution, artifacts, limitations, errors.",
+          "status": "present",
+          "evidence_refs": [
+            "$.responsibility_id",
+            "$.task_id",
+            "$.status",
+            "$.findings",
+            "$.evidence",
+            "$.evidence_artifacts",
+            "$.checks",
+            "$.execution",
+            "$.artifacts",
+            "$.limitations",
+            "$.errors"
+          ],
+          "details": "All required top-level keys are present. The evidence_artifacts content is structurally wrong (strings instead of objects), which is captured under T3-EVID-REF and T3-AC5.",
+          "required_action": ""
+        },
+        {
+          "criterion_id": "T3-IDENTITY",
+          "source": "deterministic_checks_json identity_issues",
+          "requirement": "Result must identify the correct responsibility_id (R1) and task_id (T3).",
+          "status": "present",
+          "evidence_refs": [
+            "$.responsibility_id",
+            "$.task_id"
+          ],
+          "details": "No identity issues reported by deterministic checks; result declares R1/T3.",
+          "required_action": ""
+        },
+        {
+          "criterion_id": "T3-NO-RELATIONSHIP",
+          "source": "task prompt CONSTRAINTS + common_rules",
+          "requirement": "Do not perform substantive relationship analysis (no correlations, regressions, or hypothesis tests).",
+          "status": "present",
+          "evidence_refs": [
+            "$.limitations",
+            "$.findings"
+          ],
+          "details": "No correlation/regression/hypothesis-test content is reported; limitations state missingness analysis is descriptive only.",
+          "required_action": ""
+        },
+        {
+          "criterion_id": "T3-DATA-OUTPUTS",
+          "source": "contract data_outputs",
+          "requirement": "If the contract's data_outputs has entries for the current task, require each to be reported in processed_datasets.",
+          "status": "not_applicable",
+          "evidence_refs": [],
+          "details": "Contract data_outputs is empty; no processed_datasets requirement applies.",
+          "required_action": ""
+        },
+        {
+          "criterion_id": "T3-CHANGED-FILES",
+          "source": "task prompt CONSTRAINTS (do not create unit tests; do not modify raw data)",
+          "requirement": "Do not create unit tests or test directories; do not modify data/raw/.",
+          "status": "ambiguous",
+          "evidence_refs": [
+            "$.changed_files",
+            "$.execution.files_created",
+            "$.execution.files_modified"
+          ],
+          "details": "changed_files lists 'verify_t3.py', which is not in files_created or files_modified and is not a declared deliverable. This may be a test/verification script, which the task prompt prohibits ('Do not create unit tests or test directories'). The result does not clarify what verify_t3.py is or whether it was created. No raw-data modification is reported.",
+          "required_action": ""
+        }
+      ],
+      "missing_items": [
+        "Structured evidence_artifacts reference objects for R1_T3_E01 and R1_T3_E02 with artifact_id, path, format, description, columns, record_count, and purpose (currently bare path strings; deterministic validation reports invalid_reference and missing_reference).",
+        "Artist coverage summary in the primary finding JSON: top artists by record count and their missingness (currently only a pointer to 'finding JSON' with no actual summary).",
+        "Clarification of 'verify_t3.py' in changed_files: whether it was created, and if so, confirmation it is not a unit test/test directory (task prompt prohibits creating unit tests).",
+        "Required evidence artifact <unknown>: invalid_reference. Each evidence_artifacts entry must be a JSON object.",
+        "Required evidence artifact R1_T3_E01: missing_reference. The finding does not reference the evidence artifact declared by the responsibility contract.",
+        "Required evidence artifact R1_T3_E02: missing_reference. The finding does not reference the evidence artifact declared by the responsibility contract."
+      ],
+      "deferred_global_requirements": [
+        "All four task findings exist at output/runs/spotify_plan_01/findings/R1_T1.json through R1_T4.json after a full responsibility run (deferred until all tasks complete).",
+        "pipeline.py accepts --run-id, --responsibility-id, and --task-id, executes only the requested task, and writes findings to output/runs/<run_id>/findings/<responsibility_id>_<task_id>.json (partially evidenced by T3 execution but full verification deferred).",
+        "No file under data/raw/ is modified, renamed, or deleted; no processed dataset is written (deferred to full-run verification).",
+        "All evidence artifacts are written under output/runs/spotify_plan_01/evidence/R1_<task_id>/ and match their declared format and required_columns (deferred to full-run verification; T3-specific reference reporting is reviewed here).",
+        "No unit-test files or test directories are created (deferred to full-run verification; T3-specific ambiguity noted in T3-CHANGED-FILES)."
+      ],
+      "repair_instructions": [
+        "Replace the evidence_artifacts array with structured objects. For R1_T3_E01 include: artifact_id='R1_T3_E01', path='output/runs/spotify_plan_01/evidence/R1_T3/per_field_missingness.csv', format='csv', description, columns=['column','missing_count','missing_pct','zero_count','non_null_count'], record_count=24, purpose. For R1_T3_E02 include: artifact_id='R1_T3_E02', path='output/runs/spotify_plan_01/evidence/R1_T3/coverage_by_release_year.csv', format='csv', description, columns=['released_year','row_count','key_missing_count','in_shazam_charts_missing_count','platform_metric_zero_count'], record_count=50, purpose.",
+        "In $.findings.coverage.artists, actually report the top artists by record count and their missingness (e.g., a small list of top artists with record_count, key_missing_count, in_shazam_charts_missing_count), rather than only pointing to 'finding JSON'.",
+        "Optionally add a compact per-year summary (or a few representative years) in $.findings.coverage.release_year_coverage so the primary JSON retains key coverage conclusions rather than deferring entirely to E02.",
+        "Clarify 'verify_t3.py' in changed_files: state whether it was created, and if so, confirm it is not a unit test or test directory (the task prompt prohibits creating unit tests). If it was created in error, remove it and update changed_files.",
+        "Re-run the deterministic evidence validation after fixing evidence_artifacts so that R1_T3_E01 and R1_T3_E02 are reported as valid references.",
+        "Resolve this deterministic application check: Required evidence artifact <unknown>: invalid_reference. Each evidence_artifacts entry must be a JSON object.",
+        "Resolve this deterministic application check: Required evidence artifact R1_T3_E01: missing_reference. The finding does not reference the evidence artifact declared by the responsibility contract.",
+        "Resolve this deterministic application check: Required evidence artifact R1_T3_E02: missing_reference. The finding does not reference the evidence artifact declared by the responsibility contract."
+      ],
+      "review_errors": [],
+      "independent_code_verification": false,
+      "independent_numeric_verification": false
+    },
+    {
+      "review_type": "requirements_coverage_only",
+      "task_ref": {
+        "run_id": "spotify_plan_01",
+        "responsibility_id": "R1",
+        "task_id": "T3"
+      },
+      "review_status": "coverage_complete",
+      "summary": "The T3 result reports all required deliverables: per-column missingness with confirmation of the key (95, 9.97%) and in_shazam_charts (50, 5.25%) profile claims, co-missingness breakdown, zero counts and zero-vs-missing interpretation, coverage across release years/platforms/artists/audio features, fields with incomplete coverage and downstream implications, both required evidence artifacts with matching paths/columns, checks, execution metadata, limitations, and errors. Deterministic pre-checks and evidence validation report no identity or artifact issues. No applicable required criterion is missing, incomplete, ambiguous, or conflicting.",
+      "expected_deliverables": [
+        {
+          "name": "Primary finding JSON R1_T3.json",
+          "requirement": "Finding JSON at output/runs/spotify_plan_01/findings/R1_T3.json with required T3 findings.",
+          "status": "present",
+          "evidence_refs": [
+            "$.artifacts",
+            "$.findings"
+          ],
+          "details": "Result reports the finding path in $.artifacts and includes the required findings content."
+        },
+        {
+          "name": "Evidence artifact R1_T3_E01",
+          "requirement": "CSV per_field_missingness.csv with columns column, missing_count, missing_pct, zero_count, non_null_count for all 24 columns.",
+          "status": "present",
+          "evidence_refs": [
+            "$.evidence_artifacts[0]",
+            "$.checks"
+          ],
+          "details": "Reference declares artifact_id R1_T3_E01, path output/runs/spotify_plan_01/evidence/R1_T3/per_field_missingness.csv, format csv, required columns, record_count 24, and purpose. Deterministic evidence validation reports no issues."
+        },
+        {
+          "name": "Evidence artifact R1_T3_E02",
+          "requirement": "CSV coverage_by_release_year.csv with columns released_year, row_count, key_missing_count, in_shazam_charts_missing_count, platform_metric_zero_count.",
+          "status": "present",
+          "evidence_refs": [
+            "$.evidence_artifacts[1]",
+            "$.checks"
+          ],
+          "details": "Reference declares artifact_id R1_T3_E02, path output/runs/spotify_plan_01/evidence/R1_T3/coverage_by_release_year.csv, format csv, required columns, record_count 50, and purpose. Deterministic evidence validation reports no issues."
+        }
+      ],
+      "criteria": [
+        {
+          "criterion_id": "T3-AC1",
+          "source": "task contract acceptance_criteria.T3",
+          "requirement": "Finding JSON reports missing counts and percentages for every column, and explicitly confirms or corrects the profile evidence for key (95 missing, 9.97%) and in_shazam_charts (50 missing, 5.25%).",
+          "status": "present",
+          "evidence_refs": [
+            "$.findings.profile_claim_verification",
+            "$.findings.missing_marker_rule",
+            "$.evidence_artifacts[0]"
+          ],
+          "details": "Result reports observed missing counts/percentages for key and in_shazam_charts with confirmed=true, states the missing-marker rule, and references the complete per-field missingness artifact for all 24 columns.",
+          "required_action": ""
+        },
+        {
+          "criterion_id": "T3-AC2",
+          "source": "task contract acceptance_criteria.T3",
+          "requirement": "Finding JSON reports co-missingness between key and in_shazam_charts (count of rows missing both, missing only one, missing neither).",
+          "status": "present",
+          "evidence_refs": [
+            "$.findings.co_missingness"
+          ],
+          "details": "Reports missing_both, missing_only_key, missing_only_in_shazam_charts, missing_neither, and per-field missing counts.",
+          "required_action": ""
+        },
+        {
+          "criterion_id": "T3-AC3",
+          "source": "task contract acceptance_criteria.T3",
+          "requirement": "Finding JSON reports zero counts for in_shazam_charts and for the platform chart/playlist metrics, and states whether zeros can be interpreted as no presence versus unavailable data given documented field meanings.",
+          "status": "present",
+          "evidence_refs": [
+            "$.findings.zero_vs_missing"
+          ],
+          "details": "Reports zero counts for in_shazam_charts and platform metrics, missing counts, and an interpretation distinguishing no-presence zeros from unavailable/missing values with ambiguity caveat.",
+          "required_action": ""
+        },
+        {
+          "criterion_id": "T3-AC4",
+          "source": "task contract acceptance_criteria.T3",
+          "requirement": "Finding JSON reports coverage across release years, platforms, artists, and audio features, and identifies fields with incomplete or uneven coverage and their downstream implications.",
+          "status": "present",
+          "evidence_refs": [
+            "$.findings.coverage.release_year_coverage",
+            "$.findings.coverage.platform_coverage",
+            "$.findings.coverage.top_artists",
+            "$.findings.coverage.audio_feature_coverage",
+            "$.findings.fields_with_incomplete_coverage",
+            "$.findings.downstream_implications"
+          ],
+          "details": "Reports per-year coverage, platform coverage, top-artist coverage, audio-feature coverage, fields with incomplete coverage, and downstream implications.",
+          "required_action": ""
+        },
+        {
+          "criterion_id": "T3-AC5",
+          "source": "task contract acceptance_criteria.T3",
+          "requirement": "Evidence artifact R1_T3_E01 (CSV) contains the complete per-field missingness table; R1_T3_E02 (CSV) contains the complete coverage-by-release-year table.",
+          "status": "present",
+          "evidence_refs": [
+            "$.evidence_artifacts[0]",
+            "$.evidence_artifacts[1]"
+          ],
+          "details": "Both artifacts are declared with matching paths, formats, required columns, record counts, and purposes. Deterministic evidence validation reports valid=true and required_valid=true with no issues.",
+          "required_action": ""
+        },
+        {
+          "criterion_id": "T3-PROMPT-RETURN",
+          "source": "task prompt RETURN VALUE",
+          "requirement": "Return a strict JSON object with responsibility_id, task_id, status, findings, evidence, evidence_artifacts, checks, execution, artifacts, limitations, errors.",
+          "status": "present",
+          "evidence_refs": [
+            "$.responsibility_id",
+            "$.task_id",
+            "$.status",
+            "$.findings",
+            "$.evidence",
+            "$.evidence_artifacts",
+            "$.checks",
+            "$.execution",
+            "$.artifacts",
+            "$.limitations",
+            "$.errors"
+          ],
+          "details": "All required top-level fields are present; responsibility_id R1 and task_id T3 match the task reference.",
+          "required_action": ""
+        },
+        {
+          "criterion_id": "T3-PROMPT-EXEC",
+          "source": "task prompt EXECUTION AND VALIDATION",
+          "requirement": "Report execution exit status and confirm the finding JSON and both evidence CSVs were written with required columns and completeness.",
+          "status": "present",
+          "evidence_refs": [
+            "$.execution.exit_code",
+            "$.execution.files_created",
+            "$.checks"
+          ],
+          "details": "Reports exit_code 0, files_created for both evidence CSVs, and checks for required columns and row counts. These are self-reported claims; not independently verified.",
+          "required_action": ""
+        },
+        {
+          "criterion_id": "T3-PROMPT-CONSTRAINTS",
+          "source": "task prompt CONSTRAINTS",
+          "requirement": "No substantive relationship analysis; no writes to other tasks' paths; no raw data modification; no processed datasets; no unit tests; no extra dependencies.",
+          "status": "present",
+          "evidence_refs": [
+            "$.limitations",
+            "$.checks",
+            "$.execution.files_modified",
+            "$.artifacts"
+          ],
+          "details": "Result reports descriptive-only analysis, no files_modified, no test files, and artifacts limited to T3 paths. These are self-reported claims.",
+          "required_action": ""
+        },
+        {
+          "criterion_id": "T3-COMMON-COMPACT",
+          "source": "common_rules",
+          "requirement": "Keep primary finding JSON compact; move exhaustive tables and listings to declared evidence artifacts.",
+          "status": "present",
+          "evidence_refs": [
+            "$.findings",
+            "$.evidence_artifacts"
+          ],
+          "details": "Primary JSON retains key conclusions and references exhaustive tables to the two evidence CSVs.",
+          "required_action": ""
+        },
+        {
+          "criterion_id": "T3-DATA-OUTPUTS",
+          "source": "task contract data_outputs",
+          "requirement": "If data_outputs has entries for the current task, require processed_datasets reporting.",
+          "status": "not_applicable",
+          "evidence_refs": [],
+          "details": "Contract data_outputs is empty; no processed dataset reporting is required.",
+          "required_action": ""
+        },
+        {
+          "criterion_id": "T3-IDENTITY",
+          "source": "deterministic_checks_json",
+          "requirement": "No responsibility_id or task_id mismatch.",
+          "status": "present",
+          "evidence_refs": [
+            "$.responsibility_id",
+            "$.task_id"
+          ],
+          "details": "Deterministic pre-checks report no identity issues; result identifies R1/T3.",
+          "required_action": ""
+        }
+      ],
+      "missing_items": [],
+      "deferred_global_requirements": [
+        "All four task findings exist at output/runs/spotify_plan_01/findings/R1_T1.json through R1_T4.json after a full responsibility run, and each task-scoped run produces only its own finding and declared artifacts.",
+        "pipeline.py accepts --run-id, --responsibility-id, and --task-id, executes only the requested task, and writes findings to output/runs/<run_id>/findings/<responsibility_id>_<task_id>.json.",
+        "No file under data/raw/ is modified, renamed, or deleted; no processed dataset is written because no task transforms raw data.",
+        "All evidence artifacts are written under output/runs/spotify_plan_01/evidence/R1_<task_id>/ and match their declared format and required_columns.",
+        "No unit-test files or test directories are created; verification is through execution results and generated artifacts."
+      ],
+      "repair_instructions": [],
+      "review_errors": [],
+      "independent_code_verification": false,
+      "independent_numeric_verification": false
+    }
+  ],
+  "repair_attempts": 1,
+  "review_generation_error": false,
+  "orchestration_error": "",
+  "evidence_validation": {
+    "responsibility_id": "R1",
+    "task_id": "T3",
+    "run_id": "spotify_plan_01",
+    "evidence_dir": "output/runs/spotify_plan_01/evidence/R1_T3",
+    "declared_artifact_count": 2,
+    "referenced_artifact_count": 2,
+    "issues": [],
+    "required_issues": [],
+    "valid": true,
+    "required_valid": true
+  },
+  "evidence_validation_artifact": "output/runs/spotify_plan_01/reviews/R1_T3_evidence_validation.json",
+  "independent_code_verification": false,
+  "independent_numeric_verification": false,
+  "independent_evidence_verification": false
+}

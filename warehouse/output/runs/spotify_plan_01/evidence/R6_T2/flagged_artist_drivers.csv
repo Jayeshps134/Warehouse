@@ -1,0 +1,214 @@
+artist_string,flag_type,top_song_share_of_total_streams,song_count,naming_artifact_note
+(G)I-DLE,catalog_size,0.6394016585230247,2,
+"24kgoldn, Iann Dior",performance,1.0,1,contains collaboration separator/marker
+50 Cent,performance,1.0,1,
+Adele,catalog_size,0.32665394774382295,4,
+Adele,performance,0.32665394774382295,4,
+Alec Benjamin,performance,1.0,1,
+Arctic Monkeys,catalog_size,0.3210751344470663,4,
+Arctic Monkeys,performance,0.3210751344470663,4,
+Ariana Grande,catalog_size,0.6002626698881008,2,"substring of other artist string(s): Ariana Grande, The Weeknd"
+Ariana Grande,performance,0.6002626698881008,2,"substring of other artist string(s): Ariana Grande, The Weeknd"
+"Ariana Grande, The Weeknd",catalog_size,0.7019663051377281,2,contains collaboration separator/marker
+"Ariana Grande, The Weeknd",performance,0.7019663051377281,2,contains collaboration separator/marker
+Avicii,catalog_size,0.5750844291673741,2,
+Avicii,performance,0.5750844291673741,2,
+BLACKPINK,catalog_size,0.4344307945720542,3,
+BTS,catalog_size,0.3856354893753457,8,"substring of other artist string(s): BTS, Jung Kook, FIFA Sound; Charlie Puth, BTS, Jung Kook; Coldplay, BTS; Halsey, BTS; Snoop Dogg, BTS, Benny Blanco"
+BTS,performance,0.3856354893753457,8,"substring of other artist string(s): BTS, Jung Kook, FIFA Sound; Charlie Puth, BTS, Jung Kook; Coldplay, BTS; Halsey, BTS; Snoop Dogg, BTS, Benny Blanco"
+Bad Bunny,catalog_size,0.12645890952993172,19,"substring of other artist string(s): Arcangel, Bad Bunny; Aventura, Bad Bunny; Bad Bunny, Eladio Carrion; Bad Bunny, Grupo Frontera; Bad Bunny, Jhay Cortez"
+Bad Bunny,performance,0.12645890952993172,19,"substring of other artist string(s): Arcangel, Bad Bunny; Aventura, Bad Bunny; Bad Bunny, Eladio Carrion; Bad Bunny, Grupo Frontera; Bad Bunny, Jhay Cortez"
+"Bad Bunny, Jhay Cortez",catalog_size,0.7435357537582892,2,contains collaboration separator/marker
+"Bad Bunny, Jhay Cortez",performance,0.7435357537582892,2,contains collaboration separator/marker
+"Bad Bunny, Tainy",performance,1.0,1,"contains collaboration separator/marker; substring of other artist string(s): Julieta Venegas, Bad Bunny, Tainy"
+Beyoncï¿,catalog_size,0.5309618794170233,3,"substring of other artist string(s): Kendrick Lamar, Beyoncï¿"
+Billie Eilish,catalog_size,0.4038934946735533,5,"substring of other artist string(s): Billie Eilish, Khalid"
+Billie Eilish,performance,0.4038934946735533,5,"substring of other artist string(s): Billie Eilish, Khalid"
+"Billie Eilish, Khalid",performance,1.0,1,contains collaboration separator/marker
+"Bizarrap, Quevedo",performance,1.0,1,contains collaboration separator/marker
+Bruno Mars,catalog_size,0.2841131995676687,4,"substring of other artist string(s): Bruno Mars, Anderson .Paak, Silk Sonic"
+Bruno Mars,performance,0.2841131995676687,4,"substring of other artist string(s): Bruno Mars, Anderson .Paak, Silk Sonic"
+"Bruno Mars, Anderson .Paak, Silk Sonic",catalog_size,0.7442028689549569,2,contains collaboration separator/marker
+"Bruno Mars, Anderson .Paak, Silk Sonic",performance,0.7442028689549569,2,contains collaboration separator/marker
+Burna Boy,catalog_size,0.7534946820597592,2,
+"Calvin Harris, Dua Lipa",performance,1.0,1,"contains collaboration separator/marker; substring of other artist string(s): Calvin Harris, Dua Lipa, Young Thug"
+Central Cee,catalog_size,0.6180242865500496,2,"substring of other artist string(s): Dave, Central Cee"
+Charlie Puth,catalog_size,0.7736781441000211,2,"substring of other artist string(s): Charlie Puth, BTS, Jung Kook"
+"Chencho Corleone, Bad Bunny",performance,1.0,1,contains collaboration separator/marker
+Chris Molitor,performance,1.0,1,
+Coldplay,catalog_size,0.42041576325269364,3,"substring of other artist string(s): Coldplay, BTS; The Chainsmokers, Coldplay"
+Coldplay,performance,0.42041576325269364,3,"substring of other artist string(s): Coldplay, BTS; The Chainsmokers, Coldplay"
+Conan Gray,performance,1.0,1,
+"Coolio, L.V.",performance,1.0,1,contains collaboration separator/marker
+Daddy Yankee,catalog_size,0.8063161380528973,2,"substring of other artist string(s): Daddy Yankee, Bad Bunny"
+"Daddy Yankee, Bad Bunny",catalog_size,0.6846163571455917,2,contains collaboration separator/marker
+David Kushner,catalog_size,0.7570063758225756,2,
+Doja Cat,catalog_size,0.28264713262635816,6,"substring of other artist string(s): Doja Cat, The Weeknd; Post Malone, Doja Cat; SZA, Doja Cat; Tyga, Doja Cat"
+Doja Cat,performance,0.28264713262635816,6,"substring of other artist string(s): Doja Cat, The Weeknd; Post Malone, Doja Cat; SZA, Doja Cat; Tyga, Doja Cat"
+"Don Omar, Lucenzo",performance,1.0,1,contains collaboration separator/marker
+"Dr. Dre, Snoop Dogg",catalog_size,0.5894125608459241,2,contains collaboration separator/marker
+"Dr. Dre, Snoop Dogg",performance,0.5894125608459241,2,contains collaboration separator/marker
+Drake,catalog_size,0.298422358545492,4,"substring of other artist string(s): Drake, 21 Savage; Drake, DJ Khaled, Lil Baby; Drake, Future, Tems; Drake, Future, Young Thug; Drake, Project Pat, 21 Savage"
+"Drake, 21 Savage",catalog_size,0.2980329127139382,8,contains collaboration separator/marker
+"Drake, 21 Savage",performance,0.2980329127139382,8,contains collaboration separator/marker
+"Drake, WizKid, Kyla",performance,1.0,1,contains collaboration separator/marker
+Dua Lipa,catalog_size,0.7135351794299176,3,"substring of other artist string(s): Calvin Harris, Dua Lipa; Calvin Harris, Dua Lipa, Young Thug; Dua Lipa, DaBaby; Dua Lipa, Elton John, Pnau; Dua Lipa, Megan Thee Stallion"
+Dua Lipa,performance,0.7135351794299176,3,"substring of other artist string(s): Calvin Harris, Dua Lipa; Calvin Harris, Dua Lipa, Young Thug; Dua Lipa, DaBaby; Dua Lipa, Elton John, Pnau; Dua Lipa, Megan Thee Stallion"
+"Dua Lipa, DaBaby",performance,1.0,1,contains collaboration separator/marker
+"Dua Lipa, Elton John, Pnau",performance,1.0,1,contains collaboration separator/marker
+Duki,catalog_size,0.5410369897584287,2,"substring of other artist string(s): Big One, Duki, Lit Killah, Maria Becerra, FMK, Rusherking, Emilia, Tiago pzk; De La Ghetto, Duki, Quevedo; Duki, NICKI NICOLE, Cris Mj, Standly, Stars Music Chile"
+ENHYPEN,catalog_size,0.5783458650294908,3,
+Ed Sheeran,catalog_size,0.25613325277239296,9,"substring of other artist string(s): Camila Cabello, Ed Sheeran; Ed Sheeran, Elton John; Ed Sheeran, Fireboy DML; Ed Sheeran, J Balvin; Ed Sheeran, Taylor Swift"
+Ed Sheeran,performance,0.25613325277239296,9,"substring of other artist string(s): Camila Cabello, Ed Sheeran; Ed Sheeran, Elton John; Ed Sheeran, Fireboy DML; Ed Sheeran, J Balvin; Ed Sheeran, Taylor Swift"
+Eminem,catalog_size,0.2959331320479629,4,"substring of other artist string(s): Eminem, Dido; Eminem, Dina Rae; Eminem, Dr. Dre; Eminem, Nate Dogg"
+Eminem,performance,0.2959331320479629,4,"substring of other artist string(s): Eminem, Dido; Eminem, Dina Rae; Eminem, Dr. Dre; Eminem, Nate Dogg"
+"Eminem, Dr. Dre",catalog_size,0.9124283015888035,2,contains collaboration separator/marker
+"Eminem, Nate Dogg",performance,1.0,1,contains collaboration separator/marker
+Farruko,performance,1.0,1,
+Feid,catalog_size,0.2710194407554433,8,"substring of other artist string(s): De La Ghetto, Feid, Polima WestCoast, Paloma Mami, Pailita; Feid, Alejo, Robi; Feid, Mora; Feid, Mora, Saiko, Quevedo; Feid, Myke Towers, Sky Rompiendo"
+Feid,performance,0.2710194407554433,8,"substring of other artist string(s): De La Ghetto, Feid, Polima WestCoast, Paloma Mami, Pailita; Feid, Alejo, Robi; Feid, Mora; Feid, Mora, Saiko, Quevedo; Feid, Myke Towers, Sky Rompiendo"
+Fifty Fifty,catalog_size,0.780539090414251,2,
+Frank Ocean,catalog_size,0.5048637781115195,2,
+Frank Ocean,performance,0.5048637781115195,2,
+Fuerza Regida,catalog_size,0.6927628600721518,2,"substring of other artist string(s): Fuerza Regida, Chino Pacas; Fuerza Regida, Grupo Frontera; Fuerza Regida, Natanael Cano; Fuerza Regida, Peso Pluma"
+Future,catalog_size,0.8335987345237704,2,"substring of other artist string(s): Don Toliver, Future, Justin Bieber; Drake, Future, Tems; Drake, Future, Young Thug; Future, Chris Brown, Metro Boomin; Future, Lil Uzi Vert, Metro Boomin"
+"GODZZ__-, Zakaria",performance,1.0,1,contains collaboration separator/marker
+Glass Animals,performance,1.0,1,
+"Gotye, Kimbra",performance,1.0,1,contains collaboration separator/marker
+Guns N' Roses,performance,1.0,1,
+Harry Styles,catalog_size,0.21649282517435553,17,
+Harry Styles,performance,0.21649282517435553,17,
+Hotel Ugly,catalog_size,0.6902196553343636,2,
+Hozier,performance,1.0,1,
+IVE,catalog_size,0.32453206811190455,4,
+Imagine Dragons,catalog_size,0.49199576768801023,3,"substring of other artist string(s): Imagine Dragons, League of Legends, Arcane; Imagine Dragons, League of Legends, JID, Arcane"
+Imagine Dragons,performance,0.49199576768801023,3,"substring of other artist string(s): Imagine Dragons, League of Legends, Arcane; Imagine Dragons, League of Legends, JID, Arcane"
+"Imagine Dragons, League of Legends, Arcane",performance,1.0,1,contains collaboration separator/marker
+"Imagine Dragons, League of Legends, JID, Arcane",performance,1.0,1,contains collaboration separator/marker
+"J Balvin, Bad Bunny",performance,1.0,1,contains collaboration separator/marker
+J. Cole,performance,1.0,1,"substring of other artist string(s): J. Cole, Lil Durk; j-hope, J. Cole"
+JVKE,catalog_size,0.6845532568966707,2,"substring of other artist string(s): Kodak Black, NLE Choppa, Muni Long, JVKE, Jimin"
+Jack Harlow,catalog_size,0.6687965876049757,3,"substring of other artist string(s): Jack Harlow, Lil Nas X"
+"Jack Harlow, Lil Nas X",performance,1.0,1,contains collaboration separator/marker
+James Arthur,catalog_size,0.9010243263516451,2,
+James Arthur,performance,0.9010243263516451,2,
+"Jasiel Nuï¿½ï¿½ez, Peso P",catalog_size,0.6974170635592987,2,contains collaboration separator/marker
+Jimin,catalog_size,0.5150924310339721,3,"substring of other artist string(s): HA SUNG WOON, Jimin; Kodak Black, NLE Choppa, Muni Long, JVKE, Jimin; TAEYANG, Jimin"
+John Legend,performance,1.0,1,"substring of other artist string(s): John Legend, Metro Boomin"
+Joji,catalog_size,0.4761288642862973,3,
+Joji,performance,0.4761288642862973,3,
+"Juan Cruz Toledo, Huilen Toledo",performance,1.0,1,contains collaboration separator/marker
+Juice WRLD,catalog_size,0.9250603153487353,2,"substring of other artist string(s): Marshmello, Juice WRLD"
+Juice WRLD,performance,0.9250603153487353,2,"substring of other artist string(s): Marshmello, Juice WRLD"
+Jung Kook,catalog_size,0.8651211818325089,2,"substring of other artist string(s): BTS, Jung Kook, FIFA Sound; Charlie Puth, BTS, Jung Kook; Latto, Jung Kook"
+"Junior H, Peso Pluma",catalog_size,0.8639112667753971,2,"contains collaboration separator/marker; substring of other artist string(s): Gabito Ballesteros, Junior H, Peso Pluma"
+Justin Bieber,catalog_size,0.5416864118874275,3,"substring of other artist string(s): Don Toliver, Future, Justin Bieber; Justin Bieber, Daniel Caesar, Giveon; Justin Bieber, Don Toliver; Justin Bieber, The Kid Laroi"
+Justin Bieber,performance,0.5416864118874275,3,"substring of other artist string(s): Don Toliver, Future, Justin Bieber; Justin Bieber, Daniel Caesar, Giveon; Justin Bieber, Don Toliver; Justin Bieber, The Kid Laroi"
+"Justin Bieber, Daniel Caesar, Giveon",performance,1.0,1,contains collaboration separator/marker
+"Justin Bieber, The Kid Laroi",performance,1.0,1,contains collaboration separator/marker
+Kanye West,catalog_size,0.4512770867639228,3,"substring of other artist string(s): Kanye West, Alicia Keys, Fivio Foreign; Kanye West, Lil Durk, Cardi B; Kanye West, XXXTENTACION"
+Kanye West,performance,0.4512770867639228,3,"substring of other artist string(s): Kanye West, Alicia Keys, Fivio Foreign; Kanye West, Lil Durk, Cardi B; Kanye West, XXXTENTACION"
+Karol G,catalog_size,0.7019668572074897,4,"substring of other artist string(s): Karol G, Becky G; Karol G, Ovy On The Drums; Karol G, Quevedo; Karol G, Romeo Santos; Karol G, Shakira"
+Kendrick Lamar,catalog_size,0.6362294004357728,12,"substring of other artist string(s): Kendrick Lamar, Baby Keem; Kendrick Lamar, Beth Gibbons; Kendrick Lamar, Beyoncï¿; Kendrick Lamar, Blxst, Amanda Reifer; Kendrick Lamar, Ghostface Killah, Summer Walker"
+Kendrick Lamar,performance,0.6362294004357728,12,"substring of other artist string(s): Kendrick Lamar, Baby Keem; Kendrick Lamar, Beth Gibbons; Kendrick Lamar, Beyoncï¿; Kendrick Lamar, Blxst, Amanda Reifer; Kendrick Lamar, Ghostface Killah, Summer Walker"
+LE SSERAFIM,catalog_size,0.5674337259338441,2,"substring of other artist string(s): Nile Rodgers, LE SSERAFIM"
+Labrinth,catalog_size,0.24382562428767873,7,"substring of other artist string(s): Labrinth, Zendaya"
+Labrinth,performance,0.24382562428767873,7,"substring of other artist string(s): Labrinth, Zendaya"
+Lady Gaga,catalog_size,0.6097905735068274,2,"substring of other artist string(s): Lady Gaga, Bradley Cooper"
+"Lady Gaga, Bradley Cooper",performance,1.0,1,contains collaboration separator/marker
+Lana Del Rey,catalog_size,0.7045988166105247,3,"substring of other artist string(s): Lana Del Rey, Taylor Swift; Taylor Swift, Lana Del Rey; The Weeknd, Lana Del Rey"
+Lewis Capaldi,catalog_size,0.6098048058123813,3,
+Lewis Capaldi,performance,0.6098048058123813,3,
+Lil Baby,catalog_size,0.5432922304677672,2,"substring of other artist string(s): Drake, DJ Khaled, Lil Baby; Gunna, Lil Baby; Nicki Minaj, Lil Baby"
+Lil Nas X,catalog_size,0.5806589691558794,3,"contains collaboration separator/marker; substring of other artist string(s): Jack Harlow, Lil Nas X"
+Lil Nas X,performance,0.5806589691558794,3,"contains collaboration separator/marker; substring of other artist string(s): Jack Harlow, Lil Nas X"
+Linkin Park,catalog_size,0.5440014343989364,2,
+Linkin Park,performance,0.5440014343989364,2,
+Lizzo,catalog_size,0.42695596376953193,3,
+Lizzo,performance,0.42695596376953193,3,
+Lord Huron,performance,1.0,1,
+"Mambo Kingz, DJ Luian, Anuel Aa",catalog_size,0.7422269021787001,2,contains collaboration separator/marker
+Manuel Turizo,performance,1.0,1,"substring of other artist string(s): Marshmello, Manuel Turizo; Sebastian Yatra, Manuel Turizo, Beï¿½ï"
+Mariah Carey,performance,1.0,1,
+Maroon 5,performance,1.0,1,"substring of other artist string(s): Maroon 5, Wiz Khalifa"
+"Maroon 5, Wiz Khalifa",performance,1.0,1,contains collaboration separator/marker
+Michael Bublï¿,catalog_size,0.6290370010530814,2,
+Miley Cyrus,catalog_size,0.6977196727487731,2,
+Miley Cyrus,performance,0.6977196727487731,2,
+Morgan Wallen,catalog_size,0.25797024006163605,11,"substring of other artist string(s): Lil Durk, Morgan Wallen; Morgan Wallen, Eric Church"
+Morgan Wallen,performance,0.25797024006163605,11,"substring of other artist string(s): Lil Durk, Morgan Wallen; Morgan Wallen, Eric Church"
+Mï¿½ï¿½ne,catalog_size,0.511210201063038,4,
+Mï¿½ï¿½ne,performance,0.511210201063038,4,
+Nat King Cole,catalog_size,0.754203185176514,2,
+NewJeans,catalog_size,0.27902800529002886,6,
+NewJeans,performance,0.27902800529002886,6,
+Nicki Minaj,catalog_size,0.8403870223057909,2,"substring of other artist string(s): Nicki Minaj, Aqua, Ice Spice; Nicki Minaj, Ice Spice; Nicki Minaj, Lil Baby"
+"Nicki Minaj, Lil Baby",catalog_size,0.5569477143095666,2,contains collaboration separator/marker
+Nirvana,catalog_size,0.820944366837278,2,
+Nirvana,performance,0.820944366837278,2,
+Olivia Rodrigo,catalog_size,0.2535611171315078,7,
+Olivia Rodrigo,performance,0.2535611171315078,7,
+OneRepublic,catalog_size,0.6494565780909098,2,
+OneRepublic,performance,0.6494565780909098,2,
+Paulo Londra,catalog_size,0.7287733988347412,2,"substring of other artist string(s): Bizarrap, Paulo Londra; Feid, Paulo Londra"
+Peso Pluma,catalog_size,0.7765547225195724,2,"substring of other artist string(s): BLESSD, Peso Pluma; Becky G, Peso Pluma; Bizarrap, Peso Pluma; Eslabon Armado, Peso Pluma; Fuerza Regida, Peso Pluma"
+Post Malone,catalog_size,0.9191331854692723,3,"substring of other artist string(s): Post Malone, Doja Cat; Post Malone, Roddy Ricch; Post Malone, Swae Lee; The Weeknd, Post Malone"
+Post Malone,performance,0.9191331854692723,3,"substring of other artist string(s): Post Malone, Doja Cat; Post Malone, Roddy Ricch; Post Malone, Swae Lee; The Weeknd, Post Malone"
+"Post Malone, Swae Lee",performance,1.0,1,contains collaboration separator/marker
+Queen,performance,1.0,1,
+Quevedo,catalog_size,0.3901056318584463,4,"substring of other artist string(s): Bizarrap, Quevedo; De La Ghetto, Duki, Quevedo; Feid, Mora, Saiko, Quevedo; Karol G, Quevedo; Myke Towers, Quevedo"
+"RAYE, 070 Shake",catalog_size,0.7428172585608922,2,contains collaboration separator/marker
+ROSALï¿½,catalog_size,0.8622498756196658,2,"substring of other artist string(s): Rauw Alejandro, ROSALï¿½; The Weeknd, ROSALï¿½; Wisin & Yandel, ROSALï¿½"
+Radiohead,performance,1.0,1,
+Rauw Alejandro,catalog_size,0.7149401927965985,2,"substring of other artist string(s): Alvaro Diaz, Rauw Alejandro; Baby Rasta, Rauw Alejandro; Bad Bunny, Rauw Alejandro; Brray, Rauw Alejandro, Lyanno; Chencho Corleone, Rauw Alejandro"
+Rauw Alejandro,performance,0.7149401927965985,2,"substring of other artist string(s): Alvaro Diaz, Rauw Alejandro; Baby Rasta, Rauw Alejandro; Bad Bunny, Rauw Alejandro; Brray, Rauw Alejandro, Lyanno; Chencho Corleone, Rauw Alejandro"
+"Rauw Alejandro, Bizarrap",catalog_size,0.5521438742321082,2,contains collaboration separator/marker
+"Ray Dalton, Ryan Lewis, Macklemore",performance,1.0,1,contains collaboration separator/marker
+"Rihanna, Calvin Harris",performance,1.0,1,contains collaboration separator/marker
+Rosa Linn,catalog_size,0.5051961961979139,2,
+Rosa Linn,performance,0.5051961961979139,2,
+Ryan Castro,catalog_size,0.6294148223571181,2,"substring of other artist string(s): Sog, Ryan Castro, Peso Pluma"
+SZA,catalog_size,0.25518688728906813,19,"substring of other artist string(s): SZA, Doja Cat; SZA, Don Toliver; SZA, Phoebe Bridgers; SZA, Travis Scott"
+SZA,performance,0.25518688728906813,19,"substring of other artist string(s): SZA, Doja Cat; SZA, Don Toliver; SZA, Phoebe Bridgers; SZA, Travis Scott"
+"SZA, Doja Cat",performance,1.0,1,contains collaboration separator/marker
+Sam Smith,performance,1.0,1,"substring of other artist string(s): Sam Smith, Calvin Harris, Jessie Reyez; Sam Smith, Kim Petras"
+"Sam Smith, Kim Petras",performance,1.0,1,contains collaboration separator/marker
+Sebastian Yatra,catalog_size,0.7535576060103284,2,"substring of other artist string(s): Sebastian Yatra, Manuel Turizo, Beï¿½ï"
+Shawn Mendes,catalog_size,0.7596958211411226,3,"substring of other artist string(s): Shawn Mendes, Camila Cabello"
+Shawn Mendes,performance,0.7596958211411226,3,"substring of other artist string(s): Shawn Mendes, Camila Cabello"
+"Shawn Mendes, Camila Cabello",performance,1.0,1,contains collaboration separator/marker
+Sia,catalog_size,0.576609754968991,2,
+Sia,performance,0.576609754968991,2,
+Steve Lacy,catalog_size,0.4729989866463896,3,
+Steve Lacy,performance,0.4729989866463896,3,
+Stray Kids,catalog_size,0.7641745519575277,2,
+TWICE,catalog_size,0.6460902284472543,2,
+Tate McRae,catalog_size,0.7747004200825504,2,
+Tate McRae,performance,0.7747004200825504,2,
+Taylor Swift,catalog_size,0.09648442035907476,34,"substring of other artist string(s): Ed Sheeran, Taylor Swift; Lana Del Rey, Taylor Swift; Taylor Swift, Ice Spice; Taylor Swift, Lana Del Rey"
+Taylor Swift,performance,0.09648442035907476,34,"substring of other artist string(s): Ed Sheeran, Taylor Swift; Lana Del Rey, Taylor Swift; Taylor Swift, Ice Spice; Taylor Swift, Lana Del Rey"
+Tears For Fears,performance,1.0,1,
+"The Chainsmokers, Coldplay",performance,1.0,1,contains collaboration separator/marker
+"The Chainsmokers, Halsey",performance,1.0,1,contains collaboration separator/marker
+The Goo Goo Dolls,performance,1.0,1,
+The Kid Laroi,catalog_size,0.6238938248686319,2,"substring of other artist string(s): Justin Bieber, The Kid Laroi"
+The Killers,performance,1.0,1,
+The Neighbourhood,catalog_size,0.5692682860455125,3,
+The Neighbourhood,performance,0.5692682860455125,3,
+The Police,performance,1.0,1,
+The Weeknd,catalog_size,0.2611033287136168,22,"substring of other artist string(s): Ariana Grande, The Weeknd; Doja Cat, The Weeknd; The Weeknd, 21 Savage, Metro Boomin; The Weeknd, Daft Punk; The Weeknd, Future"
+The Weeknd,performance,0.2611033287136168,22,"substring of other artist string(s): Ariana Grande, The Weeknd; Doja Cat, The Weeknd; The Weeknd, 21 Savage, Metro Boomin; The Weeknd, Daft Punk; The Weeknd, Future"
+"The Weeknd, Daft Punk",performance,1.0,1,contains collaboration separator/marker
+"The Weeknd, Gesaffelstein",catalog_size,0.5067286871408109,2,contains collaboration separator/marker
+ThxSoMch,catalog_size,0.5011126019034235,2,
+Tom Odell,performance,1.0,1,
+Tones and I,performance,1.0,1,
+Troye Sivan,catalog_size,0.9476590653155992,2,
+"Tyler, The Creator",catalog_size,0.7682059015167073,3,"contains collaboration separator/marker; substring of other artist string(s): Pharrell Williams, Tyler, The Creator, 21 Savage; The Weeknd, Tyler, The Creator; Tyler, The Creator, Kali Uchis"
+Vance Joy,performance,1.0,1,
+XXXTENTACION,catalog_size,0.5401585481156255,2,"substring of other artist string(s): Kanye West, XXXTENTACION"
+XXXTENTACION,performance,0.5401585481156255,2,"substring of other artist string(s): Kanye West, XXXTENTACION"
+YEAT,catalog_size,0.6398666027748612,2,
+"Yandel, Feid",catalog_size,0.9255772162143511,2,contains collaboration separator/marker
+a-ha,performance,1.0,1,
+d4vd,catalog_size,0.517528948479341,2,

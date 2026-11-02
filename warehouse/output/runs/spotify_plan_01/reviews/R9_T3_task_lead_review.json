@@ -1,0 +1,1792 @@
+{
+  "task_ref": {
+    "run_id": "spotify_plan_01",
+    "responsibility_id": "R9",
+    "task_id": "T3"
+  },
+  "prompt_source": "cto_generated",
+  "prompt_artifact": ".agent/prompts/spotify_plan_01/R9_T3.txt",
+  "ready_to_proceed": false,
+  "final_review": {
+    "review_type": "requirements_coverage_only",
+    "task_ref": {
+      "run_id": "spotify_plan_01",
+      "responsibility_id": "R9",
+      "task_id": "T3"
+    },
+    "review_status": "needs_changes",
+    "summary": "The Coding Agent's result is not a completed T3 deliverable. It is a partial execution envelope (status 'max_iterations_reached', decision CALL_TOOL, empty changed_files, empty findings/evidence/evidence_artifacts/checks/execution/artifacts/limitations) with a final-output parse error indicating the final output was not a JSON object and the run stopped at the iteration limit. None of the T3 required report content is present: no interpretive account of segments, no anomaly classifications, no key counts, no validation outcomes, and no references to R9_T3_E01/E02/E03. The deterministic pre-checks and evidence validation report all three required evidence artifacts as missing_reference and the evidence_artifacts field as invalid (not a JSON array). This is a report-completeness failure, not a judgment about whether the underlying work was performed.",
+    "expected_deliverables": [
+      {
+        "name": "R9_T3.json findings (segment and anomaly interpretation)",
+        "requirement": "Compact findings JSON at output/runs/spotify_plan_01/findings/R9_T3.json containing an interpretive account of each upstream segment (five profile dimensions + upstream citation) and each detected anomaly (classification + cited evidence), plus key counts, checks, limitations, and evidence references.",
+        "status": "missing",
+        "evidence_refs": [
+          "$.findings",
+          "$.status",
+          "$.errors",
+          "$._final_output_parse_error"
+        ],
+        "details": "findings is an empty object; status is 'max_iterations_reached'; errors and _final_output_parse_error report the final output was not a JSON object and the run hit the iteration limit. No segment or anomaly content is reported."
+      },
+      {
+        "name": "R9_T3_E01 segment_profiles.csv reference",
+        "requirement": "Reference R9_T3_E01 at output/runs/spotify_plan_01/evidence/R9_T3/segment_profiles.csv with required columns segment_id, segment_source, popularity_summary, platform_presence_summary, release_timing_summary, artist_participation_summary, audio_attribute_summary, upstream_reference.",
+        "status": "missing",
+        "evidence_refs": [
+          "$.evidence_artifacts",
+          "$.artifacts"
+        ],
+        "details": "evidence_artifacts and artifacts are empty arrays; deterministic pre-check and evidence validation report missing_reference for R9_T3_E01."
+      },
+      {
+        "name": "R9_T3_E02 anomaly_classification.csv reference",
+        "requirement": "Reference R9_T3_E02 at output/runs/spotify_plan_01/evidence/R9_T3/anomaly_classification.csv with required columns anomaly_id, anomaly_source, classification, cited_evidence, upstream_reference.",
+        "status": "missing",
+        "evidence_refs": [
+          "$.evidence_artifacts",
+          "$.artifacts"
+        ],
+        "details": "evidence_artifacts and artifacts are empty arrays; deterministic pre-check and evidence validation report missing_reference for R9_T3_E02."
+      },
+      {
+        "name": "R9_T3_E03 segment_anomaly_interpretation.md reference",
+        "requirement": "Reference R9_T3_E03 at output/runs/spotify_plan_01/evidence/R9_T3/segment_anomaly_interpretation.md presenting the integrated interpretive account.",
+        "status": "missing",
+        "evidence_refs": [
+          "$.evidence_artifacts",
+          "$.artifacts"
+        ],
+        "details": "evidence_artifacts and artifacts are empty arrays; deterministic pre-check and evidence validation report missing_reference for R9_T3_E03."
+      }
+    ],
+    "criteria": [
+      {
+        "criterion_id": "T3-AC1",
+        "source": "task contract acceptance_criteria.T3",
+        "requirement": "Running pipeline.py with --task-id T3 writes output/runs/spotify_plan_01/findings/R9_T3.json containing an interpretive account of each upstream segment and each detected anomaly.",
+        "status": "missing",
+        "evidence_refs": [
+          "$.findings",
+          "$.status",
+          "$.errors"
+        ],
+        "details": "findings is empty; status is 'max_iterations_reached'; errors indicate the final output was not a JSON object and the run stopped at the iteration limit. No interpretive account is reported.",
+        "required_action": "Produce and report the R9_T3.json findings content with segment and anomaly interpretive accounts."
+      },
+      {
+        "criterion_id": "T3-AC2",
+        "source": "task contract acceptance_criteria.T3",
+        "requirement": "Each segment entry in R9_T3.json describes popularity, platform presence, release timing, artist participation, and musical attributes, citing the upstream segmentation finding it draws from.",
+        "status": "missing",
+        "evidence_refs": [
+          "$.findings"
+        ],
+        "details": "No segment entries are reported.",
+        "required_action": "Report per-segment entries with all five dimensions and an upstream_reference citation."
+      },
+      {
+        "criterion_id": "T3-AC3",
+        "source": "task contract acceptance_criteria.T3",
+        "requirement": "Each anomaly entry in R9_T3.json is classified as data_quality_artifact or genuine_exceptional_case with a cited evidence field, consistent with documented missingness and zero-value evidence.",
+        "status": "missing",
+        "evidence_refs": [
+          "$.findings"
+        ],
+        "details": "No anomaly entries or classifications are reported.",
+        "required_action": "Report per-anomaly entries with classification in {data_quality_artifact, genuine_exceptional_case} and a cited_evidence field."
+      },
+      {
+        "criterion_id": "T3-AC4",
+        "source": "task contract acceptance_criteria.T3",
+        "requirement": "Evidence artifact R9_T3_E01 (segment_profiles.csv) exists with columns segment_id, segment_source, popularity_summary, platform_presence_summary, release_timing_summary, artist_participation_summary, audio_attribute_summary, upstream_reference.",
+        "status": "missing",
+        "evidence_refs": [
+          "$.evidence_artifacts",
+          "$.artifacts"
+        ],
+        "details": "No reference to R9_T3_E01 is reported; deterministic evidence validation reports missing_reference.",
+        "required_action": "Generate R9_T3_E01 and reference it by artifact_id and path with the required columns."
+      },
+      {
+        "criterion_id": "T3-AC5",
+        "source": "task contract acceptance_criteria.T3",
+        "requirement": "Evidence artifact R9_T3_E02 (anomaly_classification.csv) exists with columns anomaly_id, anomaly_source, classification, cited_evidence, upstream_reference.",
+        "status": "missing",
+        "evidence_refs": [
+          "$.evidence_artifacts",
+          "$.artifacts"
+        ],
+        "details": "No reference to R9_T3_E02 is reported; deterministic evidence validation reports missing_reference.",
+        "required_action": "Generate R9_T3_E02 and reference it by artifact_id and path with the required columns."
+      },
+      {
+        "criterion_id": "T3-AC6",
+        "source": "task contract acceptance_criteria.T3",
+        "requirement": "Evidence artifact R9_T3_E03 (segment_anomaly_interpretation.md) exists and presents the integrated interpretive account.",
+        "status": "missing",
+        "evidence_refs": [
+          "$.evidence_artifacts",
+          "$.artifacts"
+        ],
+        "details": "No reference to R9_T3_E03 is reported; deterministic evidence validation reports missing_reference.",
+        "required_action": "Generate R9_T3_E03 and reference it by artifact_id and path."
+      },
+      {
+        "criterion_id": "T3-PROMPT-COUNTS",
+        "source": "task prompt FINDINGS JSON",
+        "requirement": "R9_T3.json reports key counts: number of segments per source, number of anomalies, and artifact vs genuine counts.",
+        "status": "missing",
+        "evidence_refs": [
+          "$.findings"
+        ],
+        "details": "No counts are reported.",
+        "required_action": "Include key counts in the findings JSON."
+      },
+      {
+        "criterion_id": "T3-PROMPT-CHECKS",
+        "source": "task prompt FINDINGS JSON / VALIDATION",
+        "requirement": "R9_T3.json reports validation/check outcomes and limitations.",
+        "status": "missing",
+        "evidence_refs": [
+          "$.checks",
+          "$.limitations"
+        ],
+        "details": "checks and limitations are empty arrays.",
+        "required_action": "Report actual validation/check outcomes and limitations in the findings JSON."
+      },
+      {
+        "criterion_id": "T3-PROMPT-EVIDENCE-REFS",
+        "source": "task prompt FINDINGS JSON",
+        "requirement": "R9_T3.json references R9_T3_E01/E02/E03 by artifact_id and path.",
+        "status": "missing",
+        "evidence_refs": [
+          "$.evidence_artifacts"
+        ],
+        "details": "evidence_artifacts is empty; deterministic validation reports missing_reference for all three and an invalid_evidence_artifacts_field issue.",
+        "required_action": "Add artifact references with artifact_id, path, format, description, and purpose."
+      },
+      {
+        "criterion_id": "T3-PROMPT-STATUS",
+        "source": "task prompt RETURN",
+        "requirement": "Return a strict JSON object with responsibility_id 'R9', task_id 'T3', status in {completed, partial, blocked, failed}, and populated findings/evidence/evidence_artifacts/checks/execution/artifacts/limitations/errors.",
+        "status": "incomplete",
+        "evidence_refs": [
+          "$.status",
+          "$.findings",
+          "$.execution",
+          "$.errors"
+        ],
+        "details": "Envelope fields exist but findings, evidence, evidence_artifacts, checks, execution, artifacts, and limitations are empty; status is 'max_iterations_reached' (not one of the allowed values) with an error that the final output was not a JSON object.",
+        "required_action": "Return a complete result envelope with populated fields reflecting actual execution and a status in {completed, partial, blocked, failed}."
+      },
+      {
+        "criterion_id": "T3-COMMON-NO-RAW",
+        "source": "common_rules",
+        "requirement": "Do not read or write data/raw/ directly; read upstream findings from output/runs/<run_id>/findings/ and evidence from output/runs/<run_id>/evidence/.",
+        "status": "ambiguous",
+        "evidence_refs": [
+          "$.action_records"
+        ],
+        "details": "The result does not report which files were read; action_records show only get_file_content/get_file_info calls without paths. Cannot confirm compliance from the report.",
+        "required_action": "Report the upstream findings/evidence paths consumed and confirm no data/raw/ access."
+      },
+      {
+        "criterion_id": "T3-COMMON-NO-TESTS",
+        "source": "common_rules",
+        "requirement": "Do not create unit tests or test directories.",
+        "status": "present",
+        "evidence_refs": [
+          "$.changed_files"
+        ],
+        "details": "changed_files is empty; no test files reported.",
+        "required_action": ""
+      },
+      {
+        "criterion_id": "T3-DATA-OUTPUTS",
+        "source": "task contract data_outputs",
+        "requirement": "data_outputs is empty for T3; processed_datasets not required.",
+        "status": "not_applicable",
+        "evidence_refs": [],
+        "details": "Contract declares no data_outputs for T3.",
+        "required_action": ""
+      }
+    ],
+    "missing_items": [
+      "R9_T3.json findings content: interpretive account of each upstream segment with five profile dimensions and upstream citation",
+      "R9_T3.json findings content: per-anomaly classification (data_quality_artifact or genuine_exceptional_case) with cited_evidence",
+      "Key counts: segments per source, anomaly count, artifact vs genuine counts",
+      "Validation/check outcomes and limitations in the findings JSON",
+      "Reference to R9_T3_E01 (segment_profiles.csv) with required columns",
+      "Reference to R9_T3_E02 (anomaly_classification.csv) with required columns",
+      "Reference to R9_T3_E03 (segment_anomaly_interpretation.md)",
+      "Populated execution metadata (exit_code, files_created, files_modified, functions_added, functions_reused)",
+      "Populated evidence_artifacts, checks, artifacts, and limitations arrays",
+      "Required evidence artifact R9_T3_E01: missing_reference. The finding does not reference the evidence artifact declared by the responsibility contract.",
+      "Required evidence artifact R9_T3_E02: missing_reference. The finding does not reference the evidence artifact declared by the responsibility contract.",
+      "Required evidence artifact R9_T3_E03: missing_reference. The finding does not reference the evidence artifact declared by the responsibility contract.",
+      "evidence_artifacts field is not a JSON array (invalid_evidence_artifacts_field).",
+      "Required evidence artifact <unknown>: invalid_evidence_artifacts_field. Coding result evidence_artifacts must be a JSON array."
+    ],
+    "deferred_global_requirements": [
+      "Full responsibility run (no --task-id) produces R9_T1 through R9_T4 and all declared evidence artifacts — deferred until all tasks complete.",
+      "All findings and evidence written beneath output/runs/spotify_plan_01/ with no source writes outside that directory or data/processed/ — deferred to consolidated verification.",
+      "Every task finding JSON references its declared evidence artifacts by artifact_id and path — T3 portion is in scope here and currently failing; global consolidation deferred."
+    ],
+    "repair_instructions": [
+      "Complete the T3 implementation and actually run pipeline.py --run-id spotify_plan_01 --responsibility-id R9 --task-id T3, then return a complete result envelope rather than a partial tool-call trace.",
+      "Populate findings with: per-segment entries (segment_id, segment_source, popularity_summary, platform_presence_summary, release_timing_summary, artist_participation_summary, audio_attribute_summary, upstream_reference) and per-anomaly entries (anomaly_id, anomaly_source, classification in {data_quality_artifact, genuine_exceptional_case}, cited_evidence, upstream_reference).",
+      "Include key counts (segments per source, total anomalies, artifact vs genuine counts), validation/check outcomes, and limitations in the findings JSON.",
+      "Generate and reference R9_T3_E01, R9_T3_E02, R9_T3_E03 by artifact_id and path with format, description, and purpose; ensure CSV columns exactly match the contract.",
+      "Populate evidence_artifacts as a JSON array, and populate checks, execution (exit_code, files_created, files_modified, functions_added, functions_reused), artifacts, and limitations arrays with actual reported values.",
+      "Report the upstream findings/evidence paths consumed and confirm no data/raw/ access.",
+      "Ensure the final output is a single strict JSON object with status in {completed, partial, blocked, failed}; the previous run failed because the final output was not a JSON object and status was 'max_iterations_reached'.",
+      "Resolve this deterministic application check: Required evidence artifact R9_T3_E01: missing_reference. The finding does not reference the evidence artifact declared by the responsibility contract.",
+      "Resolve this deterministic application check: Required evidence artifact R9_T3_E02: missing_reference. The finding does not reference the evidence artifact declared by the responsibility contract.",
+      "Resolve this deterministic application check: Required evidence artifact R9_T3_E03: missing_reference. The finding does not reference the evidence artifact declared by the responsibility contract.",
+      "Resolve this deterministic application check: evidence_artifacts must be a JSON array (invalid_evidence_artifacts_field).",
+      "Resolve this deterministic application check: Required evidence artifact <unknown>: invalid_evidence_artifacts_field. Coding result evidence_artifacts must be a JSON array."
+    ],
+    "review_errors": [],
+    "independent_code_verification": false,
+    "independent_numeric_verification": false
+  },
+  "review_history": [
+    {
+      "review_type": "requirements_coverage_only",
+      "task_ref": {
+        "run_id": "spotify_plan_01",
+        "responsibility_id": "R9",
+        "task_id": "T3"
+      },
+      "review_status": "needs_changes",
+      "summary": "The Coding Agent's result is not a completed T3 deliverable. It is a partial execution envelope (status 'partial', decision CALL_TOOL, no changed files, empty findings/evidence/artifacts/checks/execution) with an error that the final output was not a JSON object and the run stopped at the iteration limit. None of the T3 required report content is present: no interpretive account of segments, no anomaly classifications, no key counts, no validation outcomes, and no references to R9_T3_E01/E02/E03. The deterministic pre-checks and evidence validation report all three required evidence artifacts as missing_reference. This is a report-completeness failure, not a judgment about whether the underlying work was performed.",
+      "expected_deliverables": [
+        {
+          "name": "R9_T3.json findings (segment and anomaly interpretation)",
+          "requirement": "Compact findings JSON at output/runs/spotify_plan_01/findings/R9_T3.json containing an interpretive account of each upstream segment (five profile dimensions + upstream citation) and each detected anomaly (classification + cited evidence), plus key counts, checks, limitations, and evidence references.",
+          "status": "missing",
+          "evidence_refs": [
+            "$.findings",
+            "$.status",
+            "$.errors"
+          ],
+          "details": "findings is an empty object; status is 'partial'; errors report the final output was not a JSON object and the run hit the iteration limit. No segment or anomaly content is reported."
+        },
+        {
+          "name": "R9_T3_E01 segment_profiles.csv reference",
+          "requirement": "Reference R9_T3_E01 at output/runs/spotify_plan_01/evidence/R9_T3/segment_profiles.csv with required columns segment_id, segment_source, popularity_summary, platform_presence_summary, release_timing_summary, artist_participation_summary, audio_attribute_summary, upstream_reference.",
+          "status": "missing",
+          "evidence_refs": [
+            "$.evidence_artifacts",
+            "$.artifacts"
+          ],
+          "details": "evidence_artifacts and artifacts are empty arrays; deterministic pre-check and evidence validation report missing_reference for R9_T3_E01."
+        },
+        {
+          "name": "R9_T3_E02 anomaly_classification.csv reference",
+          "requirement": "Reference R9_T3_E02 at output/runs/spotify_plan_01/evidence/R9_T3/anomaly_classification.csv with required columns anomaly_id, anomaly_source, classification, cited_evidence, upstream_reference.",
+          "status": "missing",
+          "evidence_refs": [
+            "$.evidence_artifacts",
+            "$.artifacts"
+          ],
+          "details": "evidence_artifacts and artifacts are empty arrays; deterministic pre-check and evidence validation report missing_reference for R9_T3_E02."
+        },
+        {
+          "name": "R9_T3_E03 segment_anomaly_interpretation.md reference",
+          "requirement": "Reference R9_T3_E03 at output/runs/spotify_plan_01/evidence/R9_T3/segment_anomaly_interpretation.md presenting the integrated interpretive account.",
+          "status": "missing",
+          "evidence_refs": [
+            "$.evidence_artifacts",
+            "$.artifacts"
+          ],
+          "details": "evidence_artifacts and artifacts are empty arrays; deterministic pre-check and evidence validation report missing_reference for R9_T3_E03."
+        }
+      ],
+      "criteria": [
+        {
+          "criterion_id": "T3-AC1",
+          "source": "task contract acceptance_criteria.T3",
+          "requirement": "Running pipeline.py with --task-id T3 writes output/runs/spotify_plan_01/findings/R9_T3.json containing an interpretive account of each upstream segment and each detected anomaly.",
+          "status": "missing",
+          "evidence_refs": [
+            "$.findings",
+            "$.status",
+            "$.errors"
+          ],
+          "details": "findings is empty; status is 'partial'; errors indicate the final output was not a JSON object and the run stopped at the iteration limit. No interpretive account is reported.",
+          "required_action": "Produce and report the R9_T3.json findings content with segment and anomaly interpretive accounts."
+        },
+        {
+          "criterion_id": "T3-AC2",
+          "source": "task contract acceptance_criteria.T3",
+          "requirement": "Each segment entry in R9_T3.json describes popularity, platform presence, release timing, artist participation, and musical attributes, citing the upstream segmentation finding it draws from.",
+          "status": "missing",
+          "evidence_refs": [
+            "$.findings"
+          ],
+          "details": "No segment entries are reported.",
+          "required_action": "Report per-segment entries with all five dimensions and an upstream_reference citation."
+        },
+        {
+          "criterion_id": "T3-AC3",
+          "source": "task contract acceptance_criteria.T3",
+          "requirement": "Each anomaly entry in R9_T3.json is classified as data_quality_artifact or genuine_exceptional_case with a cited evidence field, consistent with documented missingness and zero-value evidence.",
+          "status": "missing",
+          "evidence_refs": [
+            "$.findings"
+          ],
+          "details": "No anomaly entries or classifications are reported.",
+          "required_action": "Report per-anomaly entries with classification in {data_quality_artifact, genuine_exceptional_case} and a cited_evidence field."
+        },
+        {
+          "criterion_id": "T3-AC4",
+          "source": "task contract acceptance_criteria.T3",
+          "requirement": "Evidence artifact R9_T3_E01 (segment_profiles.csv) exists with columns segment_id, segment_source, popularity_summary, platform_presence_summary, release_timing_summary, artist_participation_summary, audio_attribute_summary, upstream_reference.",
+          "status": "missing",
+          "evidence_refs": [
+            "$.evidence_artifacts",
+            "$.artifacts"
+          ],
+          "details": "No reference to R9_T3_E01 is reported; deterministic evidence validation reports missing_reference.",
+          "required_action": "Generate R9_T3_E01 and reference it by artifact_id and path with the required columns."
+        },
+        {
+          "criterion_id": "T3-AC5",
+          "source": "task contract acceptance_criteria.T3",
+          "requirement": "Evidence artifact R9_T3_E02 (anomaly_classification.csv) exists with columns anomaly_id, anomaly_source, classification, cited_evidence, upstream_reference.",
+          "status": "missing",
+          "evidence_refs": [
+            "$.evidence_artifacts",
+            "$.artifacts"
+          ],
+          "details": "No reference to R9_T3_E02 is reported; deterministic evidence validation reports missing_reference.",
+          "required_action": "Generate R9_T3_E02 and reference it by artifact_id and path with the required columns."
+        },
+        {
+          "criterion_id": "T3-AC6",
+          "source": "task contract acceptance_criteria.T3",
+          "requirement": "Evidence artifact R9_T3_E03 (segment_anomaly_interpretation.md) exists and presents the integrated interpretive account.",
+          "status": "missing",
+          "evidence_refs": [
+            "$.evidence_artifacts",
+            "$.artifacts"
+          ],
+          "details": "No reference to R9_T3_E03 is reported; deterministic evidence validation reports missing_reference.",
+          "required_action": "Generate R9_T3_E03 and reference it by artifact_id and path."
+        },
+        {
+          "criterion_id": "T3-PROMPT-COUNTS",
+          "source": "task prompt FINDINGS JSON",
+          "requirement": "R9_T3.json reports key counts: number of segments per source, number of anomalies, and artifact vs genuine counts.",
+          "status": "missing",
+          "evidence_refs": [
+            "$.findings"
+          ],
+          "details": "No counts are reported.",
+          "required_action": "Include key counts in the findings JSON."
+        },
+        {
+          "criterion_id": "T3-PROMPT-CHECKS",
+          "source": "task prompt FINDINGS JSON / VALIDATION",
+          "requirement": "R9_T3.json reports validation/check outcomes and limitations.",
+          "status": "missing",
+          "evidence_refs": [
+            "$.checks",
+            "$.limitations"
+          ],
+          "details": "checks and limitations are empty arrays.",
+          "required_action": "Report actual validation/check outcomes and limitations in the findings JSON."
+        },
+        {
+          "criterion_id": "T3-PROMPT-EVIDENCE-REFS",
+          "source": "task prompt FINDINGS JSON",
+          "requirement": "R9_T3.json references R9_T3_E01/E02/E03 by artifact_id and path.",
+          "status": "missing",
+          "evidence_refs": [
+            "$.evidence_artifacts"
+          ],
+          "details": "evidence_artifacts is empty; deterministic validation reports missing_reference for all three.",
+          "required_action": "Add artifact references with artifact_id, path, format, description, and purpose."
+        },
+        {
+          "criterion_id": "T3-PROMPT-STATUS",
+          "source": "task prompt RETURN",
+          "requirement": "Return a strict JSON object with responsibility_id 'R9', task_id 'T3', status in {completed, partial, blocked, failed}, and populated findings/evidence/evidence_artifacts/checks/execution/artifacts/limitations/errors.",
+          "status": "incomplete",
+          "evidence_refs": [
+            "$.status",
+            "$.findings",
+            "$.execution",
+            "$.errors"
+          ],
+          "details": "Envelope fields exist but findings, evidence, evidence_artifacts, checks, execution, artifacts, and limitations are empty; status is 'partial' with an error that the final output was not a JSON object.",
+          "required_action": "Return a complete result envelope with populated fields reflecting actual execution."
+        },
+        {
+          "criterion_id": "T3-COMMON-NO-RAW",
+          "source": "common_rules",
+          "requirement": "Do not read or write data/raw/ directly; read upstream findings from output/runs/<run_id>/findings/ and evidence from output/runs/<run_id>/evidence/.",
+          "status": "ambiguous",
+          "evidence_refs": [
+            "$.action_records"
+          ],
+          "details": "The result does not report which files were read; action_records show only get_file_content/get_file_info calls without paths. Cannot confirm compliance from the report.",
+          "required_action": "Report the upstream findings/evidence paths consumed and confirm no data/raw/ access."
+        },
+        {
+          "criterion_id": "T3-COMMON-NO-TESTS",
+          "source": "common_rules",
+          "requirement": "Do not create unit tests or test directories.",
+          "status": "present",
+          "evidence_refs": [
+            "$.changed_files"
+          ],
+          "details": "changed_files is empty; no test files reported.",
+          "required_action": ""
+        },
+        {
+          "criterion_id": "T3-DATA-OUTPUTS",
+          "source": "task contract data_outputs",
+          "requirement": "data_outputs is empty for T3; processed_datasets not required.",
+          "status": "not_applicable",
+          "evidence_refs": [],
+          "details": "Contract declares no data_outputs for T3.",
+          "required_action": ""
+        }
+      ],
+      "missing_items": [
+        "R9_T3.json findings content: interpretive account of each upstream segment with five profile dimensions and upstream citation",
+        "R9_T3.json findings content: per-anomaly classification (data_quality_artifact or genuine_exceptional_case) with cited_evidence",
+        "Key counts: segments per source, anomaly count, artifact vs genuine counts",
+        "Validation/check outcomes and limitations in the findings JSON",
+        "Reference to R9_T3_E01 (segment_profiles.csv) with required columns",
+        "Reference to R9_T3_E02 (anomaly_classification.csv) with required columns",
+        "Reference to R9_T3_E03 (segment_anomaly_interpretation.md)",
+        "Populated execution metadata (exit_code, files_created, files_modified, functions_added, functions_reused)",
+        "Populated evidence_artifacts, checks, artifacts, and limitations arrays",
+        "Required evidence artifact R9_T3_E01: missing_reference. The finding does not reference the evidence artifact declared by the responsibility contract.",
+        "Required evidence artifact R9_T3_E02: missing_reference. The finding does not reference the evidence artifact declared by the responsibility contract.",
+        "Required evidence artifact R9_T3_E03: missing_reference. The finding does not reference the evidence artifact declared by the responsibility contract."
+      ],
+      "deferred_global_requirements": [
+        "Full responsibility run (no --task-id) produces R9_T1 through R9_T4 and all declared evidence artifacts — deferred until all tasks complete.",
+        "All findings and evidence written beneath output/runs/spotify_plan_01/ with no source writes outside that directory or data/processed/ — deferred to consolidated verification.",
+        "Every task finding JSON references its declared evidence artifacts by artifact_id and path — T3 portion is in scope here and currently failing; global consolidation deferred."
+      ],
+      "repair_instructions": [
+        "Complete the T3 implementation and actually run pipeline.py --run-id spotify_plan_01 --responsibility-id R9 --task-id T3, then return a complete result envelope rather than a partial tool-call trace.",
+        "Populate findings with: per-segment entries (segment_id, segment_source, popularity_summary, platform_presence_summary, release_timing_summary, artist_participation_summary, audio_attribute_summary, upstream_reference) and per-anomaly entries (anomaly_id, anomaly_source, classification in {data_quality_artifact, genuine_exceptional_case}, cited_evidence, upstream_reference).",
+        "Include key counts (segments per source, total anomalies, artifact vs genuine counts), validation/check outcomes, and limitations in the findings JSON.",
+        "Generate and reference R9_T3_E01, R9_T3_E02, R9_T3_E03 by artifact_id and path with format, description, and purpose; ensure CSV columns exactly match the contract.",
+        "Populate evidence_artifacts, checks, execution (exit_code, files_created, files_modified, functions_added, functions_reused), artifacts, and limitations arrays with actual reported values.",
+        "Report the upstream findings/evidence paths consumed and confirm no data/raw/ access.",
+        "Ensure the final output is a single strict JSON object; the previous run failed because the final output was not a JSON object.",
+        "Resolve this deterministic application check: Required evidence artifact R9_T3_E01: missing_reference. The finding does not reference the evidence artifact declared by the responsibility contract.",
+        "Resolve this deterministic application check: Required evidence artifact R9_T3_E02: missing_reference. The finding does not reference the evidence artifact declared by the responsibility contract.",
+        "Resolve this deterministic application check: Required evidence artifact R9_T3_E03: missing_reference. The finding does not reference the evidence artifact declared by the responsibility contract."
+      ],
+      "review_errors": [],
+      "independent_code_verification": false,
+      "independent_numeric_verification": false
+    },
+    {
+      "review_type": "requirements_coverage_only",
+      "task_ref": {
+        "run_id": "spotify_plan_01",
+        "responsibility_id": "R9",
+        "task_id": "T3"
+      },
+      "review_status": "needs_changes",
+      "summary": "The Coding Agent's result is still not a completed T3 deliverable. It is a partial execution envelope (status 'max_iterations_reached', decision CALL_TOOL, empty changed_files, empty findings/evidence/evidence_artifacts/checks/execution/artifacts/limitations) with a final-output parse error indicating the final output was not a JSON object and the run stopped at the iteration limit. None of the T3 required report content is present: no interpretive account of segments, no anomaly classifications, no key counts, no validation outcomes, and no references to R9_T3_E01/E02/E03. The deterministic pre-checks and evidence validation report all three required evidence artifacts as missing_reference and the evidence_artifacts field as invalid (not a JSON array). This is a report-completeness failure, not a judgment about whether the underlying work was performed.",
+      "expected_deliverables": [
+        {
+          "name": "R9_T3.json findings (segment and anomaly interpretation)",
+          "requirement": "Compact findings JSON at output/runs/spotify_plan_01/findings/R9_T3.json containing an interpretive account of each upstream segment (five profile dimensions + upstream citation) and each detected anomaly (classification + cited evidence), plus key counts, checks, limitations, and evidence references.",
+          "status": "missing",
+          "evidence_refs": [
+            "$.findings",
+            "$.status",
+            "$.errors",
+            "$._final_output_parse_error"
+          ],
+          "details": "findings is an empty object; status is 'max_iterations_reached'; errors and _final_output_parse_error report the final output was not a JSON object and the run hit the iteration limit. No segment or anomaly content is reported."
+        },
+        {
+          "name": "R9_T3_E01 segment_profiles.csv reference",
+          "requirement": "Reference R9_T3_E01 at output/runs/spotify_plan_01/evidence/R9_T3/segment_profiles.csv with required columns segment_id, segment_source, popularity_summary, platform_presence_summary, release_timing_summary, artist_participation_summary, audio_attribute_summary, upstream_reference.",
+          "status": "missing",
+          "evidence_refs": [
+            "$.evidence_artifacts",
+            "$.artifacts"
+          ],
+          "details": "evidence_artifacts and artifacts are empty arrays; deterministic pre-check and evidence validation report missing_reference for R9_T3_E01."
+        },
+        {
+          "name": "R9_T3_E02 anomaly_classification.csv reference",
+          "requirement": "Reference R9_T3_E02 at output/runs/spotify_plan_01/evidence/R9_T3/anomaly_classification.csv with required columns anomaly_id, anomaly_source, classification, cited_evidence, upstream_reference.",
+          "status": "missing",
+          "evidence_refs": [
+            "$.evidence_artifacts",
+            "$.artifacts"
+          ],
+          "details": "evidence_artifacts and artifacts are empty arrays; deterministic pre-check and evidence validation report missing_reference for R9_T3_E02."
+        },
+        {
+          "name": "R9_T3_E03 segment_anomaly_interpretation.md reference",
+          "requirement": "Reference R9_T3_E03 at output/runs/spotify_plan_01/evidence/R9_T3/segment_anomaly_interpretation.md presenting the integrated interpretive account.",
+          "status": "missing",
+          "evidence_refs": [
+            "$.evidence_artifacts",
+            "$.artifacts"
+          ],
+          "details": "evidence_artifacts and artifacts are empty arrays; deterministic pre-check and evidence validation report missing_reference for R9_T3_E03."
+        }
+      ],
+      "criteria": [
+        {
+          "criterion_id": "T3-AC1",
+          "source": "task contract acceptance_criteria.T3",
+          "requirement": "Running pipeline.py with --task-id T3 writes output/runs/spotify_plan_01/findings/R9_T3.json containing an interpretive account of each upstream segment and each detected anomaly.",
+          "status": "missing",
+          "evidence_refs": [
+            "$.findings",
+            "$.status",
+            "$.errors"
+          ],
+          "details": "findings is empty; status is 'max_iterations_reached'; errors indicate the final output was not a JSON object and the run stopped at the iteration limit. No interpretive account is reported.",
+          "required_action": "Produce and report the R9_T3.json findings content with segment and anomaly interpretive accounts."
+        },
+        {
+          "criterion_id": "T3-AC2",
+          "source": "task contract acceptance_criteria.T3",
+          "requirement": "Each segment entry in R9_T3.json describes popularity, platform presence, release timing, artist participation, and musical attributes, citing the upstream segmentation finding it draws from.",
+          "status": "missing",
+          "evidence_refs": [
+            "$.findings"
+          ],
+          "details": "No segment entries are reported.",
+          "required_action": "Report per-segment entries with all five dimensions and an upstream_reference citation."
+        },
+        {
+          "criterion_id": "T3-AC3",
+          "source": "task contract acceptance_criteria.T3",
+          "requirement": "Each anomaly entry in R9_T3.json is classified as data_quality_artifact or genuine_exceptional_case with a cited evidence field, consistent with documented missingness and zero-value evidence.",
+          "status": "missing",
+          "evidence_refs": [
+            "$.findings"
+          ],
+          "details": "No anomaly entries or classifications are reported.",
+          "required_action": "Report per-anomaly entries with classification in {data_quality_artifact, genuine_exceptional_case} and a cited_evidence field."
+        },
+        {
+          "criterion_id": "T3-AC4",
+          "source": "task contract acceptance_criteria.T3",
+          "requirement": "Evidence artifact R9_T3_E01 (segment_profiles.csv) exists with columns segment_id, segment_source, popularity_summary, platform_presence_summary, release_timing_summary, artist_participation_summary, audio_attribute_summary, upstream_reference.",
+          "status": "missing",
+          "evidence_refs": [
+            "$.evidence_artifacts",
+            "$.artifacts"
+          ],
+          "details": "No reference to R9_T3_E01 is reported; deterministic evidence validation reports missing_reference.",
+          "required_action": "Generate R9_T3_E01 and reference it by artifact_id and path with the required columns."
+        },
+        {
+          "criterion_id": "T3-AC5",
+          "source": "task contract acceptance_criteria.T3",
+          "requirement": "Evidence artifact R9_T3_E02 (anomaly_classification.csv) exists with columns anomaly_id, anomaly_source, classification, cited_evidence, upstream_reference.",
+          "status": "missing",
+          "evidence_refs": [
+            "$.evidence_artifacts",
+            "$.artifacts"
+          ],
+          "details": "No reference to R9_T3_E02 is reported; deterministic evidence validation reports missing_reference.",
+          "required_action": "Generate R9_T3_E02 and reference it by artifact_id and path with the required columns."
+        },
+        {
+          "criterion_id": "T3-AC6",
+          "source": "task contract acceptance_criteria.T3",
+          "requirement": "Evidence artifact R9_T3_E03 (segment_anomaly_interpretation.md) exists and presents the integrated interpretive account.",
+          "status": "missing",
+          "evidence_refs": [
+            "$.evidence_artifacts",
+            "$.artifacts"
+          ],
+          "details": "No reference to R9_T3_E03 is reported; deterministic evidence validation reports missing_reference.",
+          "required_action": "Generate R9_T3_E03 and reference it by artifact_id and path."
+        },
+        {
+          "criterion_id": "T3-PROMPT-COUNTS",
+          "source": "task prompt FINDINGS JSON",
+          "requirement": "R9_T3.json reports key counts: number of segments per source, number of anomalies, and artifact vs genuine counts.",
+          "status": "missing",
+          "evidence_refs": [
+            "$.findings"
+          ],
+          "details": "No counts are reported.",
+          "required_action": "Include key counts in the findings JSON."
+        },
+        {
+          "criterion_id": "T3-PROMPT-CHECKS",
+          "source": "task prompt FINDINGS JSON / VALIDATION",
+          "requirement": "R9_T3.json reports validation/check outcomes and limitations.",
+          "status": "missing",
+          "evidence_refs": [
+            "$.checks",
+            "$.limitations"
+          ],
+          "details": "checks and limitations are empty arrays.",
+          "required_action": "Report actual validation/check outcomes and limitations in the findings JSON."
+        },
+        {
+          "criterion_id": "T3-PROMPT-EVIDENCE-REFS",
+          "source": "task prompt FINDINGS JSON",
+          "requirement": "R9_T3.json references R9_T3_E01/E02/E03 by artifact_id and path.",
+          "status": "missing",
+          "evidence_refs": [
+            "$.evidence_artifacts"
+          ],
+          "details": "evidence_artifacts is empty; deterministic validation reports missing_reference for all three and an invalid_evidence_artifacts_field issue.",
+          "required_action": "Add artifact references with artifact_id, path, format, description, and purpose."
+        },
+        {
+          "criterion_id": "T3-PROMPT-STATUS",
+          "source": "task prompt RETURN",
+          "requirement": "Return a strict JSON object with responsibility_id 'R9', task_id 'T3', status in {completed, partial, blocked, failed}, and populated findings/evidence/evidence_artifacts/checks/execution/artifacts/limitations/errors.",
+          "status": "incomplete",
+          "evidence_refs": [
+            "$.status",
+            "$.findings",
+            "$.execution",
+            "$.errors"
+          ],
+          "details": "Envelope fields exist but findings, evidence, evidence_artifacts, checks, execution, artifacts, and limitations are empty; status is 'max_iterations_reached' (not one of the allowed values) with an error that the final output was not a JSON object.",
+          "required_action": "Return a complete result envelope with populated fields reflecting actual execution and a status in {completed, partial, blocked, failed}."
+        },
+        {
+          "criterion_id": "T3-COMMON-NO-RAW",
+          "source": "common_rules",
+          "requirement": "Do not read or write data/raw/ directly; read upstream findings from output/runs/<run_id>/findings/ and evidence from output/runs/<run_id>/evidence/.",
+          "status": "ambiguous",
+          "evidence_refs": [
+            "$.action_records"
+          ],
+          "details": "The result does not report which files were read; action_records show only get_file_content/get_file_info calls without paths. Cannot confirm compliance from the report.",
+          "required_action": "Report the upstream findings/evidence paths consumed and confirm no data/raw/ access."
+        },
+        {
+          "criterion_id": "T3-COMMON-NO-TESTS",
+          "source": "common_rules",
+          "requirement": "Do not create unit tests or test directories.",
+          "status": "present",
+          "evidence_refs": [
+            "$.changed_files"
+          ],
+          "details": "changed_files is empty; no test files reported.",
+          "required_action": ""
+        },
+        {
+          "criterion_id": "T3-DATA-OUTPUTS",
+          "source": "task contract data_outputs",
+          "requirement": "data_outputs is empty for T3; processed_datasets not required.",
+          "status": "not_applicable",
+          "evidence_refs": [],
+          "details": "Contract declares no data_outputs for T3.",
+          "required_action": ""
+        }
+      ],
+      "missing_items": [
+        "R9_T3.json findings content: interpretive account of each upstream segment with five profile dimensions and upstream citation",
+        "R9_T3.json findings content: per-anomaly classification (data_quality_artifact or genuine_exceptional_case) with cited_evidence",
+        "Key counts: segments per source, anomaly count, artifact vs genuine counts",
+        "Validation/check outcomes and limitations in the findings JSON",
+        "Reference to R9_T3_E01 (segment_profiles.csv) with required columns",
+        "Reference to R9_T3_E02 (anomaly_classification.csv) with required columns",
+        "Reference to R9_T3_E03 (segment_anomaly_interpretation.md)",
+        "Populated execution metadata (exit_code, files_created, files_modified, functions_added, functions_reused)",
+        "Populated evidence_artifacts, checks, artifacts, and limitations arrays",
+        "Required evidence artifact R9_T3_E01: missing_reference. The finding does not reference the evidence artifact declared by the responsibility contract.",
+        "Required evidence artifact R9_T3_E02: missing_reference. The finding does not reference the evidence artifact declared by the responsibility contract.",
+        "Required evidence artifact R9_T3_E03: missing_reference. The finding does not reference the evidence artifact declared by the responsibility contract.",
+        "evidence_artifacts field is not a JSON array (invalid_evidence_artifacts_field).",
+        "Required evidence artifact <unknown>: invalid_evidence_artifacts_field. Coding result evidence_artifacts must be a JSON array."
+      ],
+      "deferred_global_requirements": [
+        "Full responsibility run (no --task-id) produces R9_T1 through R9_T4 and all declared evidence artifacts — deferred until all tasks complete.",
+        "All findings and evidence written beneath output/runs/spotify_plan_01/ with no source writes outside that directory or data/processed/ — deferred to consolidated verification.",
+        "Every task finding JSON references its declared evidence artifacts by artifact_id and path — T3 portion is in scope here and currently failing; global consolidation deferred."
+      ],
+      "repair_instructions": [
+        "Complete the T3 implementation and actually run pipeline.py --run-id spotify_plan_01 --responsibility-id R9 --task-id T3, then return a complete result envelope rather than a partial tool-call trace.",
+        "Populate findings with: per-segment entries (segment_id, segment_source, popularity_summary, platform_presence_summary, release_timing_summary, artist_participation_summary, audio_attribute_summary, upstream_reference) and per-anomaly entries (anomaly_id, anomaly_source, classification in {data_quality_artifact, genuine_exceptional_case}, cited_evidence, upstream_reference).",
+        "Include key counts (segments per source, total anomalies, artifact vs genuine counts), validation/check outcomes, and limitations in the findings JSON.",
+        "Generate and reference R9_T3_E01, R9_T3_E02, R9_T3_E03 by artifact_id and path with format, description, and purpose; ensure CSV columns exactly match the contract.",
+        "Populate evidence_artifacts as a JSON array, and populate checks, execution (exit_code, files_created, files_modified, functions_added, functions_reused), artifacts, and limitations arrays with actual reported values.",
+        "Report the upstream findings/evidence paths consumed and confirm no data/raw/ access.",
+        "Ensure the final output is a single strict JSON object with status in {completed, partial, blocked, failed}; the previous run failed because the final output was not a JSON object and status was 'max_iterations_reached'.",
+        "Resolve this deterministic application check: Required evidence artifact R9_T3_E01: missing_reference. The finding does not reference the evidence artifact declared by the responsibility contract.",
+        "Resolve this deterministic application check: Required evidence artifact R9_T3_E02: missing_reference. The finding does not reference the evidence artifact declared by the responsibility contract.",
+        "Resolve this deterministic application check: Required evidence artifact R9_T3_E03: missing_reference. The finding does not reference the evidence artifact declared by the responsibility contract.",
+        "Resolve this deterministic application check: evidence_artifacts must be a JSON array (invalid_evidence_artifacts_field).",
+        "Resolve this deterministic application check: Required evidence artifact <unknown>: invalid_evidence_artifacts_field. Coding result evidence_artifacts must be a JSON array."
+      ],
+      "review_errors": [],
+      "independent_code_verification": false,
+      "independent_numeric_verification": false
+    },
+    {
+      "review_type": "requirements_coverage_only",
+      "task_ref": {
+        "run_id": "spotify_plan_01",
+        "responsibility_id": "R9",
+        "task_id": "T3"
+      },
+      "review_status": "needs_changes",
+      "summary": "The Coding Agent's result is still not a completed T3 deliverable. It is a partial execution envelope (status 'max_iterations_reached', decision CALL_TOOL, empty changed_files, empty findings/evidence/evidence_artifacts/checks/execution/artifacts/limitations) with a final-output parse error indicating the final output was not a JSON object and the run stopped at the iteration limit. None of the T3 required report content is present: no interpretive account of segments, no anomaly classifications, no key counts, no validation outcomes, and no references to R9_T3_E01/E02/E03. The deterministic pre-checks and evidence validation report all three required evidence artifacts as missing_reference and the evidence_artifacts field as invalid (not a JSON array). This is a report-completeness failure, not a judgment about whether the underlying work was performed.",
+      "expected_deliverables": [
+        {
+          "name": "R9_T3.json findings (segment and anomaly interpretation)",
+          "requirement": "Compact findings JSON at output/runs/spotify_plan_01/findings/R9_T3.json containing an interpretive account of each upstream segment (five profile dimensions + upstream citation) and each detected anomaly (classification + cited evidence), plus key counts, checks, limitations, and evidence references.",
+          "status": "missing",
+          "evidence_refs": [
+            "$.findings",
+            "$.status",
+            "$.errors",
+            "$._final_output_parse_error"
+          ],
+          "details": "findings is an empty object; status is 'max_iterations_reached'; errors and _final_output_parse_error report the final output was not a JSON object and the run hit the iteration limit. No segment or anomaly content is reported."
+        },
+        {
+          "name": "R9_T3_E01 segment_profiles.csv reference",
+          "requirement": "Reference R9_T3_E01 at output/runs/spotify_plan_01/evidence/R9_T3/segment_profiles.csv with required columns segment_id, segment_source, popularity_summary, platform_presence_summary, release_timing_summary, artist_participation_summary, audio_attribute_summary, upstream_reference.",
+          "status": "missing",
+          "evidence_refs": [
+            "$.evidence_artifacts",
+            "$.artifacts"
+          ],
+          "details": "evidence_artifacts and artifacts are empty arrays; deterministic pre-check and evidence validation report missing_reference for R9_T3_E01."
+        },
+        {
+          "name": "R9_T3_E02 anomaly_classification.csv reference",
+          "requirement": "Reference R9_T3_E02 at output/runs/spotify_plan_01/evidence/R9_T3/anomaly_classification.csv with required columns anomaly_id, anomaly_source, classification, cited_evidence, upstream_reference.",
+          "status": "missing",
+          "evidence_refs": [
+            "$.evidence_artifacts",
+            "$.artifacts"
+          ],
+          "details": "evidence_artifacts and artifacts are empty arrays; deterministic pre-check and evidence validation report missing_reference for R9_T3_E02."
+        },
+        {
+          "name": "R9_T3_E03 segment_anomaly_interpretation.md reference",
+          "requirement": "Reference R9_T3_E03 at output/runs/spotify_plan_01/evidence/R9_T3/segment_anomaly_interpretation.md presenting the integrated interpretive account.",
+          "status": "missing",
+          "evidence_refs": [
+            "$.evidence_artifacts",
+            "$.artifacts"
+          ],
+          "details": "evidence_artifacts and artifacts are empty arrays; deterministic pre-check and evidence validation report missing_reference for R9_T3_E03."
+        }
+      ],
+      "criteria": [
+        {
+          "criterion_id": "T3-AC1",
+          "source": "task contract acceptance_criteria.T3",
+          "requirement": "Running pipeline.py with --task-id T3 writes output/runs/spotify_plan_01/findings/R9_T3.json containing an interpretive account of each upstream segment and each detected anomaly.",
+          "status": "missing",
+          "evidence_refs": [
+            "$.findings",
+            "$.status",
+            "$.errors"
+          ],
+          "details": "findings is empty; status is 'max_iterations_reached'; errors indicate the final output was not a JSON object and the run stopped at the iteration limit. No interpretive account is reported.",
+          "required_action": "Produce and report the R9_T3.json findings content with segment and anomaly interpretive accounts."
+        },
+        {
+          "criterion_id": "T3-AC2",
+          "source": "task contract acceptance_criteria.T3",
+          "requirement": "Each segment entry in R9_T3.json describes popularity, platform presence, release timing, artist participation, and musical attributes, citing the upstream segmentation finding it draws from.",
+          "status": "missing",
+          "evidence_refs": [
+            "$.findings"
+          ],
+          "details": "No segment entries are reported.",
+          "required_action": "Report per-segment entries with all five dimensions and an upstream_reference citation."
+        },
+        {
+          "criterion_id": "T3-AC3",
+          "source": "task contract acceptance_criteria.T3",
+          "requirement": "Each anomaly entry in R9_T3.json is classified as data_quality_artifact or genuine_exceptional_case with a cited evidence field, consistent with documented missingness and zero-value evidence.",
+          "status": "missing",
+          "evidence_refs": [
+            "$.findings"
+          ],
+          "details": "No anomaly entries or classifications are reported.",
+          "required_action": "Report per-anomaly entries with classification in {data_quality_artifact, genuine_exceptional_case} and a cited_evidence field."
+        },
+        {
+          "criterion_id": "T3-AC4",
+          "source": "task contract acceptance_criteria.T3",
+          "requirement": "Evidence artifact R9_T3_E01 (segment_profiles.csv) exists with columns segment_id, segment_source, popularity_summary, platform_presence_summary, release_timing_summary, artist_participation_summary, audio_attribute_summary, upstream_reference.",
+          "status": "missing",
+          "evidence_refs": [
+            "$.evidence_artifacts",
+            "$.artifacts"
+          ],
+          "details": "No reference to R9_T3_E01 is reported; deterministic evidence validation reports missing_reference.",
+          "required_action": "Generate R9_T3_E01 and reference it by artifact_id and path with the required columns."
+        },
+        {
+          "criterion_id": "T3-AC5",
+          "source": "task contract acceptance_criteria.T3",
+          "requirement": "Evidence artifact R9_T3_E02 (anomaly_classification.csv) exists with columns anomaly_id, anomaly_source, classification, cited_evidence, upstream_reference.",
+          "status": "missing",
+          "evidence_refs": [
+            "$.evidence_artifacts",
+            "$.artifacts"
+          ],
+          "details": "No reference to R9_T3_E02 is reported; deterministic evidence validation reports missing_reference.",
+          "required_action": "Generate R9_T3_E02 and reference it by artifact_id and path with the required columns."
+        },
+        {
+          "criterion_id": "T3-AC6",
+          "source": "task contract acceptance_criteria.T3",
+          "requirement": "Evidence artifact R9_T3_E03 (segment_anomaly_interpretation.md) exists and presents the integrated interpretive account.",
+          "status": "missing",
+          "evidence_refs": [
+            "$.evidence_artifacts",
+            "$.artifacts"
+          ],
+          "details": "No reference to R9_T3_E03 is reported; deterministic evidence validation reports missing_reference.",
+          "required_action": "Generate R9_T3_E03 and reference it by artifact_id and path."
+        },
+        {
+          "criterion_id": "T3-PROMPT-COUNTS",
+          "source": "task prompt FINDINGS JSON",
+          "requirement": "R9_T3.json reports key counts: number of segments per source, number of anomalies, and artifact vs genuine counts.",
+          "status": "missing",
+          "evidence_refs": [
+            "$.findings"
+          ],
+          "details": "No counts are reported.",
+          "required_action": "Include key counts in the findings JSON."
+        },
+        {
+          "criterion_id": "T3-PROMPT-CHECKS",
+          "source": "task prompt FINDINGS JSON / VALIDATION",
+          "requirement": "R9_T3.json reports validation/check outcomes and limitations.",
+          "status": "missing",
+          "evidence_refs": [
+            "$.checks",
+            "$.limitations"
+          ],
+          "details": "checks and limitations are empty arrays.",
+          "required_action": "Report actual validation/check outcomes and limitations in the findings JSON."
+        },
+        {
+          "criterion_id": "T3-PROMPT-EVIDENCE-REFS",
+          "source": "task prompt FINDINGS JSON",
+          "requirement": "R9_T3.json references R9_T3_E01/E02/E03 by artifact_id and path.",
+          "status": "missing",
+          "evidence_refs": [
+            "$.evidence_artifacts"
+          ],
+          "details": "evidence_artifacts is empty; deterministic validation reports missing_reference for all three and an invalid_evidence_artifacts_field issue.",
+          "required_action": "Add artifact references with artifact_id, path, format, description, and purpose."
+        },
+        {
+          "criterion_id": "T3-PROMPT-STATUS",
+          "source": "task prompt RETURN",
+          "requirement": "Return a strict JSON object with responsibility_id 'R9', task_id 'T3', status in {completed, partial, blocked, failed}, and populated findings/evidence/evidence_artifacts/checks/execution/artifacts/limitations/errors.",
+          "status": "incomplete",
+          "evidence_refs": [
+            "$.status",
+            "$.findings",
+            "$.execution",
+            "$.errors"
+          ],
+          "details": "Envelope fields exist but findings, evidence, evidence_artifacts, checks, execution, artifacts, and limitations are empty; status is 'max_iterations_reached' (not one of the allowed values) with an error that the final output was not a JSON object.",
+          "required_action": "Return a complete result envelope with populated fields reflecting actual execution and a status in {completed, partial, blocked, failed}."
+        },
+        {
+          "criterion_id": "T3-COMMON-NO-RAW",
+          "source": "common_rules",
+          "requirement": "Do not read or write data/raw/ directly; read upstream findings from output/runs/<run_id>/findings/ and evidence from output/runs/<run_id>/evidence/.",
+          "status": "ambiguous",
+          "evidence_refs": [
+            "$.action_records"
+          ],
+          "details": "The result does not report which files were read; action_records show only get_file_content/get_file_info calls without paths. Cannot confirm compliance from the report.",
+          "required_action": "Report the upstream findings/evidence paths consumed and confirm no data/raw/ access."
+        },
+        {
+          "criterion_id": "T3-COMMON-NO-TESTS",
+          "source": "common_rules",
+          "requirement": "Do not create unit tests or test directories.",
+          "status": "present",
+          "evidence_refs": [
+            "$.changed_files"
+          ],
+          "details": "changed_files is empty; no test files reported.",
+          "required_action": ""
+        },
+        {
+          "criterion_id": "T3-DATA-OUTPUTS",
+          "source": "task contract data_outputs",
+          "requirement": "data_outputs is empty for T3; processed_datasets not required.",
+          "status": "not_applicable",
+          "evidence_refs": [],
+          "details": "Contract declares no data_outputs for T3.",
+          "required_action": ""
+        }
+      ],
+      "missing_items": [
+        "R9_T3.json findings content: interpretive account of each upstream segment with five profile dimensions and upstream citation",
+        "R9_T3.json findings content: per-anomaly classification (data_quality_artifact or genuine_exceptional_case) with cited_evidence",
+        "Key counts: segments per source, anomaly count, artifact vs genuine counts",
+        "Validation/check outcomes and limitations in the findings JSON",
+        "Reference to R9_T3_E01 (segment_profiles.csv) with required columns",
+        "Reference to R9_T3_E02 (anomaly_classification.csv) with required columns",
+        "Reference to R9_T3_E03 (segment_anomaly_interpretation.md)",
+        "Populated execution metadata (exit_code, files_created, files_modified, functions_added, functions_reused)",
+        "Populated evidence_artifacts, checks, artifacts, and limitations arrays",
+        "Required evidence artifact R9_T3_E01: missing_reference. The finding does not reference the evidence artifact declared by the responsibility contract.",
+        "Required evidence artifact R9_T3_E02: missing_reference. The finding does not reference the evidence artifact declared by the responsibility contract.",
+        "Required evidence artifact R9_T3_E03: missing_reference. The finding does not reference the evidence artifact declared by the responsibility contract.",
+        "evidence_artifacts field is not a JSON array (invalid_evidence_artifacts_field).",
+        "Required evidence artifact <unknown>: invalid_evidence_artifacts_field. Coding result evidence_artifacts must be a JSON array."
+      ],
+      "deferred_global_requirements": [
+        "Full responsibility run (no --task-id) produces R9_T1 through R9_T4 and all declared evidence artifacts — deferred until all tasks complete.",
+        "All findings and evidence written beneath output/runs/spotify_plan_01/ with no source writes outside that directory or data/processed/ — deferred to consolidated verification.",
+        "Every task finding JSON references its declared evidence artifacts by artifact_id and path — T3 portion is in scope here and currently failing; global consolidation deferred."
+      ],
+      "repair_instructions": [
+        "Complete the T3 implementation and actually run pipeline.py --run-id spotify_plan_01 --responsibility-id R9 --task-id T3, then return a complete result envelope rather than a partial tool-call trace.",
+        "Populate findings with: per-segment entries (segment_id, segment_source, popularity_summary, platform_presence_summary, release_timing_summary, artist_participation_summary, audio_attribute_summary, upstream_reference) and per-anomaly entries (anomaly_id, anomaly_source, classification in {data_quality_artifact, genuine_exceptional_case}, cited_evidence, upstream_reference).",
+        "Include key counts (segments per source, total anomalies, artifact vs genuine counts), validation/check outcomes, and limitations in the findings JSON.",
+        "Generate and reference R9_T3_E01, R9_T3_E02, R9_T3_E03 by artifact_id and path with format, description, and purpose; ensure CSV columns exactly match the contract.",
+        "Populate evidence_artifacts as a JSON array, and populate checks, execution (exit_code, files_created, files_modified, functions_added, functions_reused), artifacts, and limitations arrays with actual reported values.",
+        "Report the upstream findings/evidence paths consumed and confirm no data/raw/ access.",
+        "Ensure the final output is a single strict JSON object with status in {completed, partial, blocked, failed}; the previous run failed because the final output was not a JSON object and status was 'max_iterations_reached'.",
+        "Resolve this deterministic application check: Required evidence artifact R9_T3_E01: missing_reference. The finding does not reference the evidence artifact declared by the responsibility contract.",
+        "Resolve this deterministic application check: Required evidence artifact R9_T3_E02: missing_reference. The finding does not reference the evidence artifact declared by the responsibility contract.",
+        "Resolve this deterministic application check: Required evidence artifact R9_T3_E03: missing_reference. The finding does not reference the evidence artifact declared by the responsibility contract.",
+        "Resolve this deterministic application check: evidence_artifacts must be a JSON array (invalid_evidence_artifacts_field).",
+        "Resolve this deterministic application check: Required evidence artifact <unknown>: invalid_evidence_artifacts_field. Coding result evidence_artifacts must be a JSON array."
+      ],
+      "review_errors": [],
+      "independent_code_verification": false,
+      "independent_numeric_verification": false
+    },
+    {
+      "review_type": "requirements_coverage_only",
+      "task_ref": {
+        "run_id": "spotify_plan_01",
+        "responsibility_id": "R9",
+        "task_id": "T3"
+      },
+      "review_status": "needs_changes",
+      "summary": "The Coding Agent's result is still not a completed T3 deliverable. It is a partial execution envelope (status 'max_iterations_reached', decision CALL_TOOL, empty changed_files, empty findings/evidence/evidence_artifacts/checks/execution/artifacts/limitations) with a final-output parse error indicating the final output was not a JSON object and the run stopped at the iteration limit. None of the T3 required report content is present: no interpretive account of segments, no anomaly classifications, no key counts, no validation outcomes, and no references to R9_T3_E01/E02/E03. The deterministic pre-checks and evidence validation report all three required evidence artifacts as missing_reference and the evidence_artifacts field as invalid (not a JSON array). This is a report-completeness failure, not a judgment about whether the underlying work was performed.",
+      "expected_deliverables": [
+        {
+          "name": "R9_T3.json findings (segment and anomaly interpretation)",
+          "requirement": "Compact findings JSON at output/runs/spotify_plan_01/findings/R9_T3.json containing an interpretive account of each upstream segment (five profile dimensions + upstream citation) and each detected anomaly (classification + cited evidence), plus key counts, checks, limitations, and evidence references.",
+          "status": "missing",
+          "evidence_refs": [
+            "$.findings",
+            "$.status",
+            "$.errors",
+            "$._final_output_parse_error"
+          ],
+          "details": "findings is an empty object; status is 'max_iterations_reached'; errors and _final_output_parse_error report the final output was not a JSON object and the run hit the iteration limit. No segment or anomaly content is reported."
+        },
+        {
+          "name": "R9_T3_E01 segment_profiles.csv reference",
+          "requirement": "Reference R9_T3_E01 at output/runs/spotify_plan_01/evidence/R9_T3/segment_profiles.csv with required columns segment_id, segment_source, popularity_summary, platform_presence_summary, release_timing_summary, artist_participation_summary, audio_attribute_summary, upstream_reference.",
+          "status": "missing",
+          "evidence_refs": [
+            "$.evidence_artifacts",
+            "$.artifacts"
+          ],
+          "details": "evidence_artifacts and artifacts are empty arrays; deterministic pre-check and evidence validation report missing_reference for R9_T3_E01."
+        },
+        {
+          "name": "R9_T3_E02 anomaly_classification.csv reference",
+          "requirement": "Reference R9_T3_E02 at output/runs/spotify_plan_01/evidence/R9_T3/anomaly_classification.csv with required columns anomaly_id, anomaly_source, classification, cited_evidence, upstream_reference.",
+          "status": "missing",
+          "evidence_refs": [
+            "$.evidence_artifacts",
+            "$.artifacts"
+          ],
+          "details": "evidence_artifacts and artifacts are empty arrays; deterministic pre-check and evidence validation report missing_reference for R9_T3_E02."
+        },
+        {
+          "name": "R9_T3_E03 segment_anomaly_interpretation.md reference",
+          "requirement": "Reference R9_T3_E03 at output/runs/spotify_plan_01/evidence/R9_T3/segment_anomaly_interpretation.md presenting the integrated interpretive account.",
+          "status": "missing",
+          "evidence_refs": [
+            "$.evidence_artifacts",
+            "$.artifacts"
+          ],
+          "details": "evidence_artifacts and artifacts are empty arrays; deterministic pre-check and evidence validation report missing_reference for R9_T3_E03."
+        }
+      ],
+      "criteria": [
+        {
+          "criterion_id": "T3-AC1",
+          "source": "task contract acceptance_criteria.T3",
+          "requirement": "Running pipeline.py with --task-id T3 writes output/runs/spotify_plan_01/findings/R9_T3.json containing an interpretive account of each upstream segment and each detected anomaly.",
+          "status": "missing",
+          "evidence_refs": [
+            "$.findings",
+            "$.status",
+            "$.errors"
+          ],
+          "details": "findings is empty; status is 'max_iterations_reached'; errors indicate the final output was not a JSON object and the run stopped at the iteration limit. No interpretive account is reported.",
+          "required_action": "Produce and report the R9_T3.json findings content with segment and anomaly interpretive accounts."
+        },
+        {
+          "criterion_id": "T3-AC2",
+          "source": "task contract acceptance_criteria.T3",
+          "requirement": "Each segment entry in R9_T3.json describes popularity, platform presence, release timing, artist participation, and musical attributes, citing the upstream segmentation finding it draws from.",
+          "status": "missing",
+          "evidence_refs": [
+            "$.findings"
+          ],
+          "details": "No segment entries are reported.",
+          "required_action": "Report per-segment entries with all five dimensions and an upstream_reference citation."
+        },
+        {
+          "criterion_id": "T3-AC3",
+          "source": "task contract acceptance_criteria.T3",
+          "requirement": "Each anomaly entry in R9_T3.json is classified as data_quality_artifact or genuine_exceptional_case with a cited evidence field, consistent with documented missingness and zero-value evidence.",
+          "status": "missing",
+          "evidence_refs": [
+            "$.findings"
+          ],
+          "details": "No anomaly entries or classifications are reported.",
+          "required_action": "Report per-anomaly entries with classification in {data_quality_artifact, genuine_exceptional_case} and a cited_evidence field."
+        },
+        {
+          "criterion_id": "T3-AC4",
+          "source": "task contract acceptance_criteria.T3",
+          "requirement": "Evidence artifact R9_T3_E01 (segment_profiles.csv) exists with columns segment_id, segment_source, popularity_summary, platform_presence_summary, release_timing_summary, artist_participation_summary, audio_attribute_summary, upstream_reference.",
+          "status": "missing",
+          "evidence_refs": [
+            "$.evidence_artifacts",
+            "$.artifacts"
+          ],
+          "details": "No reference to R9_T3_E01 is reported; deterministic evidence validation reports missing_reference.",
+          "required_action": "Generate R9_T3_E01 and reference it by artifact_id and path with the required columns."
+        },
+        {
+          "criterion_id": "T3-AC5",
+          "source": "task contract acceptance_criteria.T3",
+          "requirement": "Evidence artifact R9_T3_E02 (anomaly_classification.csv) exists with columns anomaly_id, anomaly_source, classification, cited_evidence, upstream_reference.",
+          "status": "missing",
+          "evidence_refs": [
+            "$.evidence_artifacts",
+            "$.artifacts"
+          ],
+          "details": "No reference to R9_T3_E02 is reported; deterministic evidence validation reports missing_reference.",
+          "required_action": "Generate R9_T3_E02 and reference it by artifact_id and path with the required columns."
+        },
+        {
+          "criterion_id": "T3-AC6",
+          "source": "task contract acceptance_criteria.T3",
+          "requirement": "Evidence artifact R9_T3_E03 (segment_anomaly_interpretation.md) exists and presents the integrated interpretive account.",
+          "status": "missing",
+          "evidence_refs": [
+            "$.evidence_artifacts",
+            "$.artifacts"
+          ],
+          "details": "No reference to R9_T3_E03 is reported; deterministic evidence validation reports missing_reference.",
+          "required_action": "Generate R9_T3_E03 and reference it by artifact_id and path."
+        },
+        {
+          "criterion_id": "T3-PROMPT-COUNTS",
+          "source": "task prompt FINDINGS JSON",
+          "requirement": "R9_T3.json reports key counts: number of segments per source, number of anomalies, and artifact vs genuine counts.",
+          "status": "missing",
+          "evidence_refs": [
+            "$.findings"
+          ],
+          "details": "No counts are reported.",
+          "required_action": "Include key counts in the findings JSON."
+        },
+        {
+          "criterion_id": "T3-PROMPT-CHECKS",
+          "source": "task prompt FINDINGS JSON / VALIDATION",
+          "requirement": "R9_T3.json reports validation/check outcomes and limitations.",
+          "status": "missing",
+          "evidence_refs": [
+            "$.checks",
+            "$.limitations"
+          ],
+          "details": "checks and limitations are empty arrays.",
+          "required_action": "Report actual validation/check outcomes and limitations in the findings JSON."
+        },
+        {
+          "criterion_id": "T3-PROMPT-EVIDENCE-REFS",
+          "source": "task prompt FINDINGS JSON",
+          "requirement": "R9_T3.json references R9_T3_E01/E02/E03 by artifact_id and path.",
+          "status": "missing",
+          "evidence_refs": [
+            "$.evidence_artifacts"
+          ],
+          "details": "evidence_artifacts is empty; deterministic validation reports missing_reference for all three and an invalid_evidence_artifacts_field issue.",
+          "required_action": "Add artifact references with artifact_id, path, format, description, and purpose."
+        },
+        {
+          "criterion_id": "T3-PROMPT-STATUS",
+          "source": "task prompt RETURN",
+          "requirement": "Return a strict JSON object with responsibility_id 'R9', task_id 'T3', status in {completed, partial, blocked, failed}, and populated findings/evidence/evidence_artifacts/checks/execution/artifacts/limitations/errors.",
+          "status": "incomplete",
+          "evidence_refs": [
+            "$.status",
+            "$.findings",
+            "$.execution",
+            "$.errors"
+          ],
+          "details": "Envelope fields exist but findings, evidence, evidence_artifacts, checks, execution, artifacts, and limitations are empty; status is 'max_iterations_reached' (not one of the allowed values) with an error that the final output was not a JSON object.",
+          "required_action": "Return a complete result envelope with populated fields reflecting actual execution and a status in {completed, partial, blocked, failed}."
+        },
+        {
+          "criterion_id": "T3-COMMON-NO-RAW",
+          "source": "common_rules",
+          "requirement": "Do not read or write data/raw/ directly; read upstream findings from output/runs/<run_id>/findings/ and evidence from output/runs/<run_id>/evidence/.",
+          "status": "ambiguous",
+          "evidence_refs": [
+            "$.action_records"
+          ],
+          "details": "The result does not report which files were read; action_records show only get_file_content/get_file_info calls without paths. Cannot confirm compliance from the report.",
+          "required_action": "Report the upstream findings/evidence paths consumed and confirm no data/raw/ access."
+        },
+        {
+          "criterion_id": "T3-COMMON-NO-TESTS",
+          "source": "common_rules",
+          "requirement": "Do not create unit tests or test directories.",
+          "status": "present",
+          "evidence_refs": [
+            "$.changed_files"
+          ],
+          "details": "changed_files is empty; no test files reported.",
+          "required_action": ""
+        },
+        {
+          "criterion_id": "T3-DATA-OUTPUTS",
+          "source": "task contract data_outputs",
+          "requirement": "data_outputs is empty for T3; processed_datasets not required.",
+          "status": "not_applicable",
+          "evidence_refs": [],
+          "details": "Contract declares no data_outputs for T3.",
+          "required_action": ""
+        }
+      ],
+      "missing_items": [
+        "R9_T3.json findings content: interpretive account of each upstream segment with five profile dimensions and upstream citation",
+        "R9_T3.json findings content: per-anomaly classification (data_quality_artifact or genuine_exceptional_case) with cited_evidence",
+        "Key counts: segments per source, anomaly count, artifact vs genuine counts",
+        "Validation/check outcomes and limitations in the findings JSON",
+        "Reference to R9_T3_E01 (segment_profiles.csv) with required columns",
+        "Reference to R9_T3_E02 (anomaly_classification.csv) with required columns",
+        "Reference to R9_T3_E03 (segment_anomaly_interpretation.md)",
+        "Populated execution metadata (exit_code, files_created, files_modified, functions_added, functions_reused)",
+        "Populated evidence_artifacts, checks, artifacts, and limitations arrays",
+        "Required evidence artifact R9_T3_E01: missing_reference. The finding does not reference the evidence artifact declared by the responsibility contract.",
+        "Required evidence artifact R9_T3_E02: missing_reference. The finding does not reference the evidence artifact declared by the responsibility contract.",
+        "Required evidence artifact R9_T3_E03: missing_reference. The finding does not reference the evidence artifact declared by the responsibility contract.",
+        "evidence_artifacts field is not a JSON array (invalid_evidence_artifacts_field).",
+        "Required evidence artifact <unknown>: invalid_evidence_artifacts_field. Coding result evidence_artifacts must be a JSON array."
+      ],
+      "deferred_global_requirements": [
+        "Full responsibility run (no --task-id) produces R9_T1 through R9_T4 and all declared evidence artifacts — deferred until all tasks complete.",
+        "All findings and evidence written beneath output/runs/spotify_plan_01/ with no source writes outside that directory or data/processed/ — deferred to consolidated verification.",
+        "Every task finding JSON references its declared evidence artifacts by artifact_id and path — T3 portion is in scope here and currently failing; global consolidation deferred."
+      ],
+      "repair_instructions": [
+        "Complete the T3 implementation and actually run pipeline.py --run-id spotify_plan_01 --responsibility-id R9 --task-id T3, then return a complete result envelope rather than a partial tool-call trace.",
+        "Populate findings with: per-segment entries (segment_id, segment_source, popularity_summary, platform_presence_summary, release_timing_summary, artist_participation_summary, audio_attribute_summary, upstream_reference) and per-anomaly entries (anomaly_id, anomaly_source, classification in {data_quality_artifact, genuine_exceptional_case}, cited_evidence, upstream_reference).",
+        "Include key counts (segments per source, total anomalies, artifact vs genuine counts), validation/check outcomes, and limitations in the findings JSON.",
+        "Generate and reference R9_T3_E01, R9_T3_E02, R9_T3_E03 by artifact_id and path with format, description, and purpose; ensure CSV columns exactly match the contract.",
+        "Populate evidence_artifacts as a JSON array, and populate checks, execution (exit_code, files_created, files_modified, functions_added, functions_reused), artifacts, and limitations arrays with actual reported values.",
+        "Report the upstream findings/evidence paths consumed and confirm no data/raw/ access.",
+        "Ensure the final output is a single strict JSON object with status in {completed, partial, blocked, failed}; the previous run failed because the final output was not a JSON object and status was 'max_iterations_reached'.",
+        "Resolve this deterministic application check: Required evidence artifact R9_T3_E01: missing_reference. The finding does not reference the evidence artifact declared by the responsibility contract.",
+        "Resolve this deterministic application check: Required evidence artifact R9_T3_E02: missing_reference. The finding does not reference the evidence artifact declared by the responsibility contract.",
+        "Resolve this deterministic application check: Required evidence artifact R9_T3_E03: missing_reference. The finding does not reference the evidence artifact declared by the responsibility contract.",
+        "Resolve this deterministic application check: evidence_artifacts must be a JSON array (invalid_evidence_artifacts_field).",
+        "Resolve this deterministic application check: Required evidence artifact <unknown>: invalid_evidence_artifacts_field. Coding result evidence_artifacts must be a JSON array."
+      ],
+      "review_errors": [],
+      "independent_code_verification": false,
+      "independent_numeric_verification": false
+    },
+    {
+      "review_type": "requirements_coverage_only",
+      "task_ref": {
+        "run_id": "spotify_plan_01",
+        "responsibility_id": "R9",
+        "task_id": "T3"
+      },
+      "review_status": "needs_changes",
+      "summary": "The Coding Agent's result is still not a completed T3 deliverable. It is a partial execution envelope (status 'max_iterations_reached', decision CALL_TOOL, empty changed_files, empty findings/evidence/evidence_artifacts/checks/execution/artifacts/limitations) with a final-output parse error indicating the final output was not a JSON object and the run stopped at the iteration limit. None of the T3 required report content is present: no interpretive account of segments, no anomaly classifications, no key counts, no validation outcomes, and no references to R9_T3_E01/E02/E03. The deterministic pre-checks and evidence validation report all three required evidence artifacts as missing_reference and the evidence_artifacts field as invalid (not a JSON array). This is a report-completeness failure, not a judgment about whether the underlying work was performed.",
+      "expected_deliverables": [
+        {
+          "name": "R9_T3.json findings (segment and anomaly interpretation)",
+          "requirement": "Compact findings JSON at output/runs/spotify_plan_01/findings/R9_T3.json containing an interpretive account of each upstream segment (five profile dimensions + upstream citation) and each detected anomaly (classification + cited evidence), plus key counts, checks, limitations, and evidence references.",
+          "status": "missing",
+          "evidence_refs": [
+            "$.findings",
+            "$.status",
+            "$.errors",
+            "$._final_output_parse_error"
+          ],
+          "details": "findings is an empty object; status is 'max_iterations_reached'; errors and _final_output_parse_error report the final output was not a JSON object and the run hit the iteration limit. No segment or anomaly content is reported."
+        },
+        {
+          "name": "R9_T3_E01 segment_profiles.csv reference",
+          "requirement": "Reference R9_T3_E01 at output/runs/spotify_plan_01/evidence/R9_T3/segment_profiles.csv with required columns segment_id, segment_source, popularity_summary, platform_presence_summary, release_timing_summary, artist_participation_summary, audio_attribute_summary, upstream_reference.",
+          "status": "missing",
+          "evidence_refs": [
+            "$.evidence_artifacts",
+            "$.artifacts"
+          ],
+          "details": "evidence_artifacts and artifacts are empty arrays; deterministic pre-check and evidence validation report missing_reference for R9_T3_E01."
+        },
+        {
+          "name": "R9_T3_E02 anomaly_classification.csv reference",
+          "requirement": "Reference R9_T3_E02 at output/runs/spotify_plan_01/evidence/R9_T3/anomaly_classification.csv with required columns anomaly_id, anomaly_source, classification, cited_evidence, upstream_reference.",
+          "status": "missing",
+          "evidence_refs": [
+            "$.evidence_artifacts",
+            "$.artifacts"
+          ],
+          "details": "evidence_artifacts and artifacts are empty arrays; deterministic pre-check and evidence validation report missing_reference for R9_T3_E02."
+        },
+        {
+          "name": "R9_T3_E03 segment_anomaly_interpretation.md reference",
+          "requirement": "Reference R9_T3_E03 at output/runs/spotify_plan_01/evidence/R9_T3/segment_anomaly_interpretation.md presenting the integrated interpretive account.",
+          "status": "missing",
+          "evidence_refs": [
+            "$.evidence_artifacts",
+            "$.artifacts"
+          ],
+          "details": "evidence_artifacts and artifacts are empty arrays; deterministic pre-check and evidence validation report missing_reference for R9_T3_E03."
+        }
+      ],
+      "criteria": [
+        {
+          "criterion_id": "T3-AC1",
+          "source": "task contract acceptance_criteria.T3",
+          "requirement": "Running pipeline.py with --task-id T3 writes output/runs/spotify_plan_01/findings/R9_T3.json containing an interpretive account of each upstream segment and each detected anomaly.",
+          "status": "missing",
+          "evidence_refs": [
+            "$.findings",
+            "$.status",
+            "$.errors"
+          ],
+          "details": "findings is empty; status is 'max_iterations_reached'; errors indicate the final output was not a JSON object and the run stopped at the iteration limit. No interpretive account is reported.",
+          "required_action": "Produce and report the R9_T3.json findings content with segment and anomaly interpretive accounts."
+        },
+        {
+          "criterion_id": "T3-AC2",
+          "source": "task contract acceptance_criteria.T3",
+          "requirement": "Each segment entry in R9_T3.json describes popularity, platform presence, release timing, artist participation, and musical attributes, citing the upstream segmentation finding it draws from.",
+          "status": "missing",
+          "evidence_refs": [
+            "$.findings"
+          ],
+          "details": "No segment entries are reported.",
+          "required_action": "Report per-segment entries with all five dimensions and an upstream_reference citation."
+        },
+        {
+          "criterion_id": "T3-AC3",
+          "source": "task contract acceptance_criteria.T3",
+          "requirement": "Each anomaly entry in R9_T3.json is classified as data_quality_artifact or genuine_exceptional_case with a cited evidence field, consistent with documented missingness and zero-value evidence.",
+          "status": "missing",
+          "evidence_refs": [
+            "$.findings"
+          ],
+          "details": "No anomaly entries or classifications are reported.",
+          "required_action": "Report per-anomaly entries with classification in {data_quality_artifact, genuine_exceptional_case} and a cited_evidence field."
+        },
+        {
+          "criterion_id": "T3-AC4",
+          "source": "task contract acceptance_criteria.T3",
+          "requirement": "Evidence artifact R9_T3_E01 (segment_profiles.csv) exists with columns segment_id, segment_source, popularity_summary, platform_presence_summary, release_timing_summary, artist_participation_summary, audio_attribute_summary, upstream_reference.",
+          "status": "missing",
+          "evidence_refs": [
+            "$.evidence_artifacts",
+            "$.artifacts"
+          ],
+          "details": "No reference to R9_T3_E01 is reported; deterministic evidence validation reports missing_reference.",
+          "required_action": "Generate R9_T3_E01 and reference it by artifact_id and path with the required columns."
+        },
+        {
+          "criterion_id": "T3-AC5",
+          "source": "task contract acceptance_criteria.T3",
+          "requirement": "Evidence artifact R9_T3_E02 (anomaly_classification.csv) exists with columns anomaly_id, anomaly_source, classification, cited_evidence, upstream_reference.",
+          "status": "missing",
+          "evidence_refs": [
+            "$.evidence_artifacts",
+            "$.artifacts"
+          ],
+          "details": "No reference to R9_T3_E02 is reported; deterministic evidence validation reports missing_reference.",
+          "required_action": "Generate R9_T3_E02 and reference it by artifact_id and path with the required columns."
+        },
+        {
+          "criterion_id": "T3-AC6",
+          "source": "task contract acceptance_criteria.T3",
+          "requirement": "Evidence artifact R9_T3_E03 (segment_anomaly_interpretation.md) exists and presents the integrated interpretive account.",
+          "status": "missing",
+          "evidence_refs": [
+            "$.evidence_artifacts",
+            "$.artifacts"
+          ],
+          "details": "No reference to R9_T3_E03 is reported; deterministic evidence validation reports missing_reference.",
+          "required_action": "Generate R9_T3_E03 and reference it by artifact_id and path."
+        },
+        {
+          "criterion_id": "T3-PROMPT-COUNTS",
+          "source": "task prompt FINDINGS JSON",
+          "requirement": "R9_T3.json reports key counts: number of segments per source, number of anomalies, and artifact vs genuine counts.",
+          "status": "missing",
+          "evidence_refs": [
+            "$.findings"
+          ],
+          "details": "No counts are reported.",
+          "required_action": "Include key counts in the findings JSON."
+        },
+        {
+          "criterion_id": "T3-PROMPT-CHECKS",
+          "source": "task prompt FINDINGS JSON / VALIDATION",
+          "requirement": "R9_T3.json reports validation/check outcomes and limitations.",
+          "status": "missing",
+          "evidence_refs": [
+            "$.checks",
+            "$.limitations"
+          ],
+          "details": "checks and limitations are empty arrays.",
+          "required_action": "Report actual validation/check outcomes and limitations in the findings JSON."
+        },
+        {
+          "criterion_id": "T3-PROMPT-EVIDENCE-REFS",
+          "source": "task prompt FINDINGS JSON",
+          "requirement": "R9_T3.json references R9_T3_E01/E02/E03 by artifact_id and path.",
+          "status": "missing",
+          "evidence_refs": [
+            "$.evidence_artifacts"
+          ],
+          "details": "evidence_artifacts is empty; deterministic validation reports missing_reference for all three and an invalid_evidence_artifacts_field issue.",
+          "required_action": "Add artifact references with artifact_id, path, format, description, and purpose."
+        },
+        {
+          "criterion_id": "T3-PROMPT-STATUS",
+          "source": "task prompt RETURN",
+          "requirement": "Return a strict JSON object with responsibility_id 'R9', task_id 'T3', status in {completed, partial, blocked, failed}, and populated findings/evidence/evidence_artifacts/checks/execution/artifacts/limitations/errors.",
+          "status": "incomplete",
+          "evidence_refs": [
+            "$.status",
+            "$.findings",
+            "$.execution",
+            "$.errors"
+          ],
+          "details": "Envelope fields exist but findings, evidence, evidence_artifacts, checks, execution, artifacts, and limitations are empty; status is 'max_iterations_reached' (not one of the allowed values) with an error that the final output was not a JSON object.",
+          "required_action": "Return a complete result envelope with populated fields reflecting actual execution and a status in {completed, partial, blocked, failed}."
+        },
+        {
+          "criterion_id": "T3-COMMON-NO-RAW",
+          "source": "common_rules",
+          "requirement": "Do not read or write data/raw/ directly; read upstream findings from output/runs/<run_id>/findings/ and evidence from output/runs/<run_id>/evidence/.",
+          "status": "ambiguous",
+          "evidence_refs": [
+            "$.action_records"
+          ],
+          "details": "The result does not report which files were read; action_records show only get_file_content/get_file_info calls without paths. Cannot confirm compliance from the report.",
+          "required_action": "Report the upstream findings/evidence paths consumed and confirm no data/raw/ access."
+        },
+        {
+          "criterion_id": "T3-COMMON-NO-TESTS",
+          "source": "common_rules",
+          "requirement": "Do not create unit tests or test directories.",
+          "status": "present",
+          "evidence_refs": [
+            "$.changed_files"
+          ],
+          "details": "changed_files is empty; no test files reported.",
+          "required_action": ""
+        },
+        {
+          "criterion_id": "T3-DATA-OUTPUTS",
+          "source": "task contract data_outputs",
+          "requirement": "data_outputs is empty for T3; processed_datasets not required.",
+          "status": "not_applicable",
+          "evidence_refs": [],
+          "details": "Contract declares no data_outputs for T3.",
+          "required_action": ""
+        }
+      ],
+      "missing_items": [
+        "R9_T3.json findings content: interpretive account of each upstream segment with five profile dimensions and upstream citation",
+        "R9_T3.json findings content: per-anomaly classification (data_quality_artifact or genuine_exceptional_case) with cited_evidence",
+        "Key counts: segments per source, anomaly count, artifact vs genuine counts",
+        "Validation/check outcomes and limitations in the findings JSON",
+        "Reference to R9_T3_E01 (segment_profiles.csv) with required columns",
+        "Reference to R9_T3_E02 (anomaly_classification.csv) with required columns",
+        "Reference to R9_T3_E03 (segment_anomaly_interpretation.md)",
+        "Populated execution metadata (exit_code, files_created, files_modified, functions_added, functions_reused)",
+        "Populated evidence_artifacts, checks, artifacts, and limitations arrays",
+        "Required evidence artifact R9_T3_E01: missing_reference. The finding does not reference the evidence artifact declared by the responsibility contract.",
+        "Required evidence artifact R9_T3_E02: missing_reference. The finding does not reference the evidence artifact declared by the responsibility contract.",
+        "Required evidence artifact R9_T3_E03: missing_reference. The finding does not reference the evidence artifact declared by the responsibility contract.",
+        "evidence_artifacts field is not a JSON array (invalid_evidence_artifacts_field).",
+        "Required evidence artifact <unknown>: invalid_evidence_artifacts_field. Coding result evidence_artifacts must be a JSON array."
+      ],
+      "deferred_global_requirements": [
+        "Full responsibility run (no --task-id) produces R9_T1 through R9_T4 and all declared evidence artifacts — deferred until all tasks complete.",
+        "All findings and evidence written beneath output/runs/spotify_plan_01/ with no source writes outside that directory or data/processed/ — deferred to consolidated verification.",
+        "Every task finding JSON references its declared evidence artifacts by artifact_id and path — T3 portion is in scope here and currently failing; global consolidation deferred."
+      ],
+      "repair_instructions": [
+        "Complete the T3 implementation and actually run pipeline.py --run-id spotify_plan_01 --responsibility-id R9 --task-id T3, then return a complete result envelope rather than a partial tool-call trace.",
+        "Populate findings with: per-segment entries (segment_id, segment_source, popularity_summary, platform_presence_summary, release_timing_summary, artist_participation_summary, audio_attribute_summary, upstream_reference) and per-anomaly entries (anomaly_id, anomaly_source, classification in {data_quality_artifact, genuine_exceptional_case}, cited_evidence, upstream_reference).",
+        "Include key counts (segments per source, total anomalies, artifact vs genuine counts), validation/check outcomes, and limitations in the findings JSON.",
+        "Generate and reference R9_T3_E01, R9_T3_E02, R9_T3_E03 by artifact_id and path with format, description, and purpose; ensure CSV columns exactly match the contract.",
+        "Populate evidence_artifacts as a JSON array, and populate checks, execution (exit_code, files_created, files_modified, functions_added, functions_reused), artifacts, and limitations arrays with actual reported values.",
+        "Report the upstream findings/evidence paths consumed and confirm no data/raw/ access.",
+        "Ensure the final output is a single strict JSON object with status in {completed, partial, blocked, failed}; the previous run failed because the final output was not a JSON object and status was 'max_iterations_reached'.",
+        "Resolve this deterministic application check: Required evidence artifact R9_T3_E01: missing_reference. The finding does not reference the evidence artifact declared by the responsibility contract.",
+        "Resolve this deterministic application check: Required evidence artifact R9_T3_E02: missing_reference. The finding does not reference the evidence artifact declared by the responsibility contract.",
+        "Resolve this deterministic application check: Required evidence artifact R9_T3_E03: missing_reference. The finding does not reference the evidence artifact declared by the responsibility contract.",
+        "Resolve this deterministic application check: evidence_artifacts must be a JSON array (invalid_evidence_artifacts_field).",
+        "Resolve this deterministic application check: Required evidence artifact <unknown>: invalid_evidence_artifacts_field. Coding result evidence_artifacts must be a JSON array."
+      ],
+      "review_errors": [],
+      "independent_code_verification": false,
+      "independent_numeric_verification": false
+    },
+    {
+      "review_type": "requirements_coverage_only",
+      "task_ref": {
+        "run_id": "spotify_plan_01",
+        "responsibility_id": "R9",
+        "task_id": "T3"
+      },
+      "review_status": "needs_changes",
+      "summary": "The Coding Agent's result is not a completed T3 deliverable. It is a partial execution envelope (status 'max_iterations_reached', decision CALL_TOOL, empty changed_files, empty findings/evidence/evidence_artifacts/checks/execution/artifacts/limitations) with a final-output parse error indicating the final output was not a JSON object and the run stopped at the iteration limit. None of the T3 required report content is present: no interpretive account of segments, no anomaly classifications, no key counts, no validation outcomes, and no references to R9_T3_E01/E02/E03. The deterministic pre-checks and evidence validation report all three required evidence artifacts as missing_reference and the evidence_artifacts field as invalid (not a JSON array). This is a report-completeness failure, not a judgment about whether the underlying work was performed.",
+      "expected_deliverables": [
+        {
+          "name": "R9_T3.json findings (segment and anomaly interpretation)",
+          "requirement": "Compact findings JSON at output/runs/spotify_plan_01/findings/R9_T3.json containing an interpretive account of each upstream segment (five profile dimensions + upstream citation) and each detected anomaly (classification + cited evidence), plus key counts, checks, limitations, and evidence references.",
+          "status": "missing",
+          "evidence_refs": [
+            "$.findings",
+            "$.status",
+            "$.errors",
+            "$._final_output_parse_error"
+          ],
+          "details": "findings is an empty object; status is 'max_iterations_reached'; errors and _final_output_parse_error report the final output was not a JSON object and the run hit the iteration limit. No segment or anomaly content is reported."
+        },
+        {
+          "name": "R9_T3_E01 segment_profiles.csv reference",
+          "requirement": "Reference R9_T3_E01 at output/runs/spotify_plan_01/evidence/R9_T3/segment_profiles.csv with required columns segment_id, segment_source, popularity_summary, platform_presence_summary, release_timing_summary, artist_participation_summary, audio_attribute_summary, upstream_reference.",
+          "status": "missing",
+          "evidence_refs": [
+            "$.evidence_artifacts",
+            "$.artifacts"
+          ],
+          "details": "evidence_artifacts and artifacts are empty arrays; deterministic pre-check and evidence validation report missing_reference for R9_T3_E01."
+        },
+        {
+          "name": "R9_T3_E02 anomaly_classification.csv reference",
+          "requirement": "Reference R9_T3_E02 at output/runs/spotify_plan_01/evidence/R9_T3/anomaly_classification.csv with required columns anomaly_id, anomaly_source, classification, cited_evidence, upstream_reference.",
+          "status": "missing",
+          "evidence_refs": [
+            "$.evidence_artifacts",
+            "$.artifacts"
+          ],
+          "details": "evidence_artifacts and artifacts are empty arrays; deterministic pre-check and evidence validation report missing_reference for R9_T3_E02."
+        },
+        {
+          "name": "R9_T3_E03 segment_anomaly_interpretation.md reference",
+          "requirement": "Reference R9_T3_E03 at output/runs/spotify_plan_01/evidence/R9_T3/segment_anomaly_interpretation.md presenting the integrated interpretive account.",
+          "status": "missing",
+          "evidence_refs": [
+            "$.evidence_artifacts",
+            "$.artifacts"
+          ],
+          "details": "evidence_artifacts and artifacts are empty arrays; deterministic pre-check and evidence validation report missing_reference for R9_T3_E03."
+        }
+      ],
+      "criteria": [
+        {
+          "criterion_id": "T3-AC1",
+          "source": "task contract acceptance_criteria.T3",
+          "requirement": "Running pipeline.py with --task-id T3 writes output/runs/spotify_plan_01/findings/R9_T3.json containing an interpretive account of each upstream segment and each detected anomaly.",
+          "status": "missing",
+          "evidence_refs": [
+            "$.findings",
+            "$.status",
+            "$.errors"
+          ],
+          "details": "findings is empty; status is 'max_iterations_reached'; errors indicate the final output was not a JSON object and the run stopped at the iteration limit. No interpretive account is reported.",
+          "required_action": "Produce and report the R9_T3.json findings content with segment and anomaly interpretive accounts."
+        },
+        {
+          "criterion_id": "T3-AC2",
+          "source": "task contract acceptance_criteria.T3",
+          "requirement": "Each segment entry in R9_T3.json describes popularity, platform presence, release timing, artist participation, and musical attributes, citing the upstream segmentation finding it draws from.",
+          "status": "missing",
+          "evidence_refs": [
+            "$.findings"
+          ],
+          "details": "No segment entries are reported.",
+          "required_action": "Report per-segment entries with all five dimensions and an upstream_reference citation."
+        },
+        {
+          "criterion_id": "T3-AC3",
+          "source": "task contract acceptance_criteria.T3",
+          "requirement": "Each anomaly entry in R9_T3.json is classified as data_quality_artifact or genuine_exceptional_case with a cited evidence field, consistent with documented missingness and zero-value evidence.",
+          "status": "missing",
+          "evidence_refs": [
+            "$.findings"
+          ],
+          "details": "No anomaly entries or classifications are reported.",
+          "required_action": "Report per-anomaly entries with classification in {data_quality_artifact, genuine_exceptional_case} and a cited_evidence field."
+        },
+        {
+          "criterion_id": "T3-AC4",
+          "source": "task contract acceptance_criteria.T3",
+          "requirement": "Evidence artifact R9_T3_E01 (segment_profiles.csv) exists with columns segment_id, segment_source, popularity_summary, platform_presence_summary, release_timing_summary, artist_participation_summary, audio_attribute_summary, upstream_reference.",
+          "status": "missing",
+          "evidence_refs": [
+            "$.evidence_artifacts",
+            "$.artifacts"
+          ],
+          "details": "No reference to R9_T3_E01 is reported; deterministic evidence validation reports missing_reference.",
+          "required_action": "Generate R9_T3_E01 and reference it by artifact_id and path with the required columns."
+        },
+        {
+          "criterion_id": "T3-AC5",
+          "source": "task contract acceptance_criteria.T3",
+          "requirement": "Evidence artifact R9_T3_E02 (anomaly_classification.csv) exists with columns anomaly_id, anomaly_source, classification, cited_evidence, upstream_reference.",
+          "status": "missing",
+          "evidence_refs": [
+            "$.evidence_artifacts",
+            "$.artifacts"
+          ],
+          "details": "No reference to R9_T3_E02 is reported; deterministic evidence validation reports missing_reference.",
+          "required_action": "Generate R9_T3_E02 and reference it by artifact_id and path with the required columns."
+        },
+        {
+          "criterion_id": "T3-AC6",
+          "source": "task contract acceptance_criteria.T3",
+          "requirement": "Evidence artifact R9_T3_E03 (segment_anomaly_interpretation.md) exists and presents the integrated interpretive account.",
+          "status": "missing",
+          "evidence_refs": [
+            "$.evidence_artifacts",
+            "$.artifacts"
+          ],
+          "details": "No reference to R9_T3_E03 is reported; deterministic evidence validation reports missing_reference.",
+          "required_action": "Generate R9_T3_E03 and reference it by artifact_id and path."
+        },
+        {
+          "criterion_id": "T3-PROMPT-COUNTS",
+          "source": "task prompt FINDINGS JSON",
+          "requirement": "R9_T3.json reports key counts: number of segments per source, number of anomalies, and artifact vs genuine counts.",
+          "status": "missing",
+          "evidence_refs": [
+            "$.findings"
+          ],
+          "details": "No counts are reported.",
+          "required_action": "Include key counts in the findings JSON."
+        },
+        {
+          "criterion_id": "T3-PROMPT-CHECKS",
+          "source": "task prompt FINDINGS JSON / VALIDATION",
+          "requirement": "R9_T3.json reports validation/check outcomes and limitations.",
+          "status": "missing",
+          "evidence_refs": [
+            "$.checks",
+            "$.limitations"
+          ],
+          "details": "checks and limitations are empty arrays.",
+          "required_action": "Report actual validation/check outcomes and limitations in the findings JSON."
+        },
+        {
+          "criterion_id": "T3-PROMPT-EVIDENCE-REFS",
+          "source": "task prompt FINDINGS JSON",
+          "requirement": "R9_T3.json references R9_T3_E01/E02/E03 by artifact_id and path.",
+          "status": "missing",
+          "evidence_refs": [
+            "$.evidence_artifacts"
+          ],
+          "details": "evidence_artifacts is empty; deterministic validation reports missing_reference for all three and an invalid_evidence_artifacts_field issue.",
+          "required_action": "Add artifact references with artifact_id, path, format, description, and purpose."
+        },
+        {
+          "criterion_id": "T3-PROMPT-STATUS",
+          "source": "task prompt RETURN",
+          "requirement": "Return a strict JSON object with responsibility_id 'R9', task_id 'T3', status in {completed, partial, blocked, failed}, and populated findings/evidence/evidence_artifacts/checks/execution/artifacts/limitations/errors.",
+          "status": "incomplete",
+          "evidence_refs": [
+            "$.status",
+            "$.findings",
+            "$.execution",
+            "$.errors"
+          ],
+          "details": "Envelope fields exist but findings, evidence, evidence_artifacts, checks, execution, artifacts, and limitations are empty; status is 'max_iterations_reached' (not one of the allowed values) with an error that the final output was not a JSON object.",
+          "required_action": "Return a complete result envelope with populated fields reflecting actual execution and a status in {completed, partial, blocked, failed}."
+        },
+        {
+          "criterion_id": "T3-COMMON-NO-RAW",
+          "source": "common_rules",
+          "requirement": "Do not read or write data/raw/ directly; read upstream findings from output/runs/<run_id>/findings/ and evidence from output/runs/<run_id>/evidence/.",
+          "status": "ambiguous",
+          "evidence_refs": [
+            "$.action_records"
+          ],
+          "details": "The result does not report which files were read; action_records show only get_file_content/get_file_info calls without paths. Cannot confirm compliance from the report.",
+          "required_action": "Report the upstream findings/evidence paths consumed and confirm no data/raw/ access."
+        },
+        {
+          "criterion_id": "T3-COMMON-NO-TESTS",
+          "source": "common_rules",
+          "requirement": "Do not create unit tests or test directories.",
+          "status": "present",
+          "evidence_refs": [
+            "$.changed_files"
+          ],
+          "details": "changed_files is empty; no test files reported.",
+          "required_action": ""
+        },
+        {
+          "criterion_id": "T3-DATA-OUTPUTS",
+          "source": "task contract data_outputs",
+          "requirement": "data_outputs is empty for T3; processed_datasets not required.",
+          "status": "not_applicable",
+          "evidence_refs": [],
+          "details": "Contract declares no data_outputs for T3.",
+          "required_action": ""
+        }
+      ],
+      "missing_items": [
+        "R9_T3.json findings content: interpretive account of each upstream segment with five profile dimensions and upstream citation",
+        "R9_T3.json findings content: per-anomaly classification (data_quality_artifact or genuine_exceptional_case) with cited_evidence",
+        "Key counts: segments per source, anomaly count, artifact vs genuine counts",
+        "Validation/check outcomes and limitations in the findings JSON",
+        "Reference to R9_T3_E01 (segment_profiles.csv) with required columns",
+        "Reference to R9_T3_E02 (anomaly_classification.csv) with required columns",
+        "Reference to R9_T3_E03 (segment_anomaly_interpretation.md)",
+        "Populated execution metadata (exit_code, files_created, files_modified, functions_added, functions_reused)",
+        "Populated evidence_artifacts, checks, artifacts, and limitations arrays",
+        "Required evidence artifact R9_T3_E01: missing_reference. The finding does not reference the evidence artifact declared by the responsibility contract.",
+        "Required evidence artifact R9_T3_E02: missing_reference. The finding does not reference the evidence artifact declared by the responsibility contract.",
+        "Required evidence artifact R9_T3_E03: missing_reference. The finding does not reference the evidence artifact declared by the responsibility contract.",
+        "evidence_artifacts field is not a JSON array (invalid_evidence_artifacts_field).",
+        "Required evidence artifact <unknown>: invalid_evidence_artifacts_field. Coding result evidence_artifacts must be a JSON array."
+      ],
+      "deferred_global_requirements": [
+        "Full responsibility run (no --task-id) produces R9_T1 through R9_T4 and all declared evidence artifacts — deferred until all tasks complete.",
+        "All findings and evidence written beneath output/runs/spotify_plan_01/ with no source writes outside that directory or data/processed/ — deferred to consolidated verification.",
+        "Every task finding JSON references its declared evidence artifacts by artifact_id and path — T3 portion is in scope here and currently failing; global consolidation deferred."
+      ],
+      "repair_instructions": [
+        "Complete the T3 implementation and actually run pipeline.py --run-id spotify_plan_01 --responsibility-id R9 --task-id T3, then return a complete result envelope rather than a partial tool-call trace.",
+        "Populate findings with: per-segment entries (segment_id, segment_source, popularity_summary, platform_presence_summary, release_timing_summary, artist_participation_summary, audio_attribute_summary, upstream_reference) and per-anomaly entries (anomaly_id, anomaly_source, classification in {data_quality_artifact, genuine_exceptional_case}, cited_evidence, upstream_reference).",
+        "Include key counts (segments per source, total anomalies, artifact vs genuine counts), validation/check outcomes, and limitations in the findings JSON.",
+        "Generate and reference R9_T3_E01, R9_T3_E02, R9_T3_E03 by artifact_id and path with format, description, and purpose; ensure CSV columns exactly match the contract.",
+        "Populate evidence_artifacts as a JSON array, and populate checks, execution (exit_code, files_created, files_modified, functions_added, functions_reused), artifacts, and limitations arrays with actual reported values.",
+        "Report the upstream findings/evidence paths consumed and confirm no data/raw/ access.",
+        "Ensure the final output is a single strict JSON object with status in {completed, partial, blocked, failed}; the previous run failed because the final output was not a JSON object and status was 'max_iterations_reached'.",
+        "Resolve this deterministic application check: Required evidence artifact R9_T3_E01: missing_reference. The finding does not reference the evidence artifact declared by the responsibility contract.",
+        "Resolve this deterministic application check: Required evidence artifact R9_T3_E02: missing_reference. The finding does not reference the evidence artifact declared by the responsibility contract.",
+        "Resolve this deterministic application check: Required evidence artifact R9_T3_E03: missing_reference. The finding does not reference the evidence artifact declared by the responsibility contract.",
+        "Resolve this deterministic application check: evidence_artifacts must be a JSON array (invalid_evidence_artifacts_field).",
+        "Resolve this deterministic application check: Required evidence artifact <unknown>: invalid_evidence_artifacts_field. Coding result evidence_artifacts must be a JSON array."
+      ],
+      "review_errors": [],
+      "independent_code_verification": false,
+      "independent_numeric_verification": false
+    }
+  ],
+  "repair_attempts": 5,
+  "review_generation_error": false,
+  "orchestration_error": "",
+  "evidence_validation": {
+    "responsibility_id": "R9",
+    "task_id": "T3",
+    "run_id": "spotify_plan_01",
+    "evidence_dir": "output/runs/spotify_plan_01/evidence/R9_T3",
+    "declared_artifact_count": 3,
+    "referenced_artifact_count": 0,
+    "issues": [
+      {
+        "artifact_id": "",
+        "path": "",
+        "required": true,
+        "kind": "invalid_evidence_artifacts_field",
+        "detail": "Coding result evidence_artifacts must be a JSON array."
+      },
+      {
+        "artifact_id": "R9_T3_E01",
+        "path": "output/runs/spotify_plan_01/evidence/R9_T3/segment_profiles.csv",
+        "required": true,
+        "kind": "missing_reference",
+        "detail": "The finding does not reference the evidence artifact declared by the responsibility contract."
+      },
+      {
+        "artifact_id": "R9_T3_E02",
+        "path": "output/runs/spotify_plan_01/evidence/R9_T3/anomaly_classification.csv",
+        "required": true,
+        "kind": "missing_reference",
+        "detail": "The finding does not reference the evidence artifact declared by the responsibility contract."
+      },
+      {
+        "artifact_id": "R9_T3_E03",
+        "path": "output/runs/spotify_plan_01/evidence/R9_T3/segment_anomaly_interpretation.md",
+        "required": true,
+        "kind": "missing_reference",
+        "detail": "The finding does not reference the evidence artifact declared by the responsibility contract."
+      }
+    ],
+    "required_issues": [
+      {
+        "artifact_id": "",
+        "path": "",
+        "required": true,
+        "kind": "invalid_evidence_artifacts_field",
+        "detail": "Coding result evidence_artifacts must be a JSON array."
+      },
+      {
+        "artifact_id": "R9_T3_E01",
+        "path": "output/runs/spotify_plan_01/evidence/R9_T3/segment_profiles.csv",
+        "required": true,
+        "kind": "missing_reference",
+        "detail": "The finding does not reference the evidence artifact declared by the responsibility contract."
+      },
+      {
+        "artifact_id": "R9_T3_E02",
+        "path": "output/runs/spotify_plan_01/evidence/R9_T3/anomaly_classification.csv",
+        "required": true,
+        "kind": "missing_reference",
+        "detail": "The finding does not reference the evidence artifact declared by the responsibility contract."
+      },
+      {
+        "artifact_id": "R9_T3_E03",
+        "path": "output/runs/spotify_plan_01/evidence/R9_T3/segment_anomaly_interpretation.md",
+        "required": true,
+        "kind": "missing_reference",
+        "detail": "The finding does not reference the evidence artifact declared by the responsibility contract."
+      }
+    ],
+    "valid": false,
+    "required_valid": false
+  },
+  "evidence_validation_artifact": "output/runs/spotify_plan_01/reviews/R9_T3_evidence_validation.json",
+  "independent_code_verification": false,
+  "independent_numeric_verification": false,
+  "independent_evidence_verification": false
+}

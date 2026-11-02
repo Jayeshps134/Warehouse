@@ -1,0 +1,1017 @@
+{
+  "task_ref": {
+    "run_id": "spotify_plan_01",
+    "responsibility_id": "R2",
+    "task_id": "T1"
+  },
+  "prompt_source": "cto_generated",
+  "prompt_artifact": ".agent/prompts/spotify_plan_01/R2_T1.txt",
+  "ready_to_proceed": true,
+  "final_review": {
+    "review_type": "requirements_coverage_only",
+    "task_ref": {
+      "run_id": "spotify_plan_01",
+      "responsibility_id": "R2",
+      "task_id": "T1"
+    },
+    "review_status": "coverage_complete",
+    "summary": "The T1 result reports all required deliverables: per-metric distribution summaries for all eight metrics (count, missing, min, q1, median, q3, mean, max, std, zero_count, low_end_count, skew_indicator), documented temporary numeric conversion outcomes for streams/in_deezer_playlists/in_shazam_charts with converted and failure counts, a cross-platform scale comparison with explicit scale caveat and ranking_performed=false, top-song concentration for streams and in_spotify_playlists, and references to all four declared evidence artifacts. Deterministic pre-checks report no identity or evidence-artifact issues, and the evidence validation report is valid with no required issues. No data_outputs are declared for T1, so processed_datasets is not required. Global criteria that depend on all tasks (full responsibility execution, cross-task isolation) are deferred.",
+    "expected_deliverables": [
+      {
+        "name": "Finding JSON output/runs/spotify_plan_01/findings/R2_T1.json",
+        "requirement": "Pipeline with --task-id T1 writes the compact finding JSON with required sections.",
+        "status": "present",
+        "evidence_refs": [
+          "$.artifacts[0]",
+          "$.execution.files_created",
+          "$.findings"
+        ],
+        "details": ""
+      },
+      {
+        "name": "R2_T1_E01 platform_metric_distribution_table.csv",
+        "requirement": "CSV with required columns metric,count,missing,min,q1,median,q3,mean,max,std,zero_count,low_end_count,skew_indicator.",
+        "status": "present",
+        "evidence_refs": [
+          "$.evidence_artifacts[0]",
+          "$.evidence[0]"
+        ],
+        "details": ""
+      },
+      {
+        "name": "R2_T1_E02 numeric_conversion_failures.csv",
+        "requirement": "CSV with required columns field,total_rows,converted_count,failure_count,example_failures.",
+        "status": "present",
+        "evidence_refs": [
+          "$.evidence_artifacts[1]",
+          "$.evidence[1]"
+        ],
+        "details": ""
+      },
+      {
+        "name": "R2_T1_E03 top_song_concentration.csv",
+        "requirement": "CSV with required columns metric,k,top_k_sum,total_sum,share.",
+        "status": "present",
+        "evidence_refs": [
+          "$.evidence_artifacts[2]",
+          "$.evidence[2]"
+        ],
+        "details": ""
+      },
+      {
+        "name": "R2_T1_E04 platform_metric_distributions.png",
+        "requirement": "PNG visual comparison of the eight platform metric distributions.",
+        "status": "present",
+        "evidence_refs": [
+          "$.evidence_artifacts[3]",
+          "$.evidence[3]"
+        ],
+        "details": ""
+      }
+    ],
+    "criteria": [
+      {
+        "criterion_id": "T1-AC1",
+        "source": "task contract acceptance_criteria.T1",
+        "requirement": "Finding contains per-metric count, missingness, min, quartiles, median, mean, max, dispersion, zero/low-end prevalence, and skew/tail indicators for all eight metrics.",
+        "status": "present",
+        "evidence_refs": [
+          "$.findings.metric_distributions",
+          "$.findings.zero_and_low_end_prevalence",
+          "$.findings.skew_and_tail_indicators"
+        ],
+        "details": "All eight metrics present with count, missing, min, q1, median, q3, mean, max, std, zero_count, low_end_count, skew_indicator; skew/tail indicators include max_over_median and top_decile_share.",
+        "required_action": ""
+      },
+      {
+        "criterion_id": "T1-AC2",
+        "source": "task contract acceptance_criteria.T1",
+        "requirement": "Finding records documented temporary numeric conversion outcomes for streams, in_deezer_playlists, in_shazam_charts including conversion failure counts and successfully coerced counts.",
+        "status": "present",
+        "evidence_refs": [
+          "$.findings.numeric_conversion_outcomes"
+        ],
+        "details": "Each of the three fields reports total_rows, converted_count, failure_count, missing_count, example_failures.",
+        "required_action": ""
+      },
+      {
+        "criterion_id": "T1-AC3",
+        "source": "task contract acceptance_criteria.T1",
+        "requirement": "Finding includes a cross-platform scale comparison section that explicitly notes differing metric scales and does not rank platforms on raw magnitudes without scale caveats.",
+        "status": "present",
+        "evidence_refs": [
+          "$.findings.cross_platform_scale_comparison"
+        ],
+        "details": "Section includes explicit caveat text and ranking_performed=false.",
+        "required_action": ""
+      },
+      {
+        "criterion_id": "T1-AC4",
+        "source": "task contract acceptance_criteria.T1",
+        "requirement": "Finding includes top-song concentration results for at least streams and in_spotify_playlists.",
+        "status": "present",
+        "evidence_refs": [
+          "$.findings.top_song_concentration",
+          "$.findings.top_k_values"
+        ],
+        "details": "Both metrics reported at k=1,5,10,25,50,100 with top_k_sum, total_sum, share.",
+        "required_action": ""
+      },
+      {
+        "criterion_id": "T1-AC5",
+        "source": "task contract acceptance_criteria.T1",
+        "requirement": "Declared evidence artifacts for T1 exist at declared paths and are non-empty.",
+        "status": "present",
+        "evidence_refs": [
+          "$.evidence_artifacts",
+          "$.evidence"
+        ],
+        "details": "All four artifacts referenced with matching paths/formats/columns; deterministic evidence validation report is valid with no required issues.",
+        "required_action": ""
+      },
+      {
+        "criterion_id": "T1-PROMPT-EXC",
+        "source": "task prompt",
+        "requirement": "Report important exceptions, missing-value totals, validation/check outcomes, limitations, and evidence artifact references.",
+        "status": "present",
+        "evidence_refs": [
+          "$.findings.exceptions",
+          "$.findings.missing_value_totals",
+          "$.checks",
+          "$.findings.limitations",
+          "$.findings.evidence_artifacts"
+        ],
+        "details": "Exceptions, missing totals, checks, limitations, and evidence references all reported.",
+        "required_action": ""
+      },
+      {
+        "criterion_id": "T1-PROMPT-DEFS",
+        "source": "task prompt",
+        "requirement": "Document low-end threshold and skew/tail indicator definitions.",
+        "status": "present",
+        "evidence_refs": [
+          "$.findings.low_end_threshold_definition",
+          "$.findings.skew_indicator_definition"
+        ],
+        "details": "Both definitions reported.",
+        "required_action": ""
+      },
+      {
+        "criterion_id": "T1-PROMPT-NOINF",
+        "source": "task prompt / common rules",
+        "requirement": "No formal inference, modeling, or causal claims.",
+        "status": "present",
+        "evidence_refs": [
+          "$.findings.limitations",
+          "$.findings.cross_platform_scale_comparison.ranking_performed"
+        ],
+        "details": "Limitations state descriptive-only; ranking_performed=false.",
+        "required_action": ""
+      },
+      {
+        "criterion_id": "T1-PROMPT-NOTESTS",
+        "source": "task prompt / common rules",
+        "requirement": "No unit-test files or test directories; data/raw unmodified; no transformed datasets written to output/ or src/.",
+        "status": "present",
+        "evidence_refs": [
+          "$.checks[7]",
+          "$.execution.files_created",
+          "$.findings.limitations"
+        ],
+        "details": "Reported as a self-check; no transformed dataset in files_created; limitations state no cleaned dataset persisted. Self-reported, not independently verified.",
+        "required_action": ""
+      },
+      {
+        "criterion_id": "T1-PROMPT-PIPELINE",
+        "source": "task prompt",
+        "requirement": "pipeline.py accepts --run-id, --responsibility-id, --task-id and dispatches only T1 when --task-id T1.",
+        "status": "present",
+        "evidence_refs": [
+          "$.execution.files_created",
+          "$.checks[6]",
+          "$.execution.exit_code"
+        ],
+        "details": "Pipeline file created and reported exit_code 0 for T1 run; self-reported.",
+        "required_action": ""
+      },
+      {
+        "criterion_id": "T1-PROMPT-FUNCS",
+        "source": "task contract task_ownership.T1",
+        "requirement": "Owned functions summarize_platform_metric_distributions, assess_zero_and_low_end_prevalence, compute_skew_and_tail_indicators, compute_top_song_concentration, compare_cross_platform_scales, run_distribution_summary implemented.",
+        "status": "present",
+        "evidence_refs": [
+          "$.execution.functions_added"
+        ],
+        "details": "All six owned functions listed in functions_added; self-reported.",
+        "required_action": ""
+      },
+      {
+        "criterion_id": "T1-PROMPT-LOADER",
+        "source": "task prompt / common rules",
+        "requirement": "Reuse load_spotify_songs from dataset_quality_profiling loader; expose documented temporary numeric coercion helper with failure tracking.",
+        "status": "present",
+        "evidence_refs": [
+          "$.execution.functions_reused",
+          "$.execution.functions_added",
+          "$.findings.numeric_conversion_outcomes"
+        ],
+        "details": "load_spotify_songs listed as reused; coerce_numeric_with_failures listed as added; conversion outcomes reported.",
+        "required_action": ""
+      },
+      {
+        "criterion_id": "T1-DATAOUTPUTS",
+        "source": "task contract data_outputs",
+        "requirement": "If data_outputs has entries for T1, require processed_datasets reporting.",
+        "status": "not_applicable",
+        "evidence_refs": [],
+        "details": "Contract data_outputs is empty; no processed_datasets required.",
+        "required_action": ""
+      },
+      {
+        "criterion_id": "GLOBAL-FULLRUN",
+        "source": "global_acceptance_criteria",
+        "requirement": "Full responsibility execution produces R2_T1 through R2_T4 findings.",
+        "status": "not_applicable",
+        "evidence_refs": [],
+        "details": "Deferred; only assessable after all tasks complete.",
+        "required_action": ""
+      },
+      {
+        "criterion_id": "GLOBAL-CROSSTASK",
+        "source": "global_acceptance_criteria",
+        "requirement": "No task writes to another task's finding or evidence paths.",
+        "status": "not_applicable",
+        "evidence_refs": [],
+        "details": "Deferred; cross-task isolation assessable after all tasks complete.",
+        "required_action": ""
+      }
+    ],
+    "missing_items": [],
+    "deferred_global_requirements": [
+      "Full responsibility execution (no --task-id) produces R2_T1.json through R2_T4.json.",
+      "No task writes to another task's finding or evidence paths (cross-task isolation).",
+      "All evidence artifacts across tasks match declared formats and required_columns.",
+      "No new third-party dependencies introduced beyond permitted policy."
+    ],
+    "repair_instructions": [],
+    "review_errors": [],
+    "independent_code_verification": false,
+    "independent_numeric_verification": false
+  },
+  "review_history": [
+    {
+      "review_type": "requirements_coverage_only",
+      "task_ref": {
+        "run_id": "spotify_plan_01",
+        "responsibility_id": "R2",
+        "task_id": "T1"
+      },
+      "review_status": "needs_changes",
+      "summary": "The result reports the required analytical content at a summary level (all eight metrics, conversion outcomes, cross-platform caveat, top-k concentration) and claims all four evidence artifacts were generated. However, the evidence_artifacts array is a list of bare path strings rather than structured reference objects, so the deterministic evidence validation reports all four required artifacts as missing_reference/invalid_reference. The per-metric distribution values are also not actually reported in the finding (only a prose statement that they were computed), and the cross-platform comparison and top-k concentration are described rather than reported with values. These are report-completeness gaps requiring targeted repair.",
+      "expected_deliverables": [
+        {
+          "name": "Finding JSON output/runs/spotify_plan_01/findings/R2_T1.json",
+          "requirement": "Compact finding with per-metric distribution stats for all eight metrics, conversion outcomes, cross-platform scale comparison, top-k concentration, exceptions, missingness, checks, limitations, and evidence references.",
+          "status": "incomplete",
+          "evidence_refs": [
+            "$.findings",
+            "$.artifacts"
+          ],
+          "details": "Finding is reported as written and contains the required top-level sections, but per-metric numeric distribution values are not actually present (only a prose statement that they were computed)."
+        },
+        {
+          "name": "R2_T1_E01 platform_metric_distribution_table.csv",
+          "requirement": "CSV with columns metric,count,missing,min,q1,median,q3,mean,max,std,zero_count,low_end_count,skew_indicator for eight metrics.",
+          "status": "incomplete",
+          "evidence_refs": [
+            "$.evidence[0]",
+            "$.evidence_artifacts[0]"
+          ],
+          "details": "Reported as generated with 8 rows and matching columns, but the evidence_artifacts entry is a bare string, so deterministic validation reports missing_reference/invalid_reference."
+        },
+        {
+          "name": "R2_T1_E02 numeric_conversion_failures.csv",
+          "requirement": "CSV with columns field,total_rows,converted_count,failure_count,example_failures for streams, in_deezer_playlists, in_shazam_charts.",
+          "status": "incomplete",
+          "evidence_refs": [
+            "$.evidence[1]",
+            "$.evidence_artifacts[1]"
+          ],
+          "details": "Reported as generated with 3 rows and matching columns, but the evidence_artifacts entry is a bare string, so deterministic validation reports missing_reference/invalid_reference."
+        },
+        {
+          "name": "R2_T1_E03 top_song_concentration.csv",
+          "requirement": "CSV with columns metric,k,top_k_sum,total_sum,share for streams and in_spotify_playlists.",
+          "status": "incomplete",
+          "evidence_refs": [
+            "$.evidence[2]",
+            "$.evidence_artifacts[2]"
+          ],
+          "details": "Reported as generated with 12 rows and matching columns, but the evidence_artifacts entry is a bare string, so deterministic validation reports missing_reference/invalid_reference."
+        },
+        {
+          "name": "R2_T1_E04 platform_metric_distributions.png",
+          "requirement": "PNG visual comparison of the eight platform metric distributions using scale-aware panels.",
+          "status": "incomplete",
+          "evidence_refs": [
+            "$.evidence[3]",
+            "$.evidence_artifacts[3]"
+          ],
+          "details": "Reported as generated (114431 bytes), but the evidence_artifacts entry is a bare string, so deterministic validation reports missing_reference/invalid_reference."
+        }
+      ],
+      "criteria": [
+        {
+          "criterion_id": "T1-AC1",
+          "source": "task contract acceptance_criteria.T1",
+          "requirement": "Finding contains per-metric count, missingness, min, quartiles, median, mean, max, dispersion, zero/low-end prevalence, and skew/tail indicators for all eight metrics.",
+          "status": "incomplete",
+          "evidence_refs": [
+            "$.findings.metric_distributions",
+            "$.evidence[0]"
+          ],
+          "details": "The finding only states in prose that these were computed for all eight metrics; the actual per-metric values are not reported in the finding JSON. The task prompt requires the finding to retain these essential conclusions.",
+          "required_action": "Include the per-metric distribution values (count, missing, min, q1, median, q3, mean, max, std, zero_count, low_end_count, skew_indicator) for all eight metrics in the finding JSON, or a compact per-metric table."
+        },
+        {
+          "criterion_id": "T1-AC2",
+          "source": "task contract acceptance_criteria.T1",
+          "requirement": "Finding records documented temporary numeric conversion outcomes for streams, in_deezer_playlists, in_shazam_charts, including conversion failure counts and successfully coerced counts.",
+          "status": "present",
+          "evidence_refs": [
+            "$.findings.numeric_conversion_outcomes"
+          ],
+          "details": "Per-field total_rows, converted_count, failure_count reported for all three fields; in_shazam_charts also reports missing_count.",
+          "required_action": ""
+        },
+        {
+          "criterion_id": "T1-AC3",
+          "source": "task contract acceptance_criteria.T1",
+          "requirement": "Finding includes a cross-platform scale comparison section that explicitly notes differing metric scales and does not rank platforms on raw magnitudes without scale caveats.",
+          "status": "incomplete",
+          "evidence_refs": [
+            "$.findings.cross_platform_scale_comparison"
+          ],
+          "details": "The finding only states that the section is 'Present with explicit caveat ... ranking_performed=false' rather than reporting the actual comparison content and scale caveats.",
+          "required_action": "Report the actual cross-platform scale comparison content (e.g., per-metric scale magnitudes and explicit scale caveats) in the finding, not just a statement that it exists."
+        },
+        {
+          "criterion_id": "T1-AC4",
+          "source": "task contract acceptance_criteria.T1",
+          "requirement": "Finding includes top-song concentration results for at least streams and in_spotify_playlists.",
+          "status": "incomplete",
+          "evidence_refs": [
+            "$.findings.top_song_concentration"
+          ],
+          "details": "The finding states concentration was computed at k=1,5,10,25,50,100 but does not report the actual share values in the finding.",
+          "required_action": "Report the actual top-k concentration results (k and share values) for streams and in_spotify_playlists in the finding JSON."
+        },
+        {
+          "criterion_id": "T1-AC5",
+          "source": "task contract acceptance_criteria.T1",
+          "requirement": "Declared evidence artifacts for T1 exist at the declared paths and are non-empty.",
+          "status": "incomplete",
+          "evidence_refs": [
+            "$.evidence_artifacts",
+            "$.evidence"
+          ],
+          "details": "The result claims all four artifacts were generated and non-empty, but the evidence_artifacts array contains bare path strings rather than structured reference objects. The deterministic evidence validation reports invalid_reference for all four entries and missing_reference for R2_T1_E01 through R2_T1_E04.",
+          "required_action": "Replace the evidence_artifacts string list with structured objects containing artifact_id, path, format, description, columns (where applicable), record_count, and purpose, matching the contract declarations."
+        },
+        {
+          "criterion_id": "T1-AC6",
+          "source": "task contract acceptance_criteria.T1 / common_rules",
+          "requirement": "No unit-test files or test directories created; data/raw/ unmodified; no transformed datasets written to output/ or src/.",
+          "status": "present",
+          "evidence_refs": [
+            "$.checks[3]",
+            "$.checks[4]",
+            "$.checks[5]",
+            "$.limitations"
+          ],
+          "details": "Result claims these checks passed and lists no test files or transformed datasets; treated as a self-reported claim, not independent verification.",
+          "required_action": ""
+        },
+        {
+          "criterion_id": "T1-AC7",
+          "source": "task prompt RETURN VALUE",
+          "requirement": "Result reports responsibility_id, task_id, status, findings, evidence, evidence_artifacts, checks, execution, artifacts, limitations, errors.",
+          "status": "present",
+          "evidence_refs": [
+            "$.responsibility_id",
+            "$.task_id",
+            "$.status",
+            "$.findings",
+            "$.evidence",
+            "$.evidence_artifacts",
+            "$.checks",
+            "$.execution",
+            "$.artifacts",
+            "$.limitations",
+            "$.errors"
+          ],
+          "details": "All required top-level fields are present.",
+          "required_action": ""
+        },
+        {
+          "criterion_id": "T1-AC8",
+          "source": "task prompt FILES AND OWNERSHIP",
+          "requirement": "Owned functions summarize_platform_metric_distributions, assess_zero_and_low_end_prevalence, compute_skew_and_tail_indicators, compute_top_song_concentration, compare_cross_platform_scales, run_distribution_summary are reported as implemented.",
+          "status": "present",
+          "evidence_refs": [
+            "$.execution.functions_added"
+          ],
+          "details": "All six owned functions plus coerce_numeric_with_failures are listed in functions_added; load_spotify_songs listed in functions_reused.",
+          "required_action": ""
+        },
+        {
+          "criterion_id": "T1-AC9",
+          "source": "task prompt EVIDENCE ARTIFACTS",
+          "requirement": "Each evidence reference includes artifact_id, path, format, description, columns where applicable, record_count where supplied, and purpose.",
+          "status": "missing",
+          "evidence_refs": [
+            "$.evidence_artifacts",
+            "$.evidence"
+          ],
+          "details": "evidence_artifacts entries are bare strings; $.evidence entries lack artifact_id, format, description, and purpose. Deterministic validation confirms invalid_reference for all four.",
+          "required_action": "Provide structured evidence_artifacts objects with artifact_id, path, format, description, columns, record_count, and purpose for each of R2_T1_E01 through R2_T1_E04."
+        },
+        {
+          "criterion_id": "T1-AC10",
+          "source": "task prompt FINDINGS OUTPUT",
+          "requirement": "Finding retains important exceptions, missing-value totals, validation/check outcomes, limitations, and evidence artifact references.",
+          "status": "incomplete",
+          "evidence_refs": [
+            "$.findings.missing_value_totals",
+            "$.checks",
+            "$.limitations",
+            "$.evidence_artifacts"
+          ],
+          "details": "Missing-value totals, checks, and limitations are reported. Evidence artifact references are present only as bare strings and fail deterministic validation; exceptions are not explicitly reported beyond missing counts.",
+          "required_action": "Report evidence artifact references as structured objects and explicitly note any exceptions/discrepancies (e.g., streams conversion failure of 1 value) in the finding."
+        },
+        {
+          "criterion_id": "T1-AC11",
+          "source": "task contract data_outputs",
+          "requirement": "If contract data_outputs has entries for T1, require processed_datasets reporting.",
+          "status": "not_applicable",
+          "evidence_refs": [],
+          "details": "Contract data_outputs is empty; no processed_datasets required.",
+          "required_action": ""
+        }
+      ],
+      "missing_items": [
+        "Structured evidence_artifacts objects (artifact_id, path, format, description, columns, record_count, purpose) for R2_T1_E01 through R2_T1_E04; current entries are bare strings and fail deterministic validation.",
+        "Actual per-metric distribution values for all eight metrics in the finding JSON (currently only a prose statement that they were computed).",
+        "Actual cross-platform scale comparison content and scale caveats in the finding (currently only a statement that the section exists).",
+        "Actual top-k concentration share values for streams and in_spotify_playlists in the finding (currently only a statement that they were computed).",
+        "Required evidence artifact <unknown>: invalid_reference. Each evidence_artifacts entry must be a JSON object.",
+        "Required evidence artifact R2_T1_E01: missing_reference. The finding does not reference the evidence artifact declared by the responsibility contract.",
+        "Required evidence artifact R2_T1_E02: missing_reference. The finding does not reference the evidence artifact declared by the responsibility contract.",
+        "Required evidence artifact R2_T1_E03: missing_reference. The finding does not reference the evidence artifact declared by the responsibility contract.",
+        "Required evidence artifact R2_T1_E04: missing_reference. The finding does not reference the evidence artifact declared by the responsibility contract."
+      ],
+      "deferred_global_requirements": [
+        "Full responsibility execution (no --task-id) producing R2_T1 through R2_T4 findings — deferred until all tasks complete.",
+        "All evidence artifacts under output/runs/spotify_plan_01/evidence/R2_<task_id>/ matching declared formats and required_columns — T1 portion assessed here; other tasks deferred.",
+        "No task writes to another task's finding or evidence paths — deferred to consolidated review.",
+        "No new third-party dependencies introduced — deferred to consolidated review."
+      ],
+      "repair_instructions": [
+        "Rewrite the evidence_artifacts array as structured objects, one per declared artifact, each containing artifact_id (R2_T1_E01..E04), path (exact contract path), format (csv/png), description, columns (the required_columns list for CSVs; empty for PNG), record_count where supplied, and purpose. This is required to clear the deterministic invalid_reference/missing_reference issues.",
+        "In the finding JSON, include the actual per-metric distribution values for all eight metrics (count, missing, min, q1, median, q3, mean, max, std, zero_count, low_end_count, skew_indicator), not just a prose statement that they were computed.",
+        "In the finding JSON, report the actual cross-platform scale comparison content with explicit scale caveats and a clear statement that no raw-magnitude ranking is performed.",
+        "In the finding JSON, report the actual top-k concentration share values for streams and in_spotify_playlists at the documented k values.",
+        "Explicitly note exceptions/discrepancies in the finding (e.g., the single streams conversion failure) rather than only in the evidence CSV.",
+        "Do not change the underlying analytical work or other tasks; only complete the reporting fields above.",
+        "Resolve this deterministic application check: Required evidence artifact <unknown>: invalid_reference. Each evidence_artifacts entry must be a JSON object.",
+        "Resolve this deterministic application check: Required evidence artifact R2_T1_E01: missing_reference. The finding does not reference the evidence artifact declared by the responsibility contract.",
+        "Resolve this deterministic application check: Required evidence artifact R2_T1_E02: missing_reference. The finding does not reference the evidence artifact declared by the responsibility contract.",
+        "Resolve this deterministic application check: Required evidence artifact R2_T1_E03: missing_reference. The finding does not reference the evidence artifact declared by the responsibility contract.",
+        "Resolve this deterministic application check: Required evidence artifact R2_T1_E04: missing_reference. The finding does not reference the evidence artifact declared by the responsibility contract."
+      ],
+      "review_errors": [],
+      "independent_code_verification": false,
+      "independent_numeric_verification": false
+    },
+    {
+      "review_type": "requirements_coverage_only",
+      "task_ref": {
+        "run_id": "spotify_plan_01",
+        "responsibility_id": "R2",
+        "task_id": "T1"
+      },
+      "review_status": "needs_changes",
+      "summary": "The T1 result reports all core analytical deliverables: per-metric distribution summaries for all eight metrics, zero/low-end prevalence, skew/tail indicators, temporary numeric conversion outcomes for the three string-typed fields, a cross-platform scale comparison with explicit scale caveats and ranking_performed=false, top-song concentration for streams and in_spotify_playlists, and references to all four declared evidence artifacts. The deterministic pre-checks report no identity or evidence-artifact issues, and the evidence validation report marks all four declared artifacts valid. However, the result's own execution metadata reports a created file 'verify_t1.py' (listed under changed_files) that is not part of the declared deliverables and is not reflected in files_created; this is an unreported/undeclared artifact that conflicts with the task's 'no unit-test files or test directories' and 'no transformed datasets' constraints and with the reported files_created list. This inconsistency must be resolved before coverage can be accepted.",
+      "expected_deliverables": [
+        {
+          "name": "Finding JSON output/runs/spotify_plan_01/findings/R2_T1.json",
+          "requirement": "Pipeline with --task-id T1 writes the compact finding JSON with all required T1 content.",
+          "status": "present",
+          "evidence_refs": [
+            "$.artifacts",
+            "$.execution.files_created",
+            "$.findings"
+          ],
+          "details": "Reported as created and listed in artifacts; findings object contains the required sections."
+        },
+        {
+          "name": "R2_T1_E01 platform_metric_distribution_table.csv",
+          "requirement": "Full per-metric distribution summary for the eight metrics with required columns.",
+          "status": "present",
+          "evidence_refs": [
+            "$.evidence_artifacts[0]",
+            "$.findings.evidence_artifacts[0]"
+          ],
+          "details": "Declared with required columns and record_count 8; deterministic validation reports no issues."
+        },
+        {
+          "name": "R2_T1_E02 numeric_conversion_failures.csv",
+          "requirement": "Conversion outcomes for streams, in_deezer_playlists, in_shazam_charts with required columns.",
+          "status": "present",
+          "evidence_refs": [
+            "$.evidence_artifacts[1]",
+            "$.findings.evidence_artifacts[1]"
+          ],
+          "details": "Declared with required columns and record_count 3; deterministic validation reports no issues."
+        },
+        {
+          "name": "R2_T1_E03 top_song_concentration.csv",
+          "requirement": "Top-k concentration for streams and in_spotify_playlists with required columns.",
+          "status": "present",
+          "evidence_refs": [
+            "$.evidence_artifacts[2]",
+            "$.findings.evidence_artifacts[2]"
+          ],
+          "details": "Declared with required columns and record_count 12; deterministic validation reports no issues."
+        },
+        {
+          "name": "R2_T1_E04 platform_metric_distributions.png",
+          "requirement": "Scale-aware visual comparison of the eight platform metric distributions.",
+          "status": "present",
+          "evidence_refs": [
+            "$.evidence_artifacts[3]",
+            "$.findings.evidence_artifacts[3]"
+          ],
+          "details": "Declared as png with purpose; deterministic validation reports no issues."
+        }
+      ],
+      "criteria": [
+        {
+          "criterion_id": "T1-AC1",
+          "source": "task contract acceptance_criteria.T1",
+          "requirement": "Finding contains per-metric count, missingness, min, quartiles, median, mean, max, dispersion, zero/low-end prevalence, and skew/tail indicators for all eight metrics.",
+          "status": "present",
+          "evidence_refs": [
+            "$.findings.metric_distributions",
+            "$.findings.zero_and_low_end_prevalence",
+            "$.findings.skew_and_tail_indicators"
+          ],
+          "details": "Eight metric entries reported with count/missing/min/q1/median/q3/mean/max/std/zero_count/low_end_count/skew_indicator; zero/low-end and skew/tail sections present.",
+          "required_action": ""
+        },
+        {
+          "criterion_id": "T1-AC2",
+          "source": "task contract acceptance_criteria.T1",
+          "requirement": "Finding records documented temporary numeric conversion outcomes for streams, in_deezer_playlists, in_shazam_charts including failure counts and successfully coerced counts.",
+          "status": "present",
+          "evidence_refs": [
+            "$.findings.numeric_conversion_outcomes"
+          ],
+          "details": "Each of the three fields reports total_rows, converted_count, failure_count, missing_count, example_failures.",
+          "required_action": ""
+        },
+        {
+          "criterion_id": "T1-AC3",
+          "source": "task contract acceptance_criteria.T1",
+          "requirement": "Finding includes a cross-platform scale comparison section explicitly noting differing metric scales and not ranking platforms on raw magnitudes without scale caveats.",
+          "status": "present",
+          "evidence_refs": [
+            "$.findings.cross_platform_scale_comparison"
+          ],
+          "details": "Section includes explicit caveat and ranking_performed=false.",
+          "required_action": ""
+        },
+        {
+          "criterion_id": "T1-AC4",
+          "source": "task contract acceptance_criteria.T1",
+          "requirement": "Finding includes top-song concentration results for at least streams and in_spotify_playlists.",
+          "status": "present",
+          "evidence_refs": [
+            "$.findings.top_song_concentration"
+          ],
+          "details": "Twelve rows covering streams and in_spotify_playlists at k=1,5,10,25,50,100.",
+          "required_action": ""
+        },
+        {
+          "criterion_id": "T1-AC5",
+          "source": "task contract acceptance_criteria.T1",
+          "requirement": "Declared evidence artifacts for T1 exist at declared paths and are non-empty.",
+          "status": "present",
+          "evidence_refs": [
+            "$.evidence_artifacts",
+            "$.checks[0]"
+          ],
+          "details": "All four artifacts declared with paths/formats/columns/purpose; deterministic evidence validation reports valid=true and required_valid=true with no issues. This reflects the deterministic report, not independent verification.",
+          "required_action": ""
+        },
+        {
+          "criterion_id": "T1-PROMPT-EXC",
+          "source": "task prompt FINDINGS OUTPUT",
+          "requirement": "Finding retains important exceptions, missing-value totals, validation/check outcomes, limitations, and evidence artifact references.",
+          "status": "present",
+          "evidence_refs": [
+            "$.findings.exceptions",
+            "$.findings.missing_value_totals",
+            "$.checks",
+            "$.findings.limitations",
+            "$.findings.evidence_artifacts"
+          ],
+          "details": "All listed sections are present in the findings object.",
+          "required_action": ""
+        },
+        {
+          "criterion_id": "T1-PROMPT-DEFS",
+          "source": "task prompt IMPLEMENTATION STEPS 4-6",
+          "requirement": "Documented low-end threshold, skew/tail indicator definitions, and top-k values used.",
+          "status": "present",
+          "evidence_refs": [
+            "$.findings.low_end_threshold_definition",
+            "$.findings.skew_indicator_definition",
+            "$.findings.top_k_values"
+          ],
+          "details": "Definitions and k values reported.",
+          "required_action": ""
+        },
+        {
+          "criterion_id": "T1-PROMPT-NOINFER",
+          "source": "task prompt / common rules",
+          "requirement": "No formal inference, modeling, or causal claims; descriptive only.",
+          "status": "present",
+          "evidence_refs": [
+            "$.findings.limitations",
+            "$.findings.cross_platform_scale_comparison.caveat"
+          ],
+          "details": "Limitations state descriptive-only and no ranking; no inferential claims reported.",
+          "required_action": ""
+        },
+        {
+          "criterion_id": "T1-PROMPT-NOTESTS",
+          "source": "task prompt FILES AND OWNERSHIP / common rules",
+          "requirement": "No unit-test files or test directories created; no transformed datasets written to output/ or src/.",
+          "status": "conflict",
+          "evidence_refs": [
+            "$.execution.files_created",
+            "$.changed_files",
+            "$.checks[7]"
+          ],
+          "details": "checks[7] claims no unit-test files were created, but $.changed_files lists 'verify_t1.py', which is not in files_created and is not a declared deliverable. The result is internally inconsistent about whether an extra verification script file was created. This is a reporting conflict that must be resolved; it is not a claim that the underlying constraint was violated beyond what the result itself reports.",
+          "required_action": ""
+        },
+        {
+          "criterion_id": "T1-PROMPT-EXEC",
+          "source": "task prompt RETURN VALUE / VALIDATION",
+          "requirement": "Result reports execution metadata (exit_code, files_created, files_modified, functions_added, functions_reused) and validation/check outcomes.",
+          "status": "present",
+          "evidence_refs": [
+            "$.execution",
+            "$.checks"
+          ],
+          "details": "Execution object and checks array are present. Note the files_created/changed_files inconsistency flagged under T1-PROMPT-NOTESTS.",
+          "required_action": ""
+        },
+        {
+          "criterion_id": "T1-PROMPT-STATUS",
+          "source": "task prompt RETURN VALUE",
+          "requirement": "Status field reported honestly (completed|partial|blocked|failed).",
+          "status": "present",
+          "evidence_refs": [
+            "$.status",
+            "$.agent_run_status"
+          ],
+          "details": "status='completed' and agent_run_status='completed' reported.",
+          "required_action": ""
+        },
+        {
+          "criterion_id": "T1-DATAOUT",
+          "source": "contract data_outputs",
+          "requirement": "If contract data_outputs has entries for T1, require processed_datasets reporting.",
+          "status": "not_applicable",
+          "evidence_refs": [
+            "$.findings"
+          ],
+          "details": "Contract data_outputs is empty; no processed_datasets required.",
+          "required_action": ""
+        },
+        {
+          "criterion_id": "T1-IDENTITY",
+          "source": "deterministic_checks_json",
+          "requirement": "No responsibility_id/task_id mismatch.",
+          "status": "present",
+          "evidence_refs": [
+            "$.responsibility_id",
+            "$.task_id"
+          ],
+          "details": "Result reports R2/T1; deterministic identity_issues is empty.",
+          "required_action": ""
+        },
+        {
+          "criterion_id": "GLOBAL-DEFERRED",
+          "source": "global_acceptance_criteria",
+          "requirement": "Global criteria assessable only after all tasks (full responsibility run producing R2_T1..R2_T4, cross-task path isolation, etc.).",
+          "status": "not_applicable",
+          "evidence_refs": [],
+          "details": "Deferred to global review; not failed here.",
+          "required_action": ""
+        }
+      ],
+      "missing_items": [
+        "Consistent, unambiguous reporting of whether an extra file 'verify_t1.py' was created: it appears in $.changed_files but not in $.execution.files_created, and it is not a declared deliverable."
+      ],
+      "deferred_global_requirements": [
+        "Full responsibility execution (no --task-id or all-tasks mode) produces R2_T1.json through R2_T4.json.",
+        "No task writes to another task's finding or evidence paths.",
+        "All evidence artifacts across tasks match declared formats and required_columns.",
+        "No new third-party dependencies introduced beyond policy."
+      ],
+      "repair_instructions": [
+        "Reconcile the execution metadata: either remove 'verify_t1.py' from $.changed_files if it was not actually created, or, if it was created, report it consistently in $.execution.files_created and explain its purpose; if it is a test/verification script, remove it and confirm no unit-test files or test directories exist, consistent with the task constraint.",
+        "Ensure $.checks[7] (no test files / data/raw unmodified / no transformed datasets) is consistent with the reported file lists.",
+        "Do not change the analytical findings or evidence artifact references; only correct the file-reporting inconsistency."
+      ],
+      "review_errors": [],
+      "independent_code_verification": false,
+      "independent_numeric_verification": false
+    },
+    {
+      "review_type": "requirements_coverage_only",
+      "task_ref": {
+        "run_id": "spotify_plan_01",
+        "responsibility_id": "R2",
+        "task_id": "T1"
+      },
+      "review_status": "coverage_complete",
+      "summary": "The T1 result reports all required deliverables: per-metric distribution summaries for all eight metrics (count, missing, min, q1, median, q3, mean, max, std, zero_count, low_end_count, skew_indicator), documented temporary numeric conversion outcomes for streams/in_deezer_playlists/in_shazam_charts with converted and failure counts, a cross-platform scale comparison with explicit scale caveat and ranking_performed=false, top-song concentration for streams and in_spotify_playlists, and references to all four declared evidence artifacts. Deterministic pre-checks report no identity or evidence-artifact issues, and the evidence validation report is valid with no required issues. No data_outputs are declared for T1, so processed_datasets is not required. Global criteria that depend on all tasks (full responsibility execution, cross-task isolation) are deferred.",
+      "expected_deliverables": [
+        {
+          "name": "Finding JSON output/runs/spotify_plan_01/findings/R2_T1.json",
+          "requirement": "Pipeline with --task-id T1 writes the compact finding JSON with required sections.",
+          "status": "present",
+          "evidence_refs": [
+            "$.artifacts[0]",
+            "$.execution.files_created",
+            "$.findings"
+          ],
+          "details": ""
+        },
+        {
+          "name": "R2_T1_E01 platform_metric_distribution_table.csv",
+          "requirement": "CSV with required columns metric,count,missing,min,q1,median,q3,mean,max,std,zero_count,low_end_count,skew_indicator.",
+          "status": "present",
+          "evidence_refs": [
+            "$.evidence_artifacts[0]",
+            "$.evidence[0]"
+          ],
+          "details": ""
+        },
+        {
+          "name": "R2_T1_E02 numeric_conversion_failures.csv",
+          "requirement": "CSV with required columns field,total_rows,converted_count,failure_count,example_failures.",
+          "status": "present",
+          "evidence_refs": [
+            "$.evidence_artifacts[1]",
+            "$.evidence[1]"
+          ],
+          "details": ""
+        },
+        {
+          "name": "R2_T1_E03 top_song_concentration.csv",
+          "requirement": "CSV with required columns metric,k,top_k_sum,total_sum,share.",
+          "status": "present",
+          "evidence_refs": [
+            "$.evidence_artifacts[2]",
+            "$.evidence[2]"
+          ],
+          "details": ""
+        },
+        {
+          "name": "R2_T1_E04 platform_metric_distributions.png",
+          "requirement": "PNG visual comparison of the eight platform metric distributions.",
+          "status": "present",
+          "evidence_refs": [
+            "$.evidence_artifacts[3]",
+            "$.evidence[3]"
+          ],
+          "details": ""
+        }
+      ],
+      "criteria": [
+        {
+          "criterion_id": "T1-AC1",
+          "source": "task contract acceptance_criteria.T1",
+          "requirement": "Finding contains per-metric count, missingness, min, quartiles, median, mean, max, dispersion, zero/low-end prevalence, and skew/tail indicators for all eight metrics.",
+          "status": "present",
+          "evidence_refs": [
+            "$.findings.metric_distributions",
+            "$.findings.zero_and_low_end_prevalence",
+            "$.findings.skew_and_tail_indicators"
+          ],
+          "details": "All eight metrics present with count, missing, min, q1, median, q3, mean, max, std, zero_count, low_end_count, skew_indicator; skew/tail indicators include max_over_median and top_decile_share.",
+          "required_action": ""
+        },
+        {
+          "criterion_id": "T1-AC2",
+          "source": "task contract acceptance_criteria.T1",
+          "requirement": "Finding records documented temporary numeric conversion outcomes for streams, in_deezer_playlists, in_shazam_charts including conversion failure counts and successfully coerced counts.",
+          "status": "present",
+          "evidence_refs": [
+            "$.findings.numeric_conversion_outcomes"
+          ],
+          "details": "Each of the three fields reports total_rows, converted_count, failure_count, missing_count, example_failures.",
+          "required_action": ""
+        },
+        {
+          "criterion_id": "T1-AC3",
+          "source": "task contract acceptance_criteria.T1",
+          "requirement": "Finding includes a cross-platform scale comparison section that explicitly notes differing metric scales and does not rank platforms on raw magnitudes without scale caveats.",
+          "status": "present",
+          "evidence_refs": [
+            "$.findings.cross_platform_scale_comparison"
+          ],
+          "details": "Section includes explicit caveat text and ranking_performed=false.",
+          "required_action": ""
+        },
+        {
+          "criterion_id": "T1-AC4",
+          "source": "task contract acceptance_criteria.T1",
+          "requirement": "Finding includes top-song concentration results for at least streams and in_spotify_playlists.",
+          "status": "present",
+          "evidence_refs": [
+            "$.findings.top_song_concentration",
+            "$.findings.top_k_values"
+          ],
+          "details": "Both metrics reported at k=1,5,10,25,50,100 with top_k_sum, total_sum, share.",
+          "required_action": ""
+        },
+        {
+          "criterion_id": "T1-AC5",
+          "source": "task contract acceptance_criteria.T1",
+          "requirement": "Declared evidence artifacts for T1 exist at declared paths and are non-empty.",
+          "status": "present",
+          "evidence_refs": [
+            "$.evidence_artifacts",
+            "$.evidence"
+          ],
+          "details": "All four artifacts referenced with matching paths/formats/columns; deterministic evidence validation report is valid with no required issues.",
+          "required_action": ""
+        },
+        {
+          "criterion_id": "T1-PROMPT-EXC",
+          "source": "task prompt",
+          "requirement": "Report important exceptions, missing-value totals, validation/check outcomes, limitations, and evidence artifact references.",
+          "status": "present",
+          "evidence_refs": [
+            "$.findings.exceptions",
+            "$.findings.missing_value_totals",
+            "$.checks",
+            "$.findings.limitations",
+            "$.findings.evidence_artifacts"
+          ],
+          "details": "Exceptions, missing totals, checks, limitations, and evidence references all reported.",
+          "required_action": ""
+        },
+        {
+          "criterion_id": "T1-PROMPT-DEFS",
+          "source": "task prompt",
+          "requirement": "Document low-end threshold and skew/tail indicator definitions.",
+          "status": "present",
+          "evidence_refs": [
+            "$.findings.low_end_threshold_definition",
+            "$.findings.skew_indicator_definition"
+          ],
+          "details": "Both definitions reported.",
+          "required_action": ""
+        },
+        {
+          "criterion_id": "T1-PROMPT-NOINF",
+          "source": "task prompt / common rules",
+          "requirement": "No formal inference, modeling, or causal claims.",
+          "status": "present",
+          "evidence_refs": [
+            "$.findings.limitations",
+            "$.findings.cross_platform_scale_comparison.ranking_performed"
+          ],
+          "details": "Limitations state descriptive-only; ranking_performed=false.",
+          "required_action": ""
+        },
+        {
+          "criterion_id": "T1-PROMPT-NOTESTS",
+          "source": "task prompt / common rules",
+          "requirement": "No unit-test files or test directories; data/raw unmodified; no transformed datasets written to output/ or src/.",
+          "status": "present",
+          "evidence_refs": [
+            "$.checks[7]",
+            "$.execution.files_created",
+            "$.findings.limitations"
+          ],
+          "details": "Reported as a self-check; no transformed dataset in files_created; limitations state no cleaned dataset persisted. Self-reported, not independently verified.",
+          "required_action": ""
+        },
+        {
+          "criterion_id": "T1-PROMPT-PIPELINE",
+          "source": "task prompt",
+          "requirement": "pipeline.py accepts --run-id, --responsibility-id, --task-id and dispatches only T1 when --task-id T1.",
+          "status": "present",
+          "evidence_refs": [
+            "$.execution.files_created",
+            "$.checks[6]",
+            "$.execution.exit_code"
+          ],
+          "details": "Pipeline file created and reported exit_code 0 for T1 run; self-reported.",
+          "required_action": ""
+        },
+        {
+          "criterion_id": "T1-PROMPT-FUNCS",
+          "source": "task contract task_ownership.T1",
+          "requirement": "Owned functions summarize_platform_metric_distributions, assess_zero_and_low_end_prevalence, compute_skew_and_tail_indicators, compute_top_song_concentration, compare_cross_platform_scales, run_distribution_summary implemented.",
+          "status": "present",
+          "evidence_refs": [
+            "$.execution.functions_added"
+          ],
+          "details": "All six owned functions listed in functions_added; self-reported.",
+          "required_action": ""
+        },
+        {
+          "criterion_id": "T1-PROMPT-LOADER",
+          "source": "task prompt / common rules",
+          "requirement": "Reuse load_spotify_songs from dataset_quality_profiling loader; expose documented temporary numeric coercion helper with failure tracking.",
+          "status": "present",
+          "evidence_refs": [
+            "$.execution.functions_reused",
+            "$.execution.functions_added",
+            "$.findings.numeric_conversion_outcomes"
+          ],
+          "details": "load_spotify_songs listed as reused; coerce_numeric_with_failures listed as added; conversion outcomes reported.",
+          "required_action": ""
+        },
+        {
+          "criterion_id": "T1-DATAOUTPUTS",
+          "source": "task contract data_outputs",
+          "requirement": "If data_outputs has entries for T1, require processed_datasets reporting.",
+          "status": "not_applicable",
+          "evidence_refs": [],
+          "details": "Contract data_outputs is empty; no processed_datasets required.",
+          "required_action": ""
+        },
+        {
+          "criterion_id": "GLOBAL-FULLRUN",
+          "source": "global_acceptance_criteria",
+          "requirement": "Full responsibility execution produces R2_T1 through R2_T4 findings.",
+          "status": "not_applicable",
+          "evidence_refs": [],
+          "details": "Deferred; only assessable after all tasks complete.",
+          "required_action": ""
+        },
+        {
+          "criterion_id": "GLOBAL-CROSSTASK",
+          "source": "global_acceptance_criteria",
+          "requirement": "No task writes to another task's finding or evidence paths.",
+          "status": "not_applicable",
+          "evidence_refs": [],
+          "details": "Deferred; cross-task isolation assessable after all tasks complete.",
+          "required_action": ""
+        }
+      ],
+      "missing_items": [],
+      "deferred_global_requirements": [
+        "Full responsibility execution (no --task-id) produces R2_T1.json through R2_T4.json.",
+        "No task writes to another task's finding or evidence paths (cross-task isolation).",
+        "All evidence artifacts across tasks match declared formats and required_columns.",
+        "No new third-party dependencies introduced beyond permitted policy."
+      ],
+      "repair_instructions": [],
+      "review_errors": [],
+      "independent_code_verification": false,
+      "independent_numeric_verification": false
+    }
+  ],
+  "repair_attempts": 2,
+  "review_generation_error": false,
+  "orchestration_error": "",
+  "evidence_validation": {
+    "responsibility_id": "R2",
+    "task_id": "T1",
+    "run_id": "spotify_plan_01",
+    "evidence_dir": "output/runs/spotify_plan_01/evidence/R2_T1",
+    "declared_artifact_count": 4,
+    "referenced_artifact_count": 4,
+    "issues": [],
+    "required_issues": [],
+    "valid": true,
+    "required_valid": true
+  },
+  "evidence_validation_artifact": "output/runs/spotify_plan_01/reviews/R2_T1_evidence_validation.json",
+  "independent_code_verification": false,
+  "independent_numeric_verification": false,
+  "independent_evidence_verification": false
+}

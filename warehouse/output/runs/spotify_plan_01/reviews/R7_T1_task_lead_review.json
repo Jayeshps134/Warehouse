@@ -1,0 +1,952 @@
+{
+  "task_ref": {
+    "run_id": "spotify_plan_01",
+    "responsibility_id": "R7",
+    "task_id": "T1"
+  },
+  "prompt_source": "cto_generated",
+  "prompt_artifact": ".agent/prompts/spotify_plan_01/R7_T1.txt",
+  "ready_to_proceed": true,
+  "final_review": {
+    "review_type": "requirements_coverage_only",
+    "task_ref": {
+      "run_id": "spotify_plan_01",
+      "responsibility_id": "R7",
+      "task_id": "T1"
+    },
+    "review_status": "coverage_complete",
+    "summary": "The T1 result reports all required deliverables: a primary outcome (streams, continuous) with justification, two alternative outcomes (in_spotify_playlists, in_spotify_charts) with modeling types and justifications, a per-candidate comparison covering all eight candidate outcomes across interpretability, coverage/missingness, measurement scale, ambiguity, and predictor overlap, explicit no-derived-targets and streams-conditional statements, key observed counts including in_shazam_charts missingness, validation checks, limitations, and references to both declared evidence artifacts. Deterministic pre-checks report no identity or evidence-artifact issues, and the evidence validation report marks both required artifacts valid. No missing, incomplete, ambiguous, or conflicting items were found for the current task.",
+    "expected_deliverables": [
+      {
+        "name": "Finding JSON R7_T1.json",
+        "requirement": "Contains recommended primary outcome, at least one alternative outcome, and stated modeling type for each.",
+        "status": "present",
+        "evidence_refs": [
+          "$.findings.recommended_primary_outcome",
+          "$.findings.alternative_outcomes",
+          "$.artifacts"
+        ],
+        "details": "Primary outcome streams with modeling_type continuous; alternatives in_spotify_playlists and in_spotify_charts each with modeling_type count/rank/ordinal and justification."
+      },
+      {
+        "name": "Per-candidate outcome comparison in finding JSON",
+        "requirement": "Documents comparison of every candidate outcome (streams, in_spotify_charts, in_apple_charts, in_deezer_charts, in_shazam_charts, and platform playlist inclusion/count fields) on interpretability, coverage/missingness, measurement scale, ambiguity, and predictor overlap.",
+        "status": "present",
+        "evidence_refs": [
+          "$.findings.candidate_outcome_comparison"
+        ],
+        "details": "Eight candidate entries each report interpretability, coverage_missingness, unique_count, observed_min/max, measurement_scale, ambiguity, and predictor_overlap."
+      },
+      {
+        "name": "No-derived-targets and streams-conditional statements",
+        "requirement": "Explicitly states no new derived targets were constructed and that streams is a candidate only if a numeric analysis-ready representation is available from prior preparation.",
+        "status": "present",
+        "evidence_refs": [
+          "$.findings.no_derived_targets_constructed",
+          "$.findings.streams_conditional_statement"
+        ],
+        "details": "Both statements are present in the finding JSON."
+      },
+      {
+        "name": "Evidence artifact R7_T1_E01 (outcome_candidate_comparison.csv)",
+        "requirement": "Per-candidate comparison CSV with required columns, coverage/missingness/unique/range, notes, predictor-overlap flags, and recommended_role.",
+        "status": "present",
+        "evidence_refs": [
+          "$.evidence_artifacts[0]",
+          "$.findings.evidence_artifacts[0]"
+        ],
+        "details": "Reference declares artifact_id, contract path, format csv, description, all 13 required columns in order, record_count 8, and purpose. Deterministic evidence validation reports no issues for this artifact."
+      },
+      {
+        "name": "Evidence artifact R7_T1_E02 (outcome_recommendation.json)",
+        "requirement": "Structured recommendation JSON with primary_outcome, primary_modeling_type, primary_justification, alternative_outcomes, derived_targets_constructed.",
+        "status": "present",
+        "evidence_refs": [
+          "$.evidence_artifacts[1]",
+          "$.findings.evidence_artifacts[1]"
+        ],
+        "details": "Reference declares artifact_id, contract path, format json, description, required fields, and purpose. Deterministic evidence validation reports no issues for this artifact."
+      }
+    ],
+    "criteria": [
+      {
+        "criterion_id": "T1-AC1",
+        "source": "task contract acceptance_criteria.T1",
+        "requirement": "Finding JSON contains a recommended primary outcome, at least one alternative outcome, and a stated modeling type for each.",
+        "status": "present",
+        "evidence_refs": [
+          "$.findings.recommended_primary_outcome",
+          "$.findings.alternative_outcomes"
+        ],
+        "details": "Primary: streams / continuous. Alternatives: in_spotify_playlists and in_spotify_charts, both count/rank/ordinal.",
+        "required_action": ""
+      },
+      {
+        "criterion_id": "T1-AC2",
+        "source": "task contract acceptance_criteria.T1",
+        "requirement": "Finding JSON documents comparison of every candidate outcome listed in the task on interpretability, coverage/missingness, measurement scale, ambiguity, and predictor overlap.",
+        "status": "present",
+        "evidence_refs": [
+          "$.findings.candidate_outcome_comparison"
+        ],
+        "details": "All eight candidates (streams, in_spotify_charts, in_apple_charts, in_deezer_charts, in_shazam_charts, in_spotify_playlists, in_apple_playlists, in_deezer_playlists) are present with all five dimensions.",
+        "required_action": ""
+      },
+      {
+        "criterion_id": "T1-AC3",
+        "source": "task contract acceptance_criteria.T1",
+        "requirement": "Finding JSON explicitly states no new derived targets were constructed and that streams is treated as a candidate only if a numeric analysis-ready representation is available from prior preparation.",
+        "status": "present",
+        "evidence_refs": [
+          "$.findings.no_derived_targets_constructed",
+          "$.findings.streams_conditional_statement"
+        ],
+        "details": "Both statements present.",
+        "required_action": ""
+      },
+      {
+        "criterion_id": "T1-AC4",
+        "source": "task contract acceptance_criteria.T1",
+        "requirement": "Evidence CSV lists per-candidate-outcome coverage counts, missingness counts/percentages, unique-value counts, and observed ranges validated against actual loaded data (e.g., in_shazam_charts missingness observed in the data).",
+        "status": "present",
+        "evidence_refs": [
+          "$.evidence_artifacts[0].columns",
+          "$.findings.key_observed_counts",
+          "$.findings.profile_discrepancy_notes"
+        ],
+        "details": "CSV reference declares required columns including non_missing_count, missing_count, missing_pct, unique_count, observed_min, observed_max. Finding JSON reports in_shazam_charts missing_count 50 and missing_pct 5.2466 and notes profile discrepancies. Deterministic evidence validation reports no issues.",
+        "required_action": ""
+      },
+      {
+        "criterion_id": "T1-AC5",
+        "source": "task contract acceptance_criteria.T1",
+        "requirement": "Evidence CSV lists predictor-overlap flags for each candidate outcome against the candidate predictor set.",
+        "status": "present",
+        "evidence_refs": [
+          "$.evidence_artifacts[0].columns",
+          "$.findings.candidate_outcome_comparison"
+        ],
+        "details": "predictor_overlap_flag is a declared required column; finding JSON reports predictor_overlap for each candidate.",
+        "required_action": ""
+      },
+      {
+        "criterion_id": "T1-AC6",
+        "source": "task prompt acceptance criteria / global criterion",
+        "requirement": "A task-scoped run produces only R7_T1.json and only T1's declared evidence artifacts.",
+        "status": "present",
+        "evidence_refs": [
+          "$.execution.files_created",
+          "$.artifacts",
+          "$.checks"
+        ],
+        "details": "Reported files_created and artifacts list only R7_T1.json and the two T1 evidence artifacts; checks claim evidence_dir_only_contract_files passed. Deterministic evidence validation reports no issues.",
+        "required_action": ""
+      },
+      {
+        "criterion_id": "T1-AC7",
+        "source": "task prompt RETURN VALUE",
+        "requirement": "Result reports responsibility_id R7, task_id T1, status, findings, evidence, evidence_artifacts, checks, execution, artifacts, limitations, errors.",
+        "status": "present",
+        "evidence_refs": [
+          "$.responsibility_id",
+          "$.task_id",
+          "$.status",
+          "$.findings",
+          "$.evidence",
+          "$.evidence_artifacts",
+          "$.checks",
+          "$.execution",
+          "$.artifacts",
+          "$.limitations",
+          "$.errors"
+        ],
+        "details": "All required top-level fields are present; status is completed and errors is empty.",
+        "required_action": ""
+      },
+      {
+        "criterion_id": "T1-AC8",
+        "source": "task prompt / common rules",
+        "requirement": "Report observed values from loaded data and note discrepancies from profile values.",
+        "status": "present",
+        "evidence_refs": [
+          "$.findings.profile_discrepancy_notes",
+          "$.findings.key_observed_counts"
+        ],
+        "details": "Notes streams unique 948 vs profile 949, dtype str to float64, and in_shazam_charts missing 50 (5.2466%).",
+        "required_action": ""
+      },
+      {
+        "criterion_id": "T1-AC9",
+        "source": "task prompt / common rules",
+        "requirement": "Do not fit models or make final performance claims in T1.",
+        "status": "present",
+        "evidence_refs": [
+          "$.findings",
+          "$.limitations"
+        ],
+        "details": "No model fitting or performance claims are reported; findings are limited to outcome selection and comparison.",
+        "required_action": ""
+      },
+      {
+        "criterion_id": "T1-AC10",
+        "source": "task prompt FILES AND OWNERSHIP",
+        "requirement": "Report creation of package marker, data_loader.py, outcome_selection.py with T1 functions, and pipeline.py.",
+        "status": "present",
+        "evidence_refs": [
+          "$.execution.files_created",
+          "$.execution.functions_added"
+        ],
+        "details": "files_created lists __init__.py, data_loader.py, outcome_selection.py, pipeline.py; functions_added lists all five T1-owned functions.",
+        "required_action": ""
+      },
+      {
+        "criterion_id": "T1-AC11",
+        "source": "task contract data_outputs",
+        "requirement": "No data_outputs declared for T1; processed_datasets not required.",
+        "status": "not_applicable",
+        "evidence_refs": [],
+        "details": "Contract data_outputs is empty; no processed_datasets obligation applies.",
+        "required_action": ""
+      },
+      {
+        "criterion_id": "T1-AC12",
+        "source": "deterministic pre-checks",
+        "requirement": "No identity mismatch or required evidence artifact failure.",
+        "status": "present",
+        "evidence_refs": [
+          "$.responsibility_id",
+          "$.task_id"
+        ],
+        "details": "Deterministic identity_issues and evidence_artifact_issues are empty; evidence validation report valid=true and required_valid=true.",
+        "required_action": ""
+      }
+    ],
+    "missing_items": [],
+    "deferred_global_requirements": [
+      "Full responsibility run produces all four task findings R7_T1.json through R7_T4.json and all declared evidence artifacts (deferred until T2-T4 complete).",
+      "All source files reside under src/responsibilities/predictive_modeling/; no unit-test files or test directories are created (global check across all tasks).",
+      "All analytical outputs are written beneath output/runs/spotify_plan_01/; no code writes to data/raw/ or top-level findings/ or reports/ directories (global check across all tasks).",
+      "No task constructs new derived target variables (global check across all tasks).",
+      "Pipeline imports responsibility modules and reused src/common utilities and is the reproducible entry point for each task (global check across all tasks).",
+      "Findings JSONs remain compact and reference detailed evidence artifacts rather than embedding exhaustive tables (global check across all tasks).",
+      "No new third-party dependencies are introduced beyond existing workspace usage (global check across all tasks)."
+    ],
+    "repair_instructions": [],
+    "review_errors": [],
+    "independent_code_verification": false,
+    "independent_numeric_verification": false
+  },
+  "review_history": [
+    {
+      "review_type": "requirements_coverage_only",
+      "task_ref": {
+        "run_id": "spotify_plan_01",
+        "responsibility_id": "R7",
+        "task_id": "T1"
+      },
+      "review_status": "needs_changes",
+      "summary": "The result reports the core T1 analytical content (primary outcome streams/continuous, alternatives in_spotify_charts and in_apple_charts with modeling types, a comparison summary, no-derived-targets statement, streams-conditional statement, and in_shazam_charts missingness). However, the evidence_artifacts references are malformed: they are plain strings rather than objects with artifact_id/path/format/description/columns/purpose, and their paths do not match the contract-declared paths (they use R7_T1_E01_... prefixes instead of outcome_candidate_comparison.csv / outcome_recommendation.json). The deterministic evidence validation confirms both required artifacts are unreferenced. The result also reports a failed check (only_t1_artifacts) and lists non-task files (inspect_headers.py, verify_t1.py) in changed_files, which conflicts with the no-test/no-inventory rules. Repair is needed to fix artifact references and clean up the reported file set.",
+      "expected_deliverables": [
+        {
+          "name": "Finding JSON R7_T1.json",
+          "requirement": "output/runs/spotify_plan_01/findings/R7_T1.json containing primary outcome, at least one alternative, modeling types, comparison of all candidates, no-derived-targets statement, streams-conditional statement, key observed counts, checks, limitations, and evidence references.",
+          "status": "incomplete",
+          "evidence_refs": [
+            "$.findings.recommended_primary_outcome",
+            "$.findings.alternative_outcomes",
+            "$.findings.candidate_outcome_comparison",
+            "$.findings.no_derived_targets_constructed",
+            "$.findings.streams_conditional_statement",
+            "$.findings.key_observed_counts",
+            "$.findings.validation",
+            "$.findings.limitations"
+          ],
+          "details": "Core content is reported, but the finding's evidence_artifacts references are malformed strings and do not match contract paths, so the finding does not properly reference its declared evidence artifacts."
+        },
+        {
+          "name": "Evidence artifact R7_T1_E01 (outcome_candidate_comparison.csv)",
+          "requirement": "CSV at output/runs/spotify_plan_01/evidence/R7_T1/outcome_candidate_comparison.csv with the 13 required columns covering every candidate outcome.",
+          "status": "incomplete",
+          "evidence_refs": [
+            "$.findings.evidence_artifacts[0]",
+            "$.evidence_artifacts[0]",
+            "$.artifacts[1]"
+          ],
+          "details": "The result claims the CSV was produced and lists a path, but the path is output/runs/spotify_plan_01/evidence/R7_T1/R7_T1_E01_outcome_candidate_comparison.csv, which does not match the contract-declared path. The reference is a bare string, not a structured object with artifact_id, path, format, description, columns, record_count, and purpose. Deterministic validation reports missing_reference for R7_T1_E01."
+        },
+        {
+          "name": "Evidence artifact R7_T1_E02 (outcome_recommendation.json)",
+          "requirement": "JSON at output/runs/spotify_plan_01/evidence/R7_T1/outcome_recommendation.json with primary_outcome, primary_modeling_type, primary_justification, alternative_outcomes, derived_targets_constructed.",
+          "status": "incomplete",
+          "evidence_refs": [
+            "$.findings.evidence_artifacts[1]",
+            "$.evidence_artifacts[1]",
+            "$.artifacts[2]"
+          ],
+          "details": "The result claims the JSON was produced and lists a path, but the path is output/runs/spotify_plan_01/evidence/R7_T1/R7_T1_E02_outcome_recommendation.json, which does not match the contract-declared path. The reference is a bare string, not a structured object. Deterministic validation reports missing_reference for R7_T1_E02."
+        }
+      ],
+      "criteria": [
+        {
+          "criterion_id": "T1-AC1",
+          "source": "task contract acceptance_criteria.T1",
+          "requirement": "Finding JSON contains a recommended primary outcome, at least one alternative outcome, and a stated modeling type for each.",
+          "status": "present",
+          "evidence_refs": [
+            "$.findings.recommended_primary_outcome",
+            "$.findings.alternative_outcomes"
+          ],
+          "details": "Primary: streams / continuous. Alternatives: in_spotify_charts and in_apple_charts, both count/rank/ordinal.",
+          "required_action": ""
+        },
+        {
+          "criterion_id": "T1-AC2",
+          "source": "task contract acceptance_criteria.T1",
+          "requirement": "Finding JSON documents comparison of every candidate outcome (streams, in_spotify_charts, in_apple_charts, in_deezer_charts, in_shazam_charts, and platform playlist inclusion/count fields) on interpretability, coverage/missingness, measurement scale, ambiguity, and predictor overlap.",
+          "status": "incomplete",
+          "evidence_refs": [
+            "$.findings.candidate_outcome_comparison"
+          ],
+          "details": "The finding only states that all 8 candidates were compared on the five dimensions and defers exhaustive detail to the CSV. The compact finding does not itself summarize per-candidate results on the five dimensions; the referenced CSV is not properly linked (see artifact criteria). The task prompt requires the finding JSON to document the comparison, not merely assert it occurred.",
+          "required_action": ""
+        },
+        {
+          "criterion_id": "T1-AC3",
+          "source": "task contract acceptance_criteria.T1",
+          "requirement": "Finding JSON explicitly states no new derived targets were constructed and that streams is a candidate only if a numeric analysis-ready representation is available from prior preparation.",
+          "status": "present",
+          "evidence_refs": [
+            "$.findings.no_derived_targets_constructed",
+            "$.findings.streams_conditional_statement"
+          ],
+          "details": "Both statements are present.",
+          "required_action": ""
+        },
+        {
+          "criterion_id": "T1-AC4",
+          "source": "task contract acceptance_criteria.T1",
+          "requirement": "Evidence CSV lists per-candidate-outcome coverage counts, missingness counts/percentages, unique-value counts, and observed ranges validated against actual loaded data (e.g., in_shazam_charts missingness observed in data).",
+          "status": "incomplete",
+          "evidence_refs": [
+            "$.findings.key_observed_counts",
+            "$.checks[6]",
+            "$.findings.evidence_artifacts[0]"
+          ],
+          "details": "The finding reports in_shazam_charts missing_count=50, missing_pct=5.2466, non_missing=903, unique=198, and a check claims CSV counts validated. However, the CSV reference is malformed and points to a non-contract path, and deterministic validation reports the artifact unreferenced. Coverage of the CSV content cannot be confirmed as properly reported.",
+          "required_action": ""
+        },
+        {
+          "criterion_id": "T1-AC5",
+          "source": "task contract acceptance_criteria.T1",
+          "requirement": "Evidence CSV lists predictor-overlap flags for each candidate outcome against the candidate predictor set.",
+          "status": "incomplete",
+          "evidence_refs": [
+            "$.checks[7]",
+            "$.findings.evidence_artifacts[0]"
+          ],
+          "details": "A check claims True/False flags on all rows, but the CSV reference is malformed and unreferenced per deterministic validation.",
+          "required_action": ""
+        },
+        {
+          "criterion_id": "T1-EV01",
+          "source": "task contract evidence_artifacts.T1",
+          "requirement": "R7_T1_E01 must be referenced with artifact_id, path matching output/runs/spotify_plan_01/evidence/R7_T1/outcome_candidate_comparison.csv, format csv, description, required columns, record_count where supplied, and purpose.",
+          "status": "missing",
+          "evidence_refs": [
+            "$.findings.evidence_artifacts[0]",
+            "$.evidence_artifacts[0]"
+          ],
+          "details": "Deterministic validation reports missing_reference for R7_T1_E01. The result's reference is a bare string with a non-matching path (R7_T1_E01_outcome_candidate_comparison.csv).",
+          "required_action": ""
+        },
+        {
+          "criterion_id": "T1-EV02",
+          "source": "task contract evidence_artifacts.T1",
+          "requirement": "R7_T1_E02 must be referenced with artifact_id, path matching output/runs/spotify_plan_01/evidence/R7_T1/outcome_recommendation.json, format json, description, required fields, and purpose.",
+          "status": "missing",
+          "evidence_refs": [
+            "$.findings.evidence_artifacts[1]",
+            "$.evidence_artifacts[1]"
+          ],
+          "details": "Deterministic validation reports missing_reference for R7_T1_E02. The result's reference is a bare string with a non-matching path (R7_T1_E02_outcome_recommendation.json).",
+          "required_action": ""
+        },
+        {
+          "criterion_id": "T1-EVREF-FORM",
+          "source": "deterministic_checks_json / evidence_validation_json",
+          "requirement": "Each evidence_artifacts entry must be a JSON object, not a bare string.",
+          "status": "missing",
+          "evidence_refs": [
+            "$.findings.evidence_artifacts",
+            "$.evidence_artifacts"
+          ],
+          "details": "Deterministic validation reports two invalid_reference issues: each evidence_artifacts entry must be a JSON object.",
+          "required_action": ""
+        },
+        {
+          "criterion_id": "T1-RUN-SCOPE",
+          "source": "task prompt acceptance criteria / global_acceptance_criteria",
+          "requirement": "A task-scoped run produces only R7_T1.json and only T1's declared evidence artifacts.",
+          "status": "conflict",
+          "evidence_refs": [
+            "$.checks[8]",
+            "$.changed_files",
+            "$.execution.files_created"
+          ],
+          "details": "The result reports check only_t1_artifacts passed=false, while also asserting the failure was a false negative. Additionally, changed_files lists inspect_headers.py and verify_t1.py, which are not part of the declared T1 file set and conflict with the no-test/no-inventory rules. The result does not cleanly establish that the run produced only T1 artifacts.",
+          "required_action": ""
+        },
+        {
+          "criterion_id": "T1-NO-TESTS",
+          "source": "common_rules",
+          "requirement": "Do not create unit-test files or test directories.",
+          "status": "conflict",
+          "evidence_refs": [
+            "$.changed_files"
+          ],
+          "details": "changed_files includes verify_t1.py and inspect_headers.py. verify_t1.py appears to be a verification script; the result does not clarify whether it is a test file. This conflicts with the no-test rule and should be removed or clarified.",
+          "required_action": ""
+        },
+        {
+          "criterion_id": "T1-DATA-OUTPUTS",
+          "source": "task contract data_outputs",
+          "requirement": "No data_outputs are declared for T1; processed_datasets is not required.",
+          "status": "not_applicable",
+          "evidence_refs": [],
+          "details": "data_outputs is empty for T1.",
+          "required_action": ""
+        },
+        {
+          "criterion_id": "T1-EXEC-META",
+          "source": "task prompt RETURN VALUE",
+          "requirement": "Return object includes responsibility_id, task_id, status, findings, evidence, evidence_artifacts, checks, execution (exit_code, files_created, files_modified, functions_added, functions_reused), artifacts, limitations, errors.",
+          "status": "present",
+          "evidence_refs": [
+            "$.responsibility_id",
+            "$.task_id",
+            "$.status",
+            "$.findings",
+            "$.evidence",
+            "$.evidence_artifacts",
+            "$.checks",
+            "$.execution",
+            "$.artifacts",
+            "$.limitations",
+            "$.errors"
+          ],
+          "details": "All required top-level fields are present. execution.exit_code=0 is reported.",
+          "required_action": ""
+        },
+        {
+          "criterion_id": "T1-IDENTITY",
+          "source": "deterministic_checks_json",
+          "requirement": "responsibility_id and task_id must match R7/T1.",
+          "status": "present",
+          "evidence_refs": [
+            "$.responsibility_id",
+            "$.task_id"
+          ],
+          "details": "No identity issues reported; result declares R7/T1.",
+          "required_action": ""
+        }
+      ],
+      "missing_items": [
+        "Structured evidence_artifacts references (JSON objects) for R7_T1_E01 and R7_T1_E02 with artifact_id, path, format, description, required columns/fields, record_count where applicable, and purpose.",
+        "Evidence artifact paths matching the contract: output/runs/spotify_plan_01/evidence/R7_T1/outcome_candidate_comparison.csv and output/runs/spotify_plan_01/evidence/R7_T1/outcome_recommendation.json.",
+        "A compact per-candidate comparison summary in the finding JSON covering interpretability, coverage/missingness, scale, ambiguity, and predictor overlap for every candidate outcome (not merely an assertion that the CSV contains it).",
+        "Clarification/removal of non-task files inspect_headers.py and verify_t1.py from changed_files, and resolution of the failed only_t1_artifacts check.",
+        "Required evidence artifact <unknown>: invalid_reference. Each evidence_artifacts entry must be a JSON object.",
+        "Required evidence artifact R7_T1_E01: missing_reference. The finding does not reference the evidence artifact declared by the responsibility contract.",
+        "Required evidence artifact R7_T1_E02: missing_reference. The finding does not reference the evidence artifact declared by the responsibility contract."
+      ],
+      "deferred_global_requirements": [
+        "Full responsibility run producing R7_T1 through R7_T4 findings and all declared evidence artifacts (deferred until all tasks complete).",
+        "Consolidated cross-task consistency of outcome selection with T2/T3/T4 (deferred)."
+      ],
+      "repair_instructions": [
+        "Replace the string entries in findings.evidence_artifacts (and top-level evidence_artifacts) with JSON objects. For R7_T1_E01 include: artifact_id='R7_T1_E01', path='output/runs/spotify_plan_01/evidence/R7_T1/outcome_candidate_comparison.csv', format='csv', description, columns listing the 13 required columns, record_count, and purpose. For R7_T1_E02 include: artifact_id='R7_T1_E02', path='output/runs/spotify_plan_01/evidence/R7_T1/outcome_recommendation.json', format='json', description, required fields, and purpose.",
+        "Ensure the artifact paths exactly match the contract-declared paths (outcome_candidate_comparison.csv and outcome_recommendation.json), not the R7_T1_E01_/R7_T1_E02_ prefixed filenames.",
+        "Add a compact per-candidate comparison summary to the finding JSON (e.g., a table or list) covering all 8 candidates on interpretability, coverage/missingness, measurement scale, ambiguity, and predictor overlap, so the finding itself documents the comparison rather than only asserting it.",
+        "Remove inspect_headers.py and verify_t1.py from changed_files, or explicitly justify them as non-test, non-inventory helper files; do not create test files or test directories.",
+        "Re-run the task-scoped pipeline and report the actual only_t1_artifacts check result honestly; if the check is a false negative due to pre-existing R1-R6 artifacts, describe the scoping logic rather than marking it passed=false without resolution.",
+        "Keep the existing correct content: primary streams/continuous, alternatives with modeling types, no-derived-targets statement, streams-conditional statement, and in_shazam_charts missingness counts.",
+        "Resolve this deterministic application check: Required evidence artifact <unknown>: invalid_reference. Each evidence_artifacts entry must be a JSON object.",
+        "Resolve this deterministic application check: Required evidence artifact R7_T1_E01: missing_reference. The finding does not reference the evidence artifact declared by the responsibility contract.",
+        "Resolve this deterministic application check: Required evidence artifact R7_T1_E02: missing_reference. The finding does not reference the evidence artifact declared by the responsibility contract."
+      ],
+      "review_errors": [],
+      "independent_code_verification": false,
+      "independent_numeric_verification": false
+    },
+    {
+      "review_type": "requirements_coverage_only",
+      "task_ref": {
+        "run_id": "spotify_plan_01",
+        "responsibility_id": "R7",
+        "task_id": "T1"
+      },
+      "review_status": "needs_changes",
+      "summary": "The result reports the core T1 deliverables: a primary outcome (streams, continuous), two alternative outcomes with modeling types, a per-candidate comparison across the five required dimensions, the no-derived-targets and streams-conditional statements, and references to both declared evidence artifacts (R7_T1_E01 CSV, R7_T1_E02 JSON). Deterministic pre-checks and evidence validation report no identity or artifact issues. However, the result contains internal inconsistencies that must be resolved: (1) $.changed_files lists artifact paths (R7_T1_E01_outcome_candidate_comparison.csv, R7_T1_E02_outcome_recommendation.json) that differ from the contract-declared paths and from $.artifacts/$.evidence_artifacts, and also lists inspect_headers.py, which contradicts $.checks 'no_stray_helper_files' and the task's no-stray-files rule; (2) $.findings.key_observed_counts reports streams_unique_count=948 while the task profile states 949 unique values among 953 rows, and no discrepancy note is provided as the prompt requires; (3) $.findings.candidate_outcome_comparison omits unique_count and observed_min/observed_max per candidate (only coverage/missingness is given), so the compact finding JSON does not report the required unique-value counts and observed ranges even though the CSV is claimed to contain them. These are report-completeness/consistency gaps, not independent verification of correctness.",
+      "expected_deliverables": [
+        {
+          "name": "Finding JSON R7_T1.json",
+          "requirement": "output/runs/spotify_plan_01/findings/R7_T1.json with primary outcome, alternative(s), modeling types, per-candidate comparison, no-derived-targets and streams-conditional statements, key counts, checks, limitations, evidence references.",
+          "status": "incomplete",
+          "evidence_refs": [
+            "$.findings.recommended_primary_outcome",
+            "$.findings.alternative_outcomes",
+            "$.findings.candidate_outcome_comparison",
+            "$.findings.no_derived_targets_constructed",
+            "$.findings.streams_conditional_statement",
+            "$.findings.key_observed_counts",
+            "$.findings.validation_checks",
+            "$.findings.limitations",
+            "$.findings.evidence_artifacts"
+          ],
+          "details": "Primary/alternative outcomes, modeling types, five-dimension comparison, and required statements are present. But per-candidate unique_count and observed_min/observed_max are not reported in the compact finding JSON, and streams_unique_count=948 conflicts with the profile's 949 without a discrepancy note."
+        },
+        {
+          "name": "Evidence artifact R7_T1_E01 (outcome_candidate_comparison.csv)",
+          "requirement": "CSV at output/runs/spotify_plan_01/evidence/R7_T1/outcome_candidate_comparison.csv with the 13 required columns, all candidates, coverage/missingness/unique/range, notes, predictor-overlap flags, recommended_role.",
+          "status": "present",
+          "evidence_refs": [
+            "$.evidence_artifacts[0]",
+            "$.findings.evidence_artifacts[0]"
+          ],
+          "details": "Reference declares artifact_id, contract path, format csv, description, all 13 required columns in order, record_count 8, and purpose. Deterministic evidence validation reports no issues for this artifact. (Reported coverage only; not independently verified.)"
+        },
+        {
+          "name": "Evidence artifact R7_T1_E02 (outcome_recommendation.json)",
+          "requirement": "JSON at output/runs/spotify_plan_01/evidence/R7_T1/outcome_recommendation.json with primary_outcome, primary_modeling_type, primary_justification, alternative_outcomes, derived_targets_constructed.",
+          "status": "present",
+          "evidence_refs": [
+            "$.evidence_artifacts[1]",
+            "$.findings.evidence_artifacts[1]"
+          ],
+          "details": "Reference declares artifact_id, contract path, format json, description, required fields, and purpose. Deterministic evidence validation reports no issues. (Reported coverage only; not independently verified.)"
+        }
+      ],
+      "criteria": [
+        {
+          "criterion_id": "T1-AC1",
+          "source": "task contract acceptance_criteria.T1",
+          "requirement": "Finding JSON contains a recommended primary outcome, at least one alternative outcome, and a stated modeling type for each.",
+          "status": "present",
+          "evidence_refs": [
+            "$.findings.recommended_primary_outcome",
+            "$.findings.alternative_outcomes"
+          ],
+          "details": "Primary: streams / continuous. Alternatives: in_spotify_playlists and in_spotify_charts, both count/rank/ordinal.",
+          "required_action": ""
+        },
+        {
+          "criterion_id": "T1-AC2",
+          "source": "task contract acceptance_criteria.T1",
+          "requirement": "Finding JSON documents comparison of every candidate outcome (streams, in_spotify_charts, in_apple_charts, in_deezer_charts, in_shazam_charts, and platform playlist inclusion/count fields) on interpretability, coverage/missingness, measurement scale, ambiguity, and predictor overlap.",
+          "status": "present",
+          "evidence_refs": [
+            "$.findings.candidate_outcome_comparison"
+          ],
+          "details": "Eight candidates each carry interpretability, coverage_missingness, measurement_scale, ambiguity, and predictor_overlap. Unique counts and observed ranges are not included here (see T1-AC4).",
+          "required_action": ""
+        },
+        {
+          "criterion_id": "T1-AC3",
+          "source": "task contract acceptance_criteria.T1",
+          "requirement": "Finding JSON explicitly states no new derived targets were constructed and that streams is a candidate only if a numeric analysis-ready representation is available from prior preparation.",
+          "status": "present",
+          "evidence_refs": [
+            "$.findings.no_derived_targets_constructed",
+            "$.findings.streams_conditional_statement"
+          ],
+          "details": "Both statements present.",
+          "required_action": ""
+        },
+        {
+          "criterion_id": "T1-AC4",
+          "source": "task contract acceptance_criteria.T1",
+          "requirement": "Evidence CSV lists per-candidate coverage counts, missingness counts/percentages, unique-value counts, and observed ranges validated against actual loaded data (e.g., in_shazam_charts missingness observed, not copied from profile).",
+          "status": "incomplete",
+          "evidence_refs": [
+            "$.evidence_artifacts[0].columns",
+            "$.findings.candidate_outcome_comparison",
+            "$.findings.key_observed_counts"
+          ],
+          "details": "The CSV reference declares the required columns including unique_count, observed_min, observed_max, and the deterministic validation reports no issues. However, the compact finding JSON's per-candidate comparison omits unique_count and observed_min/observed_max, and $.findings.key_observed_counts reports streams_unique_count=948 versus the profile's 949 without the required discrepancy note. The task prompt requires reporting observed values and noting discrepancies from profile values.",
+          "required_action": ""
+        },
+        {
+          "criterion_id": "T1-AC5",
+          "source": "task contract acceptance_criteria.T1",
+          "requirement": "Evidence CSV lists predictor-overlap flags for each candidate outcome against the candidate predictor set.",
+          "status": "present",
+          "evidence_refs": [
+            "$.evidence_artifacts[0].columns",
+            "$.findings.candidate_outcome_comparison"
+          ],
+          "details": "predictor_overlap_flag is a declared CSV column and predictor_overlap is reported per candidate in the finding JSON.",
+          "required_action": ""
+        },
+        {
+          "criterion_id": "T1-AC6",
+          "source": "task contract acceptance_criteria.T1 / global_acceptance_criteria",
+          "requirement": "A task-scoped run produces only R7_T1.json and only T1's declared evidence artifacts.",
+          "status": "conflict",
+          "evidence_refs": [
+            "$.changed_files",
+            "$.checks[10]",
+            "$.execution.files_created",
+            "$.artifacts"
+          ],
+          "details": "$.changed_files lists R7_T1_E01_outcome_candidate_comparison.csv and R7_T1_E02_outcome_recommendation.json (non-contract filenames) plus inspect_headers.py, contradicting $.artifacts/$.evidence_artifacts (contract paths) and $.checks 'no_stray_helper_files' which claims inspect_headers.py does not exist. This is an internal inconsistency in the reported result.",
+          "required_action": ""
+        },
+        {
+          "criterion_id": "T1-PROMPT-DISCREPANCY",
+          "source": "task prompt",
+          "requirement": "Report observed values from the loaded data and note any discrepancies from the profile values (e.g., streams profiled as str with 949 unique values among 953 rows).",
+          "status": "incomplete",
+          "evidence_refs": [
+            "$.findings.key_observed_counts",
+            "$.findings.candidate_outcome_comparison[0].ambiguity"
+          ],
+          "details": "The result reports streams_observed_dtype=float64 and streams_unique_count=948 but does not explicitly note the discrepancy versus the profile's 949 unique values. The dtype change (str -> float64) is described in the ambiguity note, but the unique-count discrepancy is not flagged.",
+          "required_action": ""
+        },
+        {
+          "criterion_id": "T1-OWNERSHIP",
+          "source": "task contract task_ownership.T1",
+          "requirement": "T1-owned functions (evaluate_candidate_outcomes, compare_outcome_coverage_and_missingness, assess_outcome_predictor_overlap, recommend_primary_and_alternative_outcomes, run_outcome_selection) and file outcome_selection.py are reported.",
+          "status": "present",
+          "evidence_refs": [
+            "$.execution.functions_added",
+            "$.execution.files_created"
+          ],
+          "details": "All five T1 functions and outcome_selection.py are reported as created.",
+          "required_action": ""
+        },
+        {
+          "criterion_id": "T1-SHARED-LOADER",
+          "source": "task prompt / common_rules",
+          "requirement": "Responsibility-local data_loader.py and pipeline.py are reported as created; pipeline accepts --run-id/--responsibility-id/--task-id.",
+          "status": "present",
+          "evidence_refs": [
+            "$.execution.files_created"
+          ],
+          "details": "data_loader.py, pipeline.py, and __init__.py are reported created. The result does not explicitly restate the argparse flags, but the task-scoped run is reported with exit_code 0.",
+          "required_action": ""
+        },
+        {
+          "criterion_id": "T1-NO-DATA-OUTPUTS",
+          "source": "task contract data_outputs / common_rules",
+          "requirement": "No data_outputs declared for T1; no transformed datasets written to output/ or src/.",
+          "status": "not_applicable",
+          "evidence_refs": [],
+          "details": "Contract data_outputs is empty; processed_datasets not required.",
+          "required_action": ""
+        },
+        {
+          "criterion_id": "T1-NO-MODEL-FITTING",
+          "source": "common_rules",
+          "requirement": "T1 must not fit models or make final performance claims.",
+          "status": "present",
+          "evidence_refs": [
+            "$.findings"
+          ],
+          "details": "No model fitting or performance claims are reported in the T1 findings.",
+          "required_action": ""
+        },
+        {
+          "criterion_id": "T1-EVIDENCE-REFS",
+          "source": "task prompt / evidence_artifacts",
+          "requirement": "Each evidence reference includes artifact_id, path, format, description, columns where applicable, record_count where supplied, and purpose; path/format/columns match contract.",
+          "status": "present",
+          "evidence_refs": [
+            "$.evidence_artifacts[0]",
+            "$.evidence_artifacts[1]"
+          ],
+          "details": "Both references include artifact_id, contract path, format, description, columns, purpose; E01 includes record_count. Paths and columns match the contract declarations.",
+          "required_action": ""
+        },
+        {
+          "criterion_id": "T1-IDENTITY",
+          "source": "deterministic_checks_json",
+          "requirement": "No responsibility_id/task_id mismatch.",
+          "status": "present",
+          "evidence_refs": [
+            "$.responsibility_id",
+            "$.task_id"
+          ],
+          "details": "Result reports R7/T1; deterministic identity_issues is empty.",
+          "required_action": ""
+        }
+      ],
+      "missing_items": [
+        "Per-candidate unique_count and observed_min/observed_max are not reported in the compact finding JSON's candidate_outcome_comparison (only coverage/missingness is given).",
+        "No explicit discrepancy note for streams_unique_count=948 versus the profile's 949 unique values.",
+        "Internal inconsistency: $.changed_files lists non-contract artifact filenames (R7_T1_E01_outcome_candidate_comparison.csv, R7_T1_E02_outcome_recommendation.json) and inspect_headers.py, contradicting $.artifacts/$.evidence_artifacts and $.checks 'no_stray_helper_files'."
+      ],
+      "deferred_global_requirements": [
+        "Full responsibility run producing R7_T1.json through R7_T4.json and all declared evidence artifacts (deferred until all tasks complete).",
+        "Consolidated cross-task consistency of outcome recommendation with T2/T3/T4 (deferred)."
+      ],
+      "repair_instructions": [
+        "Reconcile $.changed_files with $.artifacts and $.evidence_artifacts: list only the contract-declared artifact paths (output/runs/spotify_plan_01/evidence/R7_T1/outcome_candidate_comparison.csv and output/runs/spotify_plan_01/evidence/R7_T1/outcome_recommendation.json), and remove inspect_headers.py or explain/remove it consistently with the no-stray-files check.",
+        "In $.findings.candidate_outcome_comparison, add unique_count, observed_min, and observed_max for each candidate outcome (or explicitly state these are in the evidence CSV and reference it), so the compact finding JSON reports the required unique-value counts and observed ranges.",
+        "Add an explicit discrepancy note comparing observed streams unique count (948) to the profile value (949) and any other observed-vs-profile differences, as the task prompt requires.",
+        "Ensure $.checks 'no_stray_helper_files' and $.changed_files do not make contradictory claims about inspect_headers.py."
+      ],
+      "review_errors": [],
+      "independent_code_verification": false,
+      "independent_numeric_verification": false
+    },
+    {
+      "review_type": "requirements_coverage_only",
+      "task_ref": {
+        "run_id": "spotify_plan_01",
+        "responsibility_id": "R7",
+        "task_id": "T1"
+      },
+      "review_status": "coverage_complete",
+      "summary": "The T1 result reports all required deliverables: a primary outcome (streams, continuous) with justification, two alternative outcomes (in_spotify_playlists, in_spotify_charts) with modeling types and justifications, a per-candidate comparison covering all eight candidate outcomes across interpretability, coverage/missingness, measurement scale, ambiguity, and predictor overlap, explicit no-derived-targets and streams-conditional statements, key observed counts including in_shazam_charts missingness, validation checks, limitations, and references to both declared evidence artifacts. Deterministic pre-checks report no identity or evidence-artifact issues, and the evidence validation report marks both required artifacts valid. No missing, incomplete, ambiguous, or conflicting items were found for the current task.",
+      "expected_deliverables": [
+        {
+          "name": "Finding JSON R7_T1.json",
+          "requirement": "Contains recommended primary outcome, at least one alternative outcome, and stated modeling type for each.",
+          "status": "present",
+          "evidence_refs": [
+            "$.findings.recommended_primary_outcome",
+            "$.findings.alternative_outcomes",
+            "$.artifacts"
+          ],
+          "details": "Primary outcome streams with modeling_type continuous; alternatives in_spotify_playlists and in_spotify_charts each with modeling_type count/rank/ordinal and justification."
+        },
+        {
+          "name": "Per-candidate outcome comparison in finding JSON",
+          "requirement": "Documents comparison of every candidate outcome (streams, in_spotify_charts, in_apple_charts, in_deezer_charts, in_shazam_charts, and platform playlist inclusion/count fields) on interpretability, coverage/missingness, measurement scale, ambiguity, and predictor overlap.",
+          "status": "present",
+          "evidence_refs": [
+            "$.findings.candidate_outcome_comparison"
+          ],
+          "details": "Eight candidate entries each report interpretability, coverage_missingness, unique_count, observed_min/max, measurement_scale, ambiguity, and predictor_overlap."
+        },
+        {
+          "name": "No-derived-targets and streams-conditional statements",
+          "requirement": "Explicitly states no new derived targets were constructed and that streams is a candidate only if a numeric analysis-ready representation is available from prior preparation.",
+          "status": "present",
+          "evidence_refs": [
+            "$.findings.no_derived_targets_constructed",
+            "$.findings.streams_conditional_statement"
+          ],
+          "details": "Both statements are present in the finding JSON."
+        },
+        {
+          "name": "Evidence artifact R7_T1_E01 (outcome_candidate_comparison.csv)",
+          "requirement": "Per-candidate comparison CSV with required columns, coverage/missingness/unique/range, notes, predictor-overlap flags, and recommended_role.",
+          "status": "present",
+          "evidence_refs": [
+            "$.evidence_artifacts[0]",
+            "$.findings.evidence_artifacts[0]"
+          ],
+          "details": "Reference declares artifact_id, contract path, format csv, description, all 13 required columns in order, record_count 8, and purpose. Deterministic evidence validation reports no issues for this artifact."
+        },
+        {
+          "name": "Evidence artifact R7_T1_E02 (outcome_recommendation.json)",
+          "requirement": "Structured recommendation JSON with primary_outcome, primary_modeling_type, primary_justification, alternative_outcomes, derived_targets_constructed.",
+          "status": "present",
+          "evidence_refs": [
+            "$.evidence_artifacts[1]",
+            "$.findings.evidence_artifacts[1]"
+          ],
+          "details": "Reference declares artifact_id, contract path, format json, description, required fields, and purpose. Deterministic evidence validation reports no issues for this artifact."
+        }
+      ],
+      "criteria": [
+        {
+          "criterion_id": "T1-AC1",
+          "source": "task contract acceptance_criteria.T1",
+          "requirement": "Finding JSON contains a recommended primary outcome, at least one alternative outcome, and a stated modeling type for each.",
+          "status": "present",
+          "evidence_refs": [
+            "$.findings.recommended_primary_outcome",
+            "$.findings.alternative_outcomes"
+          ],
+          "details": "Primary: streams / continuous. Alternatives: in_spotify_playlists and in_spotify_charts, both count/rank/ordinal.",
+          "required_action": ""
+        },
+        {
+          "criterion_id": "T1-AC2",
+          "source": "task contract acceptance_criteria.T1",
+          "requirement": "Finding JSON documents comparison of every candidate outcome listed in the task on interpretability, coverage/missingness, measurement scale, ambiguity, and predictor overlap.",
+          "status": "present",
+          "evidence_refs": [
+            "$.findings.candidate_outcome_comparison"
+          ],
+          "details": "All eight candidates (streams, in_spotify_charts, in_apple_charts, in_deezer_charts, in_shazam_charts, in_spotify_playlists, in_apple_playlists, in_deezer_playlists) are present with all five dimensions.",
+          "required_action": ""
+        },
+        {
+          "criterion_id": "T1-AC3",
+          "source": "task contract acceptance_criteria.T1",
+          "requirement": "Finding JSON explicitly states no new derived targets were constructed and that streams is treated as a candidate only if a numeric analysis-ready representation is available from prior preparation.",
+          "status": "present",
+          "evidence_refs": [
+            "$.findings.no_derived_targets_constructed",
+            "$.findings.streams_conditional_statement"
+          ],
+          "details": "Both statements present.",
+          "required_action": ""
+        },
+        {
+          "criterion_id": "T1-AC4",
+          "source": "task contract acceptance_criteria.T1",
+          "requirement": "Evidence CSV lists per-candidate-outcome coverage counts, missingness counts/percentages, unique-value counts, and observed ranges validated against actual loaded data (e.g., in_shazam_charts missingness observed in the data).",
+          "status": "present",
+          "evidence_refs": [
+            "$.evidence_artifacts[0].columns",
+            "$.findings.key_observed_counts",
+            "$.findings.profile_discrepancy_notes"
+          ],
+          "details": "CSV reference declares required columns including non_missing_count, missing_count, missing_pct, unique_count, observed_min, observed_max. Finding JSON reports in_shazam_charts missing_count 50 and missing_pct 5.2466 and notes profile discrepancies. Deterministic evidence validation reports no issues.",
+          "required_action": ""
+        },
+        {
+          "criterion_id": "T1-AC5",
+          "source": "task contract acceptance_criteria.T1",
+          "requirement": "Evidence CSV lists predictor-overlap flags for each candidate outcome against the candidate predictor set.",
+          "status": "present",
+          "evidence_refs": [
+            "$.evidence_artifacts[0].columns",
+            "$.findings.candidate_outcome_comparison"
+          ],
+          "details": "predictor_overlap_flag is a declared required column; finding JSON reports predictor_overlap for each candidate.",
+          "required_action": ""
+        },
+        {
+          "criterion_id": "T1-AC6",
+          "source": "task prompt acceptance criteria / global criterion",
+          "requirement": "A task-scoped run produces only R7_T1.json and only T1's declared evidence artifacts.",
+          "status": "present",
+          "evidence_refs": [
+            "$.execution.files_created",
+            "$.artifacts",
+            "$.checks"
+          ],
+          "details": "Reported files_created and artifacts list only R7_T1.json and the two T1 evidence artifacts; checks claim evidence_dir_only_contract_files passed. Deterministic evidence validation reports no issues.",
+          "required_action": ""
+        },
+        {
+          "criterion_id": "T1-AC7",
+          "source": "task prompt RETURN VALUE",
+          "requirement": "Result reports responsibility_id R7, task_id T1, status, findings, evidence, evidence_artifacts, checks, execution, artifacts, limitations, errors.",
+          "status": "present",
+          "evidence_refs": [
+            "$.responsibility_id",
+            "$.task_id",
+            "$.status",
+            "$.findings",
+            "$.evidence",
+            "$.evidence_artifacts",
+            "$.checks",
+            "$.execution",
+            "$.artifacts",
+            "$.limitations",
+            "$.errors"
+          ],
+          "details": "All required top-level fields are present; status is completed and errors is empty.",
+          "required_action": ""
+        },
+        {
+          "criterion_id": "T1-AC8",
+          "source": "task prompt / common rules",
+          "requirement": "Report observed values from loaded data and note discrepancies from profile values.",
+          "status": "present",
+          "evidence_refs": [
+            "$.findings.profile_discrepancy_notes",
+            "$.findings.key_observed_counts"
+          ],
+          "details": "Notes streams unique 948 vs profile 949, dtype str to float64, and in_shazam_charts missing 50 (5.2466%).",
+          "required_action": ""
+        },
+        {
+          "criterion_id": "T1-AC9",
+          "source": "task prompt / common rules",
+          "requirement": "Do not fit models or make final performance claims in T1.",
+          "status": "present",
+          "evidence_refs": [
+            "$.findings",
+            "$.limitations"
+          ],
+          "details": "No model fitting or performance claims are reported; findings are limited to outcome selection and comparison.",
+          "required_action": ""
+        },
+        {
+          "criterion_id": "T1-AC10",
+          "source": "task prompt FILES AND OWNERSHIP",
+          "requirement": "Report creation of package marker, data_loader.py, outcome_selection.py with T1 functions, and pipeline.py.",
+          "status": "present",
+          "evidence_refs": [
+            "$.execution.files_created",
+            "$.execution.functions_added"
+          ],
+          "details": "files_created lists __init__.py, data_loader.py, outcome_selection.py, pipeline.py; functions_added lists all five T1-owned functions.",
+          "required_action": ""
+        },
+        {
+          "criterion_id": "T1-AC11",
+          "source": "task contract data_outputs",
+          "requirement": "No data_outputs declared for T1; processed_datasets not required.",
+          "status": "not_applicable",
+          "evidence_refs": [],
+          "details": "Contract data_outputs is empty; no processed_datasets obligation applies.",
+          "required_action": ""
+        },
+        {
+          "criterion_id": "T1-AC12",
+          "source": "deterministic pre-checks",
+          "requirement": "No identity mismatch or required evidence artifact failure.",
+          "status": "present",
+          "evidence_refs": [
+            "$.responsibility_id",
+            "$.task_id"
+          ],
+          "details": "Deterministic identity_issues and evidence_artifact_issues are empty; evidence validation report valid=true and required_valid=true.",
+          "required_action": ""
+        }
+      ],
+      "missing_items": [],
+      "deferred_global_requirements": [
+        "Full responsibility run produces all four task findings R7_T1.json through R7_T4.json and all declared evidence artifacts (deferred until T2-T4 complete).",
+        "All source files reside under src/responsibilities/predictive_modeling/; no unit-test files or test directories are created (global check across all tasks).",
+        "All analytical outputs are written beneath output/runs/spotify_plan_01/; no code writes to data/raw/ or top-level findings/ or reports/ directories (global check across all tasks).",
+        "No task constructs new derived target variables (global check across all tasks).",
+        "Pipeline imports responsibility modules and reused src/common utilities and is the reproducible entry point for each task (global check across all tasks).",
+        "Findings JSONs remain compact and reference detailed evidence artifacts rather than embedding exhaustive tables (global check across all tasks).",
+        "No new third-party dependencies are introduced beyond existing workspace usage (global check across all tasks)."
+      ],
+      "repair_instructions": [],
+      "review_errors": [],
+      "independent_code_verification": false,
+      "independent_numeric_verification": false
+    }
+  ],
+  "repair_attempts": 2,
+  "review_generation_error": false,
+  "orchestration_error": "",
+  "evidence_validation": {
+    "responsibility_id": "R7",
+    "task_id": "T1",
+    "run_id": "spotify_plan_01",
+    "evidence_dir": "output/runs/spotify_plan_01/evidence/R7_T1",
+    "declared_artifact_count": 2,
+    "referenced_artifact_count": 2,
+    "issues": [],
+    "required_issues": [],
+    "valid": true,
+    "required_valid": true
+  },
+  "evidence_validation_artifact": "output/runs/spotify_plan_01/reviews/R7_T1_evidence_validation.json",
+  "independent_code_verification": false,
+  "independent_numeric_verification": false,
+  "independent_evidence_verification": false
+}

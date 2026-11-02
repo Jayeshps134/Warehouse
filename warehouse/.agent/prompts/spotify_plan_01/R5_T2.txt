@@ -1,0 +1,40 @@
+Implement task T2 for responsibility R5 in the warehouse workspace. Do not implement or answer any other task (T1, T3, T4).
+
+OBJECTIVE
+Form song segments from the five numeric cross-platform engagement indicators in_spotify_playlists, in_spotify_charts, in_apple_playlists, in_apple_charts, and in_deezer_charts. Standardize these indicators and apply unsupervised clustering (KMeans) to assign each song to a platform-presence archetype, selecting the number of clusters via silhouette score over a documented candidate k range. Then characterize each archetype by segment size, median/mean platform indicators, numeric streams (after converting the str column to numeric), median audio features (bpm, danceability_%, valence_%, energy_%, acousticness_%, instrumentalness_%, liveness_%, speechiness_%), and release year/month summaries. Streams must NOT be used to form clusters; use them only for post-cluster characterization. Do NOT use in_deezer_playlists or in_shazam_charts for clustering (string dtype and/or missingness).
+
+FILES AND OWNERSHIP
+- Owned file to create/implement: src/responsibilities/segmentation_archetype_analysis/platform_presence_archetypes.py. This file does not yet exist in the snapshot; create it directly with write_file (write_file creates parent directories). Do not repeatedly list its parent directory.
+- Owned functions to implement in that file: select_platform_indicator_cluster_count, assign_platform_presence_archetypes, characterize_platform_presence_archetypes, run_platform_presence_archetypes.
+- Reuse existing shared modules (do not duplicate loading or clustering logic):
+  - src/responsibilities/segmentation_archetype_analysis/data_loader.py (load_prepared_songs, get_complete_audio_feature_frame, _coerce_numeric, _normalize_column_names). Read this file first to confirm the exact prepared DataFrame columns and coercion behavior before relying on it.
+  - src/responsibilities/segmentation_archetype_analysis/clustering_utils.py (standardize_features, evaluate_silhouette_scores, select_best_k, fit_kmeans, summarize_segments). Read this file first to confirm signatures and return shapes.
+- The responsibility pipeline src/responsibilities/segmentation_archetype_analysis/pipeline.py currently only dispatches T1 (has _run_t1 and main). Read it, then extend it minimally to dispatch T2 to run_platform_presence_archetypes while preserving existing T1 behavior. It must accept --run-id, --responsibility-id, and --task-id and execute only the requested task. Do not break T1.
+- Do not modify raw inputs under data/raw/. Do not write outside output/runs/spotify_plan_01/ or data/processed/.
+- Do not create unit tests or test directories. Do not install packages; use scikit-learn if already available, otherwise use existing utilities.
+
+IMPLEMENTATION STEPS
+1. Read data_loader.py and clustering_utils.py to confirm available helpers and the prepared DataFrame schema (column names for the five platform indicators, streams, audio features, released_year, released_month).
+2. In platform_presence_archetypes.py:
+   - select_platform_indicator_cluster_count: standardize the five indicators, evaluate silhouette scores over a documented candidate k range (e.g., 2..10, bounded by sample size), and return the selected k plus the full k/silhouette table.
+   - assign_platform_presence_archetypes: fit KMeans on the standardized five indicators only, assign archetype_id per song, and return the frame with assignments. Restrict to rows with complete numeric values for all five indicators; report how many songs were included and excluded.
+   - characterize_platform_presence_archetypes: for each archetype compute size, median (and mean where useful) of the five platform indicators, median numeric streams (convert streams str to numeric first), median audio features, and median released_year and released_month. Return a per-archetype table.
+   - run_platform_presence_archetypes: orchestrate the above, write the two required evidence CSVs, and write the compact finding JSON to output/runs/spotify_plan_01/findings/R5_T2.json. The finding must state that only the five listed indicators were used for clustering and that in_deezer_playlists and in_shazam_charts were excluded, and that streams were used only for post-cluster characterization.
+3. Extend pipeline.py to dispatch T2 (and keep T1 working). Ensure --task-id T2 runs only T2.
+
+EVIDENCE ARTIFACTS (generate from actual execution; do not fabricate)
+- R5_T2_E01 (required): output/runs/spotify_plan_01/evidence/R5_T2/platform_archetype_characterization.csv, CSV, one row per archetype covering every archetype. Required columns exactly: archetype_id, archetype_size, in_spotify_playlists_median, in_spotify_charts_median, in_apple_playlists_median, in_apple_charts_median, in_deezer_charts_median, streams_median, bpm_median, danceability_pct_median, valence_pct_median, energy_pct_median, acousticness_pct_median, instrumentalness_pct_median, liveness_pct_median, speechiness_pct_median, released_year_median, released_month_median. Supports per-archetype characterization conclusions.
+- R5_T2_E02 (required): output/runs/spotify_plan_01/evidence/R5_T2/silhouette_scores.csv, CSV, one row per candidate k. Required columns exactly: k, silhouette_score. Documents the internal criterion for k selection.
+Do not create optional artifacts not declared. Do not truncate required files; include all archetypes and all evaluated k values. Use deterministic ordering (e.g., sort by archetype_id and by k).
+
+FINDING JSON (output/runs/spotify_plan_01/findings/R5_T2.json)
+Keep compact but complete: selected number of archetypes, the silhouette scores over the candidate k range, per-archetype sizes summing to the number of songs with complete numeric platform indicators, per-archetype median/mean platform indicators, numeric streams after conversion, median audio features, release year/month summaries, explicit confirmation of which columns were used vs excluded for clustering, counts of included/excluded songs, and references to the two evidence artifacts. Do not overwrite other tasks' findings.
+
+VALIDATION
+- Run the pipeline with --task-id T2 (e.g., python -m src.responsibilities.segmentation_archetype_analysis.pipeline --run-id spotify_plan_01 --responsibility-id R5 --task-id T2) and inspect the actual exit status.
+- Confirm both evidence CSVs exist with the exact required columns and that per-archetype sizes sum to the number of songs with complete numeric platform indicators.
+- Confirm the finding JSON exists and contains the required content.
+- Do not claim any check passed unless it actually ran and passed. If a required artifact cannot be generated, record it in errors and limitations and set status accordingly.
+
+RETURN VALUE
+Return a JSON object with at least: responsibility_id ("R5"), task_id ("T2"), status (completed|partial|blocked|failed), findings (object with actual results), evidence (array of source columns/counts/calculations/output references), evidence_artifacts (array of references to the two evidence files), checks (array of {name, passed, details}), execution (object with exit_code, files_created, files_modified, functions_added, functions_reused), artifacts (array of warehouse-relative paths), limitations (array), errors (array). Report real results honestly.

@@ -1,0 +1,265 @@
+{
+  "responsibility_id": "R3",
+  "objective": "Quantify and compare associations between audio features, release timing, artist participation, and platform playlist/chart indicators with Spotify streams and platform popularity outcomes, including robustness across release-year cohorts and artist-count groups, with explicit handling of numeric-coded string fields and missingness.",
+  "code_structure": [
+    {
+      "path": "src/responsibilities/association_analysis/__init__.py",
+      "purpose": "Package marker for the association analysis responsibility."
+    },
+    {
+      "path": "src/responsibilities/association_analysis/data_loader.py",
+      "purpose": "Responsibility-local loader that reads the raw Spotify songs CSV, coerces numeric-coded string fields (streams, in_deezer_playlists, in_shazam_charts, and other platform indicators) to numeric with tracking of conversion failures, and exposes a prepared DataFrame plus conversion metadata for all tasks."
+    },
+    {
+      "path": "src/responsibilities/association_analysis/association_metrics.py",
+      "purpose": "Responsibility-local shared statistical helpers: rank-based and Pearson correlation with confidence intervals, group-comparison effect sizes (e.g., Kruskal-Wallis, Cliff's delta or rank-biserial), multiple-comparison flagging, and missingness-aware pairwise association computation used by T1, T3, and T4."
+    },
+    {
+      "path": "src/responsibilities/association_analysis/audio_feature_associations.py",
+      "purpose": "Task T1 implementation: audio-feature vs popularity/engagement association screening with effect sizes, uncertainty, multiple-comparison flags, and missingness notes for key and in_shazam_charts."
+    },
+    {
+      "path": "src/responsibilities/association_analysis/release_artist_associations.py",
+      "purpose": "Task T2 implementation: release-timing and artist-count associations with streams and platform outcomes, including cohort definitions, group comparisons, and limitation reporting."
+    },
+    {
+      "path": "src/responsibilities/association_analysis/platform_indicator_associations.py",
+      "purpose": "Task T3 implementation: pairwise cross-platform indicator associations and their associations with streams, with scale/coding caveats and missingness handling."
+    },
+    {
+      "path": "src/responsibilities/association_analysis/stratified_audio_associations.py",
+      "purpose": "Task T4 implementation: stratified audio-feature vs streams associations across release-year cohorts and artist-count groups, with consistency and sensitivity flags."
+    },
+    {
+      "path": "src/responsibilities/association_analysis/pipeline.py",
+      "purpose": "Responsibility-level reproducible entry point accepting --run-id, --responsibility-id, and --task-id; dispatches to the requested task module, writes per-task findings to output/runs/<run_id>/findings/R3_<task_id>.json, and writes evidence artifacts under output/runs/<run_id>/evidence/R3_<task_id>/."
+    }
+  ],
+  "shared_files": [
+    "src/responsibilities/association_analysis/data_loader.py",
+    "src/responsibilities/association_analysis/association_metrics.py"
+  ],
+  "task_ownership": {
+    "T1": {
+      "functions": [
+        "screen_audio_features_vs_popularity",
+        "summarize_audio_feature_association_consistency",
+        "run_audio_feature_associations"
+      ],
+      "files": [
+        "src/responsibilities/association_analysis/audio_feature_associations.py"
+      ]
+    },
+    "T2": {
+      "functions": [
+        "define_release_year_cohorts",
+        "screen_release_timing_vs_outcomes",
+        "screen_artist_count_vs_outcomes",
+        "run_release_artist_associations"
+      ],
+      "files": [
+        "src/responsibilities/association_analysis/release_artist_associations.py"
+      ]
+    },
+    "T3": {
+      "functions": [
+        "compute_cross_platform_associations",
+        "compare_platform_indicators_vs_streams",
+        "run_platform_indicator_associations"
+      ],
+      "files": [
+        "src/responsibilities/association_analysis/platform_indicator_associations.py"
+      ]
+    },
+    "T4": {
+      "functions": [
+        "stratify_by_release_year_cohort",
+        "stratify_by_artist_count_group",
+        "screen_audio_features_vs_streams_by_stratum",
+        "assess_association_consistency_across_strata",
+        "run_stratified_audio_associations"
+      ],
+      "files": [
+        "src/responsibilities/association_analysis/stratified_audio_associations.py"
+      ]
+    }
+  },
+  "dependencies": {
+    "T1": [],
+    "T2": [],
+    "T3": [],
+    "T4": [
+      "T1"
+    ]
+  },
+  "acceptance_criteria": {
+    "T1": [
+      "Running pipeline.py with --task-id T1 writes output/runs/spotify_plan_01/findings/R3_T1.json containing association results for every audio feature listed in the task against streams and each platform outcome, with effect size, uncertainty interval, sample size, and multiple-comparison flag per pair.",
+      "The T1 finding explicitly reports the count and percentage of missing key and in_shazam_charts values used in the analysis and notes their effect on association estimates.",
+      "The T1 finding distinguishes non-trivial consistent associations from weak or noise-like ones using a stated threshold and cross-outcome consistency check.",
+      "The T1 evidence CSV lists every audio-feature × outcome association row with columns for feature, outcome, method, effect_size, ci_low, ci_high, n, and multiple_comparison_flag."
+    ],
+    "T2": [
+      "Running pipeline.py with --task-id T2 writes output/runs/spotify_plan_01/findings/R3_T2.json containing release-timing and artist-count association results with effect sizes and uncertainty where applicable.",
+      "The T2 finding reports the release-year cohort definitions used, the observed distribution of released_year, and sample sizes per cohort, month, day, and artist-count group.",
+      "The T2 finding explicitly states whether relationships are monotonic, group-specific, or weak, and reports limitations from uneven group sizes or sparse release-date combinations.",
+      "The T2 evidence CSV lists every release-timing and artist-count group comparison row with columns for grouping_variable, group, outcome, n, effect_size, and p_value."
+    ],
+    "T3": [
+      "Running pipeline.py with --task-id T3 writes output/runs/spotify_plan_01/findings/R3_T3.json containing pairwise cross-platform indicator associations and each indicator's association with streams, with effect sizes and uncertainty.",
+      "The T3 finding reports scale and coding caveats for each platform indicator (range, cardinality, string-to-numeric conversion counts) and missingness handling for in_shazam_charts and in_deezer_playlists.",
+      "The T3 finding identifies which cross-platform signals are most consistently associated with streams and states the direction and strength comparison.",
+      "The T3 evidence CSV lists every platform-indicator pair and platform-indicator vs streams association row with columns for indicator_a, indicator_b, method, effect_size, ci_low, ci_high, n, and missing_note."
+    ],
+    "T4": [
+      "Running pipeline.py with --task-id T4 writes output/runs/spotify_plan_01/findings/R3_T4.json containing stratified audio-feature vs streams associations across release-year cohorts and artist-count groups, with effect sizes and sample sizes per stratum.",
+      "The T4 finding explicitly flags associations that are inconsistent, weak, or sensitive to missing key values, and reports sample-size limitations per stratum.",
+      "The T4 finding compares effect-size direction and magnitude across strata and distinguishes stable associations from subgroup-specific or noise-like relationships.",
+      "The T4 evidence CSV lists every stratum × audio-feature association row with columns for stratum_type, stratum, feature, method, effect_size, n, and consistency_flag."
+    ]
+  },
+  "global_acceptance_criteria": [
+    "All four task findings are written to output/runs/spotify_plan_01/findings/R3_T1.json through R3_T4.json when pipeline.py is run for each task, and a full responsibility run produces all four.",
+    "No task writes to another task's finding or evidence path, and no code modifies files under data/raw/.",
+    "Numeric-coded string fields (streams, in_deezer_playlists, in_shazam_charts) are converted to numeric before association analysis, and conversion counts are reported in each relevant task finding.",
+    "Every declared evidence artifact exists at its declared path with the declared format and required columns after the corresponding task run.",
+    "Findings avoid causal language and explicitly note observational limitations."
+  ],
+  "common_rules": [
+    "Use workspace-relative paths only; never use absolute paths or '..'.",
+    "Read raw data only from data/raw/spotify-songs-2023.csv; do not modify raw files.",
+    "Reuse src/responsibilities/association_analysis/data_loader.py and association_metrics.py across tasks rather than duplicating conversion or statistical helpers.",
+    "Do not add new third-party dependencies; use pandas, numpy, and scipy if already available in the environment.",
+    "Keep primary finding JSON compact; place exhaustive per-pair or per-stratum tables in declared evidence CSVs.",
+    "Write all run-specific outputs beneath output/runs/spotify_plan_01/ only.",
+    "Do not create unit-test files or test directories."
+  ],
+  "evidence_artifacts": {
+    "T1": [
+      {
+        "artifact_id": "R3_T1_E01",
+        "path": "output/runs/spotify_plan_01/evidence/R3_T1/audio_feature_outcome_associations.csv",
+        "format": "csv",
+        "description": "Complete audio-feature × popularity-outcome association table covering all audio features and all streams/platform outcomes listed in T1, with effect sizes, confidence intervals, sample sizes, and multiple-comparison flags.",
+        "required_columns": [
+          "feature",
+          "outcome",
+          "method",
+          "effect_size",
+          "ci_low",
+          "ci_high",
+          "n",
+          "multiple_comparison_flag"
+        ],
+        "purpose": "Detailed supporting evidence for T1 association conclusions.",
+        "required": true
+      },
+      {
+        "artifact_id": "R3_T1_E02",
+        "path": "output/runs/spotify_plan_01/evidence/R3_T1/audio_feature_association_heatmap.png",
+        "format": "png",
+        "description": "Heatmap of audio-feature × outcome association effect sizes to visualize consistency across related outcomes.",
+        "required_columns": [],
+        "purpose": "Visual evidence supporting the consistency assessment in T1.",
+        "required": true
+      }
+    ],
+    "T2": [
+      {
+        "artifact_id": "R3_T2_E01",
+        "path": "output/runs/spotify_plan_01/evidence/R3_T2/release_artist_group_comparisons.csv",
+        "format": "csv",
+        "description": "Complete release-timing and artist-count group comparison table covering release-year cohorts, release months, release days, and artist-count groups against streams and platform outcomes.",
+        "required_columns": [
+          "grouping_variable",
+          "group",
+          "outcome",
+          "n",
+          "effect_size",
+          "p_value"
+        ],
+        "purpose": "Detailed supporting evidence for T2 group-comparison conclusions.",
+        "required": true
+      },
+      {
+        "artifact_id": "R3_T2_E02",
+        "path": "output/runs/spotify_plan_01/evidence/R3_T2/release_year_cohort_distribution.png",
+        "format": "png",
+        "description": "Distribution plot of released_year with cohort boundaries overlaid to document cohort definitions and sample sizes.",
+        "required_columns": [],
+        "purpose": "Visual evidence supporting cohort definition and limitation reporting in T2.",
+        "required": true
+      }
+    ],
+    "T3": [
+      {
+        "artifact_id": "R3_T3_E01",
+        "path": "output/runs/spotify_plan_01/evidence/R3_T3/platform_indicator_associations.csv",
+        "format": "csv",
+        "description": "Complete pairwise cross-platform indicator association table and each platform indicator's association with streams, including scale/coding and missingness notes.",
+        "required_columns": [
+          "indicator_a",
+          "indicator_b",
+          "method",
+          "effect_size",
+          "ci_low",
+          "ci_high",
+          "n",
+          "missing_note"
+        ],
+        "purpose": "Detailed supporting evidence for T3 cross-platform association conclusions.",
+        "required": true
+      },
+      {
+        "artifact_id": "R3_T3_E02",
+        "path": "output/runs/spotify_plan_01/evidence/R3_T3/platform_indicator_scale_summary.csv",
+        "format": "csv",
+        "description": "Scale and coding summary for each platform indicator: range, cardinality, string-to-numeric conversion counts, and missing counts.",
+        "required_columns": [
+          "indicator",
+          "min",
+          "max",
+          "unique_count",
+          "converted_count",
+          "missing_count"
+        ],
+        "purpose": "Supporting evidence for scale and coding caveats in T3.",
+        "required": true
+      }
+    ],
+    "T4": [
+      {
+        "artifact_id": "R3_T4_E01",
+        "path": "output/runs/spotify_plan_01/evidence/R3_T4/stratified_audio_associations.csv",
+        "format": "csv",
+        "description": "Complete stratum × audio-feature association table across release-year cohorts and artist-count groups, with effect sizes, sample sizes, and consistency flags.",
+        "required_columns": [
+          "stratum_type",
+          "stratum",
+          "feature",
+          "method",
+          "effect_size",
+          "n",
+          "consistency_flag"
+        ],
+        "purpose": "Detailed supporting evidence for T4 stratified association conclusions.",
+        "required": true
+      },
+      {
+        "artifact_id": "R3_T4_E02",
+        "path": "output/runs/spotify_plan_01/evidence/R3_T4/stratum_sample_sizes.csv",
+        "format": "csv",
+        "description": "Sample sizes and missing-key counts for every release-year cohort and artist-count stratum used in T4.",
+        "required_columns": [
+          "stratum_type",
+          "stratum",
+          "n",
+          "missing_key_count"
+        ],
+        "purpose": "Supporting evidence for sample-size and missingness limitation reporting in T4.",
+        "required": true
+      }
+    ]
+  },
+  "data_outputs": {}
+}

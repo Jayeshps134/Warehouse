@@ -1,0 +1,53 @@
+You are implementing task T4 of responsibility R3 in the warehouse workspace. Do not implement or answer any other task (T1, T2, T3) beyond what is strictly needed to reuse their shared helpers.
+
+TASK ID: T4
+RESPONSIBILITY ID: R3
+RUN ID: spotify_plan_01
+
+ANALYTICAL OBJECTIVE
+Question: Do associations between audio features and Spotify streams remain consistent across release-year cohorts and artist-count groups, or are they driven by specific subgroups?
+
+Deliverable: Stratify the songs by released_year cohorts supported by the observed distribution and by artist_count groups, then quantify associations between streams and audio features (bpm, danceability_%, valence_%, energy_%, acousticness_%, instrumentalness_%, liveness_%, speechiness_%, plus key and mode where available). Use appropriate correlation or rank-based association measures and group comparisons, compare effect sizes and directions across strata, and report sample-size limitations. Explicitly flag associations that are inconsistent, weak, or sensitive to missing key values, and avoid causal interpretation.
+
+Coverage to satisfy:
+- Assess robustness of audio-feature vs streams associations across release-year cohorts.
+- Assess consistency of audio-feature vs streams associations across artist-count groups.
+- Distinguish stable associations from subgroup-specific or noise-like relationships.
+- Report sensitivity to small subgroup sizes and missing audio metadata (especially key).
+
+Profile evidence to verify (not to force): released_year spans 1930-2023 with median ~2022 (imbalanced); artist_count ranges 1-8 with median 1; key has ~95 missing values (~9.97%); streams is a central popularity outcome. Confirm these against the actual data and report discrepancies rather than reproducing them blindly.
+
+FILES AND OWNERSHIP
+- Owned file to create: src/responsibilities/association_analysis/stratified_audio_associations.py (does not yet exist in the snapshot; create it directly with write_file).
+- Owned functions to implement in that file: stratify_by_release_year_cohort, stratify_by_artist_count_group, screen_audio_features_vs_streams_by_stratum, assess_association_consistency_across_strata, run_stratified_audio_associations.
+- Shared files to reuse (do not duplicate logic): src/responsibilities/association_analysis/data_loader.py (load_prepared_songs) and src/responsibilities/association_analysis/association_metrics.py (spearman_with_ci, pearson_with_ci, group_comparison, bh_fdr_flags, pairwise_association, cliffs_delta, kruskal_epsilon_squared, fisher_ci, spearman_ci).
+- Dependency T1: reuse the audio-feature list and any consistency-threshold conventions from src/responsibilities/association_analysis/audio_feature_associations.py (screen_audio_features_vs_popularity, summarize_audio_feature_association_consistency). Read that file before writing T4 so thresholds and feature lists stay consistent; do not modify it.
+- Orchestration: src/responsibilities/association_analysis/pipeline.py already exists and dispatches by --task-id. Read it before editing. Extend it minimally so that --task-id T4 dispatches to run_stratified_audio_associations and writes findings to output/runs/spotify_plan_01/findings/R3_T4.json. Preserve existing T1/T2/T3 behavior; do not change their output paths or logic.
+- Raw data: read only from data/raw/spotify-songs-2023.csv via the shared loader. Do not modify raw files. Do not add third-party dependencies; use pandas, numpy, scipy if already available, plus the existing pure-python helpers in association_metrics.py.
+- Do not create unit tests or test directories. Do not write outside output/runs/spotify_plan_01/ for run outputs.
+
+IMPLEMENTATION STEPS
+1. Read src/responsibilities/association_analysis/data_loader.py, association_metrics.py, audio_feature_associations.py, and pipeline.py to understand the prepared DataFrame schema, numeric coercion tracking, and existing dispatch pattern. Read only these specific files; do not perform a workspace-wide inventory.
+2. In stratified_audio_associations.py implement:
+   - stratify_by_release_year_cohort(df): define defensible released_year cohorts from the observed distribution (e.g., quantile- or era-based bins with documented boundaries and minimum sample sizes). Return a DataFrame with a cohort label column and a cohort-definition summary (boundaries, n per cohort).
+   - stratify_by_artist_count_group(df): group artist_count into defensible groups (e.g., solo vs. small ensemble vs. larger, or explicit bins) with documented boundaries and n per group.
+   - screen_audio_features_vs_streams_by_stratum(df, strata): for each stratum and each audio feature (bpm, danceability_%, valence_%, energy_%, acousticness_%, instrumentalness_%, liveness_%, speechiness_%, plus key and mode where available), compute a rank-based association with streams (Spearman with CI via spearman_with_ci) and, for key/mode, group comparisons (group_comparison / kruskal_epsilon_squared / cliffs_delta). Record method, effect_size, ci_low, ci_high, n, and missing counts per feature/stratum. Skip or flag strata below a stated minimum n.
+   - assess_association_consistency_across_strata(rows): compare effect-size direction and magnitude across strata per feature; assign a consistency_flag (e.g., stable, direction_inconsistent, magnitude_inconsistent, weak_or_noise, insufficient_n) using stated thresholds; flag sensitivity to missing key values.
+   - run_stratified_audio_associations(run_id, responsibility_id, task_id): orchestrate the above, write the two evidence CSVs, and write the compact findings JSON to output/runs/spotify_plan_01/findings/R3_T4.json.
+3. Ensure numeric-coded string fields (streams, in_deezer_playlists, in_shazam_charts) are already coerced by the shared loader; if not, coerce via the loader's tracking mechanism and report conversion counts in the finding.
+4. Avoid causal language throughout findings and evidence.
+
+EVIDENCE ARTIFACTS (mandatory, generated from actual execution)
+- R3_T4_E01: output/runs/spotify_plan_01/evidence/R3_T4/stratified_audio_associations.csv (CSV). Complete stratum x audio-feature association table across release-year cohorts and artist-count groups. Required columns: stratum_type, stratum, feature, method, effect_size, n, consistency_flag. Include every stratum x feature row in scope; do not truncate. Deterministic ordering (e.g., by stratum_type, stratum, feature). Supports the consistency and subgroup conclusions.
+- R3_T4_E02: output/runs/spotify_plan_01/evidence/R3_T4/stratum_sample_sizes.csv (CSV). Sample sizes and missing-key counts for every release-year cohort and artist-count stratum used. Required columns: stratum_type, stratum, n, missing_key_count. Supports sample-size and missingness limitation reporting.
+If either artifact cannot be generated, report the failure in errors and limitations, do not claim the file exists, and set status accordingly.
+
+FINDINGS JSON (compact)
+Write output/runs/spotify_plan_01/findings/R3_T4.json containing: cohort and artist-count group definitions with boundaries and n; per-feature consistency summary (stable vs subgroup-specific vs weak/noise) with effect sizes and directions across strata; explicit flags for inconsistent, weak, or key-missingness-sensitive associations; sample-size limitations per stratum; missing key counts; conversion counts for numeric-coded string fields; evidence artifact references; and observational (non-causal) limitations. Keep it compact; put exhaustive per-stratum rows in the evidence CSVs.
+
+VALIDATION
+- Run the actual pipeline: python -m src.responsibilities.association_analysis.pipeline --run-id spotify_plan_01 --responsibility-id R3 --task-id T4 (or the equivalent invocation the existing pipeline.py supports). Inspect exit status and confirm both evidence CSVs and the findings JSON exist at the declared paths with the required columns and non-empty content.
+- Verify T1/T2/T3 outputs are not overwritten and raw data is unmodified.
+- Do not create or run unit tests. Report real results only; if execution or validation fails, report honestly.
+
+RETURN a strict JSON object with fields: responsibility_id, task_id, status (completed|partial|blocked|failed), findings (object with actual results), evidence (array of source columns, counts, calculations, output references), evidence_artifacts (array of references to the two evidence files), checks (array of {name, passed, details}), execution (object with exit_code, files_created, files_modified, functions_added, functions_reused), artifacts (array of warehouse-relative paths), limitations (array), errors (array).

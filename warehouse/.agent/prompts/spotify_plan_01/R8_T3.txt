@@ -1,0 +1,45 @@
+You are implementing task T3 of responsibility R8 (model evaluation and validation) in the warehouse workspace. Run ID: spotify_plan_01. Task ID: T3. Responsibility ID: R8.
+
+ANALYTICAL OBJECTIVE
+Audit the features used by each R7 candidate model for potential target leakage, especially contemporaneous platform popularity and chart/playlist metrics (in_spotify_playlists, in_spotify_charts, in_apple_playlists, in_apple_charts, in_deezer_playlists, in_deezer_charts, in_shazam_charts) when the outcome is streams or another popularity measure. Re-evaluate performance with and without potentially leaky features. Additionally, use group-aware train/test splits or grouped cross-validation by artist(s)_name or track_name to prevent repeated songs or artists from appearing in both training and evaluation sets, and compare the resulting performance against standard random splits. Coverage required: (1) target leakage risk assessment, (2) group leakage from repeated artists or tracks, (3) sensitivity of performance to leakage-mitigating feature exclusion and grouped validation.
+
+Profile evidence to verify (not to reproduce blindly): the dataset has 953 rows but only 943 unique track_name values and 645 unique artist(s)_name values, with top artists appearing up to 34 times, indicating repeated artists/tracks that can cause group leakage in random splits; streams is reported as a string dtype with 949 unique values, so target preparation must be verified before leakage and validation checks. Report any discrepancies you actually observe rather than forcing results to match.
+
+FILES AND OWNERSHIP
+- Implement the task in src/responsibilities/model_evaluation_validation/leakage_audit.py. This file does NOT exist in the current snapshot; create it directly at that path with write_file (write_file creates missing parent directories). Do not repeatedly list the parent directory.
+- Owned functions to implement in leakage_audit.py: audit_target_leakage_features, reevaluate_without_leaky_features, compare_random_vs_grouped_splits, summarize_leakage_sensitivity, run_leakage_audit.
+- Reuse existing shared modules in the same package: src/responsibilities/model_evaluation_validation/data_loader.py (load_analysis_frame, resolve_r7_outcomes, resolve_model_artifact_references, findings_dir), evaluation_metrics.py (metrics_for_outcome_type, compute_metrics, summarize_fold_values), validation_protocol.py (make_repeated_cv, iter_repeated_cv_splits, make_held_out_split, iter_group_cv_splits, protocol_description). Read these three files before implementing so you call their actual signatures correctly. Also read src/responsibilities/model_evaluation_validation/baseline_comparison.py and overfitting_stability.py to reuse their preprocessing/model-construction patterns (e.g., _build_preprocessor, _make_model, _xy, _inverse_transform) rather than duplicating them; import or factor shared helpers instead of copying.
+- Reuse R7 artifacts: read the R7 findings under output/runs/spotify_plan_01/findings/ (R7_T1..R7_T4 as produced) via data_loader.resolve_r7_outcomes and resolve_model_artifact_references to obtain the outcome definition, predictor specification, and candidate model artifacts. Do not refit models outside the evaluation protocol; refit only within the evaluation splits using the R7-specified model families and hyperparameters.
+- Update src/responsibilities/model_evaluation_validation/pipeline.py so it accepts --run-id, --responsibility-id, and --task-id, dispatches to run_leakage_audit when --task-id T3, and writes only this task's findings. Preserve existing behavior for other task IDs. Read pipeline.py before editing.
+- Do not modify raw data under data/raw/. Do not create unit tests or test directories. Do not implement T1, T2, or T4.
+
+IMPLEMENTATION STEPS
+1. Load the analysis frame and resolve the R7 outcome (regression or classification) and the R7 predictor set per candidate model. Verify target preparation (e.g., streams parsed from string to numeric) and record the observed dtype/parse outcome.
+2. audit_target_leakage_features: for every feature used by any R7 model, assign a leakage_risk classification (e.g., high/medium/low/none) with a rationale. Explicitly flag the contemporaneous platform popularity/chart/playlist metrics listed above as high risk when the outcome is streams or another popularity measure. Produce one row per audited feature.
+3. reevaluate_without_leaky_features: for each candidate model, evaluate under the shared validation protocol on (a) the full R7 feature set and (b) a leakage-mitigated feature set with high-risk features removed. Use outcome-appropriate metrics from evaluation_metrics.metrics_for_outcome_type. Record per-model, per-metric, per-feature-set values.
+4. compare_random_vs_grouped_splits: evaluate each candidate model under (a) standard random splits (repeated CV / held-out) and (b) group-aware splits by artist(s)_name and separately by track_name using validation_protocol.iter_group_cv_splits. Record the group definition, number of groups, and split counts. Report per-model, per-metric, per-split-strategy values.
+5. summarize_leakage_sensitivity: compute the performance deltas (full vs leakage-mitigated feature set; random vs grouped splits) per model and metric, and state the main conclusions, including any cases where performance drops materially when leakage is addressed.
+6. run_leakage_audit: orchestrate the above, write the finding JSON and evidence artifacts, and return the structured result object.
+
+EVIDENCE ARTIFACTS (all mandatory; generate from actual execution results; do not fabricate records, counts, or coverage; do not truncate; use deterministic ordering and preserve column names/dtypes)
+- R8_T3_E01: output/runs/spotify_plan_01/evidence/R8_T3/leakage_feature_audit.csv (csv). Audit of each feature used by R7 models with leakage-risk classification and rationale. Required columns: feature, leakage_risk, rationale. Supports the target-leakage risk assessment conclusion.
+- R8_T3_E02: output/runs/spotify_plan_01/evidence/R8_T3/leakage_sensitivity_metrics.csv (csv). Per-model, per-metric, per-split-strategy, per-feature-set performance values. Required columns: model, metric, split_strategy, feature_set, value. Supports the leakage-mitigating re-evaluation and grouped-split comparison conclusion.
+- R8_T3_E03: output/runs/spotify_plan_01/evidence/R8_T3/leakage_sensitivity_plot.png (png). Plot of performance differences across feature sets and split strategies. Supports the leakage sensitivity conclusion.
+If any required artifact cannot be generated, record the failure in errors and limitations, do not claim the file exists, and set status accordingly.
+
+FINDINGS
+Write output/runs/spotify_plan_01/findings/R8_T3.json. It must be compact but complete: list each audited feature with its leakage-risk classification and rationale referencing contemporaneous platform popularity/chart/playlist metrics; report performance with and without potentially leaky features for each candidate model and metric; report performance under random splits versus group-aware splits by artist(s)_name and track_name, including the group definition and split counts; include key deltas, main conclusions, important exceptions, validation/check outcomes, limitations, and evidence artifact references. Do not overwrite other tasks' findings or prior runs.
+
+ACCEPTANCE CRITERIA
+- R8_T3.json exists and lists each audited feature with leakage-risk classification and rationale.
+- R8_T3.json reports performance with and without potentially leaky features per candidate model and metric.
+- R8_T3.json reports random-split versus group-aware-split performance by artist(s)_name and track_name, with group definition and split counts.
+- leakage_sensitivity_metrics.csv has columns model, metric, split_strategy, feature_set, value.
+- leakage_sensitivity_plot.png visualizes performance differences across feature sets and split strategies.
+- leakage_feature_audit.csv has columns feature, leakage_risk, rationale.
+
+VALIDATION
+Run the actual pipeline entry point, e.g. `python -m src.responsibilities.model_evaluation_validation.pipeline --run-id spotify_plan_01 --responsibility-id R8 --task-id T3`, inspect the real exit status, and confirm the finding JSON and all three evidence artifacts were written. Do not create or invoke unit-test frameworks. If execution or validation fails, report it honestly.
+
+RETURN VALUE
+Return a JSON object with at least: responsibility_id ("R8"), task_id ("T3"), status (completed|partial|blocked|failed), findings (object with actual calculated/observed results), evidence (array of source columns, counts, calculations, or output references), evidence_artifacts (array of references to detailed evidence files), checks (array of {name, passed, details}), execution (object with exit_code, files_created, files_modified, functions_added, functions_reused), artifacts (array of warehouse-relative paths), limitations (array), errors (array). Report the real result; never claim a check passed unless it actually ran and passed.

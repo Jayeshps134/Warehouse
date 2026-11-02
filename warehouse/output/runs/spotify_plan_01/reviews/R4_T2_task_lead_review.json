@@ -1,0 +1,994 @@
+{
+  "task_ref": {
+    "run_id": "spotify_plan_01",
+    "responsibility_id": "R4",
+    "task_id": "T2"
+  },
+  "prompt_source": "cto_generated",
+  "prompt_artifact": ".agent/prompts/spotify_plan_01/R4_T2.txt",
+  "ready_to_proceed": true,
+  "final_review": {
+    "review_type": "requirements_coverage_only",
+    "task_ref": {
+      "run_id": "spotify_plan_01",
+      "responsibility_id": "R4",
+      "task_id": "T2"
+    },
+    "review_status": "coverage_complete",
+    "summary": "The T2 result reports all required deliverables: the eight derived release-timing features, the max observed release year (2023), per-check consistency validation with rows_checked/rows_failing, missingness and out-of-range diagnostics for the three source fields, the processed dataset path, and references to both required evidence artifacts (R4_T2_E01, R4_T2_E02) with matching paths, formats, and required columns. Deterministic pre-checks report no identity or evidence-artifact issues, and the evidence validation report is valid. No missing, incomplete, ambiguous, or conflicting items were found for the current task. Global criteria that depend on T1/T3/T4 or a full responsibility run are deferred.",
+    "expected_deliverables": [
+      {
+        "name": "Derived release-timing features",
+        "requirement": "release_year, release_month, release_day, quarter, season, release_age (relative to max observed year 2023), month_sin, month_cos derived and present in output.",
+        "status": "present",
+        "evidence_refs": [
+          "$.findings.derived_features",
+          "$.findings.max_observed_release_year",
+          "$.findings.max_year_matches_expected_2023",
+          "$.evidence.calculations"
+        ],
+        "details": "All eight features listed; max observed year reported as 2023 with match flag; formulas documented."
+      },
+      {
+        "name": "Internal-consistency validation",
+        "requirement": "Quarter matches month, season matches month, release_age equals max_year minus released_year for every row; inconsistencies reported with row counts.",
+        "status": "present",
+        "evidence_refs": [
+          "$.findings.consistency_checks",
+          "$.checks",
+          "$.findings.season_mapping",
+          "$.findings.quarter_mapping"
+        ],
+        "details": "Three checks reported with rows_checked=953 and rows_failing=0 each; season and quarter mappings documented."
+      },
+      {
+        "name": "Release-timing feature specification",
+        "requirement": "Document each derived feature's definition, dtype, and intended modeling use.",
+        "status": "present",
+        "evidence_refs": [
+          "$.evidence_artifacts[0]",
+          "$.checks[3]"
+        ],
+        "details": "R4_T2_E01 declared with required columns feature, definition, dtype, intended_use and record_count 8; deterministic evidence validation reports no issues."
+      },
+      {
+        "name": "Processed dataset",
+        "requirement": "Write derived release-timing features to data/processed/ with a transformation-descriptive filename.",
+        "status": "present",
+        "evidence_refs": [
+          "$.findings.processed_dataset_path",
+          "$.execution.files_created",
+          "$.artifacts"
+        ],
+        "details": "Path reported as data/processed/spotify_songs_release_timing_features.csv; does not reuse raw filename and does not overwrite the T1 processed dataset."
+      },
+      {
+        "name": "Task finding JSON",
+        "requirement": "Compact finding at output/runs/spotify_plan_01/findings/R4_T2.json referencing detailed evidence artifacts.",
+        "status": "present",
+        "evidence_refs": [
+          "$.findings.evidence_artifact_ids",
+          "$.findings.evidence_artifact_paths",
+          "$.evidence.output_references",
+          "$.execution.files_created"
+        ],
+        "details": "Finding path reported; both artifact IDs and paths referenced."
+      },
+      {
+        "name": "Evidence artifact R4_T2_E01",
+        "requirement": "CSV at output/runs/spotify_plan_01/evidence/R4_T2/release_timing_feature_specification.csv with columns feature, definition, dtype, intended_use covering all eight derived features.",
+        "status": "present",
+        "evidence_refs": [
+          "$.evidence_artifacts[0]"
+        ],
+        "details": "Path, format, columns, record_count, and purpose reported; deterministic evidence validation reports no issues."
+      },
+      {
+        "name": "Evidence artifact R4_T2_E02",
+        "requirement": "CSV at output/runs/spotify_plan_01/evidence/R4_T2/consistency_validation.csv with columns check_name, rows_checked, rows_failing, example_failing_rows including at least the three required checks.",
+        "status": "present",
+        "evidence_refs": [
+          "$.evidence_artifacts[1]",
+          "$.checks[4]"
+        ],
+        "details": "Path, format, columns, record_count 3, and purpose reported; deterministic evidence validation reports no issues."
+      }
+    ],
+    "criteria": [
+      {
+        "criterion_id": "T2-AC1",
+        "source": "task contract acceptance_criteria.T2",
+        "requirement": "release_year, release_month, release_day, quarter, season, release_age (relative to max observed release year 2023), and cyclical month encodings (sin/cos) are derived and present in the output.",
+        "status": "present",
+        "evidence_refs": [
+          "$.findings.derived_features",
+          "$.findings.max_observed_release_year",
+          "$.findings.max_year_matches_expected_2023"
+        ],
+        "details": "All eight features listed; max observed year 2023 reported.",
+        "required_action": ""
+      },
+      {
+        "criterion_id": "T2-AC2",
+        "source": "task contract acceptance_criteria.T2",
+        "requirement": "Internal-consistency validation confirms quarter matches month, season matches month, and release_age equals 2023 minus released_year for every row; any inconsistency is reported with row counts.",
+        "status": "present",
+        "evidence_refs": [
+          "$.findings.consistency_checks",
+          "$.checks[0]",
+          "$.checks[1]",
+          "$.checks[2]"
+        ],
+        "details": "Three checks reported with rows_checked and rows_failing; zero failures reported.",
+        "required_action": ""
+      },
+      {
+        "criterion_id": "T2-AC3",
+        "source": "task contract acceptance_criteria.T2",
+        "requirement": "A release-timing feature specification is produced documenting each derived feature's definition, dtype, and intended modeling use.",
+        "status": "present",
+        "evidence_refs": [
+          "$.evidence_artifacts[0]",
+          "$.checks[3]"
+        ],
+        "details": "R4_T2_E01 declared with required columns and 8 rows.",
+        "required_action": ""
+      },
+      {
+        "criterion_id": "T2-AC4",
+        "source": "task contract acceptance_criteria.T2",
+        "requirement": "A processed dataset with derived release-timing features is written to data/processed/ with a transformation-descriptive filename.",
+        "status": "present",
+        "evidence_refs": [
+          "$.findings.processed_dataset_path",
+          "$.execution.files_created"
+        ],
+        "details": "Path reported as data/processed/spotify_songs_release_timing_features.csv.",
+        "required_action": ""
+      },
+      {
+        "criterion_id": "T2-AC5",
+        "source": "task contract acceptance_criteria.T2",
+        "requirement": "The task finding JSON at output/runs/spotify_plan_01/findings/R4_T2.json is compact and references the detailed evidence artifacts.",
+        "status": "present",
+        "evidence_refs": [
+          "$.findings.evidence_artifact_ids",
+          "$.findings.evidence_artifact_paths",
+          "$.evidence.output_references"
+        ],
+        "details": "Both artifact IDs and paths referenced; finding path reported.",
+        "required_action": ""
+      },
+      {
+        "criterion_id": "T2-PROMPT-MISSINGNESS",
+        "source": "task prompt",
+        "requirement": "Report missingness counts for source fields and any out-of-range values as discrepancies rather than adjusting them.",
+        "status": "present",
+        "evidence_refs": [
+          "$.findings.source_field_diagnostics",
+          "$.findings.derived_feature_missing_counts",
+          "$.findings.discrepancies_vs_profile"
+        ],
+        "details": "Missing and out-of-range counts reported per source field; discrepancies vs profile stated.",
+        "required_action": ""
+      },
+      {
+        "criterion_id": "T2-PROMPT-SEASON-QUARTER",
+        "source": "task prompt",
+        "requirement": "Use explicit, documented quarter and season mappings and state them in the specification.",
+        "status": "present",
+        "evidence_refs": [
+          "$.findings.season_mapping",
+          "$.findings.quarter_mapping",
+          "$.evidence.calculations"
+        ],
+        "details": "Quarter and meteorological season mappings documented.",
+        "required_action": ""
+      },
+      {
+        "criterion_id": "T2-PROMPT-EVIDENCE-REFS",
+        "source": "task prompt",
+        "requirement": "Evidence artifact references include artifact_id, path, format, description, columns, record_count, and purpose.",
+        "status": "present",
+        "evidence_refs": [
+          "$.evidence_artifacts[0]",
+          "$.evidence_artifacts[1]"
+        ],
+        "details": "Both references include all required fields.",
+        "required_action": ""
+      },
+      {
+        "criterion_id": "T2-PROMPT-EXECUTION",
+        "source": "task prompt",
+        "requirement": "Report execution metadata: exit_code, files_created, files_modified, functions_added, functions_reused.",
+        "status": "present",
+        "evidence_refs": [
+          "$.execution"
+        ],
+        "details": "All execution fields reported; exit_code 0 claimed.",
+        "required_action": ""
+      },
+      {
+        "criterion_id": "T2-PROMPT-RETURN-SHAPE",
+        "source": "task prompt",
+        "requirement": "Return strict JSON with responsibility_id, task_id, status, findings, evidence, evidence_artifacts, checks, execution, artifacts, limitations, errors.",
+        "status": "present",
+        "evidence_refs": [
+          "$.responsibility_id",
+          "$.task_id",
+          "$.status",
+          "$.findings",
+          "$.evidence",
+          "$.evidence_artifacts",
+          "$.checks",
+          "$.execution",
+          "$.artifacts",
+          "$.limitations",
+          "$.errors"
+        ],
+        "details": "All required top-level fields present.",
+        "required_action": ""
+      },
+      {
+        "criterion_id": "T2-IDENTITY",
+        "source": "common rule / deterministic pre-check",
+        "requirement": "Result identifies responsibility R4 and task T2 with no identity mismatch.",
+        "status": "present",
+        "evidence_refs": [
+          "$.responsibility_id",
+          "$.task_id"
+        ],
+        "details": "Deterministic pre-check reports no identity issues.",
+        "required_action": ""
+      },
+      {
+        "criterion_id": "T2-EVIDENCE-VALIDATION",
+        "source": "deterministic evidence validation report",
+        "requirement": "Declared required evidence artifacts are present and structurally valid.",
+        "status": "present",
+        "evidence_refs": [
+          "$.evidence_artifacts"
+        ],
+        "details": "Evidence validation report: valid=true, required_valid=true, no issues.",
+        "required_action": ""
+      },
+      {
+        "criterion_id": "T2-DATA-OUTPUTS",
+        "source": "task contract data_outputs",
+        "requirement": "Contract data_outputs entries for T2 must be reported in processed_datasets.",
+        "status": "not_applicable",
+        "evidence_refs": [],
+        "details": "Contract data_outputs is empty; no processed_datasets requirement applies.",
+        "required_action": ""
+      },
+      {
+        "criterion_id": "T2-SCOPE",
+        "source": "task prompt / task_ownership",
+        "requirement": "Only T2-owned functions and files are implemented; no T1/T3/T4 work performed.",
+        "status": "present",
+        "evidence_refs": [
+          "$.execution.functions_added",
+          "$.execution.files_modified",
+          "$.artifacts"
+        ],
+        "details": "Functions added match T2 ownership; files modified are T2 module and pipeline.py (permitted by prompt).",
+        "required_action": ""
+      }
+    ],
+    "missing_items": [],
+    "deferred_global_requirements": [
+      "All four task findings (R4_T1 through R4_T4) exist after a full responsibility run — depends on T1, T3, T4.",
+      "Every declared evidence artifact across all tasks exists at its declared path with required columns — only T2 artifacts assessed here; T1/T3/T4 artifacts deferred.",
+      "Every processed dataset across all tasks is under data/processed/ with transformation-descriptive filenames and no writes to data/raw/ — only T2 dataset assessed here.",
+      "pipeline.py accepts --run-id, --responsibility-id, --task-id and executes only the requested task for a task-scoped run — T2 dispatch claimed; full multi-task behavior deferred.",
+      "No unit-test files or test directories created and no opaque task-ID-named source files — only T2 scope assessed here.",
+      "data_loader.py is the single shared loader used by all four task modules — T2 reuse claimed; cross-task usage deferred."
+    ],
+    "repair_instructions": [],
+    "review_errors": [],
+    "independent_code_verification": false,
+    "independent_numeric_verification": false
+  },
+  "review_history": [
+    {
+      "review_type": "requirements_coverage_only",
+      "task_ref": {
+        "run_id": "spotify_plan_01",
+        "responsibility_id": "R4",
+        "task_id": "T2"
+      },
+      "review_status": "needs_changes",
+      "summary": "The T2 result reports the required derived features, consistency checks, season/quarter mappings, missingness diagnostics, processed dataset path, and execution metadata. However, the evidence_artifacts array contains bare path strings rather than structured objects with artifact_id, path, format, description, columns, record_count, and purpose. The deterministic evidence validation confirms both required artifacts (R4_T2_E01, R4_T2_E02) are unreferenced and the entries are invalid references. The finding also does not explicitly reference the two required evidence artifacts in a structured way. These are report-completeness gaps requiring targeted repair.",
+      "expected_deliverables": [
+        {
+          "name": "Derived release-timing features",
+          "requirement": "release_year, release_month, release_day, quarter, season, release_age, month_sin, month_cos derived and present in output.",
+          "status": "present",
+          "evidence_refs": [
+            "$.findings.derived_features",
+            "$.findings.derived_feature_missing_counts"
+          ],
+          "details": "All eight derived features are listed with zero missing counts reported."
+        },
+        {
+          "name": "Internal-consistency validation",
+          "requirement": "Quarter matches month, season matches month, release_age equals max_year minus released_year, with row counts and any failures reported.",
+          "status": "present",
+          "evidence_refs": [
+            "$.findings.consistency_checks",
+            "$.checks"
+          ],
+          "details": "Three checks reported with rows_checked=953 and rows_failing=0 each."
+        },
+        {
+          "name": "Release-timing feature specification",
+          "requirement": "Specification documenting each derived feature's definition, dtype, and intended modeling use.",
+          "status": "incomplete",
+          "evidence_refs": [
+            "$.evidence_artifacts",
+            "$.evidence.output_references"
+          ],
+          "details": "The specification is claimed as an evidence CSV path, but the result does not include a structured evidence_artifacts object with artifact_id, format, description, columns, record_count, and purpose, and the deterministic validation reports R4_T2_E01 as missing_reference."
+        },
+        {
+          "name": "Processed dataset",
+          "requirement": "Processed dataset with derived release-timing features written to data/processed/ with a transformation-descriptive filename.",
+          "status": "present",
+          "evidence_refs": [
+            "$.findings.processed_dataset_path",
+            "$.execution.files_created"
+          ],
+          "details": "Path data/processed/spotify_songs_release_timing_features.csv is reported; existence not independently verified."
+        },
+        {
+          "name": "Task finding JSON",
+          "requirement": "Compact finding at output/runs/spotify_plan_01/findings/R4_T2.json referencing detailed evidence artifacts.",
+          "status": "incomplete",
+          "evidence_refs": [
+            "$.evidence.output_references",
+            "$.evidence_artifacts"
+          ],
+          "details": "Finding path is reported, but structured references to the two required evidence artifacts are absent; deterministic validation flags missing_reference for both."
+        },
+        {
+          "name": "Evidence artifact R4_T2_E01",
+          "requirement": "CSV at output/runs/spotify_plan_01/evidence/R4_T2/release_timing_feature_specification.csv with columns feature, definition, dtype, intended_use.",
+          "status": "incomplete",
+          "evidence_refs": [
+            "$.evidence_artifacts[0]",
+            "$.evidence.output_references[1]"
+          ],
+          "details": "Path is mentioned as a bare string; no structured reference object with artifact_id, format, description, columns, record_count, purpose. Deterministic validation reports missing_reference."
+        },
+        {
+          "name": "Evidence artifact R4_T2_E02",
+          "requirement": "CSV at output/runs/spotify_plan_01/evidence/R4_T2/consistency_validation.csv with columns check_name, rows_checked, rows_failing, example_failing_rows.",
+          "status": "incomplete",
+          "evidence_refs": [
+            "$.evidence_artifacts[1]",
+            "$.evidence.output_references[2]"
+          ],
+          "details": "Path is mentioned as a bare string; no structured reference object with artifact_id, format, description, columns, record_count, purpose. Deterministic validation reports missing_reference."
+        }
+      ],
+      "criteria": [
+        {
+          "criterion_id": "T2-AC1",
+          "source": "task contract acceptance_criteria.T2",
+          "requirement": "release_year, release_month, release_day, quarter, season, release_age (relative to max observed release year 2023), and cyclical month encodings (sin/cos) are derived and present in the output.",
+          "status": "present",
+          "evidence_refs": [
+            "$.findings.derived_features",
+            "$.findings.max_observed_release_year",
+            "$.findings.derived_feature_missing_counts"
+          ],
+          "details": "All eight features listed; max observed year reported as 2023.",
+          "required_action": ""
+        },
+        {
+          "criterion_id": "T2-AC2",
+          "source": "task contract acceptance_criteria.T2",
+          "requirement": "Internal-consistency validation confirms quarter matches month, season matches month, and release_age equals 2023 minus released_year for every row; any inconsistency is reported with row counts.",
+          "status": "present",
+          "evidence_refs": [
+            "$.findings.consistency_checks",
+            "$.checks"
+          ],
+          "details": "Three checks with rows_checked and rows_failing reported.",
+          "required_action": ""
+        },
+        {
+          "criterion_id": "T2-AC3",
+          "source": "task contract acceptance_criteria.T2",
+          "requirement": "A release-timing feature specification is produced documenting each derived feature's definition, dtype, and intended modeling use.",
+          "status": "incomplete",
+          "evidence_refs": [
+            "$.evidence_artifacts",
+            "$.evidence.output_references"
+          ],
+          "details": "Specification is claimed via a bare path string only; no structured evidence reference with required fields; deterministic validation reports missing_reference for R4_T2_E01.",
+          "required_action": ""
+        },
+        {
+          "criterion_id": "T2-AC4",
+          "source": "task contract acceptance_criteria.T2",
+          "requirement": "A processed dataset with derived release-timing features is written to data/processed/ with a transformation-descriptive filename.",
+          "status": "present",
+          "evidence_refs": [
+            "$.findings.processed_dataset_path",
+            "$.execution.files_created"
+          ],
+          "details": "Path reported; existence not independently verified.",
+          "required_action": ""
+        },
+        {
+          "criterion_id": "T2-AC5",
+          "source": "task contract acceptance_criteria.T2",
+          "requirement": "The task finding JSON at output/runs/spotify_plan_01/findings/R4_T2.json is compact and references the detailed evidence artifacts.",
+          "status": "incomplete",
+          "evidence_refs": [
+            "$.evidence.output_references",
+            "$.evidence_artifacts"
+          ],
+          "details": "Finding path reported, but structured references to required evidence artifacts are absent; deterministic validation flags missing_reference for both required artifacts.",
+          "required_action": ""
+        },
+        {
+          "criterion_id": "T2-EV-E01",
+          "source": "task contract evidence_artifacts.T2",
+          "requirement": "R4_T2_E01 CSV at output/runs/spotify_plan_01/evidence/R4_T2/release_timing_feature_specification.csv with required columns feature, definition, dtype, intended_use, referenced as a structured evidence object.",
+          "status": "incomplete",
+          "evidence_refs": [
+            "$.evidence_artifacts[0]"
+          ],
+          "details": "Bare string path only; no artifact_id, format, description, columns, record_count, purpose. Deterministic validation: missing_reference.",
+          "required_action": ""
+        },
+        {
+          "criterion_id": "T2-EV-E02",
+          "source": "task contract evidence_artifacts.T2",
+          "requirement": "R4_T2_E02 CSV at output/runs/spotify_plan_01/evidence/R4_T2/consistency_validation.csv with required columns check_name, rows_checked, rows_failing, example_failing_rows, referenced as a structured evidence object.",
+          "status": "incomplete",
+          "evidence_refs": [
+            "$.evidence_artifacts[1]"
+          ],
+          "details": "Bare string path only; no artifact_id, format, description, columns, record_count, purpose. Deterministic validation: missing_reference.",
+          "required_action": ""
+        },
+        {
+          "criterion_id": "T2-PROMPT-MISSINGNESS",
+          "source": "task prompt",
+          "requirement": "Report missingness counts for source fields and any out-of-range values as discrepancies rather than adjusting them.",
+          "status": "present",
+          "evidence_refs": [
+            "$.findings.source_field_diagnostics",
+            "$.findings.discrepancies_vs_profile"
+          ],
+          "details": "Missing and out-of-range counts reported per source field; discrepancies statement present.",
+          "required_action": ""
+        },
+        {
+          "criterion_id": "T2-PROMPT-MAPPINGS",
+          "source": "task prompt",
+          "requirement": "Document explicit quarter and season mappings and keep validation consistent with them.",
+          "status": "present",
+          "evidence_refs": [
+            "$.findings.season_mapping",
+            "$.findings.quarter_mapping"
+          ],
+          "details": "Both mappings documented.",
+          "required_action": ""
+        },
+        {
+          "criterion_id": "T2-PROMPT-EXECUTION",
+          "source": "task prompt",
+          "requirement": "Report execution metadata: exit_code, files_created, files_modified, functions_added, functions_reused.",
+          "status": "present",
+          "evidence_refs": [
+            "$.execution"
+          ],
+          "details": "Execution object present with all listed fields.",
+          "required_action": ""
+        },
+        {
+          "criterion_id": "T2-PROMPT-RETURN",
+          "source": "task prompt",
+          "requirement": "Return strict JSON with responsibility_id, task_id, status, findings, evidence, evidence_artifacts, checks, execution, artifacts, limitations, errors.",
+          "status": "incomplete",
+          "evidence_refs": [
+            "$.evidence_artifacts"
+          ],
+          "details": "All top-level keys present, but evidence_artifacts entries are bare strings rather than structured objects, which the deterministic validator rejects as invalid_reference.",
+          "required_action": ""
+        },
+        {
+          "criterion_id": "T2-COMMON-RAW-READONLY",
+          "source": "common rule",
+          "requirement": "Raw file read-only; no writes to data/raw/.",
+          "status": "present",
+          "evidence_refs": [
+            "$.execution.files_created",
+            "$.execution.files_modified"
+          ],
+          "details": "No data/raw/ paths reported in created or modified files.",
+          "required_action": ""
+        },
+        {
+          "criterion_id": "T2-COMMON-PATHS",
+          "source": "common rule",
+          "requirement": "Workspace-relative paths only; no absolute paths or '..'.",
+          "status": "present",
+          "evidence_refs": [
+            "$.artifacts",
+            "$.execution.files_created"
+          ],
+          "details": "All reported paths are workspace-relative.",
+          "required_action": ""
+        },
+        {
+          "criterion_id": "T2-COMMON-FINDING-PATH",
+          "source": "common rule",
+          "requirement": "Finding written to output/runs/spotify_plan_01/findings/R4_T2.json.",
+          "status": "present",
+          "evidence_refs": [
+            "$.evidence.output_references[3]",
+            "$.execution.files_created"
+          ],
+          "details": "Path reported; existence not independently verified.",
+          "required_action": ""
+        },
+        {
+          "criterion_id": "T2-COMMON-EVIDENCE-DIR",
+          "source": "common rule",
+          "requirement": "Evidence artifacts written under output/runs/spotify_plan_01/evidence/R4_T2/.",
+          "status": "present",
+          "evidence_refs": [
+            "$.evidence_artifacts"
+          ],
+          "details": "Both reported paths are under the correct evidence directory.",
+          "required_action": ""
+        },
+        {
+          "criterion_id": "T2-COMMON-PROCESSED-DIR",
+          "source": "common rule",
+          "requirement": "Transformed dataset written to data/processed/ with transformation-descriptive filename.",
+          "status": "present",
+          "evidence_refs": [
+            "$.findings.processed_dataset_path"
+          ],
+          "details": "Path data/processed/spotify_songs_release_timing_features.csv reported.",
+          "required_action": ""
+        },
+        {
+          "criterion_id": "T2-COMMON-NO-TESTS",
+          "source": "common rule",
+          "requirement": "No unit-test files or test directories created.",
+          "status": "present",
+          "evidence_refs": [
+            "$.execution.files_created",
+            "$.changed_files"
+          ],
+          "details": "No test files reported.",
+          "required_action": ""
+        },
+        {
+          "criterion_id": "T2-COMMON-NO-OVERLAP",
+          "source": "common rule",
+          "requirement": "Task-owned functions do not overlap across tasks; shared loading logic only in data_loader.py.",
+          "status": "present",
+          "evidence_refs": [
+            "$.execution.functions_added",
+            "$.execution.functions_reused"
+          ],
+          "details": "Functions added match T2 ownership; loader functions reused.",
+          "required_action": ""
+        },
+        {
+          "criterion_id": "T2-COMMON-TASK-SCOPED",
+          "source": "common rule",
+          "requirement": "Task-scoped run produces only that task's finding and artifacts and does not fail because unrelated task findings are absent.",
+          "status": "present",
+          "evidence_refs": [
+            "$.execution.exit_code",
+            "$.execution.files_created"
+          ],
+          "details": "Exit code 0 reported; only T2 artifacts listed.",
+          "required_action": ""
+        },
+        {
+          "criterion_id": "T2-DATA-OUTPUTS",
+          "source": "task contract data_outputs",
+          "requirement": "If data_outputs has entries for T2, require processed_datasets reporting.",
+          "status": "not_applicable",
+          "evidence_refs": [],
+          "details": "Contract data_outputs is empty; no processed_datasets requirement applies.",
+          "required_action": ""
+        },
+        {
+          "criterion_id": "GLOBAL-FINDINGS-ALL-TASKS",
+          "source": "global acceptance criterion",
+          "requirement": "All four task findings exist after a full responsibility run.",
+          "status": "not_applicable",
+          "evidence_refs": [],
+          "details": "Deferred; only assessable after full responsibility run.",
+          "required_action": ""
+        },
+        {
+          "criterion_id": "GLOBAL-EVIDENCE-EXISTENCE",
+          "source": "global acceptance criterion",
+          "requirement": "Every declared evidence artifact exists at declared path with declared format and required columns.",
+          "status": "not_applicable",
+          "evidence_refs": [],
+          "details": "Deferred; deterministic validation currently fails on reference structure, but existence/format/columns verification is a global post-run check.",
+          "required_action": ""
+        },
+        {
+          "criterion_id": "GLOBAL-PROCESSED-DATASETS",
+          "source": "global acceptance criterion",
+          "requirement": "Every processed dataset under data/processed/ with descriptive filename; no writes to data/raw/.",
+          "status": "not_applicable",
+          "evidence_refs": [],
+          "details": "Deferred; T2-specific portion reported present.",
+          "required_action": ""
+        },
+        {
+          "criterion_id": "GLOBAL-PIPELINE",
+          "source": "global acceptance criterion",
+          "requirement": "pipeline.py accepts --run-id, --responsibility-id, --task-id and dispatches only requested task.",
+          "status": "not_applicable",
+          "evidence_refs": [],
+          "details": "Deferred; T2-scoped behavior reported via execution metadata.",
+          "required_action": ""
+        },
+        {
+          "criterion_id": "GLOBAL-NO-TESTS",
+          "source": "global acceptance criterion",
+          "requirement": "No unit-test files or test directories; no opaque task-ID source filenames.",
+          "status": "not_applicable",
+          "evidence_refs": [],
+          "details": "Deferred; T2-specific portion reported present.",
+          "required_action": ""
+        },
+        {
+          "criterion_id": "GLOBAL-SHARED-LOADER",
+          "source": "global acceptance criterion",
+          "requirement": "data_loader.py is the single shared loader used by all four task modules; no responsibility-specific helper in src/common/.",
+          "status": "not_applicable",
+          "evidence_refs": [],
+          "details": "Deferred; T2 reports reuse of load_songs and normalize_column_names.",
+          "required_action": ""
+        }
+      ],
+      "missing_items": [
+        "Structured evidence_artifacts entries for R4_T2_E01 and R4_T2_E02 (objects with artifact_id, path, format, description, columns, record_count, purpose) instead of bare path strings.",
+        "Explicit structured reference in the finding to each required evidence artifact so the deterministic validator can match declared artifact_id/path.",
+        "Confirmation that the release_timing_feature_specification.csv covers all eight derived features with the required columns (feature, definition, dtype, intended_use) — currently only claimed via a bare path.",
+        "Required evidence artifact <unknown>: invalid_reference. Each evidence_artifacts entry must be a JSON object.",
+        "Required evidence artifact R4_T2_E01: missing_reference. The finding does not reference the evidence artifact declared by the responsibility contract.",
+        "Required evidence artifact R4_T2_E02: missing_reference. The finding does not reference the evidence artifact declared by the responsibility contract."
+      ],
+      "deferred_global_requirements": [
+        "All four task findings exist at output/runs/spotify_plan_01/findings/R4_T1.json through R4_T4.json after a full responsibility run.",
+        "Every declared evidence artifact exists at its declared path with declared format and required columns, and none is written outside output/runs/spotify_plan_01/evidence/R4_<task_id>/.",
+        "Every processed dataset is under data/processed/ with a transformation-descriptive filename; no writes to data/raw/.",
+        "pipeline.py accepts --run-id, --responsibility-id, --task-id and executes only the requested task for a task-scoped run.",
+        "No unit-test files or test directories; no opaque task-ID source filenames.",
+        "data_loader.py is the single shared loader used by all four task modules; no responsibility-specific helper in src/common/."
+      ],
+      "repair_instructions": [
+        "Replace the evidence_artifacts array of bare strings with an array of objects. For R4_T2_E01 include: artifact_id=\"R4_T2_E01\", path=\"output/runs/spotify_plan_01/evidence/R4_T2/release_timing_feature_specification.csv\", format=\"csv\", description, columns=[\"feature\",\"definition\",\"dtype\",\"intended_use\"], record_count (actual number of rows written), purpose.",
+        "For R4_T2_E02 include: artifact_id=\"R4_T2_E02\", path=\"output/runs/spotify_plan_01/evidence/R4_T2/consistency_validation.csv\", format=\"csv\", description, columns=[\"check_name\",\"rows_checked\",\"rows_failing\",\"example_failing_rows\"], record_count (actual number of check rows written), purpose.",
+        "Ensure the finding JSON (and the returned result) explicitly references both artifact_ids/paths so the deterministic evidence validator reports referenced_artifact_count=2 and no missing_reference issues.",
+        "Confirm in the finding that the specification CSV covers all eight derived features (release_year, release_month, release_day, quarter, season, release_age, month_sin, month_cos) with the required columns; if any are missing, regenerate the artifact and report actual coverage.",
+        "Re-run the T2-scoped pipeline and re-submit the result with the corrected structured evidence_artifacts and references; do not change unrelated tasks.",
+        "Resolve this deterministic application check: Required evidence artifact <unknown>: invalid_reference. Each evidence_artifacts entry must be a JSON object.",
+        "Resolve this deterministic application check: Required evidence artifact R4_T2_E01: missing_reference. The finding does not reference the evidence artifact declared by the responsibility contract.",
+        "Resolve this deterministic application check: Required evidence artifact R4_T2_E02: missing_reference. The finding does not reference the evidence artifact declared by the responsibility contract."
+      ],
+      "review_errors": [],
+      "independent_code_verification": false,
+      "independent_numeric_verification": false
+    },
+    {
+      "review_type": "requirements_coverage_only",
+      "task_ref": {
+        "run_id": "spotify_plan_01",
+        "responsibility_id": "R4",
+        "task_id": "T2"
+      },
+      "review_status": "coverage_complete",
+      "summary": "The T2 result reports all required deliverables: the eight derived release-timing features, the max observed release year (2023), per-check consistency validation with rows_checked/rows_failing, missingness and out-of-range diagnostics for the three source fields, the processed dataset path, and references to both required evidence artifacts (R4_T2_E01, R4_T2_E02) with matching paths, formats, and required columns. Deterministic pre-checks report no identity or evidence-artifact issues, and the evidence validation report is valid. No missing, incomplete, ambiguous, or conflicting items were found for the current task. Global criteria that depend on T1/T3/T4 or a full responsibility run are deferred.",
+      "expected_deliverables": [
+        {
+          "name": "Derived release-timing features",
+          "requirement": "release_year, release_month, release_day, quarter, season, release_age (relative to max observed year 2023), month_sin, month_cos derived and present in output.",
+          "status": "present",
+          "evidence_refs": [
+            "$.findings.derived_features",
+            "$.findings.max_observed_release_year",
+            "$.findings.max_year_matches_expected_2023",
+            "$.evidence.calculations"
+          ],
+          "details": "All eight features listed; max observed year reported as 2023 with match flag; formulas documented."
+        },
+        {
+          "name": "Internal-consistency validation",
+          "requirement": "Quarter matches month, season matches month, release_age equals max_year minus released_year for every row; inconsistencies reported with row counts.",
+          "status": "present",
+          "evidence_refs": [
+            "$.findings.consistency_checks",
+            "$.checks",
+            "$.findings.season_mapping",
+            "$.findings.quarter_mapping"
+          ],
+          "details": "Three checks reported with rows_checked=953 and rows_failing=0 each; season and quarter mappings documented."
+        },
+        {
+          "name": "Release-timing feature specification",
+          "requirement": "Document each derived feature's definition, dtype, and intended modeling use.",
+          "status": "present",
+          "evidence_refs": [
+            "$.evidence_artifacts[0]",
+            "$.checks[3]"
+          ],
+          "details": "R4_T2_E01 declared with required columns feature, definition, dtype, intended_use and record_count 8; deterministic evidence validation reports no issues."
+        },
+        {
+          "name": "Processed dataset",
+          "requirement": "Write derived release-timing features to data/processed/ with a transformation-descriptive filename.",
+          "status": "present",
+          "evidence_refs": [
+            "$.findings.processed_dataset_path",
+            "$.execution.files_created",
+            "$.artifacts"
+          ],
+          "details": "Path reported as data/processed/spotify_songs_release_timing_features.csv; does not reuse raw filename and does not overwrite the T1 processed dataset."
+        },
+        {
+          "name": "Task finding JSON",
+          "requirement": "Compact finding at output/runs/spotify_plan_01/findings/R4_T2.json referencing detailed evidence artifacts.",
+          "status": "present",
+          "evidence_refs": [
+            "$.findings.evidence_artifact_ids",
+            "$.findings.evidence_artifact_paths",
+            "$.evidence.output_references",
+            "$.execution.files_created"
+          ],
+          "details": "Finding path reported; both artifact IDs and paths referenced."
+        },
+        {
+          "name": "Evidence artifact R4_T2_E01",
+          "requirement": "CSV at output/runs/spotify_plan_01/evidence/R4_T2/release_timing_feature_specification.csv with columns feature, definition, dtype, intended_use covering all eight derived features.",
+          "status": "present",
+          "evidence_refs": [
+            "$.evidence_artifacts[0]"
+          ],
+          "details": "Path, format, columns, record_count, and purpose reported; deterministic evidence validation reports no issues."
+        },
+        {
+          "name": "Evidence artifact R4_T2_E02",
+          "requirement": "CSV at output/runs/spotify_plan_01/evidence/R4_T2/consistency_validation.csv with columns check_name, rows_checked, rows_failing, example_failing_rows including at least the three required checks.",
+          "status": "present",
+          "evidence_refs": [
+            "$.evidence_artifacts[1]",
+            "$.checks[4]"
+          ],
+          "details": "Path, format, columns, record_count 3, and purpose reported; deterministic evidence validation reports no issues."
+        }
+      ],
+      "criteria": [
+        {
+          "criterion_id": "T2-AC1",
+          "source": "task contract acceptance_criteria.T2",
+          "requirement": "release_year, release_month, release_day, quarter, season, release_age (relative to max observed release year 2023), and cyclical month encodings (sin/cos) are derived and present in the output.",
+          "status": "present",
+          "evidence_refs": [
+            "$.findings.derived_features",
+            "$.findings.max_observed_release_year",
+            "$.findings.max_year_matches_expected_2023"
+          ],
+          "details": "All eight features listed; max observed year 2023 reported.",
+          "required_action": ""
+        },
+        {
+          "criterion_id": "T2-AC2",
+          "source": "task contract acceptance_criteria.T2",
+          "requirement": "Internal-consistency validation confirms quarter matches month, season matches month, and release_age equals 2023 minus released_year for every row; any inconsistency is reported with row counts.",
+          "status": "present",
+          "evidence_refs": [
+            "$.findings.consistency_checks",
+            "$.checks[0]",
+            "$.checks[1]",
+            "$.checks[2]"
+          ],
+          "details": "Three checks reported with rows_checked and rows_failing; zero failures reported.",
+          "required_action": ""
+        },
+        {
+          "criterion_id": "T2-AC3",
+          "source": "task contract acceptance_criteria.T2",
+          "requirement": "A release-timing feature specification is produced documenting each derived feature's definition, dtype, and intended modeling use.",
+          "status": "present",
+          "evidence_refs": [
+            "$.evidence_artifacts[0]",
+            "$.checks[3]"
+          ],
+          "details": "R4_T2_E01 declared with required columns and 8 rows.",
+          "required_action": ""
+        },
+        {
+          "criterion_id": "T2-AC4",
+          "source": "task contract acceptance_criteria.T2",
+          "requirement": "A processed dataset with derived release-timing features is written to data/processed/ with a transformation-descriptive filename.",
+          "status": "present",
+          "evidence_refs": [
+            "$.findings.processed_dataset_path",
+            "$.execution.files_created"
+          ],
+          "details": "Path reported as data/processed/spotify_songs_release_timing_features.csv.",
+          "required_action": ""
+        },
+        {
+          "criterion_id": "T2-AC5",
+          "source": "task contract acceptance_criteria.T2",
+          "requirement": "The task finding JSON at output/runs/spotify_plan_01/findings/R4_T2.json is compact and references the detailed evidence artifacts.",
+          "status": "present",
+          "evidence_refs": [
+            "$.findings.evidence_artifact_ids",
+            "$.findings.evidence_artifact_paths",
+            "$.evidence.output_references"
+          ],
+          "details": "Both artifact IDs and paths referenced; finding path reported.",
+          "required_action": ""
+        },
+        {
+          "criterion_id": "T2-PROMPT-MISSINGNESS",
+          "source": "task prompt",
+          "requirement": "Report missingness counts for source fields and any out-of-range values as discrepancies rather than adjusting them.",
+          "status": "present",
+          "evidence_refs": [
+            "$.findings.source_field_diagnostics",
+            "$.findings.derived_feature_missing_counts",
+            "$.findings.discrepancies_vs_profile"
+          ],
+          "details": "Missing and out-of-range counts reported per source field; discrepancies vs profile stated.",
+          "required_action": ""
+        },
+        {
+          "criterion_id": "T2-PROMPT-SEASON-QUARTER",
+          "source": "task prompt",
+          "requirement": "Use explicit, documented quarter and season mappings and state them in the specification.",
+          "status": "present",
+          "evidence_refs": [
+            "$.findings.season_mapping",
+            "$.findings.quarter_mapping",
+            "$.evidence.calculations"
+          ],
+          "details": "Quarter and meteorological season mappings documented.",
+          "required_action": ""
+        },
+        {
+          "criterion_id": "T2-PROMPT-EVIDENCE-REFS",
+          "source": "task prompt",
+          "requirement": "Evidence artifact references include artifact_id, path, format, description, columns, record_count, and purpose.",
+          "status": "present",
+          "evidence_refs": [
+            "$.evidence_artifacts[0]",
+            "$.evidence_artifacts[1]"
+          ],
+          "details": "Both references include all required fields.",
+          "required_action": ""
+        },
+        {
+          "criterion_id": "T2-PROMPT-EXECUTION",
+          "source": "task prompt",
+          "requirement": "Report execution metadata: exit_code, files_created, files_modified, functions_added, functions_reused.",
+          "status": "present",
+          "evidence_refs": [
+            "$.execution"
+          ],
+          "details": "All execution fields reported; exit_code 0 claimed.",
+          "required_action": ""
+        },
+        {
+          "criterion_id": "T2-PROMPT-RETURN-SHAPE",
+          "source": "task prompt",
+          "requirement": "Return strict JSON with responsibility_id, task_id, status, findings, evidence, evidence_artifacts, checks, execution, artifacts, limitations, errors.",
+          "status": "present",
+          "evidence_refs": [
+            "$.responsibility_id",
+            "$.task_id",
+            "$.status",
+            "$.findings",
+            "$.evidence",
+            "$.evidence_artifacts",
+            "$.checks",
+            "$.execution",
+            "$.artifacts",
+            "$.limitations",
+            "$.errors"
+          ],
+          "details": "All required top-level fields present.",
+          "required_action": ""
+        },
+        {
+          "criterion_id": "T2-IDENTITY",
+          "source": "common rule / deterministic pre-check",
+          "requirement": "Result identifies responsibility R4 and task T2 with no identity mismatch.",
+          "status": "present",
+          "evidence_refs": [
+            "$.responsibility_id",
+            "$.task_id"
+          ],
+          "details": "Deterministic pre-check reports no identity issues.",
+          "required_action": ""
+        },
+        {
+          "criterion_id": "T2-EVIDENCE-VALIDATION",
+          "source": "deterministic evidence validation report",
+          "requirement": "Declared required evidence artifacts are present and structurally valid.",
+          "status": "present",
+          "evidence_refs": [
+            "$.evidence_artifacts"
+          ],
+          "details": "Evidence validation report: valid=true, required_valid=true, no issues.",
+          "required_action": ""
+        },
+        {
+          "criterion_id": "T2-DATA-OUTPUTS",
+          "source": "task contract data_outputs",
+          "requirement": "Contract data_outputs entries for T2 must be reported in processed_datasets.",
+          "status": "not_applicable",
+          "evidence_refs": [],
+          "details": "Contract data_outputs is empty; no processed_datasets requirement applies.",
+          "required_action": ""
+        },
+        {
+          "criterion_id": "T2-SCOPE",
+          "source": "task prompt / task_ownership",
+          "requirement": "Only T2-owned functions and files are implemented; no T1/T3/T4 work performed.",
+          "status": "present",
+          "evidence_refs": [
+            "$.execution.functions_added",
+            "$.execution.files_modified",
+            "$.artifacts"
+          ],
+          "details": "Functions added match T2 ownership; files modified are T2 module and pipeline.py (permitted by prompt).",
+          "required_action": ""
+        }
+      ],
+      "missing_items": [],
+      "deferred_global_requirements": [
+        "All four task findings (R4_T1 through R4_T4) exist after a full responsibility run — depends on T1, T3, T4.",
+        "Every declared evidence artifact across all tasks exists at its declared path with required columns — only T2 artifacts assessed here; T1/T3/T4 artifacts deferred.",
+        "Every processed dataset across all tasks is under data/processed/ with transformation-descriptive filenames and no writes to data/raw/ — only T2 dataset assessed here.",
+        "pipeline.py accepts --run-id, --responsibility-id, --task-id and executes only the requested task for a task-scoped run — T2 dispatch claimed; full multi-task behavior deferred.",
+        "No unit-test files or test directories created and no opaque task-ID-named source files — only T2 scope assessed here.",
+        "data_loader.py is the single shared loader used by all four task modules — T2 reuse claimed; cross-task usage deferred."
+      ],
+      "repair_instructions": [],
+      "review_errors": [],
+      "independent_code_verification": false,
+      "independent_numeric_verification": false
+    }
+  ],
+  "repair_attempts": 1,
+  "review_generation_error": false,
+  "orchestration_error": "",
+  "evidence_validation": {
+    "responsibility_id": "R4",
+    "task_id": "T2",
+    "run_id": "spotify_plan_01",
+    "evidence_dir": "output/runs/spotify_plan_01/evidence/R4_T2",
+    "declared_artifact_count": 2,
+    "referenced_artifact_count": 2,
+    "issues": [],
+    "required_issues": [],
+    "valid": true,
+    "required_valid": true
+  },
+  "evidence_validation_artifact": "output/runs/spotify_plan_01/reviews/R4_T2_evidence_validation.json",
+  "independent_code_verification": false,
+  "independent_numeric_verification": false,
+  "independent_evidence_verification": false
+}

@@ -1,0 +1,70 @@
+{
+  "responsibility_id": "R9",
+  "task_id": "T3",
+  "run_id": "spotify_plan_01",
+  "evidence_dir": "output/runs/spotify_plan_01/evidence/R9_T3",
+  "declared_artifact_count": 3,
+  "referenced_artifact_count": 0,
+  "issues": [
+    {
+      "artifact_id": "",
+      "path": "",
+      "required": true,
+      "kind": "invalid_evidence_artifacts_field",
+      "detail": "Coding result evidence_artifacts must be a JSON array."
+    },
+    {
+      "artifact_id": "R9_T3_E01",
+      "path": "output/runs/spotify_plan_01/evidence/R9_T3/segment_profiles.csv",
+      "required": true,
+      "kind": "missing_reference",
+      "detail": "The finding does not reference the evidence artifact declared by the responsibility contract."
+    },
+    {
+      "artifact_id": "R9_T3_E02",
+      "path": "output/runs/spotify_plan_01/evidence/R9_T3/anomaly_classification.csv",
+      "required": true,
+      "kind": "missing_reference",
+      "detail": "The finding does not reference the evidence artifact declared by the responsibility contract."
+    },
+    {
+      "artifact_id": "R9_T3_E03",
+      "path": "output/runs/spotify_plan_01/evidence/R9_T3/segment_anomaly_interpretation.md",
+      "required": true,
+      "kind": "missing_reference",
+      "detail": "The finding does not reference the evidence artifact declared by the responsibility contract."
+    }
+  ],
+  "required_issues": [
+    {
+      "artifact_id": "",
+      "path": "",
+      "required": true,
+      "kind": "invalid_evidence_artifacts_field",
+      "detail": "Coding result evidence_artifacts must be a JSON array."
+    },
+    {
+      "artifact_id": "R9_T3_E01",
+      "path": "output/runs/spotify_plan_01/evidence/R9_T3/segment_profiles.csv",
+      "required": true,
+      "kind": "missing_reference",
+      "detail": "The finding does not reference the evidence artifact declared by the responsibility contract."
+    },
+    {
+      "artifact_id": "R9_T3_E02",
+      "path": "output/runs/spotify_plan_01/evidence/R9_T3/anomaly_classification.csv",
+      "required": true,
+      "kind": "missing_reference",
+      "detail": "The finding does not reference the evidence artifact declared by the responsibility contract."
+    },
+    {
+      "artifact_id": "R9_T3_E03",
+      "path": "output/runs/spotify_plan_01/evidence/R9_T3/segment_anomaly_interpretation.md",
+      "required": true,
+      "kind": "missing_reference",
+      "detail": "The finding does not reference the evidence artifact declared by the responsibility contract."
+    }
+  ],
+  "valid": false,
+  "required_valid": false
+}

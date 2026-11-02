@@ -1,0 +1,9 @@
+stratum_type,stratum,n,missing_key_count
+artist_count_group,duo,254,23
+artist_count_group,ensemble_3plus,112,12
+artist_count_group,solo,587,60
+release_year_cohort,1980s_1990s,26,1
+release_year_cohort,2000s,20,3
+release_year_cohort,2010s,151,12
+release_year_cohort,2020s,733,76
+release_year_cohort,pre_1980,23,3

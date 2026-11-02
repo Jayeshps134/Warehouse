@@ -1,0 +1,492 @@
+{
+  "responsibility_id": "R1",
+  "task_id": "T1",
+  "run_id": "spotify_plan_01",
+  "status": "completed",
+  "structure": {
+    "row_count": 953,
+    "column_count": 24,
+    "dtype_counts": {
+      "str": 24
+    },
+    "per_column": [
+      {
+        "column": "track_name",
+        "dtype": "str",
+        "non_null_count": 953,
+        "unique_count": 943,
+        "top_value": "Flowers",
+        "top_count": 2
+      },
+      {
+        "column": "artist(s)_name",
+        "dtype": "str",
+        "non_null_count": 953,
+        "unique_count": 645,
+        "top_value": "Taylor Swift",
+        "top_count": 34
+      },
+      {
+        "column": "artist_count",
+        "dtype": "str",
+        "non_null_count": 953,
+        "unique_count": 8,
+        "top_value": "1",
+        "top_count": 587
+      },
+      {
+        "column": "released_year",
+        "dtype": "str",
+        "non_null_count": 953,
+        "unique_count": 50,
+        "top_value": "2022",
+        "top_count": 402
+      },
+      {
+        "column": "released_month",
+        "dtype": "str",
+        "non_null_count": 953,
+        "unique_count": 12,
+        "top_value": "1",
+        "top_count": 134
+      },
+      {
+        "column": "released_day",
+        "dtype": "str",
+        "non_null_count": 953,
+        "unique_count": 31,
+        "top_value": "1",
+        "top_count": 95
+      },
+      {
+        "column": "in_spotify_playlists",
+        "dtype": "str",
+        "non_null_count": 953,
+        "unique_count": 879,
+        "top_value": "1150",
+        "top_count": 3
+      },
+      {
+        "column": "in_spotify_charts",
+        "dtype": "str",
+        "non_null_count": 953,
+        "unique_count": 82,
+        "top_value": "0",
+        "top_count": 405
+      },
+      {
+        "column": "streams",
+        "dtype": "str",
+        "non_null_count": 953,
+        "unique_count": 949,
+        "top_value": "156338624",
+        "top_count": 2
+      },
+      {
+        "column": "in_apple_playlists",
+        "dtype": "str",
+        "non_null_count": 953,
+        "unique_count": 234,
+        "top_value": "0",
+        "top_count": 23
+      },
+      {
+        "column": "in_apple_charts",
+        "dtype": "str",
+        "non_null_count": 953,
+        "unique_count": 172,
+        "top_value": "0",
+        "top_count": 100
+      },
+      {
+        "column": "in_deezer_playlists",
+        "dtype": "str",
+        "non_null_count": 953,
+        "unique_count": 348,
+        "top_value": "0",
+        "top_count": 24
+      },
+      {
+        "column": "in_deezer_charts",
+        "dtype": "str",
+        "non_null_count": 953,
+        "unique_count": 34,
+        "top_value": "0",
+        "top_count": 558
+      },
+      {
+        "column": "in_shazam_charts",
+        "dtype": "str",
+        "non_null_count": 903,
+        "unique_count": 198,
+        "top_value": "0",
+        "top_count": 344
+      },
+      {
+        "column": "bpm",
+        "dtype": "str",
+        "non_null_count": 953,
+        "unique_count": 124,
+        "top_value": "120",
+        "top_count": 39
+      },
+      {
+        "column": "key",
+        "dtype": "str",
+        "non_null_count": 858,
+        "unique_count": 11,
+        "top_value": "C#",
+        "top_count": 120
+      },
+      {
+        "column": "mode",
+        "dtype": "str",
+        "non_null_count": 953,
+        "unique_count": 2,
+        "top_value": "Major",
+        "top_count": 550
+      },
+      {
+        "column": "danceability_%",
+        "dtype": "str",
+        "non_null_count": 953,
+        "unique_count": 72,
+        "top_value": "70",
+        "top_count": 43
+      },
+      {
+        "column": "valence_%",
+        "dtype": "str",
+        "non_null_count": 953,
+        "unique_count": 94,
+        "top_value": "24",
+        "top_count": 21
+      },
+      {
+        "column": "energy_%",
+        "dtype": "str",
+        "non_null_count": 953,
+        "unique_count": 80,
+        "top_value": "74",
+        "top_count": 29
+      },
+      {
+        "column": "acousticness_%",
+        "dtype": "str",
+        "non_null_count": 953,
+        "unique_count": 98,
+        "top_value": "0",
+        "top_count": 60
+      },
+      {
+        "column": "instrumentalness_%",
+        "dtype": "str",
+        "non_null_count": 953,
+        "unique_count": 39,
+        "top_value": "0",
+        "top_count": 866
+      },
+      {
+        "column": "liveness_%",
+        "dtype": "str",
+        "non_null_count": 953,
+        "unique_count": 68,
+        "top_value": "11",
+        "top_count": 102
+      },
+      {
+        "column": "speechiness_%",
+        "dtype": "str",
+        "non_null_count": 953,
+        "unique_count": 48,
+        "top_value": "4",
+        "top_count": 175
+      }
+    ],
+    "profile_comparison": {
+      "rows": {
+        "observed": 953,
+        "profile": 953,
+        "match": true
+      },
+      "columns": {
+        "observed": 24,
+        "profile": 24,
+        "match": true
+      },
+      "duplicate_rows": {
+        "observed": 0,
+        "profile": 0,
+        "match": true
+      }
+    }
+  },
+  "exact_duplicates": {
+    "exact_duplicate_record_count": 0,
+    "rows_involved_in_duplicates": 0,
+    "matches_profile": true
+  },
+  "name_duplication": {
+    "track_column": "track_name",
+    "artist_column": "artist(s)_name",
+    "unique_track_name_count": 943,
+    "unique_artist_name_count": 645,
+    "repeated_track_name_count": 10,
+    "repeated_artist_name_count": 104,
+    "top_repeated_track_names": [
+      {
+        "track_name": "Flowers",
+        "count": 2
+      },
+      {
+        "track_name": "Daylight",
+        "count": 2
+      },
+      {
+        "track_name": "Die For You",
+        "count": 2
+      },
+      {
+        "track_name": "SNAP",
+        "count": 2
+      },
+      {
+        "track_name": "Numb",
+        "count": 2
+      },
+      {
+        "track_name": "Miss You",
+        "count": 2
+      },
+      {
+        "track_name": "SPIT IN MY FACE!",
+        "count": 2
+      },
+      {
+        "track_name": "About Damn Time",
+        "count": 2
+      },
+      {
+        "track_name": "Let It Snow! Let It Snow! Let It Snow!",
+        "count": 2
+      },
+      {
+        "track_name": "Take My Breath",
+        "count": 2
+      }
+    ],
+    "top_repeated_artist_names": [
+      {
+        "artist_name": "Taylor Swift",
+        "count": 34
+      },
+      {
+        "artist_name": "The Weeknd",
+        "count": 22
+      },
+      {
+        "artist_name": "Bad Bunny",
+        "count": 19
+      },
+      {
+        "artist_name": "SZA",
+        "count": 19
+      },
+      {
+        "artist_name": "Harry Styles",
+        "count": 17
+      },
+      {
+        "artist_name": "Kendrick Lamar",
+        "count": 12
+      },
+      {
+        "artist_name": "Morgan Wallen",
+        "count": 11
+      },
+      {
+        "artist_name": "Ed Sheeran",
+        "count": 9
+      },
+      {
+        "artist_name": "BTS",
+        "count": 8
+      },
+      {
+        "artist_name": "Feid",
+        "count": 8
+      },
+      {
+        "artist_name": "Drake, 21 Savage",
+        "count": 8
+      },
+      {
+        "artist_name": "Olivia Rodrigo",
+        "count": 7
+      },
+      {
+        "artist_name": "Labrinth",
+        "count": 7
+      },
+      {
+        "artist_name": "NewJeans",
+        "count": 6
+      },
+      {
+        "artist_name": "Doja Cat",
+        "count": 6
+      },
+      {
+        "artist_name": "Billie Eilish",
+        "count": 5
+      },
+      {
+        "artist_name": "Quevedo",
+        "count": 4
+      },
+      {
+        "artist_name": "Arctic Monkeys",
+        "count": 4
+      },
+      {
+        "artist_name": "Karol G",
+        "count": 4
+      },
+      {
+        "artist_name": "Eminem",
+        "count": 4
+      }
+    ],
+    "duplicate_combination_count": 4,
+    "rows_in_duplicate_combinations": 8,
+    "titles_by_multiple_artists_count": 6,
+    "titles_by_multiple_artists": [
+      {
+        "track_name": "Daylight",
+        "distinct_artist_count": 2,
+        "artists": [
+          "David Kushner",
+          "Harry Styles"
+        ]
+      },
+      {
+        "track_name": "Die For You",
+        "distinct_artist_count": 2,
+        "artists": [
+          "The Weeknd",
+          "Joji"
+        ]
+      },
+      {
+        "track_name": "Flowers",
+        "distinct_artist_count": 2,
+        "artists": [
+          "Miley Cyrus",
+          "Lauren Spencer Smith"
+        ]
+      },
+      {
+        "track_name": "Let It Snow! Let It Snow! Let It Snow!",
+        "distinct_artist_count": 2,
+        "artists": [
+          "Dean Martin",
+          "Frank Sinatra, B. Swanson Quartet"
+        ]
+      },
+      {
+        "track_name": "Miss You",
+        "distinct_artist_count": 2,
+        "artists": [
+          "Robin Schulz, Oliver Tree",
+          "Southstar"
+        ]
+      },
+      {
+        "track_name": "Numb",
+        "distinct_artist_count": 2,
+        "artists": [
+          "Linkin Park",
+          "Marshmello, Khalid"
+        ]
+      }
+    ]
+  },
+  "aggregation_assessment": {
+    "records_treated_as_unique_songs": false,
+    "exact_duplicates_absent": true,
+    "composite_key_unique": false,
+    "song_level_key": "(track_name, artist(s)_name) + disambiguation",
+    "artist_level_key": "artist(s)_name (raw string; split multi-artist strings for true artist-level analysis)",
+    "caveats": [
+      "4 (track_name, artist(s)_name) combination(s) repeat; these are not unique song keys without further disambiguation.",
+      "6 track title(s) appear under multiple artists; track_name alone is ambiguous for song identification.",
+      "artist(s)_name may contain multi-artist strings (e.g., comma-separated); artist-level aggregation on the raw string treats collaborations as distinct entities.",
+      "No dedicated song/artist identifier column is present; identification relies on text fields."
+    ]
+  },
+  "checks": [
+    {
+      "name": "row_count_matches_profile",
+      "passed": true,
+      "details": {
+        "observed": 953,
+        "profile": 953,
+        "match": true
+      }
+    },
+    {
+      "name": "column_count_matches_profile",
+      "passed": true,
+      "details": {
+        "observed": 24,
+        "profile": 24,
+        "match": true
+      }
+    },
+    {
+      "name": "duplicate_rows_match_profile",
+      "passed": true,
+      "details": {
+        "observed": 0,
+        "profile": 0
+      }
+    }
+  ],
+  "limitations": [
+    "All columns read as strings; numeric/temporal typing is out of scope for T1.",
+    "Name-based identification cannot resolve same-title/same-artist distinct recordings."
+  ],
+  "errors": [],
+  "evidence_artifacts": [
+    {
+      "artifact_id": "R1_T1_E01",
+      "path": "output/runs/spotify_plan_01/evidence/R1_T1/column_dtype_and_repeated_name_counts.csv",
+      "format": "csv",
+      "description": "Complete per-column dtype inventory (column, dtype, non_null_count, unique_count) plus complete repeated track_name and artist(s)_name counts.",
+      "columns": [
+        "column",
+        "dtype",
+        "non_null_count",
+        "unique_count",
+        "top_value",
+        "top_count"
+      ],
+      "record_count": 54,
+      "purpose": "Detailed supporting evidence for structural composition and name duplication conclusions."
+    },
+    {
+      "artifact_id": "R1_T1_E02",
+      "path": "output/runs/spotify_plan_01/evidence/R1_T1/duplicate_combination_listing.csv",
+      "format": "csv",
+      "description": "Complete listing of duplicate (track_name, artist(s)_name) combinations and exact duplicate records, with occurrence counts.",
+      "columns": [
+        "track_name",
+        "artist_name",
+        "occurrence_count",
+        "is_exact_duplicate"
+      ],
+      "record_count": 4,
+      "purpose": "Detailed evidence for aggregation-key suitability and ambiguity assessment."
+    }
+  ]
+}

@@ -1,0 +1,5 @@
+insight_id,priority_rank,insight_text,supporting_evidence_reference,qualifying_limitation_reference
+I01,1,Treat audio/metadata-based prediction of streams as a weak ranking signal (best validation R2=0.3755); do not use it for individual-track stream forecasts.,R8_T2 evaluation_metrics[streams],L05;L03
+I02,2,Prioritize playlist-inclusion modeling over stream forecasting: in_spotify_playlists validation R2=0.4330 is the stronger predictive target for playlist-oriented decisions.,R8_T2 evaluation_metrics[in_spotify_playlists],L05;L07
+I03,3,Keep contemporaneous platform metrics (charts/playlists) out of predictor sets; they are target proxies and inflate apparent performance.,R8_T3 leakage_audit,L07
+I04,4,Stratify popularity analyses by release era; the 1930-2023 span mixes different streaming regimes and pooled conclusions are not era-comparable.,R9_T1 limitation L06 (release-year span),L06

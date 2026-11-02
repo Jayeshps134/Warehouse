@@ -1,0 +1,939 @@
+{
+  "task_ref": {
+    "run_id": "spotify_plan_01",
+    "responsibility_id": "R7",
+    "task_id": "T2"
+  },
+  "prompt_source": "cto_generated",
+  "prompt_artifact": ".agent/prompts/spotify_plan_01/R7_T2.txt",
+  "ready_to_proceed": true,
+  "final_review": {
+    "review_type": "requirements_coverage_only",
+    "task_ref": {
+      "run_id": "spotify_plan_01",
+      "responsibility_id": "R7",
+      "task_id": "T2"
+    },
+    "review_status": "coverage_complete",
+    "summary": "The T2 result reports all required deliverables and information: supported outcome types (continuous streaming, count/rank platform, binary indicator correctly marked unsupported), candidate model families per type with justifications against dataset size, mixed predictors, nonlinearity/interactions, interpretability, missingness, and outcome scale; preprocessing and assumptions summary; outcome-type-to-model-family mapping consistent with T1; observed dataset dimensions and missingness; explicit no-models-fitted/no-performance-claims statements; and references to both required evidence artifacts (R7_T2_E01, R7_T2_E02) with matching paths, formats, and required columns. Deterministic pre-checks and evidence validation report no identity or artifact issues. No data_outputs entries apply to T2. Global criteria that depend on all tasks are deferred.",
+    "expected_deliverables": [
+      {
+        "name": "Finding JSON output/runs/spotify_plan_01/findings/R7_T2.json",
+        "requirement": "Compact finding JSON with supported outcome types, model families per type with justifications, preprocessing/assumptions summary, outcome-type-to-model-family mapping, observed dimensions/missingness, no-fit/no-performance statements, T1 consistency, evidence references, checks, limitations, errors.",
+        "status": "present",
+        "evidence_refs": [
+          "$.findings",
+          "$.checks",
+          "$.limitations",
+          "$.errors",
+          "$.execution"
+        ],
+        "details": "Finding content is reported in $.findings with all required sections; execution metadata and checks are also reported."
+      },
+      {
+        "name": "R7_T2_E01 model_family_specification.csv",
+        "requirement": "CSV with exact columns outcome_type, model_family, role, justification_summary, required_preprocessing, key_assumptions, development_status; one row per (outcome_type, model_family); development_status specified-only/not-fitted; covers all supported outcome types and families.",
+        "status": "present",
+        "evidence_refs": [
+          "$.evidence_artifacts[0]",
+          "$.evidence[0]"
+        ],
+        "details": "Reference reports path output/runs/spotify_plan_01/evidence/R7_T2/model_family_specification.csv, format csv, exact required columns, record_count 4, development_status specified_only_not_fitted, covering both supported outcome types. Deterministic evidence validation reports no issues."
+      },
+      {
+        "name": "R7_T2_E02 outcome_type_to_model_family_map.json",
+        "requirement": "JSON mapping with fields outcome_type, supported, model_families, notes for each supported outcome type, consistent with T1 recommendation.",
+        "status": "present",
+        "evidence_refs": [
+          "$.evidence_artifacts[1]",
+          "$.evidence[1]",
+          "$.findings.outcome_type_to_model_family_map"
+        ],
+        "details": "Reference reports path output/runs/spotify_plan_01/evidence/R7_T2/outcome_type_to_model_family_map.json, format json, required fields listed, and notes that top-level required fields are present plus per-type entries. Deterministic evidence validation reports no issues."
+      }
+    ],
+    "criteria": [
+      {
+        "criterion_id": "T2-AC1",
+        "source": "task contract acceptance_criteria.T2",
+        "requirement": "Finding JSON specifies candidate model families for each supported outcome type: continuous streaming outcome, count/rank platform chart or playlist outcome, and existing binary chart indicator only if one is available.",
+        "status": "present",
+        "evidence_refs": [
+          "$.findings.supported_outcome_types",
+          "$.findings.model_families_per_type"
+        ],
+        "details": "Continuous streaming and count/rank platform types are supported with model families; binary chart indicator is marked supported=false with a note that no pre-existing binary indicator exists and no derived target was constructed.",
+        "required_action": ""
+      },
+      {
+        "criterion_id": "T2-AC2",
+        "source": "task contract acceptance_criteria.T2",
+        "requirement": "Finding JSON justifies each model family against dataset size (953 rows, 24 columns as observed), mixed numeric/categorical predictors, potential nonlinearity and interactions, need for an interpretable baseline, missingness in key and in_shazam_charts, and outcome measurement scale.",
+        "status": "present",
+        "evidence_refs": [
+          "$.findings.model_families_per_type",
+          "$.findings.observed_dataset",
+          "$.findings.preprocessing_and_assumptions_summary"
+        ],
+        "details": "Justifications reference n=953, mixed predictors, nonlinearity/interactions, interpretable baseline roles, missingness in key/in_shazam_charts, and outcome scale. Observed dimensions are reported as 953 rows and 65 columns with an explicit note explaining the discrepancy from the profile's 24 columns (engineered features). The task prompt required verifying actual dimensions and reporting discrepancies, which is done.",
+        "required_action": ""
+      },
+      {
+        "criterion_id": "T2-AC3",
+        "source": "task contract acceptance_criteria.T2",
+        "requirement": "Finding JSON states required preprocessing and model assumptions at specification level and explicitly states that no models were fitted and no performance claims are made.",
+        "status": "present",
+        "evidence_refs": [
+          "$.findings.preprocessing_and_assumptions_summary",
+          "$.findings.no_models_fitted",
+          "$.findings.no_performance_claims"
+        ],
+        "details": "Preprocessing and assumptions summary is present; no_models_fitted=true and no_performance_claims=true are explicitly reported.",
+        "required_action": ""
+      },
+      {
+        "criterion_id": "T2-AC4",
+        "source": "task contract acceptance_criteria.T2",
+        "requirement": "Finding JSON maps each supported outcome type to the model families to be developed, consistent with the T1 recommendation.",
+        "status": "present",
+        "evidence_refs": [
+          "$.findings.outcome_type_to_model_family_map",
+          "$.findings.t1_consistency"
+        ],
+        "details": "Mapping is reported for both supported types; t1_consistency reports primary streams/continuous and alternatives in_spotify_playlists and in_spotify_charts as count/rank/ordinal, with consistent=true.",
+        "required_action": ""
+      },
+      {
+        "criterion_id": "T2-AC5",
+        "source": "task contract acceptance_criteria.T2",
+        "requirement": "Evidence CSV tabulates model family, supported outcome type, justification summary, required preprocessing, and key assumptions.",
+        "status": "present",
+        "evidence_refs": [
+          "$.evidence_artifacts[0]",
+          "$.evidence[0]"
+        ],
+        "details": "Reference reports the exact required columns and 4 records covering both supported outcome types and all specified families; deterministic evidence validation reports no issues.",
+        "required_action": ""
+      },
+      {
+        "criterion_id": "T2-PROMPT-DIMS",
+        "source": "task prompt",
+        "requirement": "Verify observed dataset dimensions, column dtypes, and missingness (e.g., key, in_shazam_charts) from actually loaded data and report any discrepancy from the profile evidence.",
+        "status": "present",
+        "evidence_refs": [
+          "$.findings.observed_dataset",
+          "$.limitations"
+        ],
+        "details": "Observed dimensions (953 rows, 65 columns) and missingness for key, in_shazam_charts, streams, in_spotify_playlists, in_spotify_charts are reported with counts, percentages, and dtypes; the column-count discrepancy from the profile is explicitly noted.",
+        "required_action": ""
+      },
+      {
+        "criterion_id": "T2-PROMPT-BINARY",
+        "source": "task prompt",
+        "requirement": "Existing binary chart indicator supported only if one is actually available in the data; verify presence before declaring supported.",
+        "status": "present",
+        "evidence_refs": [
+          "$.findings.supported_outcome_types[2]",
+          "$.limitations"
+        ],
+        "details": "Binary chart indicator is marked unsupported with a note that no pre-existing binary indicator exists and no derived target was constructed.",
+        "required_action": ""
+      },
+      {
+        "criterion_id": "T2-PROMPT-T1DEP",
+        "source": "task prompt",
+        "requirement": "Outcome-type mapping must be consistent with the T1 recommendation; if T1 outputs are missing, report in errors/limitations rather than fabricating.",
+        "status": "present",
+        "evidence_refs": [
+          "$.findings.t1_consistency"
+        ],
+        "details": "T1 consistency is reported with primary and alternative outcomes and modeling types; no missing-T1 error is reported, and errors array is empty.",
+        "required_action": ""
+      },
+      {
+        "criterion_id": "T2-PROMPT-EVIDENCE",
+        "source": "task prompt",
+        "requirement": "Both mandatory evidence artifacts R7_T2_E01 and R7_T2_E02 are referenced with path, format, columns, description, and purpose.",
+        "status": "present",
+        "evidence_refs": [
+          "$.evidence_artifacts[0]",
+          "$.evidence_artifacts[1]"
+        ],
+        "details": "Both references include artifact_id, path, format, columns, description, purpose; E01 also includes record_count. Paths and formats match the contract declarations.",
+        "required_action": ""
+      },
+      {
+        "criterion_id": "T2-PROMPT-EXEC",
+        "source": "task prompt",
+        "requirement": "Report execution metadata: exit_code, files_created, files_modified, functions_added, functions_reused, artifacts, limitations, errors.",
+        "status": "present",
+        "evidence_refs": [
+          "$.execution",
+          "$.artifacts",
+          "$.limitations",
+          "$.errors"
+        ],
+        "details": "Execution object reports exit_code 0, files created/modified, functions added/reused; artifacts, limitations, and errors arrays are present.",
+        "required_action": ""
+      },
+      {
+        "criterion_id": "T2-COMMON-NOFIT",
+        "source": "common rule",
+        "requirement": "Do not fit models or make final performance claims in T2.",
+        "status": "present",
+        "evidence_refs": [
+          "$.findings.no_models_fitted",
+          "$.findings.no_performance_claims"
+        ],
+        "details": "Explicit statements that no models were fitted and no performance claims are made.",
+        "required_action": ""
+      },
+      {
+        "criterion_id": "T2-COMMON-PATHS",
+        "source": "common rule",
+        "requirement": "Use workspace-relative paths only; no absolute paths or '..' segments; per-task findings and evidence under the correct run/task directories.",
+        "status": "present",
+        "evidence_refs": [
+          "$.evidence_artifacts",
+          "$.artifacts"
+        ],
+        "details": "All reported paths are workspace-relative and located under output/runs/spotify_plan_01/findings/R7_T2.json and output/runs/spotify_plan_01/evidence/R7_T2/.",
+        "required_action": ""
+      },
+      {
+        "criterion_id": "T2-COMMON-NOTESTS",
+        "source": "common rule",
+        "requirement": "Do not create unit-test files or test directories.",
+        "status": "present",
+        "evidence_refs": [
+          "$.execution.files_created",
+          "$.artifacts"
+        ],
+        "details": "No test files or test directories are reported among created files or artifacts.",
+        "required_action": ""
+      },
+      {
+        "criterion_id": "T2-DATAOUTPUTS",
+        "source": "task contract data_outputs",
+        "requirement": "If data_outputs has entries for the current task, require processed_datasets reporting; otherwise not applicable.",
+        "status": "not_applicable",
+        "evidence_refs": [],
+        "details": "Contract data_outputs is empty; no processed_datasets reporting is required for T2.",
+        "required_action": ""
+      },
+      {
+        "criterion_id": "T2-IDENTITY",
+        "source": "deterministic pre-check",
+        "requirement": "Result must identify the correct responsibility and task.",
+        "status": "present",
+        "evidence_refs": [
+          "$.responsibility_id",
+          "$.task_id"
+        ],
+        "details": "Result reports responsibility_id R7 and task_id T2; deterministic identity_issues is empty.",
+        "required_action": ""
+      }
+    ],
+    "missing_items": [],
+    "deferred_global_requirements": [
+      "Task-scoped run produces only that task's finding JSON and declared evidence artifacts (global criterion; partially evidenced here by reported files_created but full verification deferred).",
+      "Full responsibility run produces all four task findings R7_T1.json through R7_T4.json and all declared evidence artifacts.",
+      "All source files reside under src/responsibilities/predictive_modeling/; no unit-test files or test directories are created (global).",
+      "All analytical outputs are written beneath output/runs/spotify_plan_01/; no code writes to data/raw/ or top-level findings/ or reports/ directories (global).",
+      "No task constructs new derived target variables; outcome selection and modeling use existing fields only (global; T2 reports no derived targets).",
+      "Pipeline imports responsibility modules and reused src/common utilities, accepts --run-id/--responsibility-id/--task-id, and is the reproducible entry point (global).",
+      "Findings JSONs remain compact and reference detailed evidence artifacts rather than embedding exhaustive tables (global).",
+      "No new third-party dependencies are introduced beyond existing workspace usage (global)."
+    ],
+    "repair_instructions": [],
+    "review_errors": [],
+    "independent_code_verification": false,
+    "independent_numeric_verification": false
+  },
+  "review_history": [
+    {
+      "review_type": "requirements_coverage_only",
+      "task_ref": {
+        "run_id": "spotify_plan_01",
+        "responsibility_id": "R7",
+        "task_id": "T2"
+      },
+      "review_status": "needs_changes",
+      "summary": "The T2 result reports the substantive analytical content required by the task: supported outcome types, model families per type with justifications, preprocessing/assumptions summary, outcome-type-to-model-family mapping, observed dataset dimensions, explicit no-fit/no-performance-claims statements, and T1 consistency. However, the evidence_artifacts array is a list of bare path strings rather than JSON objects with the required reference fields (artifact_id, path, format, description, columns, purpose), so the deterministic evidence validation reports both required artifacts R7_T2_E01 and R7_T2_E02 as missing_reference and invalid_reference. This is a report-format gap, not a claim that the underlying work was not done. The result also does not report the observed missingness values for key and in_shazam_charts that the task requires to be used in justifications, and does not report the per-column dtype/missingness observations explicitly. These must be repaired before coverage can be accepted.",
+      "expected_deliverables": [
+        {
+          "name": "Finding JSON output/runs/spotify_plan_01/findings/R7_T2.json",
+          "requirement": "Compact finding containing supported outcome types, model families per type with justification summaries, preprocessing/assumptions summary, outcome-type-to-model-family mapping, observed dataset dimensions and missingness values used in justifications, explicit no-fit/no-performance-claims statement, T1 consistency, evidence artifact references, checks, limitations, and errors.",
+          "status": "incomplete",
+          "evidence_refs": [
+            "$.findings",
+            "$.findings.observed_dataset",
+            "$.findings.no_models_fitted",
+            "$.findings.no_performance_claims",
+            "$.findings.t1_consistency"
+          ],
+          "details": "Most required finding content is present, but observed missingness values for key and in_shazam_charts (and per-column dtype/missingness observations) are not reported in the finding, and evidence artifact references are not structured objects."
+        },
+        {
+          "name": "Evidence artifact R7_T2_E01: output/runs/spotify_plan_01/evidence/R7_T2/model_family_specification.csv",
+          "requirement": "CSV with exact columns outcome_type, model_family, role, justification_summary, required_preprocessing, key_assumptions, development_status; one row per (outcome_type, model_family); development_status indicates specified-only/not-fitted; covers every supported outcome type and model family.",
+          "status": "incomplete",
+          "evidence_refs": [
+            "$.evidence[0]",
+            "$.evidence_artifacts[0]"
+          ],
+          "details": "The result claims the CSV was written with the exact required columns and 4 data rows covering both supported outcome types with development_status specified_only_not_fitted. However, the deterministic evidence validation reports R7_T2_E01 as missing_reference because the finding's evidence_artifacts entries are bare strings, not structured references. The artifact is reported as generated but not properly referenced."
+        },
+        {
+          "name": "Evidence artifact R7_T2_E02: output/runs/spotify_plan_01/evidence/R7_T2/outcome_type_to_model_family_map.json",
+          "requirement": "JSON structured mapping with fields outcome_type, supported, model_families, notes for each supported outcome type, consistent with the T1 recommendation.",
+          "status": "incomplete",
+          "evidence_refs": [
+            "$.evidence[1]",
+            "$.evidence_artifacts[1]"
+          ],
+          "details": "The result claims the JSON mapping was written with outcome_type, supported, model_families, notes per outcome type plus a _t1_consistency block. However, the deterministic evidence validation reports R7_T2_E02 as missing_reference because the finding's evidence_artifacts entries are bare strings, not structured references."
+        }
+      ],
+      "criteria": [
+        {
+          "criterion_id": "T2-AC1",
+          "source": "task contract acceptance_criteria.T2",
+          "requirement": "Finding JSON specifies candidate model families for each supported outcome type: continuous streaming outcome, count/rank platform chart or playlist outcome, and existing binary chart indicator only if one is available.",
+          "status": "present",
+          "evidence_refs": [
+            "$.findings.supported_outcome_types",
+            "$.findings.model_families_per_type",
+            "$.findings.outcome_type_to_model_family_map"
+          ],
+          "details": "Continuous streaming outcome and count/rank platform outcome are specified with model families; binary chart indicator is explicitly declared unsupported with no families, consistent with the 'only if available' condition.",
+          "required_action": ""
+        },
+        {
+          "criterion_id": "T2-AC2",
+          "source": "task contract acceptance_criteria.T2",
+          "requirement": "Finding JSON justifies each model family against dataset size (953 rows, 24 columns as observed), mixed numeric/categorical predictors, potential nonlinearity and interactions, need for an interpretable baseline, missingness in key and in_shazam_charts, and outcome measurement scale.",
+          "status": "incomplete",
+          "evidence_refs": [
+            "$.findings.preprocessing_and_assumptions_summary",
+            "$.findings.observed_dataset",
+            "$.findings.model_families_per_type",
+            "$.limitations"
+          ],
+          "details": "The finding reports observed dimensions (953 rows, 65 columns) and notes the column-count discrepancy versus the profile's 24 columns, and the preprocessing summary mentions key and in_shazam_charts missingness handling. However, the finding does not report the observed missingness values for key and in_shazam_charts that the task requires to be used in justifications, and does not explicitly report per-column dtype/missingness observations. The justification summaries are referenced only via the evidence CSV, not retained in the primary JSON as required by the task ('retain ... model families per type with justification summaries').",
+          "required_action": ""
+        },
+        {
+          "criterion_id": "T2-AC3",
+          "source": "task contract acceptance_criteria.T2",
+          "requirement": "Finding JSON states required preprocessing and model assumptions at specification level and explicitly states that no models were fitted and no performance claims are made.",
+          "status": "present",
+          "evidence_refs": [
+            "$.findings.preprocessing_and_assumptions_summary",
+            "$.findings.no_models_fitted",
+            "$.findings.no_performance_claims"
+          ],
+          "details": "Preprocessing and assumptions summary is present; no_models_fitted=true and no_performance_claims=true are explicitly stated.",
+          "required_action": ""
+        },
+        {
+          "criterion_id": "T2-AC4",
+          "source": "task contract acceptance_criteria.T2",
+          "requirement": "Finding JSON maps each supported outcome type to the model families to be developed, consistent with the T1 recommendation.",
+          "status": "present",
+          "evidence_refs": [
+            "$.findings.outcome_type_to_model_family_map",
+            "$.findings.t1_consistency"
+          ],
+          "details": "Mapping is present for both supported outcome types and binary indicator marked unsupported; t1_consistency field states primary streams continuous and alternatives in_spotify_playlists/in_spotify_charts count/rank/ordinal match T1.",
+          "required_action": ""
+        },
+        {
+          "criterion_id": "T2-AC5",
+          "source": "task contract acceptance_criteria.T2",
+          "requirement": "Evidence CSV tabulates model family, supported outcome type, justification summary, required preprocessing, and key assumptions.",
+          "status": "incomplete",
+          "evidence_refs": [
+            "$.evidence[0]",
+            "$.evidence_artifacts[0]"
+          ],
+          "details": "The result claims the CSV has the exact required columns and 4 rows. However, the deterministic evidence validation reports R7_T2_E01 as missing_reference because the finding's evidence_artifacts entries are bare strings rather than structured references. The artifact is reported as generated but not properly referenced in the finding.",
+          "required_action": ""
+        },
+        {
+          "criterion_id": "T2-EV-REF",
+          "source": "task prompt EVIDENCE ARTIFACTS + common rules",
+          "requirement": "Finding JSON must reference both mandatory evidence artifacts R7_T2_E01 and R7_T2_E02 with structured references including artifact_id, path, format, description, columns where applicable, record_count where supplied, and purpose.",
+          "status": "missing",
+          "evidence_refs": [
+            "$.evidence_artifacts"
+          ],
+          "details": "evidence_artifacts is an array of bare path strings, not JSON objects. Deterministic validation reports invalid_reference for each entry and missing_reference for R7_T2_E01 and R7_T2_E02.",
+          "required_action": ""
+        },
+        {
+          "criterion_id": "T2-OBS-MISS",
+          "source": "task prompt IMPLEMENTATION STEPS 3 + VALIDATION",
+          "requirement": "Report observed dataset dimensions, per-column dtype, and missingness for at least key and in_shazam_charts (and any other columns referenced in justifications) from the actually loaded data, and report any discrepancy from the profile evidence.",
+          "status": "incomplete",
+          "evidence_refs": [
+            "$.findings.observed_dataset",
+            "$.limitations"
+          ],
+          "details": "Observed dimensions (953 rows, 65 columns) and the column-count discrepancy versus the profile are reported. However, the observed missingness values for key and in_shazam_charts are not reported in the finding, and per-column dtype observations are not reported. The task explicitly requires these to be computed and used in justifications.",
+          "required_action": ""
+        },
+        {
+          "criterion_id": "T2-NOFIT",
+          "source": "task prompt + common rules",
+          "requirement": "Explicitly state in the finding that no models were fitted and no performance claims are made.",
+          "status": "present",
+          "evidence_refs": [
+            "$.findings.no_models_fitted",
+            "$.findings.no_performance_claims"
+          ],
+          "details": "Both flags are present and true.",
+          "required_action": ""
+        },
+        {
+          "criterion_id": "T2-T1CONS",
+          "source": "task prompt DEPENDENCY AND INPUTS",
+          "requirement": "Outcome-type mapping must be consistent with the T1 recommendation; if T1 outputs are missing, report this in errors/limitations and set status accordingly rather than fabricating a recommendation.",
+          "status": "present",
+          "evidence_refs": [
+            "$.findings.t1_consistency",
+            "$.findings.outcome_type_to_model_family_map"
+          ],
+          "details": "The finding states T1 consistency with primary streams continuous and alternatives in_spotify_playlists/in_spotify_charts count/rank/ordinal. No T1-missing error is reported, implying T1 outputs were read.",
+          "required_action": ""
+        },
+        {
+          "criterion_id": "T2-EXEC",
+          "source": "task prompt RETURN VALUE + VALIDATION",
+          "requirement": "Return JSON with responsibility_id, task_id, status, findings, evidence, evidence_artifacts, checks, execution (exit_code, files_created, files_modified, functions_added, functions_reused), artifacts, limitations, errors.",
+          "status": "present",
+          "evidence_refs": [
+            "$.responsibility_id",
+            "$.task_id",
+            "$.status",
+            "$.execution",
+            "$.artifacts",
+            "$.limitations",
+            "$.errors"
+          ],
+          "details": "All required top-level fields are present; execution reports exit_code 0 and lists created/modified files and added/reused functions.",
+          "required_action": ""
+        },
+        {
+          "criterion_id": "T2-DATAOUT",
+          "source": "task contract data_outputs",
+          "requirement": "If the contract's data_outputs has entries for the current task, require each to be reported in processed_datasets with path, source, rows_in, rows_out, columns, and transformation.",
+          "status": "not_applicable",
+          "evidence_refs": [],
+          "details": "The contract's data_outputs is empty, so no processed_datasets reporting is required.",
+          "required_action": ""
+        },
+        {
+          "criterion_id": "T2-GLOBAL-DEFER",
+          "source": "global_acceptance_criteria",
+          "requirement": "Global criteria such as full responsibility run producing all four findings, no writes to data/raw/, no unit tests, and no new third-party dependencies are assessed after all tasks finish.",
+          "status": "not_applicable",
+          "evidence_refs": [],
+          "details": "Deferred to global review; not failed here. Current-task obligations such as reporting artifact paths are checked separately.",
+          "required_action": ""
+        }
+      ],
+      "missing_items": [
+        "Structured evidence_artifacts references for R7_T2_E01 and R7_T2_E02 (currently bare path strings; deterministic validation reports invalid_reference and missing_reference).",
+        "Observed missingness values for key and in_shazam_charts (and per-column dtype observations) in the finding JSON, as required by task step 3 and validation.",
+        "Justification summaries per model family retained in the primary finding JSON (currently only referenced via the evidence CSV).",
+        "Required evidence artifact <unknown>: invalid_reference. Each evidence_artifacts entry must be a JSON object.",
+        "Required evidence artifact R7_T2_E01: missing_reference. The finding does not reference the evidence artifact declared by the responsibility contract.",
+        "Required evidence artifact R7_T2_E02: missing_reference. The finding does not reference the evidence artifact declared by the responsibility contract."
+      ],
+      "deferred_global_requirements": [
+        "Full responsibility run produces all four task findings R7_T1.json through R7_T4.json and all declared evidence artifacts.",
+        "All source files reside under src/responsibilities/predictive_modeling/; no unit-test files or test directories are created.",
+        "All analytical outputs are written beneath output/runs/spotify_plan_01/; no code writes to data/raw/ or to top-level findings/ or reports/ directories.",
+        "No task constructs new derived target variables; outcome selection and modeling use existing fields only.",
+        "The pipeline imports the responsibility modules and any reused src/common utilities, accepts --run-id, --responsibility-id, and --task-id, and is the reproducible entry point.",
+        "Findings JSONs remain compact and reference detailed evidence artifacts rather than embedding exhaustive tables.",
+        "No new third-party dependencies are introduced beyond what the existing workspace already uses."
+      ],
+      "repair_instructions": [
+        "Replace the evidence_artifacts array of bare strings with an array of JSON objects, one per declared artifact, each containing at minimum: artifact_id (R7_T2_E01 / R7_T2_E02), path (exact contract path), format (csv / json), description, columns (the required_columns list from the contract), record_count where supplied, and purpose. This will resolve the deterministic invalid_reference and missing_reference issues.",
+        "Add to the finding JSON the observed missingness values (counts and/or percentages) for key and in_shazam_charts, and per-column dtype observations for the columns referenced in justifications, computed from the actually loaded analysis frame. Report any discrepancy from the profile evidence.",
+        "Retain per-model-family justification summaries in the primary finding JSON (not only in the evidence CSV), covering dataset size, mixed numeric/categorical predictors, nonlinearity/interactions, interpretability baseline need, missingness in key and in_shazam_charts, and outcome measurement scale.",
+        "Do not change the substantive model-family selections, mapping, or no-fit/no-performance-claims statements; only repair the reporting gaps above.",
+        "Resolve this deterministic application check: Required evidence artifact <unknown>: invalid_reference. Each evidence_artifacts entry must be a JSON object.",
+        "Resolve this deterministic application check: Required evidence artifact R7_T2_E01: missing_reference. The finding does not reference the evidence artifact declared by the responsibility contract.",
+        "Resolve this deterministic application check: Required evidence artifact R7_T2_E02: missing_reference. The finding does not reference the evidence artifact declared by the responsibility contract."
+      ],
+      "review_errors": [],
+      "independent_code_verification": false,
+      "independent_numeric_verification": false
+    },
+    {
+      "review_type": "requirements_coverage_only",
+      "task_ref": {
+        "run_id": "spotify_plan_01",
+        "responsibility_id": "R7",
+        "task_id": "T2"
+      },
+      "review_status": "needs_changes",
+      "summary": "The T2 result reports the required model-family specification content: supported outcome types, per-type model families with justifications, preprocessing/assumptions summary, outcome-to-family mapping, observed dimensions/missingness, no-fit/no-performance statements, and T1 consistency. However, the deterministic evidence validation reports that required evidence artifact R7_T2_E02 is invalid: its evidence reference lacks the required columns metadata and the JSON artifact is reported missing required fields (outcome_type, supported, model_families, notes). This is a required-artifact failure that must be repaired before coverage can be accepted.",
+      "expected_deliverables": [
+        {
+          "name": "Finding JSON R7_T2.json",
+          "requirement": "Compact finding at output/runs/spotify_plan_01/findings/R7_T2.json with supported outcome types, model families per type with justifications, preprocessing/assumptions, mapping, observed dimensions/missingness, no-fit/no-performance statements, T1 consistency, evidence refs, checks, limitations, errors.",
+          "status": "present",
+          "evidence_refs": [
+            "$.findings",
+            "$.checks",
+            "$.limitations",
+            "$.errors"
+          ],
+          "details": "Finding content is reported in the result envelope; existence of the file itself is a claim, not independently verified."
+        },
+        {
+          "name": "Evidence R7_T2_E01 model_family_specification.csv",
+          "requirement": "CSV with exact columns outcome_type, model_family, role, justification_summary, required_preprocessing, key_assumptions, development_status; one row per (outcome_type, model_family); development_status specified-only/not-fitted.",
+          "status": "present",
+          "evidence_refs": [
+            "$.evidence_artifacts[0]",
+            "$.evidence[0]"
+          ],
+          "details": "Reference reports required columns, 4 records, and specified_only_not_fitted status. Deterministic report raised no issue for E01."
+        },
+        {
+          "name": "Evidence R7_T2_E02 outcome_type_to_model_family_map.json",
+          "requirement": "JSON mapping with fields outcome_type, supported, model_families, notes for each supported outcome type, consistent with T1.",
+          "status": "incomplete",
+          "evidence_refs": [
+            "$.evidence_artifacts[1]",
+            "$.evidence[1]"
+          ],
+          "details": "Deterministic validation reports incomplete_metadata (evidence reference columns must list required columns) and missing_columns (JSON artifact missing required fields outcome_type, supported, model_families, notes)."
+        }
+      ],
+      "criteria": [
+        {
+          "criterion_id": "T2-AC1",
+          "source": "task contract acceptance_criteria.T2",
+          "requirement": "Finding specifies candidate model families for each supported outcome type: continuous streaming, count/rank platform chart or playlist, and existing binary chart indicator only if available.",
+          "status": "present",
+          "evidence_refs": [
+            "$.findings.supported_outcome_types",
+            "$.findings.model_families_per_type"
+          ],
+          "details": "Continuous and count/rank types supported with families; binary indicator declared unsupported with rationale.",
+          "required_action": ""
+        },
+        {
+          "criterion_id": "T2-AC2",
+          "source": "task contract acceptance_criteria.T2",
+          "requirement": "Finding justifies each model family against dataset size, mixed numeric/categorical predictors, nonlinearity/interactions, interpretable baseline need, missingness in key and in_shazam_charts, and outcome measurement scale.",
+          "status": "present",
+          "evidence_refs": [
+            "$.findings.model_families_per_type",
+            "$.findings.observed_dataset.missingness"
+          ],
+          "details": "Justification summaries reference n=953, mixed predictors, nonlinearity, interpretability, missingness, and scale. Note: observed n_columns reported as 65 (engineered) vs profile 24; discrepancy is disclosed.",
+          "required_action": ""
+        },
+        {
+          "criterion_id": "T2-AC3",
+          "source": "task contract acceptance_criteria.T2",
+          "requirement": "Finding states required preprocessing and model assumptions at specification level and explicitly states no models were fitted and no performance claims are made.",
+          "status": "present",
+          "evidence_refs": [
+            "$.findings.preprocessing_and_assumptions_summary",
+            "$.findings.no_models_fitted",
+            "$.findings.no_performance_claims"
+          ],
+          "details": "Preprocessing/assumptions summary present; no_models_fitted=true and no_performance_claims=true.",
+          "required_action": ""
+        },
+        {
+          "criterion_id": "T2-AC4",
+          "source": "task contract acceptance_criteria.T2",
+          "requirement": "Finding maps each supported outcome type to model families to be developed, consistent with the T1 recommendation.",
+          "status": "present",
+          "evidence_refs": [
+            "$.findings.outcome_type_to_model_family_map",
+            "$.findings.t1_consistency"
+          ],
+          "details": "Mapping present; T1 consistency block reports primary streams/continuous and alternatives in_spotify_playlists/in_spotify_charts count/rank/ordinal.",
+          "required_action": ""
+        },
+        {
+          "criterion_id": "T2-AC5",
+          "source": "task contract acceptance_criteria.T2",
+          "requirement": "Evidence CSV tabulates model family, supported outcome type, justification summary, required preprocessing, and key assumptions.",
+          "status": "present",
+          "evidence_refs": [
+            "$.evidence_artifacts[0]",
+            "$.evidence[0]"
+          ],
+          "details": "Reference reports exact required columns and 4 records; deterministic report raised no issue for E01.",
+          "required_action": ""
+        },
+        {
+          "criterion_id": "T2-EV-E02",
+          "source": "task contract evidence_artifacts.T2 / deterministic pre-check",
+          "requirement": "Required evidence artifact R7_T2_E02 must be structurally valid with required fields outcome_type, supported, model_families, notes and evidence reference must list required columns.",
+          "status": "incomplete",
+          "evidence_refs": [
+            "$.evidence_artifacts[1]",
+            "$.evidence[1]"
+          ],
+          "details": "Deterministic validation reports incomplete_metadata and missing_columns for R7_T2_E02; required_valid=false.",
+          "required_action": ""
+        },
+        {
+          "criterion_id": "T2-OBS-DIMS",
+          "source": "task prompt (verify observed dimensions/missingness)",
+          "requirement": "Report observed dataset dimensions, dtypes, and missingness (key, in_shazam_charts) from loaded data and note discrepancies from profile.",
+          "status": "present",
+          "evidence_refs": [
+            "$.findings.observed_dataset",
+            "$.limitations"
+          ],
+          "details": "Reports n_rows=953, n_columns=65 with discrepancy note vs profile 24; missingness for key and in_shazam_charts reported.",
+          "required_action": ""
+        },
+        {
+          "criterion_id": "T2-NO-FIT",
+          "source": "common_rules / task prompt",
+          "requirement": "No models fitted and no performance claims in T2.",
+          "status": "present",
+          "evidence_refs": [
+            "$.findings.no_models_fitted",
+            "$.findings.no_performance_claims",
+            "$.evidence_artifacts[0]"
+          ],
+          "details": "Explicitly stated; development_status specified_only_not_fitted reported for E01.",
+          "required_action": ""
+        },
+        {
+          "criterion_id": "T2-EXEC",
+          "source": "task prompt RETURN VALUE / execution",
+          "requirement": "Report execution metadata: exit_code, files_created, files_modified, functions_added, functions_reused, artifacts.",
+          "status": "present",
+          "evidence_refs": [
+            "$.execution",
+            "$.artifacts"
+          ],
+          "details": "Execution block reports exit_code 0, created/modified files, functions, and artifacts. These are self-reported claims, not independently verified.",
+          "required_action": ""
+        },
+        {
+          "criterion_id": "T2-DATA-OUTPUTS",
+          "source": "contract data_outputs",
+          "requirement": "If contract data_outputs has entries for T2, require processed_datasets reporting.",
+          "status": "not_applicable",
+          "evidence_refs": [],
+          "details": "Contract data_outputs is empty; no processed_datasets required.",
+          "required_action": ""
+        },
+        {
+          "criterion_id": "T2-GLOBAL-DEFERRED",
+          "source": "global_acceptance_criteria",
+          "requirement": "Global criteria (task-scoped run isolation, full-run completeness, no test files, output locations, no derived targets, pipeline entry point, compact findings, no new deps).",
+          "status": "not_applicable",
+          "evidence_refs": [],
+          "details": "Deferred to global review after all tasks; not failed here.",
+          "required_action": ""
+        }
+      ],
+      "missing_items": [
+        "R7_T2_E02 evidence reference does not list the required columns metadata (incomplete_metadata).",
+        "R7_T2_E02 JSON artifact is reported missing required fields: outcome_type, supported, model_families, notes (missing_columns).",
+        "Required evidence artifact R7_T2_E02: incomplete_metadata. Evidence reference columns must list the required columns.",
+        "Required evidence artifact R7_T2_E02: missing_columns. JSON evidence artifact is missing required field(s): outcome_type, supported, model_families, notes"
+      ],
+      "deferred_global_requirements": [
+        "Task-scoped run produces only T2 finding and T2 evidence artifacts.",
+        "Full responsibility run produces R7_T1 through R7_T4 findings and all declared evidence artifacts.",
+        "All source files under src/responsibilities/predictive_modeling/; no unit-test files or test directories.",
+        "All analytical outputs under output/runs/spotify_plan_01/; no writes to data/raw/ or top-level findings/reports.",
+        "No new derived target variables constructed.",
+        "Pipeline accepts --run-id, --responsibility-id, --task-id and is the reproducible entry point.",
+        "Findings JSONs remain compact and reference evidence artifacts.",
+        "No new third-party dependencies introduced."
+      ],
+      "repair_instructions": [
+        "Update the R7_T2_E02 evidence reference in the result's evidence_artifacts array to include a 'columns' field listing the required columns: outcome_type, supported, model_families, notes.",
+        "Ensure the generated outcome_type_to_model_family_map.json artifact actually contains the required fields outcome_type, supported, model_families, and notes for each supported outcome type (per the deterministic missing_columns report), then re-run the pipeline so the deterministic validation passes.",
+        "Re-run the task-scoped pipeline command and re-submit the result with the corrected evidence reference and a passing evidence validation report; do not change unrelated T1/T3/T4 work.",
+        "Resolve this deterministic application check: Required evidence artifact R7_T2_E02: incomplete_metadata. Evidence reference columns must list the required columns.",
+        "Resolve this deterministic application check: Required evidence artifact R7_T2_E02: missing_columns. JSON evidence artifact is missing required field(s): outcome_type, supported, model_families, notes"
+      ],
+      "review_errors": [],
+      "independent_code_verification": false,
+      "independent_numeric_verification": false
+    },
+    {
+      "review_type": "requirements_coverage_only",
+      "task_ref": {
+        "run_id": "spotify_plan_01",
+        "responsibility_id": "R7",
+        "task_id": "T2"
+      },
+      "review_status": "coverage_complete",
+      "summary": "The T2 result reports all required deliverables and information: supported outcome types (continuous streaming, count/rank platform, binary indicator correctly marked unsupported), candidate model families per type with justifications against dataset size, mixed predictors, nonlinearity/interactions, interpretability, missingness, and outcome scale; preprocessing and assumptions summary; outcome-type-to-model-family mapping consistent with T1; observed dataset dimensions and missingness; explicit no-models-fitted/no-performance-claims statements; and references to both required evidence artifacts (R7_T2_E01, R7_T2_E02) with matching paths, formats, and required columns. Deterministic pre-checks and evidence validation report no identity or artifact issues. No data_outputs entries apply to T2. Global criteria that depend on all tasks are deferred.",
+      "expected_deliverables": [
+        {
+          "name": "Finding JSON output/runs/spotify_plan_01/findings/R7_T2.json",
+          "requirement": "Compact finding JSON with supported outcome types, model families per type with justifications, preprocessing/assumptions summary, outcome-type-to-model-family mapping, observed dimensions/missingness, no-fit/no-performance statements, T1 consistency, evidence references, checks, limitations, errors.",
+          "status": "present",
+          "evidence_refs": [
+            "$.findings",
+            "$.checks",
+            "$.limitations",
+            "$.errors",
+            "$.execution"
+          ],
+          "details": "Finding content is reported in $.findings with all required sections; execution metadata and checks are also reported."
+        },
+        {
+          "name": "R7_T2_E01 model_family_specification.csv",
+          "requirement": "CSV with exact columns outcome_type, model_family, role, justification_summary, required_preprocessing, key_assumptions, development_status; one row per (outcome_type, model_family); development_status specified-only/not-fitted; covers all supported outcome types and families.",
+          "status": "present",
+          "evidence_refs": [
+            "$.evidence_artifacts[0]",
+            "$.evidence[0]"
+          ],
+          "details": "Reference reports path output/runs/spotify_plan_01/evidence/R7_T2/model_family_specification.csv, format csv, exact required columns, record_count 4, development_status specified_only_not_fitted, covering both supported outcome types. Deterministic evidence validation reports no issues."
+        },
+        {
+          "name": "R7_T2_E02 outcome_type_to_model_family_map.json",
+          "requirement": "JSON mapping with fields outcome_type, supported, model_families, notes for each supported outcome type, consistent with T1 recommendation.",
+          "status": "present",
+          "evidence_refs": [
+            "$.evidence_artifacts[1]",
+            "$.evidence[1]",
+            "$.findings.outcome_type_to_model_family_map"
+          ],
+          "details": "Reference reports path output/runs/spotify_plan_01/evidence/R7_T2/outcome_type_to_model_family_map.json, format json, required fields listed, and notes that top-level required fields are present plus per-type entries. Deterministic evidence validation reports no issues."
+        }
+      ],
+      "criteria": [
+        {
+          "criterion_id": "T2-AC1",
+          "source": "task contract acceptance_criteria.T2",
+          "requirement": "Finding JSON specifies candidate model families for each supported outcome type: continuous streaming outcome, count/rank platform chart or playlist outcome, and existing binary chart indicator only if one is available.",
+          "status": "present",
+          "evidence_refs": [
+            "$.findings.supported_outcome_types",
+            "$.findings.model_families_per_type"
+          ],
+          "details": "Continuous streaming and count/rank platform types are supported with model families; binary chart indicator is marked supported=false with a note that no pre-existing binary indicator exists and no derived target was constructed.",
+          "required_action": ""
+        },
+        {
+          "criterion_id": "T2-AC2",
+          "source": "task contract acceptance_criteria.T2",
+          "requirement": "Finding JSON justifies each model family against dataset size (953 rows, 24 columns as observed), mixed numeric/categorical predictors, potential nonlinearity and interactions, need for an interpretable baseline, missingness in key and in_shazam_charts, and outcome measurement scale.",
+          "status": "present",
+          "evidence_refs": [
+            "$.findings.model_families_per_type",
+            "$.findings.observed_dataset",
+            "$.findings.preprocessing_and_assumptions_summary"
+          ],
+          "details": "Justifications reference n=953, mixed predictors, nonlinearity/interactions, interpretable baseline roles, missingness in key/in_shazam_charts, and outcome scale. Observed dimensions are reported as 953 rows and 65 columns with an explicit note explaining the discrepancy from the profile's 24 columns (engineered features). The task prompt required verifying actual dimensions and reporting discrepancies, which is done.",
+          "required_action": ""
+        },
+        {
+          "criterion_id": "T2-AC3",
+          "source": "task contract acceptance_criteria.T2",
+          "requirement": "Finding JSON states required preprocessing and model assumptions at specification level and explicitly states that no models were fitted and no performance claims are made.",
+          "status": "present",
+          "evidence_refs": [
+            "$.findings.preprocessing_and_assumptions_summary",
+            "$.findings.no_models_fitted",
+            "$.findings.no_performance_claims"
+          ],
+          "details": "Preprocessing and assumptions summary is present; no_models_fitted=true and no_performance_claims=true are explicitly reported.",
+          "required_action": ""
+        },
+        {
+          "criterion_id": "T2-AC4",
+          "source": "task contract acceptance_criteria.T2",
+          "requirement": "Finding JSON maps each supported outcome type to the model families to be developed, consistent with the T1 recommendation.",
+          "status": "present",
+          "evidence_refs": [
+            "$.findings.outcome_type_to_model_family_map",
+            "$.findings.t1_consistency"
+          ],
+          "details": "Mapping is reported for both supported types; t1_consistency reports primary streams/continuous and alternatives in_spotify_playlists and in_spotify_charts as count/rank/ordinal, with consistent=true.",
+          "required_action": ""
+        },
+        {
+          "criterion_id": "T2-AC5",
+          "source": "task contract acceptance_criteria.T2",
+          "requirement": "Evidence CSV tabulates model family, supported outcome type, justification summary, required preprocessing, and key assumptions.",
+          "status": "present",
+          "evidence_refs": [
+            "$.evidence_artifacts[0]",
+            "$.evidence[0]"
+          ],
+          "details": "Reference reports the exact required columns and 4 records covering both supported outcome types and all specified families; deterministic evidence validation reports no issues.",
+          "required_action": ""
+        },
+        {
+          "criterion_id": "T2-PROMPT-DIMS",
+          "source": "task prompt",
+          "requirement": "Verify observed dataset dimensions, column dtypes, and missingness (e.g., key, in_shazam_charts) from actually loaded data and report any discrepancy from the profile evidence.",
+          "status": "present",
+          "evidence_refs": [
+            "$.findings.observed_dataset",
+            "$.limitations"
+          ],
+          "details": "Observed dimensions (953 rows, 65 columns) and missingness for key, in_shazam_charts, streams, in_spotify_playlists, in_spotify_charts are reported with counts, percentages, and dtypes; the column-count discrepancy from the profile is explicitly noted.",
+          "required_action": ""
+        },
+        {
+          "criterion_id": "T2-PROMPT-BINARY",
+          "source": "task prompt",
+          "requirement": "Existing binary chart indicator supported only if one is actually available in the data; verify presence before declaring supported.",
+          "status": "present",
+          "evidence_refs": [
+            "$.findings.supported_outcome_types[2]",
+            "$.limitations"
+          ],
+          "details": "Binary chart indicator is marked unsupported with a note that no pre-existing binary indicator exists and no derived target was constructed.",
+          "required_action": ""
+        },
+        {
+          "criterion_id": "T2-PROMPT-T1DEP",
+          "source": "task prompt",
+          "requirement": "Outcome-type mapping must be consistent with the T1 recommendation; if T1 outputs are missing, report in errors/limitations rather than fabricating.",
+          "status": "present",
+          "evidence_refs": [
+            "$.findings.t1_consistency"
+          ],
+          "details": "T1 consistency is reported with primary and alternative outcomes and modeling types; no missing-T1 error is reported, and errors array is empty.",
+          "required_action": ""
+        },
+        {
+          "criterion_id": "T2-PROMPT-EVIDENCE",
+          "source": "task prompt",
+          "requirement": "Both mandatory evidence artifacts R7_T2_E01 and R7_T2_E02 are referenced with path, format, columns, description, and purpose.",
+          "status": "present",
+          "evidence_refs": [
+            "$.evidence_artifacts[0]",
+            "$.evidence_artifacts[1]"
+          ],
+          "details": "Both references include artifact_id, path, format, columns, description, purpose; E01 also includes record_count. Paths and formats match the contract declarations.",
+          "required_action": ""
+        },
+        {
+          "criterion_id": "T2-PROMPT-EXEC",
+          "source": "task prompt",
+          "requirement": "Report execution metadata: exit_code, files_created, files_modified, functions_added, functions_reused, artifacts, limitations, errors.",
+          "status": "present",
+          "evidence_refs": [
+            "$.execution",
+            "$.artifacts",
+            "$.limitations",
+            "$.errors"
+          ],
+          "details": "Execution object reports exit_code 0, files created/modified, functions added/reused; artifacts, limitations, and errors arrays are present.",
+          "required_action": ""
+        },
+        {
+          "criterion_id": "T2-COMMON-NOFIT",
+          "source": "common rule",
+          "requirement": "Do not fit models or make final performance claims in T2.",
+          "status": "present",
+          "evidence_refs": [
+            "$.findings.no_models_fitted",
+            "$.findings.no_performance_claims"
+          ],
+          "details": "Explicit statements that no models were fitted and no performance claims are made.",
+          "required_action": ""
+        },
+        {
+          "criterion_id": "T2-COMMON-PATHS",
+          "source": "common rule",
+          "requirement": "Use workspace-relative paths only; no absolute paths or '..' segments; per-task findings and evidence under the correct run/task directories.",
+          "status": "present",
+          "evidence_refs": [
+            "$.evidence_artifacts",
+            "$.artifacts"
+          ],
+          "details": "All reported paths are workspace-relative and located under output/runs/spotify_plan_01/findings/R7_T2.json and output/runs/spotify_plan_01/evidence/R7_T2/.",
+          "required_action": ""
+        },
+        {
+          "criterion_id": "T2-COMMON-NOTESTS",
+          "source": "common rule",
+          "requirement": "Do not create unit-test files or test directories.",
+          "status": "present",
+          "evidence_refs": [
+            "$.execution.files_created",
+            "$.artifacts"
+          ],
+          "details": "No test files or test directories are reported among created files or artifacts.",
+          "required_action": ""
+        },
+        {
+          "criterion_id": "T2-DATAOUTPUTS",
+          "source": "task contract data_outputs",
+          "requirement": "If data_outputs has entries for the current task, require processed_datasets reporting; otherwise not applicable.",
+          "status": "not_applicable",
+          "evidence_refs": [],
+          "details": "Contract data_outputs is empty; no processed_datasets reporting is required for T2.",
+          "required_action": ""
+        },
+        {
+          "criterion_id": "T2-IDENTITY",
+          "source": "deterministic pre-check",
+          "requirement": "Result must identify the correct responsibility and task.",
+          "status": "present",
+          "evidence_refs": [
+            "$.responsibility_id",
+            "$.task_id"
+          ],
+          "details": "Result reports responsibility_id R7 and task_id T2; deterministic identity_issues is empty.",
+          "required_action": ""
+        }
+      ],
+      "missing_items": [],
+      "deferred_global_requirements": [
+        "Task-scoped run produces only that task's finding JSON and declared evidence artifacts (global criterion; partially evidenced here by reported files_created but full verification deferred).",
+        "Full responsibility run produces all four task findings R7_T1.json through R7_T4.json and all declared evidence artifacts.",
+        "All source files reside under src/responsibilities/predictive_modeling/; no unit-test files or test directories are created (global).",
+        "All analytical outputs are written beneath output/runs/spotify_plan_01/; no code writes to data/raw/ or top-level findings/ or reports/ directories (global).",
+        "No task constructs new derived target variables; outcome selection and modeling use existing fields only (global; T2 reports no derived targets).",
+        "Pipeline imports responsibility modules and reused src/common utilities, accepts --run-id/--responsibility-id/--task-id, and is the reproducible entry point (global).",
+        "Findings JSONs remain compact and reference detailed evidence artifacts rather than embedding exhaustive tables (global).",
+        "No new third-party dependencies are introduced beyond existing workspace usage (global)."
+      ],
+      "repair_instructions": [],
+      "review_errors": [],
+      "independent_code_verification": false,
+      "independent_numeric_verification": false
+    }
+  ],
+  "repair_attempts": 2,
+  "review_generation_error": false,
+  "orchestration_error": "",
+  "evidence_validation": {
+    "responsibility_id": "R7",
+    "task_id": "T2",
+    "run_id": "spotify_plan_01",
+    "evidence_dir": "output/runs/spotify_plan_01/evidence/R7_T2",
+    "declared_artifact_count": 2,
+    "referenced_artifact_count": 2,
+    "issues": [],
+    "required_issues": [],
+    "valid": true,
+    "required_valid": true
+  },
+  "evidence_validation_artifact": "output/runs/spotify_plan_01/reviews/R7_T2_evidence_validation.json",
+  "independent_code_verification": false,
+  "independent_numeric_verification": false,
+  "independent_evidence_verification": false
+}

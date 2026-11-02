@@ -1,0 +1,59 @@
+You are implementing task T4 of responsibility R6 in the warehouse/ workspace. Do not implement or answer any other task (T1, T2, T3). Work only on T4.
+
+TASK ID: T4
+RESPONSIBILITY ID: R6
+RUN ID: spotify_plan_01
+
+ANALYTICAL OBJECTIVE
+Answer: "Which songs show anomalous cross-platform engagement patterns, and are these patterns attributable to platform coverage/measurement differences or exceptional performance?"
+
+Concretely: after parsing numeric-like string fields (`streams`, `in_deezer_playlists`, `in_shazam_charts`) as needed, construct comparable cross-platform indicators for playlist inclusion and chart presence across Spotify, Apple, Deezer, and Shazam (e.g., within-platform percentiles or normalized ranks). Detect songs with highly inconsistent cross-platform profiles (e.g., high Spotify streams but low playlist/chart presence, or large discrepancies between platform-specific metrics). List the anomalous songs with their platform metric values and missingness, and assess whether the inconsistency aligns with known missingness or scale differences in platform fields or instead suggests a genuinely unusual engagement pattern.
+
+Coverage to satisfy:
+1. Detection of anomalous cross-platform engagement patterns.
+2. Assessment of whether platform anomalies reflect measurement/coverage differences or exceptional engagement.
+
+Profile evidence to verify (not to reproduce blindly): the dataset has platform-specific playlist/chart fields for Spotify, Apple, Deezer, and Shazam; platform fields use very different scales (e.g., `in_spotify_playlists` up to ~52,898 vs `in_apple_playlists` up to ~672 vs `in_deezer_charts` up to ~58); `in_shazam_charts` has ~50 missing values (~5.25%); `in_deezer_playlists` is stored as `str`. Confirm these against the actual data and report any discrepancies rather than forcing results to match.
+
+FILES AND OWNERSHIP
+- Owned file (create if missing; the snapshot does not list it, so create it directly with write_file at this exact path): `src/responsibilities/anomaly_outlier_analysis/cross_platform_engagement_anomalies.py`.
+- Owned functions to implement in that file: `build_within_platform_indicators`, `detect_cross_platform_inconsistencies`, `list_cross_platform_anomalous_songs`, `assess_platform_measurement_alignment`, `summarize_cross_platform_anomaly_interpretation`, `run_cross_platform_engagement_anomalies`.
+- Reuse (do not duplicate) the responsibility-local loader `src/responsibilities/anomaly_outlier_analysis/data_loader.py` (functions `load_parsed_songs`, `parsing_summary`, `_parse_column`, `_normalize_columns`) and, where useful, `src/responsibilities/anomaly_outlier_analysis/robust_outlier_detection.py` (`compute_univariate_outlier_flags`, `compute_multivariate_anomaly_scores`). Read these two files before writing code so you use their actual signatures and returned structures.
+- The responsibility-level entry point `src/responsibilities/anomaly_outlier_analysis/pipeline.py` already exists and dispatches by `--task-id`. Read it before editing. If it does not already dispatch T4 to `run_cross_platform_engagement_anomalies`, add only the minimal T4 dispatch wiring needed; do not alter T1/T2/T3 behavior. It must accept `--run-id`, `--responsibility-id`, and `--task-id` and, when invoked with `--task-id T4`, execute only T4 and write only T4's finding and evidence.
+- Do not modify `data/raw/spotify-songs-2023.csv` or any raw file. Do not write to another task's finding or evidence paths. Do not create unit tests or test directories. Do not add third-party dependencies unless genuinely required and permitted; prefer the standard library and already-available packages.
+
+INPUT
+- Raw input: `data/raw/spotify-songs-2023.csv` (read-only). Load it via the responsibility-local `data_loader.load_parsed_songs`, which already normalizes column names and produces parsed numeric values plus missing/parse-failure flags for `streams`, `in_deezer_playlists`, and `in_shazam_charts`. If you need to confirm the exact column names or the loader's returned structure, read `data_loader.py` and, only if necessary, the CSV header — do not re-inventory the workspace.
+
+IMPLEMENTATION STEPS
+1. `build_within_platform_indicators(df)`: for each platform metric (`in_spotify_playlists`, `in_spotify_charts`, `in_apple_playlists`, `in_apple_charts`, `in_deezer_playlists`, `in_deezer_charts`, `in_shazam_charts`), compute a within-platform percentile (or normalized rank) indicator over non-missing parsed values, producing columns `spotify_playlists_pct`, `spotify_charts_pct`, `apple_playlists_pct`, `apple_charts_pct`, `deezer_playlists_pct`, `deezer_charts_pct`, `shazam_charts_pct`. Preserve per-row missingness flags (`shazam_missing`, `deezer_parse_failure`) and record the raw min/max scale per platform. Also derive a Spotify-streams percentile for the "high streams but low playlist/chart presence" check. Document the normalization method used.
+2. `detect_cross_platform_inconsistencies(indicators)`: compute a per-song `inconsistency_score` (e.g., dispersion of the within-platform percentiles across platforms, and/or max-min spread, and/or a Spotify-streams-vs-platform-presence gap) and an `inconsistency_flag` using a robust threshold (e.g., IQR or modified z-score on the score). Handle missing platform indicators explicitly (do not silently treat missing as zero); record how missingness affects the score.
+3. `list_cross_platform_anomalous_songs(...)`: return the flagged songs with track name, artist, per-platform raw and parsed values, within-platform percentiles, missingness flags, and the inconsistency score/direction.
+4. `assess_platform_measurement_alignment(...)`: quantify the scale differences across platforms (min/max/median per platform), and test whether flagged inconsistencies coincide with `in_shazam_charts` missingness or `in_deezer_playlists` parse failures (counts and shares). Report whether the flagged patterns look like measurement/coverage artifacts or genuinely unusual engagement.
+5. `summarize_cross_platform_anomaly_interpretation(...)`: produce a compact conclusion distinguishing measurement/coverage differences from exceptional engagement, with counts, percentages, and notable exceptions.
+6. `run_cross_platform_engagement_anomalies(run_id, ...)`: orchestrate the above, write the finding JSON and both evidence CSVs, and return the structured result.
+
+EVIDENCE ARTIFACTS (mandatory; generate from actual execution; complete, not truncated; deterministic ordering; preserve declared column names)
+- R6_T4_E01 — path `output/runs/spotify_plan_01/evidence/R6_T4/cross_platform_indicators.csv`, format CSV, covering all songs. Required columns exactly: `track_name`, `artist`, `spotify_playlists_pct`, `spotify_charts_pct`, `apple_playlists_pct`, `apple_charts_pct`, `deezer_playlists_pct`, `deezer_charts_pct`, `shazam_charts_pct`, `inconsistency_score`, `inconsistency_flag`, `shazam_missing`, `deezer_parse_failure`. Purpose: exhaustive supporting evidence for cross-platform inconsistency detection.
+- R6_T4_E02 — path `output/runs/spotify_plan_01/evidence/R6_T4/flagged_song_platform_metrics.csv`, format CSV, one row per (flagged song, platform). Required columns exactly: `track_name`, `artist`, `platform`, `raw_value`, `parsed_value`, `is_missing`, `is_parse_failure`, `within_platform_pct`, `platform_scale_min`, `platform_scale_max`. Purpose: supports the assessment of whether inconsistencies reflect measurement/coverage differences or exceptional engagement.
+If a required artifact cannot be generated, report the failure in `errors` and `limitations`, do not claim the file exists, and reflect it in `status`.
+
+FINDING JSON
+Write `output/runs/spotify_plan_01/findings/R6_T4.json` (compact but complete on conclusions). It must contain:
+- The number of songs flagged with inconsistent cross-platform profiles.
+- The list of anomalous songs with platform metric values and missingness.
+- A conclusion on measurement/coverage differences versus exceptional engagement.
+- The within-platform normalization method used and the scale differences observed across Spotify, Apple, Deezer, and Shazam fields.
+- How missing `in_shazam_charts` and non-parseable `in_deezer_playlists` entries were handled, and whether flagged inconsistencies align with that missingness.
+- References to both evidence artifact paths.
+- Limitations of cross-platform comparability.
+Do not overwrite other tasks' findings or prior runs.
+
+VALIDATION (run actual execution; do not fabricate)
+- Execute the pipeline for this task, e.g. `python -m src.responsibilities.anomaly_outlier_analysis.pipeline --run-id spotify_plan_01 --responsibility-id R6 --task-id T4` (adjust invocation to match the existing pipeline's actual interface after reading it). Inspect the real exit status.
+- Confirm `output/runs/spotify_plan_01/findings/R6_T4.json` and both evidence CSVs were actually written, and that the evidence CSVs contain the declared columns and cover all songs (E01) and all flagged songs across platforms (E02).
+- Confirm no raw file was modified and no other task's finding/evidence was written.
+- Do not create unit tests or invoke test frameworks. Report checks honestly with real pass/fail.
+
+RETURN VALUE
+Return a JSON object with at least: `responsibility_id` ("R6"), `task_id` ("T4"), `status` (completed|partial|blocked|failed), `findings` (actual calculated/observed results), `evidence` (source columns, counts, calculations, output references), `evidence_artifacts` (references to the two evidence files), `checks` (array of {name, passed, details}), `execution` ({exit_code, files_created, files_modified, functions_added, functions_reused}), `artifacts` (warehouse-relative paths), `limitations` (array), `errors` (array). If implementation, execution, or validation fails, report it honestly rather than claiming completion.

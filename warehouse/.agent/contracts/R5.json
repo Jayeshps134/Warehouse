@@ -1,0 +1,342 @@
+{
+  "responsibility_id": "R5",
+  "objective": "Segment songs and artists into interpretable audio-profile, cross-platform engagement, artist-level, and collaboration archetypes using unsupervised clustering, then characterize each segment by popularity, platform presence, release timing, and musical attributes without using outcome variables to form clusters.",
+  "code_structure": [
+    {
+      "path": "src/responsibilities/segmentation_archetype_analysis/__init__.py",
+      "purpose": "Package marker for the segmentation and archetype analysis responsibility."
+    },
+    {
+      "path": "src/responsibilities/segmentation_archetype_analysis/data_loader.py",
+      "purpose": "Responsibility-local loader that reads the raw Spotify songs CSV, normalizes column names, coerces streams and platform indicators to numeric, and exposes a single prepared DataFrame for all four tasks."
+    },
+    {
+      "path": "src/responsibilities/segmentation_archetype_analysis/clustering_utils.py",
+      "purpose": "Responsibility-local shared helpers for feature standardization, silhouette-based cluster-count selection, KMeans fitting, and segment-size/centroid summarization reused by T1, T2, and T3."
+    },
+    {
+      "path": "src/responsibilities/segmentation_archetype_analysis/audio_profile_segmentation.py",
+      "purpose": "T1 implementation: standardize the eight audio features, select k via silhouette score, assign audio-profile segments, and characterize segments by size, centroid/median audio features, numeric streams, platform indicators, and release year/month."
+    },
+    {
+      "path": "src/responsibilities/segmentation_archetype_analysis/platform_presence_archetypes.py",
+      "purpose": "T2 implementation: standardize the five numeric cross-platform engagement indicators, cluster songs into platform-presence archetypes, and characterize archetypes by size, platform indicators, streams, audio features, and release timing."
+    },
+    {
+      "path": "src/responsibilities/segmentation_archetype_analysis/artist_archetype_segmentation.py",
+      "purpose": "T3 implementation: aggregate songs by full artist(s)_name string, build artist-level features (song count, platform indicators, audio features), cluster artists into archetypes, and characterize archetypes by size, representative artists, output, streams, platform performance, and audio profile."
+    },
+    {
+      "path": "src/responsibilities/segmentation_archetype_analysis/collaboration_segmentation.py",
+      "purpose": "T4 implementation: segment songs into solo, two-artist, and three-or-more-artist collaboration groups from artist_count and characterize each group by size, streams, platform indicators, release year/month, and audio features."
+    },
+    {
+      "path": "src/responsibilities/segmentation_archetype_analysis/pipeline.py",
+      "purpose": "Responsibility-level reproducible entry point accepting --run-id, --responsibility-id, and --task-id; dispatches to the requested task module and writes output/runs/<run_id>/findings/R5_<task_id>.json plus declared evidence artifacts."
+    }
+  ],
+  "shared_files": [
+    "src/responsibilities/segmentation_archetype_analysis/data_loader.py",
+    "src/responsibilities/segmentation_archetype_analysis/clustering_utils.py"
+  ],
+  "task_ownership": {
+    "T1": {
+      "functions": [
+        "select_audio_feature_cluster_count",
+        "assign_audio_profile_segments",
+        "characterize_audio_profile_segments",
+        "run_audio_profile_segmentation"
+      ],
+      "files": [
+        "src/responsibilities/segmentation_archetype_analysis/audio_profile_segmentation.py"
+      ]
+    },
+    "T2": {
+      "functions": [
+        "select_platform_indicator_cluster_count",
+        "assign_platform_presence_archetypes",
+        "characterize_platform_presence_archetypes",
+        "run_platform_presence_archetypes"
+      ],
+      "files": [
+        "src/responsibilities/segmentation_archetype_analysis/platform_presence_archetypes.py"
+      ]
+    },
+    "T3": {
+      "functions": [
+        "aggregate_songs_by_artist",
+        "select_artist_cluster_count",
+        "assign_artist_archetypes",
+        "characterize_artist_archetypes",
+        "run_artist_archetype_segmentation"
+      ],
+      "files": [
+        "src/responsibilities/segmentation_archetype_analysis/artist_archetype_segmentation.py"
+      ]
+    },
+    "T4": {
+      "functions": [
+        "define_collaboration_groups",
+        "characterize_collaboration_segments",
+        "run_collaboration_segmentation"
+      ],
+      "files": [
+        "src/responsibilities/segmentation_archetype_analysis/collaboration_segmentation.py"
+      ]
+    }
+  },
+  "dependencies": {
+    "T1": [],
+    "T2": [],
+    "T3": [],
+    "T4": []
+  },
+  "acceptance_criteria": {
+    "T1": [
+      "Running the pipeline with --task-id T1 writes output/runs/spotify_plan_01/findings/R5_T1.json containing the selected number of audio-profile clusters, the silhouette scores evaluated over the candidate k range, per-segment sizes summing to the number of songs with complete audio features, and per-segment centroid/median audio-feature values.",
+      "The T1 finding confirms that streams and platform indicators were excluded from cluster construction and used only for post-cluster characterization.",
+      "The T1 finding reports per-segment numeric streams (after conversion), numeric platform playlist/chart indicators, and release year/month summaries.",
+      "The declared T1 evidence artifacts exist under output/runs/spotify_plan_01/evidence/R5_T1/ with the required columns present."
+    ],
+    "T2": [
+      "Running the pipeline with --task-id T2 writes output/runs/spotify_plan_01/findings/R5_T2.json containing the selected number of platform-presence archetypes, the silhouette scores evaluated over the candidate k range, and per-archetype sizes summing to the number of songs with complete numeric platform indicators.",
+      "The T2 finding confirms that only in_spotify_playlists, in_spotify_charts, in_apple_playlists, in_apple_charts, and in_deezer_charts were used for clustering, and that in_deezer_playlists and in_shazam_charts were excluded.",
+      "The T2 finding reports per-archetype median/mean platform indicators, numeric streams after conversion, median audio features, and release year/month summaries.",
+      "The declared T2 evidence artifacts exist under output/runs/spotify_plan_01/evidence/R5_T2/ with the required columns present."
+    ],
+    "T3": [
+      "Running the pipeline with --task-id T3 writes output/runs/spotify_plan_01/findings/R5_T3.json containing the number of artist groups formed from artist(s)_name, the selected number of artist archetypes, the silhouette scores evaluated over the candidate k range, and per-archetype sizes summing to the number of artist groups.",
+      "The T3 finding confirms that streams were excluded from cluster construction and used only for post-cluster characterization.",
+      "The T3 finding reports per-archetype representative artists, output volume (song count), median/mean numeric streams, platform performance, and audio-feature profile.",
+      "The declared T3 evidence artifacts exist under output/runs/spotify_plan_01/evidence/R5_T3/ with the required columns present."
+    ],
+    "T4": [
+      "Running the pipeline with --task-id T4 writes output/runs/spotify_plan_01/findings/R5_T4.json containing the collaboration groups defined from artist_count (solo, two-artist, three-or-more) and per-group song counts summing to the total number of songs.",
+      "The T4 finding reports per-group median/mean numeric streams after conversion, median/mean numeric platform indicators, release year/month distributions, and median audio-feature values.",
+      "The T4 finding characterizes the most distinct collaboration segments descriptively without formal significance testing.",
+      "The declared T4 evidence artifacts exist under output/runs/spotify_plan_01/evidence/R5_T4/ with the required columns present."
+    ]
+  },
+  "global_acceptance_criteria": [
+    "The pipeline accepts --run-id, --responsibility-id, and --task-id and executes only the requested task for a task-scoped run.",
+    "A full responsibility execution (no --task-id or explicit all-tasks mode) produces all four task findings R5_T1.json through R5_T4.json under output/runs/spotify_plan_01/findings/.",
+    "No task writes to another task's finding or evidence paths, and no code writes outside output/runs/spotify_plan_01/ or data/processed/.",
+    "Raw inputs under data/raw/ are never modified; any derived dataset is written to data/processed/ with a descriptive transformation-stating filename.",
+    "All clustering tasks standardize features before clustering and select k using silhouette score over a documented candidate range.",
+    "Outcome variables (streams, platform indicators) are excluded from cluster construction in T1 and T3 and used only for post-cluster characterization, as stated in each finding."
+  ],
+  "common_rules": [
+    "Use workspace-relative paths only; never use absolute paths or '..'.",
+    "Reuse src/responsibilities/segmentation_archetype_analysis/data_loader.py for all raw-data loading and numeric coercion; do not duplicate loading logic per task.",
+    "Reuse src/responsibilities/segmentation_archetype_analysis/clustering_utils.py for standardization, silhouette-based k selection, KMeans fitting, and segment summarization across T1, T2, and T3.",
+    "Keep per-task findings compact in output/runs/spotify_plan_01/findings/R5_<task_id>.json and place exhaustive tabular evidence under output/runs/spotify_plan_01/evidence/R5_<task_id>/.",
+    "Do not create unit-test files or test directories; verify through execution results and generated artifacts.",
+    "Do not add new third-party dependencies unless the existing policy permits them; prefer scikit-learn if already available, otherwise implement silhouette and KMeans with available libraries.",
+    "Do not use in_deezer_playlists or in_shazam_charts for clustering in T2 due to string dtype and/or missingness.",
+    "Treat each full artist(s)_name string as one artist group in T3; do not split multi-artist strings."
+  ],
+  "evidence_artifacts": {
+    "T1": [
+      {
+        "artifact_id": "R5_T1_E01",
+        "path": "output/runs/spotify_plan_01/evidence/R5_T1/audio_segment_characterization.csv",
+        "format": "csv",
+        "description": "Per-segment characterization table covering every audio-profile segment: size, centroid and median audio-feature values, numeric streams summary, numeric platform indicator summaries, and release year/month summaries.",
+        "required_columns": [
+          "segment_id",
+          "segment_size",
+          "bpm_centroid",
+          "danceability_pct_centroid",
+          "valence_pct_centroid",
+          "energy_pct_centroid",
+          "acousticness_pct_centroid",
+          "instrumentalness_pct_centroid",
+          "liveness_pct_centroid",
+          "speechiness_pct_centroid",
+          "streams_median",
+          "in_spotify_playlists_median",
+          "in_spotify_charts_median",
+          "in_apple_playlists_median",
+          "in_apple_charts_median",
+          "in_deezer_charts_median",
+          "released_year_median",
+          "released_month_median"
+        ],
+        "purpose": "Detailed per-segment evidence supporting the audio-profile segmentation conclusions.",
+        "required": true
+      },
+      {
+        "artifact_id": "R5_T1_E02",
+        "path": "output/runs/spotify_plan_01/evidence/R5_T1/silhouette_scores.csv",
+        "format": "csv",
+        "description": "Silhouette score for each candidate cluster count evaluated during k selection.",
+        "required_columns": [
+          "k",
+          "silhouette_score"
+        ],
+        "purpose": "Documents the internal criterion used to select the number of audio-profile clusters.",
+        "required": true
+      },
+      {
+        "artifact_id": "R5_T1_E03",
+        "path": "output/runs/spotify_plan_01/evidence/R5_T1/audio_segment_sizes.png",
+        "format": "png",
+        "description": "Bar chart of audio-profile segment sizes.",
+        "required_columns": [],
+        "purpose": "Visual evidence of segment balance for the audio-profile segmentation.",
+        "required": false
+      }
+    ],
+    "T2": [
+      {
+        "artifact_id": "R5_T2_E01",
+        "path": "output/runs/spotify_plan_01/evidence/R5_T2/platform_archetype_characterization.csv",
+        "format": "csv",
+        "description": "Per-archetype characterization table covering every platform-presence archetype: size, median/mean platform indicators, numeric streams summary, median audio features, and release year/month summaries.",
+        "required_columns": [
+          "archetype_id",
+          "archetype_size",
+          "in_spotify_playlists_median",
+          "in_spotify_charts_median",
+          "in_apple_playlists_median",
+          "in_apple_charts_median",
+          "in_deezer_charts_median",
+          "streams_median",
+          "bpm_median",
+          "danceability_pct_median",
+          "valence_pct_median",
+          "energy_pct_median",
+          "acousticness_pct_median",
+          "instrumentalness_pct_median",
+          "liveness_pct_median",
+          "speechiness_pct_median",
+          "released_year_median",
+          "released_month_median"
+        ],
+        "purpose": "Detailed per-archetype evidence supporting the platform-presence archetype conclusions.",
+        "required": true
+      },
+      {
+        "artifact_id": "R5_T2_E02",
+        "path": "output/runs/spotify_plan_01/evidence/R5_T2/silhouette_scores.csv",
+        "format": "csv",
+        "description": "Silhouette score for each candidate cluster count evaluated during k selection.",
+        "required_columns": [
+          "k",
+          "silhouette_score"
+        ],
+        "purpose": "Documents the internal criterion used to select the number of platform-presence archetypes.",
+        "required": true
+      }
+    ],
+    "T3": [
+      {
+        "artifact_id": "R5_T3_E01",
+        "path": "output/runs/spotify_plan_01/evidence/R5_T3/artist_archetype_characterization.csv",
+        "format": "csv",
+        "description": "Per-archetype characterization table covering every artist archetype: size, representative artists, output volume, median/mean numeric streams, platform performance, and audio-feature profile.",
+        "required_columns": [
+          "archetype_id",
+          "archetype_size",
+          "representative_artists",
+          "song_count_median",
+          "streams_median",
+          "in_spotify_playlists_median",
+          "in_spotify_charts_median",
+          "in_apple_playlists_median",
+          "in_apple_charts_median",
+          "in_deezer_charts_median",
+          "bpm_median",
+          "danceability_pct_median",
+          "valence_pct_median",
+          "energy_pct_median",
+          "acousticness_pct_median",
+          "instrumentalness_pct_median",
+          "liveness_pct_median",
+          "speechiness_pct_median"
+        ],
+        "purpose": "Detailed per-archetype evidence supporting the artist-level segmentation conclusions.",
+        "required": true
+      },
+      {
+        "artifact_id": "R5_T3_E02",
+        "path": "output/runs/spotify_plan_01/evidence/R5_T3/silhouette_scores.csv",
+        "format": "csv",
+        "description": "Silhouette score for each candidate cluster count evaluated during artist archetype k selection.",
+        "required_columns": [
+          "k",
+          "silhouette_score"
+        ],
+        "purpose": "Documents the internal criterion used to select the number of artist archetypes.",
+        "required": true
+      },
+      {
+        "artifact_id": "R5_T3_E03",
+        "path": "output/runs/spotify_plan_01/evidence/R5_T3/artist_group_assignments.csv",
+        "format": "csv",
+        "description": "Full mapping of each artist group to its assigned archetype, including the artist name and the aggregated feature values used for clustering.",
+        "required_columns": [
+          "artist_name",
+          "archetype_id",
+          "song_count",
+          "in_spotify_playlists_mean",
+          "in_spotify_charts_mean",
+          "in_apple_playlists_mean",
+          "in_apple_charts_mean",
+          "in_deezer_charts_mean",
+          "bpm_mean",
+          "danceability_pct_mean",
+          "valence_pct_mean",
+          "energy_pct_mean",
+          "acousticness_pct_mean",
+          "instrumentalness_pct_mean",
+          "liveness_pct_mean",
+          "speechiness_pct_mean"
+        ],
+        "purpose": "Exhaustive artist-to-archetype assignment evidence supporting the artist segmentation.",
+        "required": true
+      }
+    ],
+    "T4": [
+      {
+        "artifact_id": "R5_T4_E01",
+        "path": "output/runs/spotify_plan_01/evidence/R5_T4/collaboration_segment_characterization.csv",
+        "format": "csv",
+        "description": "Per-group characterization table covering every collaboration segment: size, median/mean numeric streams, median/mean numeric platform indicators, release year/month distributions, and median audio-feature values.",
+        "required_columns": [
+          "collaboration_group",
+          "song_count",
+          "streams_median",
+          "streams_mean",
+          "in_spotify_playlists_median",
+          "in_spotify_charts_median",
+          "in_apple_playlists_median",
+          "in_apple_charts_median",
+          "in_deezer_charts_median",
+          "released_year_median",
+          "released_month_median",
+          "bpm_median",
+          "danceability_pct_median",
+          "valence_pct_median",
+          "energy_pct_median",
+          "acousticness_pct_median",
+          "instrumentalness_pct_median",
+          "liveness_pct_median",
+          "speechiness_pct_median"
+        ],
+        "purpose": "Detailed per-group evidence supporting the collaboration segmentation conclusions.",
+        "required": true
+      },
+      {
+        "artifact_id": "R5_T4_E02",
+        "path": "output/runs/spotify_plan_01/evidence/R5_T4/collaboration_group_sizes.png",
+        "format": "png",
+        "description": "Bar chart of song counts per collaboration group.",
+        "required_columns": [],
+        "purpose": "Visual evidence of collaboration group balance.",
+        "required": false
+      }
+    ]
+  },
+  "data_outputs": {}
+}

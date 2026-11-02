@@ -1,0 +1,800 @@
+{
+  "task_ref": {
+    "run_id": "spotify_plan_01",
+    "responsibility_id": "R5",
+    "task_id": "T2"
+  },
+  "prompt_source": "cto_generated",
+  "prompt_artifact": ".agent/prompts/spotify_plan_01/R5_T2.txt",
+  "ready_to_proceed": true,
+  "final_review": {
+    "review_type": "requirements_coverage_only",
+    "task_ref": {
+      "run_id": "spotify_plan_01",
+      "responsibility_id": "R5",
+      "task_id": "T2"
+    },
+    "review_status": "coverage_complete",
+    "summary": "The T2 result reports all required deliverables for the platform-presence archetype task: selected k, full silhouette table over candidate k range, per-archetype sizes summing to included songs, per-archetype median/mean platform indicators, numeric streams, median audio features, release year/month summaries, explicit clustering-column inclusion/exclusion, streams-usage statement, included/excluded counts, and references to both required evidence artifacts with matching paths, formats, and columns. Deterministic pre-checks report no identity or evidence issues. No missing, incomplete, ambiguous, or conflicting items were found for the current task.",
+    "expected_deliverables": [
+      {
+        "name": "R5_T2 finding JSON",
+        "requirement": "output/runs/spotify_plan_01/findings/R5_T2.json containing selected archetype count, silhouette scores over candidate k range, per-archetype sizes summing to songs with complete numeric platform indicators, per-archetype median/mean platform indicators, numeric streams, median audio features, release year/month summaries, clustering column inclusion/exclusion, and included/excluded counts.",
+        "status": "present",
+        "evidence_refs": [
+          "$.findings.selected_number_of_archetypes",
+          "$.findings.candidate_k_range",
+          "$.findings.silhouette_scores",
+          "$.findings.song_counts",
+          "$.findings.archetype_sizes_sum",
+          "$.findings.per_archetype",
+          "$.findings.clustering_columns_used",
+          "$.findings.clustering_columns_excluded",
+          "$.findings.streams_usage"
+        ],
+        "details": "All required content fields are reported in the findings object."
+      },
+      {
+        "name": "R5_T2_E01 platform_archetype_characterization.csv",
+        "requirement": "CSV at output/runs/spotify_plan_01/evidence/R5_T2/platform_archetype_characterization.csv with exact required columns and one row per archetype.",
+        "status": "present",
+        "evidence_refs": [
+          "$.evidence_artifacts[0]",
+          "$.findings.evidence_artifacts[0]"
+        ],
+        "details": "Reference reports artifact_id R5_T2_E01, matching path, format csv, all 18 required columns, record_count 2, and purpose. Deterministic evidence validation reports no issues."
+      },
+      {
+        "name": "R5_T2_E02 silhouette_scores.csv",
+        "requirement": "CSV at output/runs/spotify_plan_01/evidence/R5_T2/silhouette_scores.csv with columns k and silhouette_score, one row per candidate k.",
+        "status": "present",
+        "evidence_refs": [
+          "$.evidence_artifacts[1]",
+          "$.findings.evidence_artifacts[1]"
+        ],
+        "details": "Reference reports artifact_id R5_T2_E02, matching path, format csv, columns k and silhouette_score, record_count 9, and purpose. Deterministic evidence validation reports no issues."
+      }
+    ],
+    "criteria": [
+      {
+        "criterion_id": "T2-AC1",
+        "source": "task contract acceptance_criteria.T2",
+        "requirement": "Finding reports selected number of platform-presence archetypes, silhouette scores over candidate k range, and per-archetype sizes summing to songs with complete numeric platform indicators.",
+        "status": "present",
+        "evidence_refs": [
+          "$.findings.selected_number_of_archetypes",
+          "$.findings.candidate_k_range",
+          "$.findings.silhouette_scores",
+          "$.findings.song_counts",
+          "$.findings.archetype_sizes_sum",
+          "$.findings.per_archetype"
+        ],
+        "details": "Selected k=2, candidate range [2,10], nine silhouette entries, included=953, archetype_sizes_sum=953, per-archetype sizes 764 and 189.",
+        "required_action": ""
+      },
+      {
+        "criterion_id": "T2-AC2",
+        "source": "task contract acceptance_criteria.T2",
+        "requirement": "Finding confirms only in_spotify_playlists, in_spotify_charts, in_apple_playlists, in_apple_charts, and in_deezer_charts were used for clustering, and that in_deezer_playlists and in_shazam_charts were excluded.",
+        "status": "present",
+        "evidence_refs": [
+          "$.findings.clustering_columns_used",
+          "$.findings.clustering_columns_excluded"
+        ],
+        "details": "Both lists are explicitly reported and match the required columns.",
+        "required_action": ""
+      },
+      {
+        "criterion_id": "T2-AC3",
+        "source": "task contract acceptance_criteria.T2",
+        "requirement": "Finding reports per-archetype median/mean platform indicators, numeric streams after conversion, median audio features, and release year/month summaries.",
+        "status": "present",
+        "evidence_refs": [
+          "$.findings.per_archetype[*].platform_indicators_median",
+          "$.findings.per_archetype[*].platform_indicators_mean",
+          "$.findings.per_archetype[*].streams_median",
+          "$.findings.per_archetype[*].audio_features_median",
+          "$.findings.per_archetype[*].released_year_median",
+          "$.findings.per_archetype[*].released_month_median"
+        ],
+        "details": "Each archetype entry includes median and mean platform indicators, streams_median, all eight audio-feature medians, and released_year/month medians.",
+        "required_action": ""
+      },
+      {
+        "criterion_id": "T2-AC4",
+        "source": "task contract acceptance_criteria.T2",
+        "requirement": "Declared T2 evidence artifacts exist under output/runs/spotify_plan_01/evidence/R5_T2/ with required columns present.",
+        "status": "present",
+        "evidence_refs": [
+          "$.evidence_artifacts",
+          "$.findings.evidence_artifacts"
+        ],
+        "details": "Both required artifacts are referenced with matching paths, formats, and required columns; deterministic evidence validation reports valid=true and required_valid=true with no issues.",
+        "required_action": ""
+      },
+      {
+        "criterion_id": "T2-PROMPT-STREAMS",
+        "source": "task prompt",
+        "requirement": "Finding must state that streams were used only for post-cluster characterization and not for clustering.",
+        "status": "present",
+        "evidence_refs": [
+          "$.findings.streams_usage"
+        ],
+        "details": "streams_usage explicitly states streams used only for post-cluster characterization, not clustering.",
+        "required_action": ""
+      },
+      {
+        "criterion_id": "T2-PROMPT-COUNTS",
+        "source": "task prompt",
+        "requirement": "Report how many songs were included and excluded based on complete numeric values for all five indicators.",
+        "status": "present",
+        "evidence_refs": [
+          "$.findings.song_counts"
+        ],
+        "details": "total=953, included=953, excluded=0 reported.",
+        "required_action": ""
+      },
+      {
+        "criterion_id": "T2-PROMPT-EVIDENCE-REFS",
+        "source": "task prompt",
+        "requirement": "Finding must reference the two evidence artifacts.",
+        "status": "present",
+        "evidence_refs": [
+          "$.findings.evidence_artifacts",
+          "$.evidence_artifacts"
+        ],
+        "details": "Both R5_T2_E01 and R5_T2_E02 are referenced with artifact_id, path, format, description, columns, record_count, and purpose.",
+        "required_action": ""
+      },
+      {
+        "criterion_id": "T2-PROMPT-RETURN",
+        "source": "task prompt",
+        "requirement": "Return JSON with responsibility_id, task_id, status, findings, evidence, evidence_artifacts, checks, execution, artifacts, limitations, errors.",
+        "status": "present",
+        "evidence_refs": [
+          "$.responsibility_id",
+          "$.task_id",
+          "$.status",
+          "$.findings",
+          "$.evidence",
+          "$.evidence_artifacts",
+          "$.checks",
+          "$.execution",
+          "$.artifacts",
+          "$.limitations",
+          "$.errors"
+        ],
+        "details": "All required top-level fields are present.",
+        "required_action": ""
+      },
+      {
+        "criterion_id": "T2-EXEC",
+        "source": "task prompt",
+        "requirement": "Report execution metadata including exit_code, files_created, files_modified, functions_added, functions_reused.",
+        "status": "present",
+        "evidence_refs": [
+          "$.execution"
+        ],
+        "details": "execution object reports exit_code 0, files_created, files_modified, functions_added, and functions_reused.",
+        "required_action": ""
+      },
+      {
+        "criterion_id": "T2-OWNERSHIP",
+        "source": "task contract task_ownership.T2",
+        "requirement": "Implement the four owned functions in platform_presence_archetypes.py and extend pipeline.py to dispatch T2 without breaking T1.",
+        "status": "present",
+        "evidence_refs": [
+          "$.execution.functions_added",
+          "$.execution.files_created",
+          "$.execution.files_modified",
+          "$.artifacts"
+        ],
+        "details": "Reports creation of platform_presence_archetypes.py with the four owned functions plus _run_t2, and modification of pipeline.py. This is a report of implementation, not independently verified.",
+        "required_action": ""
+      },
+      {
+        "criterion_id": "T2-COMMON-RULES",
+        "source": "common rule",
+        "requirement": "Reuse data_loader and clustering_utils; use workspace-relative paths; no unit tests; no new dependencies; do not use in_deezer_playlists or in_shazam_charts for clustering.",
+        "status": "present",
+        "evidence_refs": [
+          "$.execution.functions_reused",
+          "$.findings.clustering_columns_excluded",
+          "$.artifacts",
+          "$.checks"
+        ],
+        "details": "Reports reuse of loader and clustering helpers, workspace-relative artifact paths, no test files, and exclusion of the two string/missingness columns. Reported, not independently verified.",
+        "required_action": ""
+      },
+      {
+        "criterion_id": "T2-DATA-OUTPUTS",
+        "source": "task contract data_outputs",
+        "requirement": "If data_outputs has entries for T2, require processed_datasets reporting.",
+        "status": "not_applicable",
+        "evidence_refs": [],
+        "details": "Contract data_outputs is empty; no processed_datasets requirement applies.",
+        "required_action": ""
+      },
+      {
+        "criterion_id": "T2-IDENTITY",
+        "source": "deterministic pre-check",
+        "requirement": "Result must identify responsibility R5 and task T2.",
+        "status": "present",
+        "evidence_refs": [
+          "$.responsibility_id",
+          "$.task_id"
+        ],
+        "details": "Result reports R5/T2; deterministic identity_issues is empty.",
+        "required_action": ""
+      }
+    ],
+    "missing_items": [],
+    "deferred_global_requirements": [
+      "Full responsibility execution (no --task-id or all-tasks mode) producing R5_T1.json through R5_T4.json is a global criterion assessed after all tasks complete.",
+      "No task writing to another task's finding or evidence paths, and no writes outside output/runs/spotify_plan_01/ or data/processed/, is a global criterion assessed across all tasks.",
+      "Raw inputs under data/raw/ never modified is a global criterion assessed across all tasks.",
+      "All clustering tasks standardize features and select k via silhouette over a documented range is a global criterion assessed across T1-T3.",
+      "Outcome-variable exclusion from cluster construction in T1 and T3 is a global criterion assessed across tasks."
+    ],
+    "repair_instructions": [],
+    "review_errors": [],
+    "independent_code_verification": false,
+    "independent_numeric_verification": false
+  },
+  "review_history": [
+    {
+      "review_type": "requirements_coverage_only",
+      "task_ref": {
+        "run_id": "spotify_plan_01",
+        "responsibility_id": "R5",
+        "task_id": "T2"
+      },
+      "review_status": "needs_changes",
+      "summary": "The T2 result reports the substantive analytical content required by the task (selected k, silhouette table, per-archetype characterization, included/excluded counts, clustering column usage/exclusions, streams usage, evidence artifact paths, execution metadata). However, the deterministic evidence validation reports that the evidence_artifacts entries are not JSON objects (invalid_reference) and that the declared artifacts R5_T2_E01 and R5_T2_E02 are not properly referenced (missing_reference). Because required evidence artifact references are structurally invalid, the evidence-artifact acceptance criterion is not satisfied and the result needs a targeted repair of the evidence_artifacts references.",
+      "expected_deliverables": [
+        {
+          "name": "R5_T2 finding JSON (output/runs/spotify_plan_01/findings/R5_T2.json)",
+          "requirement": "Compact finding containing selected archetype count, silhouette scores over candidate k range, per-archetype sizes summing to included songs, per-archetype median/mean platform indicators, numeric streams, median audio features, release year/month summaries, clustering column usage/exclusions, included/excluded counts, and evidence artifact references.",
+          "status": "present",
+          "evidence_refs": [
+            "$.findings.selected_number_of_archetypes",
+            "$.findings.silhouette_scores",
+            "$.findings.clustering_columns_used",
+            "$.findings.clustering_columns_excluded",
+            "$.findings.streams_usage",
+            "$.findings.song_counts",
+            "$.findings.archetype_sizes_sum",
+            "$.findings.per_archetype"
+          ],
+          "details": "All required analytical content fields are reported in the findings object."
+        },
+        {
+          "name": "R5_T2_E01 platform_archetype_characterization.csv reference",
+          "requirement": "Required evidence artifact declared by the contract must be referenced in the result's evidence_artifacts as a JSON object with artifact_id, path, format, description, columns, record_count, and purpose matching the contract declaration.",
+          "status": "incomplete",
+          "evidence_refs": [
+            "$.evidence_artifacts",
+            "$.findings.evidence_artifacts"
+          ],
+          "details": "The path is mentioned as a bare string in $.evidence_artifacts and $.findings.evidence_artifacts, but the deterministic evidence validation reports invalid_reference (entries must be JSON objects) and missing_reference for R5_T2_E01. No structured reference with artifact_id, format, description, columns, record_count, and purpose is present."
+        },
+        {
+          "name": "R5_T2_E02 silhouette_scores.csv reference",
+          "requirement": "Required evidence artifact declared by the contract must be referenced in the result's evidence_artifacts as a JSON object with artifact_id, path, format, description, columns, record_count, and purpose matching the contract declaration.",
+          "status": "incomplete",
+          "evidence_refs": [
+            "$.evidence_artifacts",
+            "$.findings.evidence_artifacts"
+          ],
+          "details": "The path is mentioned as a bare string, but the deterministic evidence validation reports invalid_reference and missing_reference for R5_T2_E02. No structured reference with artifact_id, format, description, columns, record_count, and purpose is present."
+        }
+      ],
+      "criteria": [
+        {
+          "criterion_id": "T2-AC1",
+          "source": "task contract acceptance_criteria.T2[0]",
+          "requirement": "Running the pipeline with --task-id T2 writes output/runs/spotify_plan_01/findings/R5_T2.json containing the selected number of platform-presence archetypes, the silhouette scores evaluated over the candidate k range, and per-archetype sizes summing to the number of songs with complete numeric platform indicators.",
+          "status": "present",
+          "evidence_refs": [
+            "$.findings.selected_number_of_archetypes",
+            "$.findings.candidate_k_range",
+            "$.findings.silhouette_scores",
+            "$.findings.archetype_sizes_sum",
+            "$.findings.song_counts.included",
+            "$.findings.per_archetype[*].size"
+          ],
+          "details": "Selected k=2, candidate range [2,10], full silhouette table, archetype_sizes_sum=953 matching included=953, and per-archetype sizes 764+189=953 are reported.",
+          "required_action": ""
+        },
+        {
+          "criterion_id": "T2-AC2",
+          "source": "task contract acceptance_criteria.T2[1]",
+          "requirement": "The T2 finding confirms that only in_spotify_playlists, in_spotify_charts, in_apple_playlists, in_apple_charts, and in_deezer_charts were used for clustering, and that in_deezer_playlists and in_shazam_charts were excluded.",
+          "status": "present",
+          "evidence_refs": [
+            "$.findings.clustering_columns_used",
+            "$.findings.clustering_columns_excluded"
+          ],
+          "details": "Both lists are explicitly reported and match the contract.",
+          "required_action": ""
+        },
+        {
+          "criterion_id": "T2-AC3",
+          "source": "task contract acceptance_criteria.T2[2]",
+          "requirement": "The T2 finding reports per-archetype median/mean platform indicators, numeric streams after conversion, median audio features, and release year/month summaries.",
+          "status": "present",
+          "evidence_refs": [
+            "$.findings.per_archetype[*].platform_indicators_median",
+            "$.findings.per_archetype[*].platform_indicators_mean",
+            "$.findings.per_archetype[*].streams_median",
+            "$.findings.per_archetype[*].audio_features_median",
+            "$.findings.per_archetype[*].released_year_median",
+            "$.findings.per_archetype[*].released_month_median",
+            "$.findings.streams_usage"
+          ],
+          "details": "All required per-archetype characterization fields are reported, and streams usage is documented as post-cluster only.",
+          "required_action": ""
+        },
+        {
+          "criterion_id": "T2-AC4",
+          "source": "task contract acceptance_criteria.T2[3]",
+          "requirement": "The declared T2 evidence artifacts exist under output/runs/spotify_plan_01/evidence/R5_T2/ with the required columns present.",
+          "status": "incomplete",
+          "evidence_refs": [
+            "$.evidence_artifacts",
+            "$.findings.evidence_artifacts",
+            "$.checks"
+          ],
+          "details": "The result claims both artifacts were created with exact columns, but the deterministic evidence validation reports invalid_reference for the evidence_artifacts entries (must be JSON objects) and missing_reference for R5_T2_E01 and R5_T2_E02. The required structured references are therefore not present, so this criterion cannot be accepted as satisfied.",
+          "required_action": ""
+        },
+        {
+          "criterion_id": "T2-PROMPT-EVIDENCE-REFS",
+          "source": "task prompt EVIDENCE ARTIFACTS",
+          "requirement": "The finding must include references to the two evidence artifacts R5_T2_E01 and R5_T2_E02 with the declared paths and required columns.",
+          "status": "incomplete",
+          "evidence_refs": [
+            "$.evidence_artifacts",
+            "$.findings.evidence_artifacts"
+          ],
+          "details": "Only bare path strings are supplied; no structured references with artifact_id, format, description, columns, record_count, and purpose are present. Deterministic validation flags these as invalid_reference and missing_reference.",
+          "required_action": ""
+        },
+        {
+          "criterion_id": "T2-PROMPT-RETURN",
+          "source": "task prompt RETURN VALUE",
+          "requirement": "Return a JSON object with responsibility_id, task_id, status, findings, evidence, evidence_artifacts, checks, execution, artifacts, limitations, errors.",
+          "status": "present",
+          "evidence_refs": [
+            "$.responsibility_id",
+            "$.task_id",
+            "$.status",
+            "$.findings",
+            "$.evidence",
+            "$.evidence_artifacts",
+            "$.checks",
+            "$.execution",
+            "$.artifacts",
+            "$.limitations",
+            "$.errors"
+          ],
+          "details": "All top-level return fields are present. Note: evidence_artifacts entries are strings rather than structured objects, which is the source of the deterministic invalid_reference issues.",
+          "required_action": ""
+        },
+        {
+          "criterion_id": "T2-PROMPT-EXEC",
+          "source": "task prompt VALIDATION / RETURN VALUE",
+          "requirement": "Report execution metadata including exit_code, files_created, files_modified, functions_added, functions_reused.",
+          "status": "present",
+          "evidence_refs": [
+            "$.execution.exit_code",
+            "$.execution.files_created",
+            "$.execution.files_modified",
+            "$.execution.functions_added",
+            "$.execution.functions_reused"
+          ],
+          "details": "Execution metadata is reported with exit_code 0 and the required lists.",
+          "required_action": ""
+        },
+        {
+          "criterion_id": "T2-PROMPT-CHECKS",
+          "source": "task prompt VALIDATION",
+          "requirement": "Report checks as an array of {name, passed, details} and do not claim a check passed unless it actually ran.",
+          "status": "present",
+          "evidence_refs": [
+            "$.checks"
+          ],
+          "details": "Checks array is present with name/passed/details entries. These are self-reported and not independently verified.",
+          "required_action": ""
+        },
+        {
+          "criterion_id": "T2-PROMPT-LIMITATIONS-ERRORS",
+          "source": "task prompt RETURN VALUE",
+          "requirement": "Report limitations and errors arrays.",
+          "status": "present",
+          "evidence_refs": [
+            "$.limitations",
+            "$.errors"
+          ],
+          "details": "Both arrays are present; errors is empty and limitations notes zero excluded songs.",
+          "required_action": ""
+        },
+        {
+          "criterion_id": "T2-COMMON-NO-TESTS",
+          "source": "common_rules",
+          "requirement": "Do not create unit-test files or test directories.",
+          "status": "conflict",
+          "evidence_refs": [
+            "$.changed_files"
+          ],
+          "details": "$.changed_files lists 'verify_r5_t2.py', which is not among the owned files and is not listed in $.execution.files_created or $.execution.files_modified. This is inconsistent with the common rule against creating test/verification files and with the execution metadata. The result should clarify whether such a file was created and, if so, remove it or explain its purpose; if not, remove it from changed_files.",
+          "required_action": ""
+        },
+        {
+          "criterion_id": "T2-COMMON-PATHS",
+          "source": "common_rules",
+          "requirement": "Use workspace-relative paths only; never use absolute paths or '..'.",
+          "status": "present",
+          "evidence_refs": [
+            "$.artifacts",
+            "$.execution.files_created",
+            "$.execution.files_modified"
+          ],
+          "details": "All reported paths are workspace-relative.",
+          "required_action": ""
+        },
+        {
+          "criterion_id": "T2-COMMON-REUSE",
+          "source": "common_rules",
+          "requirement": "Reuse data_loader.py and clustering_utils.py helpers rather than duplicating loading/clustering logic.",
+          "status": "present",
+          "evidence_refs": [
+            "$.execution.functions_reused"
+          ],
+          "details": "The result reports reuse of load_prepared_songs, get_complete_audio_feature_frame, _coerce_numeric, _normalize_column_names, standardize_features, evaluate_silhouette_scores, select_best_k, fit_kmeans, summarize_segments. This is a self-report, not independently verified.",
+          "required_action": ""
+        },
+        {
+          "criterion_id": "T2-COMMON-NO-RAW-WRITES",
+          "source": "common_rules",
+          "requirement": "Do not modify raw inputs under data/raw/; write only under output/runs/spotify_plan_01/ or data/processed/.",
+          "status": "present",
+          "evidence_refs": [
+            "$.execution.files_created",
+            "$.execution.files_modified",
+            "$.artifacts"
+          ],
+          "details": "Reported created/modified paths are within the allowed locations (plus the owned source file). Self-reported only.",
+          "required_action": ""
+        },
+        {
+          "criterion_id": "T2-COMMON-EXCLUDE-STR-COLS",
+          "source": "common_rules",
+          "requirement": "Do not use in_deezer_playlists or in_shazam_charts for clustering in T2.",
+          "status": "present",
+          "evidence_refs": [
+            "$.findings.clustering_columns_excluded"
+          ],
+          "details": "Both columns are explicitly listed as excluded.",
+          "required_action": ""
+        },
+        {
+          "criterion_id": "T2-GLOBAL-PIPELINE-ARGS",
+          "source": "global_acceptance_criteria",
+          "requirement": "The pipeline accepts --run-id, --responsibility-id, and --task-id and executes only the requested task for a task-scoped run.",
+          "status": "present",
+          "evidence_refs": [
+            "$.execution.exit_code",
+            "$.execution.files_modified",
+            "$.checks"
+          ],
+          "details": "The result reports pipeline.py was modified and T2 ran with exit code 0. This is a self-report; the full global criterion is deferred to consolidated review.",
+          "required_action": ""
+        },
+        {
+          "criterion_id": "T2-GLOBAL-NO-CROSS-TASK-WRITES",
+          "source": "global_acceptance_criteria",
+          "requirement": "No task writes to another task's finding or evidence paths.",
+          "status": "present",
+          "evidence_refs": [
+            "$.execution.files_created",
+            "$.artifacts"
+          ],
+          "details": "Reported writes are confined to R5_T2 paths and the owned source file. Deferred to consolidated review for full confirmation.",
+          "required_action": ""
+        },
+        {
+          "criterion_id": "T2-GLOBAL-STANDARDIZE-SILHOUETTE",
+          "source": "global_acceptance_criteria",
+          "requirement": "All clustering tasks standardize features before clustering and select k using silhouette score over a documented candidate range.",
+          "status": "present",
+          "evidence_refs": [
+            "$.findings.candidate_k_range",
+            "$.findings.silhouette_scores",
+            "$.execution.functions_reused"
+          ],
+          "details": "Candidate range [2,10] and silhouette table are reported; standardization helper reuse is reported. Self-reported only.",
+          "required_action": ""
+        }
+      ],
+      "missing_items": [
+        "Structured evidence_artifacts references for R5_T2_E01 and R5_T2_E02 as JSON objects with artifact_id, path, format, description, columns, record_count, and purpose matching the contract declaration (deterministic validation reports invalid_reference and missing_reference).",
+        "Clarification of the 'verify_r5_t2.py' entry in $.changed_files, which is inconsistent with the common rule against creating test/verification files and with the execution metadata.",
+        "Required evidence artifact <unknown>: invalid_reference. Each evidence_artifacts entry must be a JSON object.",
+        "Required evidence artifact R5_T2_E01: missing_reference. The finding does not reference the evidence artifact declared by the responsibility contract.",
+        "Required evidence artifact R5_T2_E02: missing_reference. The finding does not reference the evidence artifact declared by the responsibility contract."
+      ],
+      "deferred_global_requirements": [
+        "Full responsibility execution (no --task-id or all-tasks mode) produces R5_T1.json through R5_T4.json under output/runs/spotify_plan_01/findings/ — deferred to consolidated review.",
+        "No task writes to another task's finding or evidence paths — deferred to consolidated review.",
+        "Raw inputs under data/raw/ are never modified; derived datasets written to data/processed/ with descriptive transformation-stating filename — deferred to consolidated review.",
+        "Outcome variables excluded from cluster construction in T1 and T3 — deferred to consolidated review."
+      ],
+      "repair_instructions": [
+        "Replace the string entries in $.evidence_artifacts with JSON objects, one per declared artifact, each containing at minimum: artifact_id ('R5_T2_E01' and 'R5_T2_E02'), path (exact contract paths), format ('csv'), description, columns (the exact required column lists from the contract), record_count, and purpose. This resolves the deterministic invalid_reference and missing_reference issues.",
+        "Ensure the finding JSON at output/runs/spotify_plan_01/findings/R5_T2.json itself contains the same structured evidence_artifacts references (not bare path strings), so the deterministic evidence validation can match R5_T2_E01 and R5_T2_E02.",
+        "Reconcile $.changed_files: either remove 'verify_r5_t2.py' if it was not created, or, if it was created, remove it (per the common rule against test/verification files) and update changed_files accordingly. Do not add unrelated refactoring.",
+        "Re-run the pipeline with --task-id T2 and re-submit the result so the deterministic evidence validation can confirm the structured references.",
+        "Resolve this deterministic application check: Required evidence artifact <unknown>: invalid_reference. Each evidence_artifacts entry must be a JSON object.",
+        "Resolve this deterministic application check: Required evidence artifact R5_T2_E01: missing_reference. The finding does not reference the evidence artifact declared by the responsibility contract.",
+        "Resolve this deterministic application check: Required evidence artifact R5_T2_E02: missing_reference. The finding does not reference the evidence artifact declared by the responsibility contract."
+      ],
+      "review_errors": [],
+      "independent_code_verification": false,
+      "independent_numeric_verification": false
+    },
+    {
+      "review_type": "requirements_coverage_only",
+      "task_ref": {
+        "run_id": "spotify_plan_01",
+        "responsibility_id": "R5",
+        "task_id": "T2"
+      },
+      "review_status": "coverage_complete",
+      "summary": "The T2 result reports all required deliverables for the platform-presence archetype task: selected k, full silhouette table over candidate k range, per-archetype sizes summing to included songs, per-archetype median/mean platform indicators, numeric streams, median audio features, release year/month summaries, explicit clustering-column inclusion/exclusion, streams-usage statement, included/excluded counts, and references to both required evidence artifacts with matching paths, formats, and columns. Deterministic pre-checks report no identity or evidence issues. No missing, incomplete, ambiguous, or conflicting items were found for the current task.",
+      "expected_deliverables": [
+        {
+          "name": "R5_T2 finding JSON",
+          "requirement": "output/runs/spotify_plan_01/findings/R5_T2.json containing selected archetype count, silhouette scores over candidate k range, per-archetype sizes summing to songs with complete numeric platform indicators, per-archetype median/mean platform indicators, numeric streams, median audio features, release year/month summaries, clustering column inclusion/exclusion, and included/excluded counts.",
+          "status": "present",
+          "evidence_refs": [
+            "$.findings.selected_number_of_archetypes",
+            "$.findings.candidate_k_range",
+            "$.findings.silhouette_scores",
+            "$.findings.song_counts",
+            "$.findings.archetype_sizes_sum",
+            "$.findings.per_archetype",
+            "$.findings.clustering_columns_used",
+            "$.findings.clustering_columns_excluded",
+            "$.findings.streams_usage"
+          ],
+          "details": "All required content fields are reported in the findings object."
+        },
+        {
+          "name": "R5_T2_E01 platform_archetype_characterization.csv",
+          "requirement": "CSV at output/runs/spotify_plan_01/evidence/R5_T2/platform_archetype_characterization.csv with exact required columns and one row per archetype.",
+          "status": "present",
+          "evidence_refs": [
+            "$.evidence_artifacts[0]",
+            "$.findings.evidence_artifacts[0]"
+          ],
+          "details": "Reference reports artifact_id R5_T2_E01, matching path, format csv, all 18 required columns, record_count 2, and purpose. Deterministic evidence validation reports no issues."
+        },
+        {
+          "name": "R5_T2_E02 silhouette_scores.csv",
+          "requirement": "CSV at output/runs/spotify_plan_01/evidence/R5_T2/silhouette_scores.csv with columns k and silhouette_score, one row per candidate k.",
+          "status": "present",
+          "evidence_refs": [
+            "$.evidence_artifacts[1]",
+            "$.findings.evidence_artifacts[1]"
+          ],
+          "details": "Reference reports artifact_id R5_T2_E02, matching path, format csv, columns k and silhouette_score, record_count 9, and purpose. Deterministic evidence validation reports no issues."
+        }
+      ],
+      "criteria": [
+        {
+          "criterion_id": "T2-AC1",
+          "source": "task contract acceptance_criteria.T2",
+          "requirement": "Finding reports selected number of platform-presence archetypes, silhouette scores over candidate k range, and per-archetype sizes summing to songs with complete numeric platform indicators.",
+          "status": "present",
+          "evidence_refs": [
+            "$.findings.selected_number_of_archetypes",
+            "$.findings.candidate_k_range",
+            "$.findings.silhouette_scores",
+            "$.findings.song_counts",
+            "$.findings.archetype_sizes_sum",
+            "$.findings.per_archetype"
+          ],
+          "details": "Selected k=2, candidate range [2,10], nine silhouette entries, included=953, archetype_sizes_sum=953, per-archetype sizes 764 and 189.",
+          "required_action": ""
+        },
+        {
+          "criterion_id": "T2-AC2",
+          "source": "task contract acceptance_criteria.T2",
+          "requirement": "Finding confirms only in_spotify_playlists, in_spotify_charts, in_apple_playlists, in_apple_charts, and in_deezer_charts were used for clustering, and that in_deezer_playlists and in_shazam_charts were excluded.",
+          "status": "present",
+          "evidence_refs": [
+            "$.findings.clustering_columns_used",
+            "$.findings.clustering_columns_excluded"
+          ],
+          "details": "Both lists are explicitly reported and match the required columns.",
+          "required_action": ""
+        },
+        {
+          "criterion_id": "T2-AC3",
+          "source": "task contract acceptance_criteria.T2",
+          "requirement": "Finding reports per-archetype median/mean platform indicators, numeric streams after conversion, median audio features, and release year/month summaries.",
+          "status": "present",
+          "evidence_refs": [
+            "$.findings.per_archetype[*].platform_indicators_median",
+            "$.findings.per_archetype[*].platform_indicators_mean",
+            "$.findings.per_archetype[*].streams_median",
+            "$.findings.per_archetype[*].audio_features_median",
+            "$.findings.per_archetype[*].released_year_median",
+            "$.findings.per_archetype[*].released_month_median"
+          ],
+          "details": "Each archetype entry includes median and mean platform indicators, streams_median, all eight audio-feature medians, and released_year/month medians.",
+          "required_action": ""
+        },
+        {
+          "criterion_id": "T2-AC4",
+          "source": "task contract acceptance_criteria.T2",
+          "requirement": "Declared T2 evidence artifacts exist under output/runs/spotify_plan_01/evidence/R5_T2/ with required columns present.",
+          "status": "present",
+          "evidence_refs": [
+            "$.evidence_artifacts",
+            "$.findings.evidence_artifacts"
+          ],
+          "details": "Both required artifacts are referenced with matching paths, formats, and required columns; deterministic evidence validation reports valid=true and required_valid=true with no issues.",
+          "required_action": ""
+        },
+        {
+          "criterion_id": "T2-PROMPT-STREAMS",
+          "source": "task prompt",
+          "requirement": "Finding must state that streams were used only for post-cluster characterization and not for clustering.",
+          "status": "present",
+          "evidence_refs": [
+            "$.findings.streams_usage"
+          ],
+          "details": "streams_usage explicitly states streams used only for post-cluster characterization, not clustering.",
+          "required_action": ""
+        },
+        {
+          "criterion_id": "T2-PROMPT-COUNTS",
+          "source": "task prompt",
+          "requirement": "Report how many songs were included and excluded based on complete numeric values for all five indicators.",
+          "status": "present",
+          "evidence_refs": [
+            "$.findings.song_counts"
+          ],
+          "details": "total=953, included=953, excluded=0 reported.",
+          "required_action": ""
+        },
+        {
+          "criterion_id": "T2-PROMPT-EVIDENCE-REFS",
+          "source": "task prompt",
+          "requirement": "Finding must reference the two evidence artifacts.",
+          "status": "present",
+          "evidence_refs": [
+            "$.findings.evidence_artifacts",
+            "$.evidence_artifacts"
+          ],
+          "details": "Both R5_T2_E01 and R5_T2_E02 are referenced with artifact_id, path, format, description, columns, record_count, and purpose.",
+          "required_action": ""
+        },
+        {
+          "criterion_id": "T2-PROMPT-RETURN",
+          "source": "task prompt",
+          "requirement": "Return JSON with responsibility_id, task_id, status, findings, evidence, evidence_artifacts, checks, execution, artifacts, limitations, errors.",
+          "status": "present",
+          "evidence_refs": [
+            "$.responsibility_id",
+            "$.task_id",
+            "$.status",
+            "$.findings",
+            "$.evidence",
+            "$.evidence_artifacts",
+            "$.checks",
+            "$.execution",
+            "$.artifacts",
+            "$.limitations",
+            "$.errors"
+          ],
+          "details": "All required top-level fields are present.",
+          "required_action": ""
+        },
+        {
+          "criterion_id": "T2-EXEC",
+          "source": "task prompt",
+          "requirement": "Report execution metadata including exit_code, files_created, files_modified, functions_added, functions_reused.",
+          "status": "present",
+          "evidence_refs": [
+            "$.execution"
+          ],
+          "details": "execution object reports exit_code 0, files_created, files_modified, functions_added, and functions_reused.",
+          "required_action": ""
+        },
+        {
+          "criterion_id": "T2-OWNERSHIP",
+          "source": "task contract task_ownership.T2",
+          "requirement": "Implement the four owned functions in platform_presence_archetypes.py and extend pipeline.py to dispatch T2 without breaking T1.",
+          "status": "present",
+          "evidence_refs": [
+            "$.execution.functions_added",
+            "$.execution.files_created",
+            "$.execution.files_modified",
+            "$.artifacts"
+          ],
+          "details": "Reports creation of platform_presence_archetypes.py with the four owned functions plus _run_t2, and modification of pipeline.py. This is a report of implementation, not independently verified.",
+          "required_action": ""
+        },
+        {
+          "criterion_id": "T2-COMMON-RULES",
+          "source": "common rule",
+          "requirement": "Reuse data_loader and clustering_utils; use workspace-relative paths; no unit tests; no new dependencies; do not use in_deezer_playlists or in_shazam_charts for clustering.",
+          "status": "present",
+          "evidence_refs": [
+            "$.execution.functions_reused",
+            "$.findings.clustering_columns_excluded",
+            "$.artifacts",
+            "$.checks"
+          ],
+          "details": "Reports reuse of loader and clustering helpers, workspace-relative artifact paths, no test files, and exclusion of the two string/missingness columns. Reported, not independently verified.",
+          "required_action": ""
+        },
+        {
+          "criterion_id": "T2-DATA-OUTPUTS",
+          "source": "task contract data_outputs",
+          "requirement": "If data_outputs has entries for T2, require processed_datasets reporting.",
+          "status": "not_applicable",
+          "evidence_refs": [],
+          "details": "Contract data_outputs is empty; no processed_datasets requirement applies.",
+          "required_action": ""
+        },
+        {
+          "criterion_id": "T2-IDENTITY",
+          "source": "deterministic pre-check",
+          "requirement": "Result must identify responsibility R5 and task T2.",
+          "status": "present",
+          "evidence_refs": [
+            "$.responsibility_id",
+            "$.task_id"
+          ],
+          "details": "Result reports R5/T2; deterministic identity_issues is empty.",
+          "required_action": ""
+        }
+      ],
+      "missing_items": [],
+      "deferred_global_requirements": [
+        "Full responsibility execution (no --task-id or all-tasks mode) producing R5_T1.json through R5_T4.json is a global criterion assessed after all tasks complete.",
+        "No task writing to another task's finding or evidence paths, and no writes outside output/runs/spotify_plan_01/ or data/processed/, is a global criterion assessed across all tasks.",
+        "Raw inputs under data/raw/ never modified is a global criterion assessed across all tasks.",
+        "All clustering tasks standardize features and select k via silhouette over a documented range is a global criterion assessed across T1-T3.",
+        "Outcome-variable exclusion from cluster construction in T1 and T3 is a global criterion assessed across tasks."
+      ],
+      "repair_instructions": [],
+      "review_errors": [],
+      "independent_code_verification": false,
+      "independent_numeric_verification": false
+    }
+  ],
+  "repair_attempts": 1,
+  "review_generation_error": false,
+  "orchestration_error": "",
+  "evidence_validation": {
+    "responsibility_id": "R5",
+    "task_id": "T2",
+    "run_id": "spotify_plan_01",
+    "evidence_dir": "output/runs/spotify_plan_01/evidence/R5_T2",
+    "declared_artifact_count": 2,
+    "referenced_artifact_count": 2,
+    "issues": [],
+    "required_issues": [],
+    "valid": true,
+    "required_valid": true
+  },
+  "evidence_validation_artifact": "output/runs/spotify_plan_01/reviews/R5_T2_evidence_validation.json",
+  "independent_code_verification": false,
+  "independent_numeric_verification": false,
+  "independent_evidence_verification": false
+}

@@ -1,0 +1,495 @@
+{
+  "responsibility_id": "R2",
+  "task_id": "T3",
+  "run_id": "spotify_plan_01",
+  "status": "completed",
+  "row_count": 953,
+  "marginal_summary": {
+    "bpm": {
+      "count": 953,
+      "missing": 0,
+      "min": 65.0,
+      "q1": 100.0,
+      "median": 121.0,
+      "q3": 140.0,
+      "mean": 122.540399,
+      "max": 206.0,
+      "std": 28.057802
+    },
+    "danceability_%": {
+      "count": 953,
+      "missing": 0,
+      "min": 23.0,
+      "q1": 57.0,
+      "median": 69.0,
+      "q3": 78.0,
+      "mean": 66.96957,
+      "max": 96.0,
+      "std": 14.63061
+    },
+    "valence_%": {
+      "count": 953,
+      "missing": 0,
+      "min": 4.0,
+      "q1": 32.0,
+      "median": 51.0,
+      "q3": 70.0,
+      "mean": 51.43127,
+      "max": 97.0,
+      "std": 23.480632
+    },
+    "energy_%": {
+      "count": 953,
+      "missing": 0,
+      "min": 9.0,
+      "q1": 53.0,
+      "median": 66.0,
+      "q3": 77.0,
+      "mean": 64.279119,
+      "max": 97.0,
+      "std": 16.550526
+    },
+    "acousticness_%": {
+      "count": 953,
+      "missing": 0,
+      "min": 0.0,
+      "q1": 6.0,
+      "median": 18.0,
+      "q3": 43.0,
+      "mean": 27.057712,
+      "max": 97.0,
+      "std": 25.996077
+    },
+    "instrumentalness_%": {
+      "count": 953,
+      "missing": 0,
+      "min": 0.0,
+      "q1": 0.0,
+      "median": 0.0,
+      "q3": 0.0,
+      "mean": 1.581322,
+      "max": 91.0,
+      "std": 8.4098
+    },
+    "liveness_%": {
+      "count": 953,
+      "missing": 0,
+      "min": 3.0,
+      "q1": 10.0,
+      "median": 12.0,
+      "q3": 24.0,
+      "mean": 18.213012,
+      "max": 97.0,
+      "std": 13.711223
+    },
+    "speechiness_%": {
+      "count": 953,
+      "missing": 0,
+      "min": 2.0,
+      "q1": 4.0,
+      "median": 6.0,
+      "q3": 11.0,
+      "mean": 10.131165,
+      "max": 64.0,
+      "std": 9.912888
+    }
+  },
+  "coercion_reports": [
+    {
+      "field": "bpm",
+      "total_rows": 953,
+      "converted_count": 953,
+      "failure_count": 0,
+      "missing_count": 0,
+      "example_failures": ""
+    },
+    {
+      "field": "danceability_%",
+      "total_rows": 953,
+      "converted_count": 953,
+      "failure_count": 0,
+      "missing_count": 0,
+      "example_failures": ""
+    },
+    {
+      "field": "valence_%",
+      "total_rows": 953,
+      "converted_count": 953,
+      "failure_count": 0,
+      "missing_count": 0,
+      "example_failures": ""
+    },
+    {
+      "field": "energy_%",
+      "total_rows": 953,
+      "converted_count": 953,
+      "failure_count": 0,
+      "missing_count": 0,
+      "example_failures": ""
+    },
+    {
+      "field": "acousticness_%",
+      "total_rows": 953,
+      "converted_count": 953,
+      "failure_count": 0,
+      "missing_count": 0,
+      "example_failures": ""
+    },
+    {
+      "field": "instrumentalness_%",
+      "total_rows": 953,
+      "converted_count": 953,
+      "failure_count": 0,
+      "missing_count": 0,
+      "example_failures": ""
+    },
+    {
+      "field": "liveness_%",
+      "total_rows": 953,
+      "converted_count": 953,
+      "failure_count": 0,
+      "missing_count": 0,
+      "example_failures": ""
+    },
+    {
+      "field": "speechiness_%",
+      "total_rows": 953,
+      "converted_count": 953,
+      "failure_count": 0,
+      "missing_count": 0,
+      "example_failures": ""
+    }
+  ],
+  "key_mode": {
+    "key_missing_count": 95,
+    "key_missing_share": 0.099685,
+    "key_counts": {
+      "B": 81,
+      "C#": 120,
+      "F": 89,
+      "A": 75,
+      "D": 81,
+      "F#": 73,
+      "missing": 95,
+      "G#": 91,
+      "G": 96,
+      "E": 62,
+      "A#": 57,
+      "D#": 33
+    },
+    "key_rows": [
+      {
+        "field": "key",
+        "category": "A",
+        "count": 75,
+        "share": 0.078699
+      },
+      {
+        "field": "key",
+        "category": "A#",
+        "count": 57,
+        "share": 0.059811
+      },
+      {
+        "field": "key",
+        "category": "B",
+        "count": 81,
+        "share": 0.084995
+      },
+      {
+        "field": "key",
+        "category": "C#",
+        "count": 120,
+        "share": 0.125918
+      },
+      {
+        "field": "key",
+        "category": "D",
+        "count": 81,
+        "share": 0.084995
+      },
+      {
+        "field": "key",
+        "category": "D#",
+        "count": 33,
+        "share": 0.034627
+      },
+      {
+        "field": "key",
+        "category": "E",
+        "count": 62,
+        "share": 0.065058
+      },
+      {
+        "field": "key",
+        "category": "F",
+        "count": 89,
+        "share": 0.093389
+      },
+      {
+        "field": "key",
+        "category": "F#",
+        "count": 73,
+        "share": 0.0766
+      },
+      {
+        "field": "key",
+        "category": "G",
+        "count": 96,
+        "share": 0.100735
+      },
+      {
+        "field": "key",
+        "category": "G#",
+        "count": 91,
+        "share": 0.095488
+      },
+      {
+        "field": "key",
+        "category": "missing",
+        "count": 95,
+        "share": 0.099685
+      }
+    ],
+    "mode_counts": {
+      "Major": 550,
+      "Minor": 403
+    },
+    "mode_rows": [
+      {
+        "field": "mode",
+        "category": "Major",
+        "count": 550,
+        "share": 0.577125
+      },
+      {
+        "field": "mode",
+        "category": "Minor",
+        "count": 403,
+        "share": 0.422875
+      }
+    ]
+  },
+  "cooccurrence": {
+    "matrix_layout": "Long format: one row per ordered (feature, other_feature) pair; columns feature, other_feature, pearson, spearman, pair_n. Diagonal entries are self-correlations (1.0).",
+    "strongest_positive_pearson": {
+      "feature_a": "danceability_%",
+      "feature_b": "valence_%",
+      "coefficient": 0.408451,
+      "pair_n": 953
+    },
+    "strongest_negative_pearson": {
+      "feature_a": "energy_%",
+      "feature_b": "acousticness_%",
+      "coefficient": -0.577344,
+      "pair_n": 953
+    },
+    "strongest_positive_spearman": {
+      "feature_a": "danceability_%",
+      "feature_b": "valence_%",
+      "coefficient": 0.399773,
+      "pair_n": 953
+    },
+    "strongest_negative_spearman": {
+      "feature_a": "energy_%",
+      "feature_b": "acousticness_%",
+      "coefficient": -0.475242,
+      "pair_n": 953
+    }
+  },
+  "common_ranges": {
+    "total_rows": 953,
+    "range_flags": [
+      {
+        "name": "bpm_lt_90",
+        "description": "share of songs with bpm < 90",
+        "count": 98,
+        "share": 0.102833
+      },
+      {
+        "name": "bpm_90_to_120",
+        "description": "share of songs with 90 <= bpm < 120",
+        "count": 339,
+        "share": 0.355719
+      },
+      {
+        "name": "bpm_120_to_140",
+        "description": "share of songs with 120 <= bpm < 140",
+        "count": 247,
+        "share": 0.259182
+      },
+      {
+        "name": "bpm_ge_140",
+        "description": "share of songs with bpm >= 140",
+        "count": 269,
+        "share": 0.282267
+      },
+      {
+        "name": "danceability_ge_60",
+        "description": "share of songs with danceability_% >= 60",
+        "count": 666,
+        "share": 0.698846
+      },
+      {
+        "name": "energy_ge_60",
+        "description": "share of songs with energy_% >= 60",
+        "count": 612,
+        "share": 0.642183
+      },
+      {
+        "name": "instrumentalness_lt_5",
+        "description": "share of songs with instrumentalness_% < 5",
+        "count": 903,
+        "share": 0.947534
+      },
+      {
+        "name": "acousticness_lt_20",
+        "description": "share of songs with acousticness_% < 20",
+        "count": 503,
+        "share": 0.527807
+      },
+      {
+        "name": "valence_ge_50",
+        "description": "share of songs with valence_% >= 50",
+        "count": 505,
+        "share": 0.529906
+      },
+      {
+        "name": "speechiness_lt_10",
+        "description": "share of songs with speechiness_% < 10",
+        "count": 674,
+        "share": 0.70724
+      },
+      {
+        "name": "liveness_lt_20",
+        "description": "share of songs with liveness_% < 20",
+        "count": 670,
+        "share": 0.703043
+      }
+    ],
+    "profile_flags": [
+      {
+        "name": "high_danceability_and_high_energy",
+        "description": "share of songs with danceability_% >= 60 and energy_% >= 60",
+        "count": 456,
+        "share": 0.478489
+      },
+      {
+        "name": "low_instrumentalness_and_high_speechiness",
+        "description": "share of songs with instrumentalness_% < 5 and speechiness_% >= 10",
+        "count": 272,
+        "share": 0.285414
+      },
+      {
+        "name": "high_danceability_and_low_acousticness",
+        "description": "share of songs with danceability_% >= 60 and acousticness_% < 20",
+        "count": 372,
+        "share": 0.390346
+      },
+      {
+        "name": "high_energy_and_low_acousticness",
+        "description": "share of songs with energy_% >= 60 and acousticness_% < 20",
+        "count": 401,
+        "share": 0.420776
+      }
+    ]
+  },
+  "missingness": {
+    "key_missing_count": 95,
+    "key_missing_share": 0.099685,
+    "mode_missing_count": 0,
+    "numeric_feature_missing": {
+      "bpm": 0,
+      "danceability_%": 0,
+      "valence_%": 0,
+      "energy_%": 0,
+      "acousticness_%": 0,
+      "instrumentalness_%": 0,
+      "liveness_%": 0,
+      "speechiness_%": 0
+    }
+  },
+  "discrepancies_vs_profile_evidence": [],
+  "checks": [
+    {
+      "name": "marginal_features_present",
+      "passed": true,
+      "details": "features=8"
+    },
+    {
+      "name": "key_missing_reported",
+      "passed": true,
+      "details": "key_missing=95, share=0.099685"
+    },
+    {
+      "name": "mode_categories_present",
+      "passed": true,
+      "details": "mode_counts={'Major': 550, 'Minor': 403}"
+    }
+  ],
+  "limitations": [
+    "Descriptive only; no inferential tests, model fitting, or causal claims.",
+    "Correlations use pairwise-complete observations; pairwise n varies by feature pair.",
+    "Numeric coercion of audio features treated as exploratory.",
+    "Range/profile flags are simple descriptive thresholds, not clusters or models."
+  ],
+  "errors": [],
+  "evidence_artifacts": [
+    {
+      "artifact_id": "R2_T3_E01",
+      "path": "output/runs/spotify_plan_01/evidence/R2_T3/audio_feature_marginal_table.csv",
+      "format": "csv",
+      "description": "Full marginal distribution summary for the eight numeric audio features.",
+      "purpose": "Supports marginal-distribution conclusions.",
+      "columns": [
+        "feature",
+        "count",
+        "missing",
+        "min",
+        "q1",
+        "median",
+        "q3",
+        "mean",
+        "max",
+        "std"
+      ],
+      "record_count": 8
+    },
+    {
+      "artifact_id": "R2_T3_E02",
+      "path": "output/runs/spotify_plan_01/evidence/R2_T3/key_mode_frequencies.csv",
+      "format": "csv",
+      "description": "Complete frequency table for key (including missing) and mode.",
+      "purpose": "Supports key/mode frequency conclusions.",
+      "columns": [
+        "field",
+        "category",
+        "count",
+        "share"
+      ],
+      "record_count": 14
+    },
+    {
+      "artifact_id": "R2_T3_E03",
+      "path": "output/runs/spotify_plan_01/evidence/R2_T3/audio_feature_correlation_matrix.csv",
+      "format": "csv",
+      "description": "Full pairwise Pearson and Spearman correlation matrix (long format) among audio features.",
+      "purpose": "Supports co-occurrence conclusions.",
+      "columns": [
+        "feature",
+        "other_feature",
+        "pearson",
+        "spearman",
+        "pair_n"
+      ],
+      "record_count": 64
+    },
+    {
+      "artifact_id": "R2_T3_E04",
+      "path": "output/runs/spotify_plan_01/evidence/R2_T3/audio_feature_correlation_heatmap.png",
+      "format": "png",
+      "description": "Heatmap of the Pearson correlation matrix among audio features.",
+      "purpose": "Supports co-occurrence conclusions."
+    }
+  ]
+}

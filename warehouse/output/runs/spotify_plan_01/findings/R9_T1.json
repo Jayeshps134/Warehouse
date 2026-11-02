@@ -1,0 +1,186 @@
+{
+  "responsibility_id": "R9",
+  "task_id": "T1",
+  "run_id": "spotify_plan_01",
+  "status": "completed",
+  "row_count": 953,
+  "limitation_register": [
+    {
+      "limitation_id": "L01",
+      "issue": "missing 'key' values",
+      "affected_variables": [
+        "key"
+      ],
+      "observed_value": "95 missing of 953 rows (9.97%)",
+      "likely_consequence": "Songs with unknown musical key are excluded from any key-based comparison, which can bias key-vs-popularity conclusions if missingness is non-random; treating missing as a numeric key value would distort key distributions and any key effect estimates.",
+      "qualifying_language": "Conclusions involving key must note ~9.97% missing and treat missing as a distinct category, not a value.",
+      "evidence_source": "raw dataset measurement (data/raw/spotify-songs-2023.csv); Upstream R1 findings available for tasks: T1, T2, T3, T4."
+    },
+    {
+      "limitation_id": "L02",
+      "issue": "missing 'in_shazam_charts' values",
+      "affected_variables": [
+        "in_shazam_charts"
+      ],
+      "observed_value": "50 missing of 953 rows (5.25%)",
+      "likely_consequence": "Cross-platform comparisons involving Shazam chart presence are based on a reduced sample; if missingness correlates with popularity, Shazam-based conclusions about cross-platform reach may be biased and not directly comparable to fully observed platform metrics.",
+      "qualifying_language": "Conclusions involving in_shazam_charts must note ~5.25% missing and be restricted to the observed subset; cross-platform comparisons must state the reduced Shazam coverage.",
+      "evidence_source": "raw dataset measurement (data/raw/spotify-songs-2023.csv); Upstream R1 findings available for tasks: T1, T2, T3, T4."
+    },
+    {
+      "limitation_id": "L03",
+      "issue": "'streams' stored as text",
+      "affected_variables": [
+        "streams"
+      ],
+      "observed_value": "dtype=str; parse_failures=1; numeric range 2762.0-3703895074.0",
+      "likely_consequence": "Any analysis treating streams as numeric requires explicit coercion; naive string handling would misorder or drop values, corrupting popularity rankings and stream-based comparisons.",
+      "qualifying_language": "Conclusions involving streams must state that streams were stored as text and explicitly coerced to numeric before analysis.",
+      "evidence_source": "raw dataset measurement (data/raw/spotify-songs-2023.csv); Upstream R1 findings available for tasks: T1, T2, T3, T4."
+    },
+    {
+      "limitation_id": "L04",
+      "issue": "'in_deezer_playlists' stored as text",
+      "affected_variables": [
+        "in_deezer_playlists"
+      ],
+      "observed_value": "dtype=str; parse_failures=79; numeric range 0.0-974.0",
+      "likely_consequence": "Deezer playlist counts must be coerced before aggregation or correlation; otherwise Deezer-based engagement comparisons are unreliable and not comparable to numeric platform metrics.",
+      "qualifying_language": "Conclusions involving in_deezer_playlists must state that the field was stored as text and explicitly coerced to numeric before analysis.",
+      "evidence_source": "raw dataset measurement (data/raw/spotify-songs-2023.csv); Upstream R1 findings available for tasks: T1, T2, T3, T4."
+    },
+    {
+      "limitation_id": "L05",
+      "issue": "absence of a designated target column",
+      "affected_variables": [
+        "target_column",
+        "target_type"
+      ],
+      "observed_value": "target_column=None, target_type=None (no designated outcome in the raw schema)",
+      "likely_consequence": "There is no single canonical popularity outcome; conclusions about 'music popularity' depend on which proxy (streams, playlist counts, chart presence) is chosen, and different proxies can yield different conclusions.",
+      "qualifying_language": "Conclusions about music popularity must name the specific proxy outcome used (e.g., streams or a platform metric) and must not imply a single canonical popularity target.",
+      "evidence_source": "raw dataset schema inspection; Upstream R1 findings available for tasks: T1, T2, T3, T4."
+    },
+    {
+      "limitation_id": "L06",
+      "issue": "wide release-year span",
+      "affected_variables": [
+        "released_year"
+      ],
+      "observed_value": "min=1930, max=2023, std=11.12",
+      "likely_consequence": "The wide span mixes eras with very different streaming/measurement regimes; pooled popularity conclusions may be dominated by recent releases and are not directly comparable across eras without cohort stratification.",
+      "qualifying_language": "Conclusions about popularity must acknowledge the 1930-2023 release-year span and avoid pooled era comparisons without cohort stratification.",
+      "evidence_source": "raw dataset measurement (data/raw/spotify-songs-2023.csv); Upstream R1 findings available for tasks: T1, T2, T3, T4."
+    },
+    {
+      "limitation_id": "L07",
+      "issue": "unequal platform metric ranges",
+      "affected_variables": [
+        "in_spotify_playlists",
+        "in_spotify_charts",
+        "in_apple_playlists",
+        "in_apple_charts",
+        "in_deezer_playlists",
+        "in_deezer_charts",
+        "in_shazam_charts"
+      ],
+      "observed_value": "in_spotify_playlists max=52898.0 vs in_deezer_charts max=58.0; platform metrics span very different scales",
+      "likely_consequence": "Raw platform metrics are not on a common scale, so direct cross-platform comparisons or unnormalized aggregation would over-weight high-range platforms; cross-platform conclusions require scale-aware normalization.",
+      "qualifying_language": "Cross-platform conclusions must note that platform metrics have unequal ranges and must use scale-aware normalization rather than raw-value comparison.",
+      "evidence_source": "raw dataset measurement (data/raw/spotify-songs-2023.csv); Upstream R1 findings available for tasks: T1, T2, T3, T4."
+    }
+  ],
+  "validation_outcome": {
+    "all_claims_checked": true,
+    "items": [
+      {
+        "evidence_id": "PE01",
+        "variable": "key",
+        "claim": "missing 'key' values (~9.97%)",
+        "claimed_missing_pct": 9.97,
+        "measured_missing_pct": 9.97,
+        "measured_missing_count": 95,
+        "confirmed": true
+      },
+      {
+        "evidence_id": "PE02",
+        "variable": "in_shazam_charts",
+        "claim": "missing 'in_shazam_charts' values (~5.25%)",
+        "claimed_missing_pct": 5.25,
+        "measured_missing_pct": 5.25,
+        "measured_missing_count": 50,
+        "confirmed": true
+      },
+      {
+        "evidence_id": "PE03",
+        "variable": "streams",
+        "claim": "'streams' stored as text",
+        "claimed_dtype": "text/object",
+        "measured_dtype": "str",
+        "parse_failures": 1,
+        "confirmed": true
+      },
+      {
+        "evidence_id": "PE04",
+        "variable": "in_deezer_playlists",
+        "claim": "'in_deezer_playlists' stored as text",
+        "claimed_dtype": "text/object",
+        "measured_dtype": "str",
+        "parse_failures": 79,
+        "confirmed": true
+      },
+      {
+        "evidence_id": "PE05",
+        "variable": "target_column",
+        "claim": "absence of a designated target column (target_column = None, target_type = None)",
+        "claimed_target_column": null,
+        "measured_target_column": null,
+        "measured_target_type": null,
+        "confirmed": true
+      },
+      {
+        "evidence_id": "PE06",
+        "variable": "released_year",
+        "claim": "wide release-year span (1930-2023, std ~11.1)",
+        "claimed_min": 1930,
+        "claimed_max": 2023,
+        "claimed_std": 11.1,
+        "measured_min": 1930,
+        "measured_max": 2023,
+        "measured_std": 11.12,
+        "confirmed": true
+      },
+      {
+        "evidence_id": "PE07",
+        "variable": "platform_metrics",
+        "claim": "unequal platform metric ranges (e.g., in_spotify_playlists max 52,898 vs in_deezer_charts max 58)",
+        "claimed_in_spotify_playlists_max": 52898,
+        "claimed_in_deezer_charts_max": 58,
+        "measured_in_spotify_playlists_max": 52898.0,
+        "measured_in_deezer_charts_max": 58.0,
+        "confirmed": true
+      }
+    ],
+    "discrepancies": []
+  },
+  "evidence_artifacts": [
+    {
+      "artifact_id": "R9_T1_E01",
+      "path": "output/runs/spotify_plan_01/evidence/R9_T1/limitation_register.csv",
+      "format": "csv",
+      "description": "Structured limitation register covering every material data-quality and coverage issue named in the task, with affected variables, observed values validated against the actual data, likely consequence, qualifying language, and evidence source.",
+      "purpose": "Detailed tabular evidence supporting the limitation register conclusions."
+    },
+    {
+      "artifact_id": "R9_T1_E02",
+      "path": "output/runs/spotify_plan_01/evidence/R9_T1/limitation_register.md",
+      "format": "md",
+      "description": "Human-readable rendering of the limitation register with one section per limitation, including the qualifying language that must accompany conclusions depending on each limitation.",
+      "purpose": "Narrative evidence supporting the limitation register conclusions."
+    }
+  ],
+  "limitations": [
+    "Prompt-vs-contract conflict: the task prompt explicitly instructs validating profile evidence against data/raw/spotify-songs-2023.csv, while the responsibility global acceptance criteria state no task reads data/raw/ directly. This task follows the explicit task-prompt instruction (read-only, needed columns only) to verify the claims; the conflict is reported here for resolution at the responsibility level."
+  ],
+  "errors": []
+}

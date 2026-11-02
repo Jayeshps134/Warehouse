@@ -1,0 +1,2510 @@
+{
+  "responsibility_id": "R2",
+  "task_id": "T2",
+  "run_id": "spotify_plan_01",
+  "status": "completed",
+  "row_count": 953,
+  "release_timing": {
+    "distributions": {
+      "released_year": {
+        "count": 953,
+        "missing": 0,
+        "min": 1930.0,
+        "q1": 2020.0,
+        "median": 2022.0,
+        "q3": 2022.0,
+        "mean": 2018.238195,
+        "max": 2023.0,
+        "std": 11.116218
+      },
+      "released_month": {
+        "count": 953,
+        "missing": 0,
+        "min": 1.0,
+        "q1": 3.0,
+        "median": 6.0,
+        "q3": 9.0,
+        "mean": 6.033578,
+        "max": 12.0,
+        "std": 3.566435
+      },
+      "released_day": {
+        "count": 953,
+        "missing": 0,
+        "min": 1.0,
+        "q1": 6.0,
+        "median": 13.0,
+        "q3": 22.0,
+        "mean": 13.930745,
+        "max": 31.0,
+        "std": 9.201949
+      }
+    },
+    "year_frequency": [
+      {
+        "released_year": 1930,
+        "song_count": 1
+      },
+      {
+        "released_year": 1942,
+        "song_count": 1
+      },
+      {
+        "released_year": 1946,
+        "song_count": 1
+      },
+      {
+        "released_year": 1950,
+        "song_count": 1
+      },
+      {
+        "released_year": 1952,
+        "song_count": 1
+      },
+      {
+        "released_year": 1957,
+        "song_count": 2
+      },
+      {
+        "released_year": 1958,
+        "song_count": 3
+      },
+      {
+        "released_year": 1959,
+        "song_count": 2
+      },
+      {
+        "released_year": 1963,
+        "song_count": 3
+      },
+      {
+        "released_year": 1968,
+        "song_count": 1
+      },
+      {
+        "released_year": 1970,
+        "song_count": 2
+      },
+      {
+        "released_year": 1971,
+        "song_count": 1
+      },
+      {
+        "released_year": 1973,
+        "song_count": 1
+      },
+      {
+        "released_year": 1975,
+        "song_count": 2
+      },
+      {
+        "released_year": 1979,
+        "song_count": 1
+      },
+      {
+        "released_year": 1982,
+        "song_count": 2
+      },
+      {
+        "released_year": 1983,
+        "song_count": 1
+      },
+      {
+        "released_year": 1984,
+        "song_count": 4
+      },
+      {
+        "released_year": 1985,
+        "song_count": 2
+      },
+      {
+        "released_year": 1986,
+        "song_count": 2
+      },
+      {
+        "released_year": 1987,
+        "song_count": 1
+      },
+      {
+        "released_year": 1991,
+        "song_count": 2
+      },
+      {
+        "released_year": 1992,
+        "song_count": 1
+      },
+      {
+        "released_year": 1994,
+        "song_count": 1
+      },
+      {
+        "released_year": 1995,
+        "song_count": 2
+      },
+      {
+        "released_year": 1996,
+        "song_count": 1
+      },
+      {
+        "released_year": 1997,
+        "song_count": 1
+      },
+      {
+        "released_year": 1998,
+        "song_count": 1
+      },
+      {
+        "released_year": 1999,
+        "song_count": 5
+      },
+      {
+        "released_year": 2000,
+        "song_count": 4
+      },
+      {
+        "released_year": 2002,
+        "song_count": 6
+      },
+      {
+        "released_year": 2003,
+        "song_count": 2
+      },
+      {
+        "released_year": 2004,
+        "song_count": 4
+      },
+      {
+        "released_year": 2005,
+        "song_count": 1
+      },
+      {
+        "released_year": 2007,
+        "song_count": 1
+      },
+      {
+        "released_year": 2008,
+        "song_count": 2
+      },
+      {
+        "released_year": 2010,
+        "song_count": 7
+      },
+      {
+        "released_year": 2011,
+        "song_count": 10
+      },
+      {
+        "released_year": 2012,
+        "song_count": 10
+      },
+      {
+        "released_year": 2013,
+        "song_count": 13
+      },
+      {
+        "released_year": 2014,
+        "song_count": 13
+      },
+      {
+        "released_year": 2015,
+        "song_count": 11
+      },
+      {
+        "released_year": 2016,
+        "song_count": 18
+      },
+      {
+        "released_year": 2017,
+        "song_count": 23
+      },
+      {
+        "released_year": 2018,
+        "song_count": 10
+      },
+      {
+        "released_year": 2019,
+        "song_count": 36
+      },
+      {
+        "released_year": 2020,
+        "song_count": 37
+      },
+      {
+        "released_year": 2021,
+        "song_count": 119
+      },
+      {
+        "released_year": 2022,
+        "song_count": 402
+      },
+      {
+        "released_year": 2023,
+        "song_count": 175
+      }
+    ],
+    "month_frequency": [
+      {
+        "released_month": 1,
+        "song_count": 134
+      },
+      {
+        "released_month": 2,
+        "song_count": 61
+      },
+      {
+        "released_month": 3,
+        "song_count": 86
+      },
+      {
+        "released_month": 4,
+        "song_count": 66
+      },
+      {
+        "released_month": 5,
+        "song_count": 128
+      },
+      {
+        "released_month": 6,
+        "song_count": 86
+      },
+      {
+        "released_month": 7,
+        "song_count": 62
+      },
+      {
+        "released_month": 8,
+        "song_count": 46
+      },
+      {
+        "released_month": 9,
+        "song_count": 56
+      },
+      {
+        "released_month": 10,
+        "song_count": 73
+      },
+      {
+        "released_month": 11,
+        "song_count": 80
+      },
+      {
+        "released_month": 12,
+        "song_count": 75
+      }
+    ],
+    "year_range": [
+      1930,
+      2023
+    ],
+    "most_common_year": {
+      "year": 2022,
+      "song_count": 402
+    },
+    "most_common_month": {
+      "month": 1,
+      "song_count": 134
+    },
+    "sparse_years_le_2_songs": [
+      1930,
+      1942,
+      1946,
+      1950,
+      1952,
+      1957,
+      1959,
+      1968,
+      1970,
+      1971,
+      1973,
+      1975,
+      1979,
+      1982,
+      1983,
+      1985,
+      1986,
+      1987,
+      1991,
+      1992,
+      1994,
+      1995,
+      1996,
+      1997,
+      1998,
+      2003,
+      2005,
+      2007,
+      2008
+    ]
+  },
+  "artist_count": {
+    "distribution": {
+      "count": 953,
+      "missing": 0,
+      "min": 1.0,
+      "q1": 1.0,
+      "median": 1.0,
+      "q3": 2.0,
+      "mean": 1.556139,
+      "max": 8.0,
+      "std": 0.893044
+    },
+    "value_frequency": [
+      {
+        "artist_count": 1,
+        "song_count": 587
+      },
+      {
+        "artist_count": 2,
+        "song_count": 254
+      },
+      {
+        "artist_count": 3,
+        "song_count": 85
+      },
+      {
+        "artist_count": 4,
+        "song_count": 15
+      },
+      {
+        "artist_count": 5,
+        "song_count": 5
+      },
+      {
+        "artist_count": 6,
+        "song_count": 3
+      },
+      {
+        "artist_count": 7,
+        "song_count": 2
+      },
+      {
+        "artist_count": 8,
+        "song_count": 2
+      }
+    ]
+  },
+  "artist_frequency": {
+    "unique_artist_count": 698,
+    "top_artists": [
+      {
+        "artist": "Bad Bunny",
+        "song_count": 40
+      },
+      {
+        "artist": "Taylor Swift",
+        "song_count": 38
+      },
+      {
+        "artist": "The Weeknd",
+        "song_count": 37
+      },
+      {
+        "artist": "Kendrick Lamar",
+        "song_count": 23
+      },
+      {
+        "artist": "SZA",
+        "song_count": 23
+      },
+      {
+        "artist": "Feid",
+        "song_count": 21
+      },
+      {
+        "artist": "Drake",
+        "song_count": 19
+      },
+      {
+        "artist": "Harry Styles",
+        "song_count": 17
+      },
+      {
+        "artist": "Peso Pluma",
+        "song_count": 16
+      },
+      {
+        "artist": "21 Savage",
+        "song_count": 14
+      }
+    ],
+    "songs_per_artist_distribution": [
+      {
+        "song_count": 1,
+        "artist_count": 473
+      },
+      {
+        "song_count": 2,
+        "artist_count": 100
+      },
+      {
+        "song_count": 3,
+        "artist_count": 47
+      },
+      {
+        "song_count": 4,
+        "artist_count": 24
+      },
+      {
+        "song_count": 5,
+        "artist_count": 12
+      },
+      {
+        "song_count": 6,
+        "artist_count": 14
+      },
+      {
+        "song_count": 7,
+        "artist_count": 5
+      },
+      {
+        "song_count": 8,
+        "artist_count": 1
+      },
+      {
+        "song_count": 9,
+        "artist_count": 2
+      },
+      {
+        "song_count": 10,
+        "artist_count": 4
+      },
+      {
+        "song_count": 12,
+        "artist_count": 2
+      },
+      {
+        "song_count": 13,
+        "artist_count": 2
+      },
+      {
+        "song_count": 14,
+        "artist_count": 3
+      },
+      {
+        "song_count": 16,
+        "artist_count": 1
+      },
+      {
+        "song_count": 17,
+        "artist_count": 1
+      },
+      {
+        "song_count": 19,
+        "artist_count": 1
+      },
+      {
+        "song_count": 21,
+        "artist_count": 1
+      },
+      {
+        "song_count": 23,
+        "artist_count": 2
+      },
+      {
+        "song_count": 37,
+        "artist_count": 1
+      },
+      {
+        "song_count": 38,
+        "artist_count": 1
+      },
+      {
+        "song_count": 40,
+        "artist_count": 1
+      }
+    ]
+  },
+  "artist_count_by_release_timing": {
+    "small_n_threshold": 5,
+    "total_group_count": 146,
+    "insufficient_group_count": 85,
+    "insufficient_groups": [
+      {
+        "artist_count": 1,
+        "release_period": "year=1946",
+        "n": 1,
+        "median_release_year": 1946.0,
+        "mean_release_year": 1946.0,
+        "insufficient_sample": true
+      },
+      {
+        "artist_count": 1,
+        "release_period": "year=1952",
+        "n": 1,
+        "median_release_year": 1952.0,
+        "mean_release_year": 1952.0,
+        "insufficient_sample": true
+      },
+      {
+        "artist_count": 1,
+        "release_period": "year=1957",
+        "n": 2,
+        "median_release_year": 1957.0,
+        "mean_release_year": 1957.0,
+        "insufficient_sample": true
+      },
+      {
+        "artist_count": 1,
+        "release_period": "year=1958",
+        "n": 2,
+        "median_release_year": 1958.0,
+        "mean_release_year": 1958.0,
+        "insufficient_sample": true
+      },
+      {
+        "artist_count": 1,
+        "release_period": "year=1959",
+        "n": 2,
+        "median_release_year": 1959.0,
+        "mean_release_year": 1959.0,
+        "insufficient_sample": true
+      },
+      {
+        "artist_count": 1,
+        "release_period": "year=1963",
+        "n": 3,
+        "median_release_year": 1963.0,
+        "mean_release_year": 1963.0,
+        "insufficient_sample": true
+      },
+      {
+        "artist_count": 1,
+        "release_period": "year=1968",
+        "n": 1,
+        "median_release_year": 1968.0,
+        "mean_release_year": 1968.0,
+        "insufficient_sample": true
+      },
+      {
+        "artist_count": 1,
+        "release_period": "year=1970",
+        "n": 2,
+        "median_release_year": 1970.0,
+        "mean_release_year": 1970.0,
+        "insufficient_sample": true
+      },
+      {
+        "artist_count": 1,
+        "release_period": "year=1973",
+        "n": 1,
+        "median_release_year": 1973.0,
+        "mean_release_year": 1973.0,
+        "insufficient_sample": true
+      },
+      {
+        "artist_count": 1,
+        "release_period": "year=1975",
+        "n": 2,
+        "median_release_year": 1975.0,
+        "mean_release_year": 1975.0,
+        "insufficient_sample": true
+      },
+      {
+        "artist_count": 1,
+        "release_period": "year=1979",
+        "n": 1,
+        "median_release_year": 1979.0,
+        "mean_release_year": 1979.0,
+        "insufficient_sample": true
+      },
+      {
+        "artist_count": 1,
+        "release_period": "year=1982",
+        "n": 2,
+        "median_release_year": 1982.0,
+        "mean_release_year": 1982.0,
+        "insufficient_sample": true
+      },
+      {
+        "artist_count": 1,
+        "release_period": "year=1983",
+        "n": 1,
+        "median_release_year": 1983.0,
+        "mean_release_year": 1983.0,
+        "insufficient_sample": true
+      },
+      {
+        "artist_count": 1,
+        "release_period": "year=1984",
+        "n": 4,
+        "median_release_year": 1984.0,
+        "mean_release_year": 1984.0,
+        "insufficient_sample": true
+      },
+      {
+        "artist_count": 1,
+        "release_period": "year=1985",
+        "n": 2,
+        "median_release_year": 1985.0,
+        "mean_release_year": 1985.0,
+        "insufficient_sample": true
+      },
+      {
+        "artist_count": 1,
+        "release_period": "year=1986",
+        "n": 2,
+        "median_release_year": 1986.0,
+        "mean_release_year": 1986.0,
+        "insufficient_sample": true
+      },
+      {
+        "artist_count": 1,
+        "release_period": "year=1987",
+        "n": 1,
+        "median_release_year": 1987.0,
+        "mean_release_year": 1987.0,
+        "insufficient_sample": true
+      },
+      {
+        "artist_count": 1,
+        "release_period": "year=1991",
+        "n": 2,
+        "median_release_year": 1991.0,
+        "mean_release_year": 1991.0,
+        "insufficient_sample": true
+      },
+      {
+        "artist_count": 1,
+        "release_period": "year=1992",
+        "n": 1,
+        "median_release_year": 1992.0,
+        "mean_release_year": 1992.0,
+        "insufficient_sample": true
+      },
+      {
+        "artist_count": 1,
+        "release_period": "year=1994",
+        "n": 1,
+        "median_release_year": 1994.0,
+        "mean_release_year": 1994.0,
+        "insufficient_sample": true
+      },
+      {
+        "artist_count": 1,
+        "release_period": "year=1997",
+        "n": 1,
+        "median_release_year": 1997.0,
+        "mean_release_year": 1997.0,
+        "insufficient_sample": true
+      },
+      {
+        "artist_count": 1,
+        "release_period": "year=1998",
+        "n": 1,
+        "median_release_year": 1998.0,
+        "mean_release_year": 1998.0,
+        "insufficient_sample": true
+      },
+      {
+        "artist_count": 1,
+        "release_period": "year=1999",
+        "n": 1,
+        "median_release_year": 1999.0,
+        "mean_release_year": 1999.0,
+        "insufficient_sample": true
+      },
+      {
+        "artist_count": 1,
+        "release_period": "year=2000",
+        "n": 4,
+        "median_release_year": 2000.0,
+        "mean_release_year": 2000.0,
+        "insufficient_sample": true
+      },
+      {
+        "artist_count": 1,
+        "release_period": "year=2002",
+        "n": 4,
+        "median_release_year": 2002.0,
+        "mean_release_year": 2002.0,
+        "insufficient_sample": true
+      },
+      {
+        "artist_count": 1,
+        "release_period": "year=2003",
+        "n": 2,
+        "median_release_year": 2003.0,
+        "mean_release_year": 2003.0,
+        "insufficient_sample": true
+      },
+      {
+        "artist_count": 1,
+        "release_period": "year=2004",
+        "n": 4,
+        "median_release_year": 2004.0,
+        "mean_release_year": 2004.0,
+        "insufficient_sample": true
+      },
+      {
+        "artist_count": 1,
+        "release_period": "year=2007",
+        "n": 1,
+        "median_release_year": 2007.0,
+        "mean_release_year": 2007.0,
+        "insufficient_sample": true
+      },
+      {
+        "artist_count": 1,
+        "release_period": "year=2008",
+        "n": 2,
+        "median_release_year": 2008.0,
+        "mean_release_year": 2008.0,
+        "insufficient_sample": true
+      },
+      {
+        "artist_count": 2,
+        "release_period": "year=1950",
+        "n": 1,
+        "median_release_year": 1950.0,
+        "mean_release_year": 1950.0,
+        "insufficient_sample": true
+      },
+      {
+        "artist_count": 2,
+        "release_period": "year=1995",
+        "n": 1,
+        "median_release_year": 1995.0,
+        "mean_release_year": 1995.0,
+        "insufficient_sample": true
+      },
+      {
+        "artist_count": 2,
+        "release_period": "year=1996",
+        "n": 1,
+        "median_release_year": 1996.0,
+        "mean_release_year": 1996.0,
+        "insufficient_sample": true
+      },
+      {
+        "artist_count": 2,
+        "release_period": "year=1999",
+        "n": 4,
+        "median_release_year": 1999.0,
+        "mean_release_year": 1999.0,
+        "insufficient_sample": true
+      },
+      {
+        "artist_count": 2,
+        "release_period": "year=2002",
+        "n": 2,
+        "median_release_year": 2002.0,
+        "mean_release_year": 2002.0,
+        "insufficient_sample": true
+      },
+      {
+        "artist_count": 2,
+        "release_period": "year=2005",
+        "n": 1,
+        "median_release_year": 2005.0,
+        "mean_release_year": 2005.0,
+        "insufficient_sample": true
+      },
+      {
+        "artist_count": 2,
+        "release_period": "year=2010",
+        "n": 1,
+        "median_release_year": 2010.0,
+        "mean_release_year": 2010.0,
+        "insufficient_sample": true
+      },
+      {
+        "artist_count": 2,
+        "release_period": "year=2011",
+        "n": 2,
+        "median_release_year": 2011.0,
+        "mean_release_year": 2011.0,
+        "insufficient_sample": true
+      },
+      {
+        "artist_count": 2,
+        "release_period": "year=2012",
+        "n": 3,
+        "median_release_year": 2012.0,
+        "mean_release_year": 2012.0,
+        "insufficient_sample": true
+      },
+      {
+        "artist_count": 2,
+        "release_period": "year=2013",
+        "n": 1,
+        "median_release_year": 2013.0,
+        "mean_release_year": 2013.0,
+        "insufficient_sample": true
+      },
+      {
+        "artist_count": 2,
+        "release_period": "year=2016",
+        "n": 4,
+        "median_release_year": 2016.0,
+        "mean_release_year": 2016.0,
+        "insufficient_sample": true
+      },
+      {
+        "artist_count": 2,
+        "release_period": "year=2018",
+        "n": 3,
+        "median_release_year": 2018.0,
+        "mean_release_year": 2018.0,
+        "insufficient_sample": true
+      },
+      {
+        "artist_count": 3,
+        "release_period": "month=10",
+        "n": 4,
+        "median_release_year": 2021.0,
+        "mean_release_year": 2021.25,
+        "insufficient_sample": true
+      },
+      {
+        "artist_count": 3,
+        "release_period": "month=2",
+        "n": 3,
+        "median_release_year": 2023.0,
+        "mean_release_year": 2022.666667,
+        "insufficient_sample": true
+      },
+      {
+        "artist_count": 3,
+        "release_period": "month=4",
+        "n": 4,
+        "median_release_year": 2022.5,
+        "mean_release_year": 2021.0,
+        "insufficient_sample": true
+      },
+      {
+        "artist_count": 3,
+        "release_period": "month=8",
+        "n": 4,
+        "median_release_year": 2020.5,
+        "mean_release_year": 2018.5,
+        "insufficient_sample": true
+      },
+      {
+        "artist_count": 3,
+        "release_period": "year=1930",
+        "n": 1,
+        "median_release_year": 1930.0,
+        "mean_release_year": 1930.0,
+        "insufficient_sample": true
+      },
+      {
+        "artist_count": 3,
+        "release_period": "year=1942",
+        "n": 1,
+        "median_release_year": 1942.0,
+        "mean_release_year": 1942.0,
+        "insufficient_sample": true
+      },
+      {
+        "artist_count": 3,
+        "release_period": "year=1958",
+        "n": 1,
+        "median_release_year": 1958.0,
+        "mean_release_year": 1958.0,
+        "insufficient_sample": true
+      },
+      {
+        "artist_count": 3,
+        "release_period": "year=1995",
+        "n": 1,
+        "median_release_year": 1995.0,
+        "mean_release_year": 1995.0,
+        "insufficient_sample": true
+      },
+      {
+        "artist_count": 3,
+        "release_period": "year=2011",
+        "n": 1,
+        "median_release_year": 2011.0,
+        "mean_release_year": 2011.0,
+        "insufficient_sample": true
+      },
+      {
+        "artist_count": 3,
+        "release_period": "year=2013",
+        "n": 1,
+        "median_release_year": 2013.0,
+        "mean_release_year": 2013.0,
+        "insufficient_sample": true
+      },
+      {
+        "artist_count": 3,
+        "release_period": "year=2016",
+        "n": 1,
+        "median_release_year": 2016.0,
+        "mean_release_year": 2016.0,
+        "insufficient_sample": true
+      },
+      {
+        "artist_count": 3,
+        "release_period": "year=2017",
+        "n": 2,
+        "median_release_year": 2017.0,
+        "mean_release_year": 2017.0,
+        "insufficient_sample": true
+      },
+      {
+        "artist_count": 3,
+        "release_period": "year=2019",
+        "n": 1,
+        "median_release_year": 2019.0,
+        "mean_release_year": 2019.0,
+        "insufficient_sample": true
+      },
+      {
+        "artist_count": 3,
+        "release_period": "year=2020",
+        "n": 2,
+        "median_release_year": 2020.0,
+        "mean_release_year": 2020.0,
+        "insufficient_sample": true
+      },
+      {
+        "artist_count": 4,
+        "release_period": "month=1",
+        "n": 2,
+        "median_release_year": 2021.5,
+        "mean_release_year": 2021.5,
+        "insufficient_sample": true
+      },
+      {
+        "artist_count": 4,
+        "release_period": "month=12",
+        "n": 1,
+        "median_release_year": 1971.0,
+        "mean_release_year": 1971.0,
+        "insufficient_sample": true
+      },
+      {
+        "artist_count": 4,
+        "release_period": "month=3",
+        "n": 1,
+        "median_release_year": 2022.0,
+        "mean_release_year": 2022.0,
+        "insufficient_sample": true
+      },
+      {
+        "artist_count": 4,
+        "release_period": "month=5",
+        "n": 2,
+        "median_release_year": 2022.5,
+        "mean_release_year": 2022.5,
+        "insufficient_sample": true
+      },
+      {
+        "artist_count": 4,
+        "release_period": "month=6",
+        "n": 4,
+        "median_release_year": 2023.0,
+        "mean_release_year": 2022.75,
+        "insufficient_sample": true
+      },
+      {
+        "artist_count": 4,
+        "release_period": "month=7",
+        "n": 1,
+        "median_release_year": 2022.0,
+        "mean_release_year": 2022.0,
+        "insufficient_sample": true
+      },
+      {
+        "artist_count": 4,
+        "release_period": "month=8",
+        "n": 2,
+        "median_release_year": 2021.5,
+        "mean_release_year": 2021.5,
+        "insufficient_sample": true
+      },
+      {
+        "artist_count": 4,
+        "release_period": "month=9",
+        "n": 2,
+        "median_release_year": 2021.5,
+        "mean_release_year": 2021.5,
+        "insufficient_sample": true
+      },
+      {
+        "artist_count": 4,
+        "release_period": "year=1971",
+        "n": 1,
+        "median_release_year": 1971.0,
+        "mean_release_year": 1971.0,
+        "insufficient_sample": true
+      },
+      {
+        "artist_count": 4,
+        "release_period": "year=2021",
+        "n": 3,
+        "median_release_year": 2021.0,
+        "mean_release_year": 2021.0,
+        "insufficient_sample": true
+      },
+      {
+        "artist_count": 4,
+        "release_period": "year=2023",
+        "n": 4,
+        "median_release_year": 2023.0,
+        "mean_release_year": 2023.0,
+        "insufficient_sample": true
+      },
+      {
+        "artist_count": 5,
+        "release_period": "month=12",
+        "n": 1,
+        "median_release_year": 2022.0,
+        "mean_release_year": 2022.0,
+        "insufficient_sample": true
+      },
+      {
+        "artist_count": 5,
+        "release_period": "month=5",
+        "n": 2,
+        "median_release_year": 2023.0,
+        "mean_release_year": 2023.0,
+        "insufficient_sample": true
+      },
+      {
+        "artist_count": 5,
+        "release_period": "month=6",
+        "n": 2,
+        "median_release_year": 2022.5,
+        "mean_release_year": 2022.5,
+        "insufficient_sample": true
+      },
+      {
+        "artist_count": 5,
+        "release_period": "year=2022",
+        "n": 2,
+        "median_release_year": 2022.0,
+        "mean_release_year": 2022.0,
+        "insufficient_sample": true
+      },
+      {
+        "artist_count": 5,
+        "release_period": "year=2023",
+        "n": 3,
+        "median_release_year": 2023.0,
+        "mean_release_year": 2023.0,
+        "insufficient_sample": true
+      },
+      {
+        "artist_count": 6,
+        "release_period": "all",
+        "n": 3,
+        "median_release_year": 2022.0,
+        "mean_release_year": 2022.0,
+        "insufficient_sample": true
+      },
+      {
+        "artist_count": 6,
+        "release_period": "month=12",
+        "n": 2,
+        "median_release_year": 2022.0,
+        "mean_release_year": 2022.0,
+        "insufficient_sample": true
+      },
+      {
+        "artist_count": 6,
+        "release_period": "month=2",
+        "n": 1,
+        "median_release_year": 2022.0,
+        "mean_release_year": 2022.0,
+        "insufficient_sample": true
+      },
+      {
+        "artist_count": 6,
+        "release_period": "year=2022",
+        "n": 3,
+        "median_release_year": 2022.0,
+        "mean_release_year": 2022.0,
+        "insufficient_sample": true
+      },
+      {
+        "artist_count": 7,
+        "release_period": "all",
+        "n": 2,
+        "median_release_year": 2021.5,
+        "mean_release_year": 2021.5,
+        "insufficient_sample": true
+      },
+      {
+        "artist_count": 7,
+        "release_period": "month=1",
+        "n": 1,
+        "median_release_year": 2022.0,
+        "mean_release_year": 2022.0,
+        "insufficient_sample": true
+      },
+      {
+        "artist_count": 7,
+        "release_period": "month=11",
+        "n": 1,
+        "median_release_year": 2021.0,
+        "mean_release_year": 2021.0,
+        "insufficient_sample": true
+      },
+      {
+        "artist_count": 7,
+        "release_period": "year=2021",
+        "n": 1,
+        "median_release_year": 2021.0,
+        "mean_release_year": 2021.0,
+        "insufficient_sample": true
+      },
+      {
+        "artist_count": 7,
+        "release_period": "year=2022",
+        "n": 1,
+        "median_release_year": 2022.0,
+        "mean_release_year": 2022.0,
+        "insufficient_sample": true
+      },
+      {
+        "artist_count": 8,
+        "release_period": "all",
+        "n": 2,
+        "median_release_year": 2022.0,
+        "mean_release_year": 2022.0,
+        "insufficient_sample": true
+      },
+      {
+        "artist_count": 8,
+        "release_period": "month=6",
+        "n": 1,
+        "median_release_year": 2023.0,
+        "mean_release_year": 2023.0,
+        "insufficient_sample": true
+      },
+      {
+        "artist_count": 8,
+        "release_period": "month=8",
+        "n": 1,
+        "median_release_year": 2021.0,
+        "mean_release_year": 2021.0,
+        "insufficient_sample": true
+      },
+      {
+        "artist_count": 8,
+        "release_period": "year=2021",
+        "n": 1,
+        "median_release_year": 2021.0,
+        "mean_release_year": 2021.0,
+        "insufficient_sample": true
+      },
+      {
+        "artist_count": 8,
+        "release_period": "year=2023",
+        "n": 1,
+        "median_release_year": 2023.0,
+        "mean_release_year": 2023.0,
+        "insufficient_sample": true
+      }
+    ],
+    "all_groups": [
+      {
+        "artist_count": 1,
+        "release_period": "all",
+        "n": 587,
+        "median_release_year": 2022.0,
+        "mean_release_year": 2017.194208,
+        "insufficient_sample": false
+      },
+      {
+        "artist_count": 1,
+        "release_period": "month=1",
+        "n": 98,
+        "median_release_year": 2015.0,
+        "mean_release_year": 2009.489796,
+        "insufficient_sample": false
+      },
+      {
+        "artist_count": 1,
+        "release_period": "month=10",
+        "n": 56,
+        "median_release_year": 2022.0,
+        "mean_release_year": 2016.767857,
+        "insufficient_sample": false
+      },
+      {
+        "artist_count": 1,
+        "release_period": "month=11",
+        "n": 43,
+        "median_release_year": 2019.0,
+        "mean_release_year": 2010.069767,
+        "insufficient_sample": false
+      },
+      {
+        "artist_count": 1,
+        "release_period": "month=12",
+        "n": 45,
+        "median_release_year": 2022.0,
+        "mean_release_year": 2020.533333,
+        "insufficient_sample": false
+      },
+      {
+        "artist_count": 1,
+        "release_period": "month=2",
+        "n": 32,
+        "median_release_year": 2022.0,
+        "mean_release_year": 2020.46875,
+        "insufficient_sample": false
+      },
+      {
+        "artist_count": 1,
+        "release_period": "month=3",
+        "n": 48,
+        "median_release_year": 2022.0,
+        "mean_release_year": 2019.916667,
+        "insufficient_sample": false
+      },
+      {
+        "artist_count": 1,
+        "release_period": "month=4",
+        "n": 39,
+        "median_release_year": 2022.0,
+        "mean_release_year": 2021.205128,
+        "insufficient_sample": false
+      },
+      {
+        "artist_count": 1,
+        "release_period": "month=5",
+        "n": 81,
+        "median_release_year": 2022.0,
+        "mean_release_year": 2020.716049,
+        "insufficient_sample": false
+      },
+      {
+        "artist_count": 1,
+        "release_period": "month=6",
+        "n": 41,
+        "median_release_year": 2022.0,
+        "mean_release_year": 2020.853659,
+        "insufficient_sample": false
+      },
+      {
+        "artist_count": 1,
+        "release_period": "month=7",
+        "n": 42,
+        "median_release_year": 2022.0,
+        "mean_release_year": 2019.285714,
+        "insufficient_sample": false
+      },
+      {
+        "artist_count": 1,
+        "release_period": "month=8",
+        "n": 29,
+        "median_release_year": 2021.0,
+        "mean_release_year": 2019.241379,
+        "insufficient_sample": false
+      },
+      {
+        "artist_count": 1,
+        "release_period": "month=9",
+        "n": 33,
+        "median_release_year": 2021.0,
+        "mean_release_year": 2016.0,
+        "insufficient_sample": false
+      },
+      {
+        "artist_count": 1,
+        "release_period": "year=1946",
+        "n": 1,
+        "median_release_year": 1946.0,
+        "mean_release_year": 1946.0,
+        "insufficient_sample": true
+      },
+      {
+        "artist_count": 1,
+        "release_period": "year=1952",
+        "n": 1,
+        "median_release_year": 1952.0,
+        "mean_release_year": 1952.0,
+        "insufficient_sample": true
+      },
+      {
+        "artist_count": 1,
+        "release_period": "year=1957",
+        "n": 2,
+        "median_release_year": 1957.0,
+        "mean_release_year": 1957.0,
+        "insufficient_sample": true
+      },
+      {
+        "artist_count": 1,
+        "release_period": "year=1958",
+        "n": 2,
+        "median_release_year": 1958.0,
+        "mean_release_year": 1958.0,
+        "insufficient_sample": true
+      },
+      {
+        "artist_count": 1,
+        "release_period": "year=1959",
+        "n": 2,
+        "median_release_year": 1959.0,
+        "mean_release_year": 1959.0,
+        "insufficient_sample": true
+      },
+      {
+        "artist_count": 1,
+        "release_period": "year=1963",
+        "n": 3,
+        "median_release_year": 1963.0,
+        "mean_release_year": 1963.0,
+        "insufficient_sample": true
+      },
+      {
+        "artist_count": 1,
+        "release_period": "year=1968",
+        "n": 1,
+        "median_release_year": 1968.0,
+        "mean_release_year": 1968.0,
+        "insufficient_sample": true
+      },
+      {
+        "artist_count": 1,
+        "release_period": "year=1970",
+        "n": 2,
+        "median_release_year": 1970.0,
+        "mean_release_year": 1970.0,
+        "insufficient_sample": true
+      },
+      {
+        "artist_count": 1,
+        "release_period": "year=1973",
+        "n": 1,
+        "median_release_year": 1973.0,
+        "mean_release_year": 1973.0,
+        "insufficient_sample": true
+      },
+      {
+        "artist_count": 1,
+        "release_period": "year=1975",
+        "n": 2,
+        "median_release_year": 1975.0,
+        "mean_release_year": 1975.0,
+        "insufficient_sample": true
+      },
+      {
+        "artist_count": 1,
+        "release_period": "year=1979",
+        "n": 1,
+        "median_release_year": 1979.0,
+        "mean_release_year": 1979.0,
+        "insufficient_sample": true
+      },
+      {
+        "artist_count": 1,
+        "release_period": "year=1982",
+        "n": 2,
+        "median_release_year": 1982.0,
+        "mean_release_year": 1982.0,
+        "insufficient_sample": true
+      },
+      {
+        "artist_count": 1,
+        "release_period": "year=1983",
+        "n": 1,
+        "median_release_year": 1983.0,
+        "mean_release_year": 1983.0,
+        "insufficient_sample": true
+      },
+      {
+        "artist_count": 1,
+        "release_period": "year=1984",
+        "n": 4,
+        "median_release_year": 1984.0,
+        "mean_release_year": 1984.0,
+        "insufficient_sample": true
+      },
+      {
+        "artist_count": 1,
+        "release_period": "year=1985",
+        "n": 2,
+        "median_release_year": 1985.0,
+        "mean_release_year": 1985.0,
+        "insufficient_sample": true
+      },
+      {
+        "artist_count": 1,
+        "release_period": "year=1986",
+        "n": 2,
+        "median_release_year": 1986.0,
+        "mean_release_year": 1986.0,
+        "insufficient_sample": true
+      },
+      {
+        "artist_count": 1,
+        "release_period": "year=1987",
+        "n": 1,
+        "median_release_year": 1987.0,
+        "mean_release_year": 1987.0,
+        "insufficient_sample": true
+      },
+      {
+        "artist_count": 1,
+        "release_period": "year=1991",
+        "n": 2,
+        "median_release_year": 1991.0,
+        "mean_release_year": 1991.0,
+        "insufficient_sample": true
+      },
+      {
+        "artist_count": 1,
+        "release_period": "year=1992",
+        "n": 1,
+        "median_release_year": 1992.0,
+        "mean_release_year": 1992.0,
+        "insufficient_sample": true
+      },
+      {
+        "artist_count": 1,
+        "release_period": "year=1994",
+        "n": 1,
+        "median_release_year": 1994.0,
+        "mean_release_year": 1994.0,
+        "insufficient_sample": true
+      },
+      {
+        "artist_count": 1,
+        "release_period": "year=1997",
+        "n": 1,
+        "median_release_year": 1997.0,
+        "mean_release_year": 1997.0,
+        "insufficient_sample": true
+      },
+      {
+        "artist_count": 1,
+        "release_period": "year=1998",
+        "n": 1,
+        "median_release_year": 1998.0,
+        "mean_release_year": 1998.0,
+        "insufficient_sample": true
+      },
+      {
+        "artist_count": 1,
+        "release_period": "year=1999",
+        "n": 1,
+        "median_release_year": 1999.0,
+        "mean_release_year": 1999.0,
+        "insufficient_sample": true
+      },
+      {
+        "artist_count": 1,
+        "release_period": "year=2000",
+        "n": 4,
+        "median_release_year": 2000.0,
+        "mean_release_year": 2000.0,
+        "insufficient_sample": true
+      },
+      {
+        "artist_count": 1,
+        "release_period": "year=2002",
+        "n": 4,
+        "median_release_year": 2002.0,
+        "mean_release_year": 2002.0,
+        "insufficient_sample": true
+      },
+      {
+        "artist_count": 1,
+        "release_period": "year=2003",
+        "n": 2,
+        "median_release_year": 2003.0,
+        "mean_release_year": 2003.0,
+        "insufficient_sample": true
+      },
+      {
+        "artist_count": 1,
+        "release_period": "year=2004",
+        "n": 4,
+        "median_release_year": 2004.0,
+        "mean_release_year": 2004.0,
+        "insufficient_sample": true
+      },
+      {
+        "artist_count": 1,
+        "release_period": "year=2007",
+        "n": 1,
+        "median_release_year": 2007.0,
+        "mean_release_year": 2007.0,
+        "insufficient_sample": true
+      },
+      {
+        "artist_count": 1,
+        "release_period": "year=2008",
+        "n": 2,
+        "median_release_year": 2008.0,
+        "mean_release_year": 2008.0,
+        "insufficient_sample": true
+      },
+      {
+        "artist_count": 1,
+        "release_period": "year=2010",
+        "n": 6,
+        "median_release_year": 2010.0,
+        "mean_release_year": 2010.0,
+        "insufficient_sample": false
+      },
+      {
+        "artist_count": 1,
+        "release_period": "year=2011",
+        "n": 7,
+        "median_release_year": 2011.0,
+        "mean_release_year": 2011.0,
+        "insufficient_sample": false
+      },
+      {
+        "artist_count": 1,
+        "release_period": "year=2012",
+        "n": 7,
+        "median_release_year": 2012.0,
+        "mean_release_year": 2012.0,
+        "insufficient_sample": false
+      },
+      {
+        "artist_count": 1,
+        "release_period": "year=2013",
+        "n": 11,
+        "median_release_year": 2013.0,
+        "mean_release_year": 2013.0,
+        "insufficient_sample": false
+      },
+      {
+        "artist_count": 1,
+        "release_period": "year=2014",
+        "n": 13,
+        "median_release_year": 2014.0,
+        "mean_release_year": 2014.0,
+        "insufficient_sample": false
+      },
+      {
+        "artist_count": 1,
+        "release_period": "year=2015",
+        "n": 11,
+        "median_release_year": 2015.0,
+        "mean_release_year": 2015.0,
+        "insufficient_sample": false
+      },
+      {
+        "artist_count": 1,
+        "release_period": "year=2016",
+        "n": 13,
+        "median_release_year": 2016.0,
+        "mean_release_year": 2016.0,
+        "insufficient_sample": false
+      },
+      {
+        "artist_count": 1,
+        "release_period": "year=2017",
+        "n": 16,
+        "median_release_year": 2017.0,
+        "mean_release_year": 2017.0,
+        "insufficient_sample": false
+      },
+      {
+        "artist_count": 1,
+        "release_period": "year=2018",
+        "n": 7,
+        "median_release_year": 2018.0,
+        "mean_release_year": 2018.0,
+        "insufficient_sample": false
+      },
+      {
+        "artist_count": 1,
+        "release_period": "year=2019",
+        "n": 27,
+        "median_release_year": 2019.0,
+        "mean_release_year": 2019.0,
+        "insufficient_sample": false
+      },
+      {
+        "artist_count": 1,
+        "release_period": "year=2020",
+        "n": 27,
+        "median_release_year": 2020.0,
+        "mean_release_year": 2020.0,
+        "insufficient_sample": false
+      },
+      {
+        "artist_count": 1,
+        "release_period": "year=2021",
+        "n": 65,
+        "median_release_year": 2021.0,
+        "mean_release_year": 2021.0,
+        "insufficient_sample": false
+      },
+      {
+        "artist_count": 1,
+        "release_period": "year=2022",
+        "n": 243,
+        "median_release_year": 2022.0,
+        "mean_release_year": 2022.0,
+        "insufficient_sample": false
+      },
+      {
+        "artist_count": 1,
+        "release_period": "year=2023",
+        "n": 80,
+        "median_release_year": 2023.0,
+        "mean_release_year": 2023.0,
+        "insufficient_sample": false
+      },
+      {
+        "artist_count": 2,
+        "release_period": "all",
+        "n": 254,
+        "median_release_year": 2022.0,
+        "mean_release_year": 2020.385827,
+        "insufficient_sample": false
+      },
+      {
+        "artist_count": 2,
+        "release_period": "month=1",
+        "n": 22,
+        "median_release_year": 2020.5,
+        "mean_release_year": 2013.045455,
+        "insufficient_sample": false
+      },
+      {
+        "artist_count": 2,
+        "release_period": "month=10",
+        "n": 13,
+        "median_release_year": 2021.0,
+        "mean_release_year": 2021.153846,
+        "insufficient_sample": false
+      },
+      {
+        "artist_count": 2,
+        "release_period": "month=11",
+        "n": 28,
+        "median_release_year": 2022.0,
+        "mean_release_year": 2019.25,
+        "insufficient_sample": false
+      },
+      {
+        "artist_count": 2,
+        "release_period": "month=12",
+        "n": 19,
+        "median_release_year": 2022.0,
+        "mean_release_year": 2021.684211,
+        "insufficient_sample": false
+      },
+      {
+        "artist_count": 2,
+        "release_period": "month=2",
+        "n": 25,
+        "median_release_year": 2022.0,
+        "mean_release_year": 2022.16,
+        "insufficient_sample": false
+      },
+      {
+        "artist_count": 2,
+        "release_period": "month=3",
+        "n": 29,
+        "median_release_year": 2023.0,
+        "mean_release_year": 2022.344828,
+        "insufficient_sample": false
+      },
+      {
+        "artist_count": 2,
+        "release_period": "month=4",
+        "n": 23,
+        "median_release_year": 2022.0,
+        "mean_release_year": 2022.173913,
+        "insufficient_sample": false
+      },
+      {
+        "artist_count": 2,
+        "release_period": "month=5",
+        "n": 34,
+        "median_release_year": 2022.0,
+        "mean_release_year": 2020.794118,
+        "insufficient_sample": false
+      },
+      {
+        "artist_count": 2,
+        "release_period": "month=6",
+        "n": 27,
+        "median_release_year": 2023.0,
+        "mean_release_year": 2021.555556,
+        "insufficient_sample": false
+      },
+      {
+        "artist_count": 2,
+        "release_period": "month=7",
+        "n": 10,
+        "median_release_year": 2021.0,
+        "mean_release_year": 2018.0,
+        "insufficient_sample": false
+      },
+      {
+        "artist_count": 2,
+        "release_period": "month=8",
+        "n": 10,
+        "median_release_year": 2021.0,
+        "mean_release_year": 2020.8,
+        "insufficient_sample": false
+      },
+      {
+        "artist_count": 2,
+        "release_period": "month=9",
+        "n": 14,
+        "median_release_year": 2021.5,
+        "mean_release_year": 2019.714286,
+        "insufficient_sample": false
+      },
+      {
+        "artist_count": 2,
+        "release_period": "year=1950",
+        "n": 1,
+        "median_release_year": 1950.0,
+        "mean_release_year": 1950.0,
+        "insufficient_sample": true
+      },
+      {
+        "artist_count": 2,
+        "release_period": "year=1995",
+        "n": 1,
+        "median_release_year": 1995.0,
+        "mean_release_year": 1995.0,
+        "insufficient_sample": true
+      },
+      {
+        "artist_count": 2,
+        "release_period": "year=1996",
+        "n": 1,
+        "median_release_year": 1996.0,
+        "mean_release_year": 1996.0,
+        "insufficient_sample": true
+      },
+      {
+        "artist_count": 2,
+        "release_period": "year=1999",
+        "n": 4,
+        "median_release_year": 1999.0,
+        "mean_release_year": 1999.0,
+        "insufficient_sample": true
+      },
+      {
+        "artist_count": 2,
+        "release_period": "year=2002",
+        "n": 2,
+        "median_release_year": 2002.0,
+        "mean_release_year": 2002.0,
+        "insufficient_sample": true
+      },
+      {
+        "artist_count": 2,
+        "release_period": "year=2005",
+        "n": 1,
+        "median_release_year": 2005.0,
+        "mean_release_year": 2005.0,
+        "insufficient_sample": true
+      },
+      {
+        "artist_count": 2,
+        "release_period": "year=2010",
+        "n": 1,
+        "median_release_year": 2010.0,
+        "mean_release_year": 2010.0,
+        "insufficient_sample": true
+      },
+      {
+        "artist_count": 2,
+        "release_period": "year=2011",
+        "n": 2,
+        "median_release_year": 2011.0,
+        "mean_release_year": 2011.0,
+        "insufficient_sample": true
+      },
+      {
+        "artist_count": 2,
+        "release_period": "year=2012",
+        "n": 3,
+        "median_release_year": 2012.0,
+        "mean_release_year": 2012.0,
+        "insufficient_sample": true
+      },
+      {
+        "artist_count": 2,
+        "release_period": "year=2013",
+        "n": 1,
+        "median_release_year": 2013.0,
+        "mean_release_year": 2013.0,
+        "insufficient_sample": true
+      },
+      {
+        "artist_count": 2,
+        "release_period": "year=2016",
+        "n": 4,
+        "median_release_year": 2016.0,
+        "mean_release_year": 2016.0,
+        "insufficient_sample": true
+      },
+      {
+        "artist_count": 2,
+        "release_period": "year=2017",
+        "n": 5,
+        "median_release_year": 2017.0,
+        "mean_release_year": 2017.0,
+        "insufficient_sample": false
+      },
+      {
+        "artist_count": 2,
+        "release_period": "year=2018",
+        "n": 3,
+        "median_release_year": 2018.0,
+        "mean_release_year": 2018.0,
+        "insufficient_sample": true
+      },
+      {
+        "artist_count": 2,
+        "release_period": "year=2019",
+        "n": 8,
+        "median_release_year": 2019.0,
+        "mean_release_year": 2019.0,
+        "insufficient_sample": false
+      },
+      {
+        "artist_count": 2,
+        "release_period": "year=2020",
+        "n": 8,
+        "median_release_year": 2020.0,
+        "mean_release_year": 2020.0,
+        "insufficient_sample": false
+      },
+      {
+        "artist_count": 2,
+        "release_period": "year=2021",
+        "n": 32,
+        "median_release_year": 2021.0,
+        "mean_release_year": 2021.0,
+        "insufficient_sample": false
+      },
+      {
+        "artist_count": 2,
+        "release_period": "year=2022",
+        "n": 107,
+        "median_release_year": 2022.0,
+        "mean_release_year": 2022.0,
+        "insufficient_sample": false
+      },
+      {
+        "artist_count": 2,
+        "release_period": "year=2023",
+        "n": 70,
+        "median_release_year": 2023.0,
+        "mean_release_year": 2023.0,
+        "insufficient_sample": false
+      },
+      {
+        "artist_count": 3,
+        "release_period": "all",
+        "n": 85,
+        "median_release_year": 2022.0,
+        "mean_release_year": 2018.4,
+        "insufficient_sample": false
+      },
+      {
+        "artist_count": 3,
+        "release_period": "month=1",
+        "n": 11,
+        "median_release_year": 2022.0,
+        "mean_release_year": 1999.909091,
+        "insufficient_sample": false
+      },
+      {
+        "artist_count": 3,
+        "release_period": "month=10",
+        "n": 4,
+        "median_release_year": 2021.0,
+        "mean_release_year": 2021.25,
+        "insufficient_sample": true
+      },
+      {
+        "artist_count": 3,
+        "release_period": "month=11",
+        "n": 8,
+        "median_release_year": 2021.0,
+        "mean_release_year": 2020.875,
+        "insufficient_sample": false
+      },
+      {
+        "artist_count": 3,
+        "release_period": "month=12",
+        "n": 7,
+        "median_release_year": 2022.0,
+        "mean_release_year": 2018.142857,
+        "insufficient_sample": false
+      },
+      {
+        "artist_count": 3,
+        "release_period": "month=2",
+        "n": 3,
+        "median_release_year": 2023.0,
+        "mean_release_year": 2022.666667,
+        "insufficient_sample": true
+      },
+      {
+        "artist_count": 3,
+        "release_period": "month=3",
+        "n": 8,
+        "median_release_year": 2022.0,
+        "mean_release_year": 2021.625,
+        "insufficient_sample": false
+      },
+      {
+        "artist_count": 3,
+        "release_period": "month=4",
+        "n": 4,
+        "median_release_year": 2022.5,
+        "mean_release_year": 2021.0,
+        "insufficient_sample": true
+      },
+      {
+        "artist_count": 3,
+        "release_period": "month=5",
+        "n": 9,
+        "median_release_year": 2022.0,
+        "mean_release_year": 2022.222222,
+        "insufficient_sample": false
+      },
+      {
+        "artist_count": 3,
+        "release_period": "month=6",
+        "n": 11,
+        "median_release_year": 2023.0,
+        "mean_release_year": 2022.454545,
+        "insufficient_sample": false
+      },
+      {
+        "artist_count": 3,
+        "release_period": "month=7",
+        "n": 9,
+        "median_release_year": 2022.0,
+        "mean_release_year": 2021.222222,
+        "insufficient_sample": false
+      },
+      {
+        "artist_count": 3,
+        "release_period": "month=8",
+        "n": 4,
+        "median_release_year": 2020.5,
+        "mean_release_year": 2018.5,
+        "insufficient_sample": true
+      },
+      {
+        "artist_count": 3,
+        "release_period": "month=9",
+        "n": 7,
+        "median_release_year": 2021.0,
+        "mean_release_year": 2021.285714,
+        "insufficient_sample": false
+      },
+      {
+        "artist_count": 3,
+        "release_period": "year=1930",
+        "n": 1,
+        "median_release_year": 1930.0,
+        "mean_release_year": 1930.0,
+        "insufficient_sample": true
+      },
+      {
+        "artist_count": 3,
+        "release_period": "year=1942",
+        "n": 1,
+        "median_release_year": 1942.0,
+        "mean_release_year": 1942.0,
+        "insufficient_sample": true
+      },
+      {
+        "artist_count": 3,
+        "release_period": "year=1958",
+        "n": 1,
+        "median_release_year": 1958.0,
+        "mean_release_year": 1958.0,
+        "insufficient_sample": true
+      },
+      {
+        "artist_count": 3,
+        "release_period": "year=1995",
+        "n": 1,
+        "median_release_year": 1995.0,
+        "mean_release_year": 1995.0,
+        "insufficient_sample": true
+      },
+      {
+        "artist_count": 3,
+        "release_period": "year=2011",
+        "n": 1,
+        "median_release_year": 2011.0,
+        "mean_release_year": 2011.0,
+        "insufficient_sample": true
+      },
+      {
+        "artist_count": 3,
+        "release_period": "year=2013",
+        "n": 1,
+        "median_release_year": 2013.0,
+        "mean_release_year": 2013.0,
+        "insufficient_sample": true
+      },
+      {
+        "artist_count": 3,
+        "release_period": "year=2016",
+        "n": 1,
+        "median_release_year": 2016.0,
+        "mean_release_year": 2016.0,
+        "insufficient_sample": true
+      },
+      {
+        "artist_count": 3,
+        "release_period": "year=2017",
+        "n": 2,
+        "median_release_year": 2017.0,
+        "mean_release_year": 2017.0,
+        "insufficient_sample": true
+      },
+      {
+        "artist_count": 3,
+        "release_period": "year=2019",
+        "n": 1,
+        "median_release_year": 2019.0,
+        "mean_release_year": 2019.0,
+        "insufficient_sample": true
+      },
+      {
+        "artist_count": 3,
+        "release_period": "year=2020",
+        "n": 2,
+        "median_release_year": 2020.0,
+        "mean_release_year": 2020.0,
+        "insufficient_sample": true
+      },
+      {
+        "artist_count": 3,
+        "release_period": "year=2021",
+        "n": 17,
+        "median_release_year": 2021.0,
+        "mean_release_year": 2021.0,
+        "insufficient_sample": false
+      },
+      {
+        "artist_count": 3,
+        "release_period": "year=2022",
+        "n": 39,
+        "median_release_year": 2022.0,
+        "mean_release_year": 2022.0,
+        "insufficient_sample": false
+      },
+      {
+        "artist_count": 3,
+        "release_period": "year=2023",
+        "n": 17,
+        "median_release_year": 2023.0,
+        "mean_release_year": 2023.0,
+        "insufficient_sample": false
+      },
+      {
+        "artist_count": 4,
+        "release_period": "all",
+        "n": 15,
+        "median_release_year": 2022.0,
+        "mean_release_year": 2018.666667,
+        "insufficient_sample": false
+      },
+      {
+        "artist_count": 4,
+        "release_period": "month=1",
+        "n": 2,
+        "median_release_year": 2021.5,
+        "mean_release_year": 2021.5,
+        "insufficient_sample": true
+      },
+      {
+        "artist_count": 4,
+        "release_period": "month=12",
+        "n": 1,
+        "median_release_year": 1971.0,
+        "mean_release_year": 1971.0,
+        "insufficient_sample": true
+      },
+      {
+        "artist_count": 4,
+        "release_period": "month=3",
+        "n": 1,
+        "median_release_year": 2022.0,
+        "mean_release_year": 2022.0,
+        "insufficient_sample": true
+      },
+      {
+        "artist_count": 4,
+        "release_period": "month=5",
+        "n": 2,
+        "median_release_year": 2022.5,
+        "mean_release_year": 2022.5,
+        "insufficient_sample": true
+      },
+      {
+        "artist_count": 4,
+        "release_period": "month=6",
+        "n": 4,
+        "median_release_year": 2023.0,
+        "mean_release_year": 2022.75,
+        "insufficient_sample": true
+      },
+      {
+        "artist_count": 4,
+        "release_period": "month=7",
+        "n": 1,
+        "median_release_year": 2022.0,
+        "mean_release_year": 2022.0,
+        "insufficient_sample": true
+      },
+      {
+        "artist_count": 4,
+        "release_period": "month=8",
+        "n": 2,
+        "median_release_year": 2021.5,
+        "mean_release_year": 2021.5,
+        "insufficient_sample": true
+      },
+      {
+        "artist_count": 4,
+        "release_period": "month=9",
+        "n": 2,
+        "median_release_year": 2021.5,
+        "mean_release_year": 2021.5,
+        "insufficient_sample": true
+      },
+      {
+        "artist_count": 4,
+        "release_period": "year=1971",
+        "n": 1,
+        "median_release_year": 1971.0,
+        "mean_release_year": 1971.0,
+        "insufficient_sample": true
+      },
+      {
+        "artist_count": 4,
+        "release_period": "year=2021",
+        "n": 3,
+        "median_release_year": 2021.0,
+        "mean_release_year": 2021.0,
+        "insufficient_sample": true
+      },
+      {
+        "artist_count": 4,
+        "release_period": "year=2022",
+        "n": 7,
+        "median_release_year": 2022.0,
+        "mean_release_year": 2022.0,
+        "insufficient_sample": false
+      },
+      {
+        "artist_count": 4,
+        "release_period": "year=2023",
+        "n": 4,
+        "median_release_year": 2023.0,
+        "mean_release_year": 2023.0,
+        "insufficient_sample": true
+      },
+      {
+        "artist_count": 5,
+        "release_period": "all",
+        "n": 5,
+        "median_release_year": 2023.0,
+        "mean_release_year": 2022.6,
+        "insufficient_sample": false
+      },
+      {
+        "artist_count": 5,
+        "release_period": "month=12",
+        "n": 1,
+        "median_release_year": 2022.0,
+        "mean_release_year": 2022.0,
+        "insufficient_sample": true
+      },
+      {
+        "artist_count": 5,
+        "release_period": "month=5",
+        "n": 2,
+        "median_release_year": 2023.0,
+        "mean_release_year": 2023.0,
+        "insufficient_sample": true
+      },
+      {
+        "artist_count": 5,
+        "release_period": "month=6",
+        "n": 2,
+        "median_release_year": 2022.5,
+        "mean_release_year": 2022.5,
+        "insufficient_sample": true
+      },
+      {
+        "artist_count": 5,
+        "release_period": "year=2022",
+        "n": 2,
+        "median_release_year": 2022.0,
+        "mean_release_year": 2022.0,
+        "insufficient_sample": true
+      },
+      {
+        "artist_count": 5,
+        "release_period": "year=2023",
+        "n": 3,
+        "median_release_year": 2023.0,
+        "mean_release_year": 2023.0,
+        "insufficient_sample": true
+      },
+      {
+        "artist_count": 6,
+        "release_period": "all",
+        "n": 3,
+        "median_release_year": 2022.0,
+        "mean_release_year": 2022.0,
+        "insufficient_sample": true
+      },
+      {
+        "artist_count": 6,
+        "release_period": "month=12",
+        "n": 2,
+        "median_release_year": 2022.0,
+        "mean_release_year": 2022.0,
+        "insufficient_sample": true
+      },
+      {
+        "artist_count": 6,
+        "release_period": "month=2",
+        "n": 1,
+        "median_release_year": 2022.0,
+        "mean_release_year": 2022.0,
+        "insufficient_sample": true
+      },
+      {
+        "artist_count": 6,
+        "release_period": "year=2022",
+        "n": 3,
+        "median_release_year": 2022.0,
+        "mean_release_year": 2022.0,
+        "insufficient_sample": true
+      },
+      {
+        "artist_count": 7,
+        "release_period": "all",
+        "n": 2,
+        "median_release_year": 2021.5,
+        "mean_release_year": 2021.5,
+        "insufficient_sample": true
+      },
+      {
+        "artist_count": 7,
+        "release_period": "month=1",
+        "n": 1,
+        "median_release_year": 2022.0,
+        "mean_release_year": 2022.0,
+        "insufficient_sample": true
+      },
+      {
+        "artist_count": 7,
+        "release_period": "month=11",
+        "n": 1,
+        "median_release_year": 2021.0,
+        "mean_release_year": 2021.0,
+        "insufficient_sample": true
+      },
+      {
+        "artist_count": 7,
+        "release_period": "year=2021",
+        "n": 1,
+        "median_release_year": 2021.0,
+        "mean_release_year": 2021.0,
+        "insufficient_sample": true
+      },
+      {
+        "artist_count": 7,
+        "release_period": "year=2022",
+        "n": 1,
+        "median_release_year": 2022.0,
+        "mean_release_year": 2022.0,
+        "insufficient_sample": true
+      },
+      {
+        "artist_count": 8,
+        "release_period": "all",
+        "n": 2,
+        "median_release_year": 2022.0,
+        "mean_release_year": 2022.0,
+        "insufficient_sample": true
+      },
+      {
+        "artist_count": 8,
+        "release_period": "month=6",
+        "n": 1,
+        "median_release_year": 2023.0,
+        "mean_release_year": 2023.0,
+        "insufficient_sample": true
+      },
+      {
+        "artist_count": 8,
+        "release_period": "month=8",
+        "n": 1,
+        "median_release_year": 2021.0,
+        "mean_release_year": 2021.0,
+        "insufficient_sample": true
+      },
+      {
+        "artist_count": 8,
+        "release_period": "year=2021",
+        "n": 1,
+        "median_release_year": 2021.0,
+        "mean_release_year": 2021.0,
+        "insufficient_sample": true
+      },
+      {
+        "artist_count": 8,
+        "release_period": "year=2023",
+        "n": 1,
+        "median_release_year": 2023.0,
+        "mean_release_year": 2023.0,
+        "insufficient_sample": true
+      }
+    ]
+  },
+  "concentration_and_sparse_periods": {
+    "most_common_year": {
+      "year": 2022,
+      "song_count": 402
+    },
+    "most_common_month": {
+      "month": 1,
+      "song_count": 134
+    },
+    "share_songs_released_2020_or_later": 0.76915,
+    "sparse_years_le_2_songs": [
+      1930,
+      1942,
+      1946,
+      1950,
+      1952,
+      1957,
+      1959,
+      1968,
+      1970,
+      1971,
+      1973,
+      1975,
+      1979,
+      1982,
+      1983,
+      1985,
+      1986,
+      1987,
+      1991,
+      1992,
+      1994,
+      1995,
+      1996,
+      1997,
+      1998,
+      2003,
+      2005,
+      2007,
+      2008
+    ],
+    "note": "Release years are heavily concentrated in recent years; pre-2000 years are sparse. Descriptive only."
+  },
+  "missing_value_totals": {
+    "released_year": 0,
+    "released_month": 0,
+    "released_day": 0,
+    "artist_count": 0,
+    "artist(s)_name": 0
+  },
+  "discrepancies_vs_profile_evidence": [
+    "unique artists observed 698 vs profile 645",
+    "top artist Taylor Swift observed 38 vs profile 34",
+    "top artist The Weeknd observed 37 vs profile 22",
+    "top artist Bad Bunny observed 40 vs profile 19",
+    "top artist SZA observed 23 vs profile 19"
+  ],
+  "checks": [
+    {
+      "name": "released_year_range_observed",
+      "passed": true,
+      "details": "min=1930.0, max=2023.0"
+    },
+    {
+      "name": "artist_count_max_observed",
+      "passed": true,
+      "details": "max=8.0"
+    },
+    {
+      "name": "unique_artist_count",
+      "passed": true,
+      "details": "unique_artists=698"
+    }
+  ],
+  "limitations": [
+    "Descriptive only; no inferential tests, model fitting, or causal claims.",
+    "Numeric coercion of release fields treated as exploratory.",
+    "Artist-count-by-release-timing groups with n < 5 are flagged as insufficient sample size."
+  ],
+  "errors": [],
+  "evidence_artifacts": [
+    {
+      "artifact_id": "R2_T2_E01",
+      "path": "output/runs/spotify_plan_01/evidence/R2_T2/release_timing_distribution_table.csv",
+      "format": "csv",
+      "description": "Full distribution summary for released_year, released_month, released_day, and artist_count.",
+      "purpose": "Supports release-timing and artist-count conclusions.",
+      "columns": [
+        "field",
+        "count",
+        "missing",
+        "min",
+        "q1",
+        "median",
+        "q3",
+        "mean",
+        "max",
+        "std"
+      ],
+      "record_count": 4
+    },
+    {
+      "artifact_id": "R2_T2_E02",
+      "path": "output/runs/spotify_plan_01/evidence/R2_T2/artist_song_frequency.csv",
+      "format": "csv",
+      "description": "Complete artist-level song frequency table for all artists in artist(s)_name, sorted by song count descending.",
+      "purpose": "Supports artist concentration conclusions.",
+      "columns": [
+        "artist",
+        "song_count"
+      ],
+      "record_count": 698
+    },
+    {
+      "artifact_id": "R2_T2_E03",
+      "path": "output/runs/spotify_plan_01/evidence/R2_T2/artist_count_by_release_timing.csv",
+      "format": "csv",
+      "description": "Descriptive comparison of artist-count groups by release timing (year and month) with group sample sizes.",
+      "purpose": "Supports artist-count-by-release-timing comparisons.",
+      "columns": [
+        "artist_count",
+        "release_period",
+        "n",
+        "median_release_year",
+        "mean_release_year"
+      ],
+      "record_count": 146
+    },
+    {
+      "artifact_id": "R2_T2_E04",
+      "path": "output/runs/spotify_plan_01/evidence/R2_T2/release_year_distribution.png",
+      "format": "png",
+      "description": "Histogram of released_year across the full range showing concentration in recent years.",
+      "purpose": "Supports temporal concentration conclusions."
+    }
+  ]
+}

@@ -1,0 +1,19 @@
+{
+  "primary_outcome": "streams",
+  "primary_modeling_type": "continuous",
+  "primary_justification": "Streams is the most direct, interpretable measure of track consumption and has full coverage with a numeric analysis-ready representation in the processed platform-engagement CSV. It is a continuous magnitude suitable for regression modeling.",
+  "alternative_outcomes": [
+    {
+      "outcome": "in_spotify_playlists",
+      "modeling_type": "count/rank/ordinal",
+      "justification": "Full coverage, wide non-negative integer range, and interpretable as playlist reach; suitable as a count/ordinal alternative target. Note it is a platform engagement field and must be excluded from predictors when used as a target."
+    },
+    {
+      "outcome": "in_spotify_charts",
+      "modeling_type": "count/rank/ordinal",
+      "justification": "Full coverage and interpretable as chart presence/count; a bounded count/ordinal alternative. Definition ambiguity (appearances vs. rank) is a limitation."
+    }
+  ],
+  "derived_targets_constructed": false,
+  "streams_numeric_available": true
+}

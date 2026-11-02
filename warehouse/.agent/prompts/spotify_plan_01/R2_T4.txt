@@ -1,0 +1,54 @@
+You are implementing task T4 within responsibility R2 (descriptive_distribution_analysis) in the warehouse workspace. Do not implement or answer any other task (T1, T2, T3). Do not perform formal inferential tests, model fitting, or causal claims anywhere in this task.
+
+ANALYTICAL OBJECTIVE (T4)
+Question: Which candidate attributes show the most pronounced preliminary descriptive patterns with streaming and chart performance?
+
+Screen candidate explanatory attributes — audio features (bpm, danceability_%, valence_%, energy_%, acousticness_%, instrumentalness_%, liveness_%, speechiness_%), release timing (released_year, released_month, released_day), artist_count, and available platform playlist/chart indicators (in_spotify_playlists, in_spotify_charts, in_apple_playlists, in_apple_charts, in_deezer_playlists, in_deezer_charts, in_shazam_charts) — against available popularity measures, especially Spotify streams and chart metrics. Use descriptive bivariate summaries only: grouped medians/means, binned trends, and Pearson/Spearman correlation summaries. For each screened attribute-outcome pair report effect direction, tentative pattern, sample size (n), and missingness caveats. Use results only to prioritize later formal relationship analysis. Explicitly state in the finding that no formal inferential tests, models, or causal claims were performed.
+
+Treat the profile evidence as information to verify against the actual data, not values to reproduce regardless of results. The profile indicates streams is dtype 'str' with 949 unique values and no missingness, so a documented temporary numeric conversion is required for screening; record conversion failures. in_deezer_playlists and in_shazam_charts are also string-typed with missingness (in_shazam_charts ~50 missing, 5.25%). Report discrepancies from profile evidence rather than manipulating results to match it.
+
+FILES AND OWNERSHIP
+- Owned file (create it; it does not yet exist in the snapshot): src/responsibilities/descriptive_distribution_analysis/bivariate_screening.py
+- Owned functions to implement in that file: screen_audio_features_vs_popularity, screen_release_timing_vs_popularity, screen_artist_count_vs_popularity, screen_platform_indicators_vs_popularity, run_bivariate_screening.
+- Shared files you may need to update minimally: src/responsibilities/descriptive_distribution_analysis/pipeline.py (must dispatch T4 to run_bivariate_screening and write findings). Do not modify other task modules (distribution_summary.py, release_artist_summary.py, audio_feature_summary.py) beyond what is strictly necessary; preserve their behavior.
+- Reuse existing utilities rather than duplicating them:
+  - src/responsibilities/descriptive_distribution_analysis/data_loader.py already provides load_raw_songs, coerce_numeric_with_tracking, coerce_string_numeric_fields. Read this file first to confirm signatures and reuse them for loading data/raw/spotify-songs-2023.csv and for temporary numeric coercion of streams (and other string-typed numeric fields as needed) with conversion-failure tracking.
+  - src/responsibilities/dataset_quality_profiling/data_loader.py provides load_spotify_songs; the responsibility-local loader already wraps it. Do not re-implement file reading.
+- Read src/responsibilities/descriptive_distribution_analysis/pipeline.py before editing to understand the existing CLI (--run-id, --responsibility-id, --task-id) and dispatch pattern, and extend it to route T4 to run_bivariate_screening without breaking T1/T2/T3 dispatch.
+- Do not create unit-test files or test directories. Do not modify, overwrite, rename, or delete anything under data/raw/. Do not write transformed datasets to output/ or src/; no data_outputs are declared for T4. Do not introduce new third-party dependencies beyond what is already available in the environment (pandas, numpy, matplotlib are already used by sibling modules).
+
+IMPLEMENTATION STEPS
+1. Read data_loader.py and pipeline.py in the responsibility directory to confirm reusable function signatures and the existing dispatch/CLI conventions.
+2. Implement bivariate_screening.py with the five owned functions. Each screening function should:
+   - Accept the loaded DataFrame (and any needed helpers) and return structured results (dicts/lists) suitable for both the compact finding JSON and the evidence CSVs.
+   - For numeric attributes: compute Pearson and Spearman correlations against each popularity outcome, plus grouped medians/means by binned attribute quantiles (e.g., quartile or decile bins) with group n.
+   - For categorical attributes (released_month, key/mode if included, artist_count as discrete): compute grouped medians/means of each outcome by category with group n.
+   - For platform indicators screened against streams and chart metrics: compute Pearson/Spearman correlations and note that these are engagement indicators, not causal drivers.
+   - Record n (non-missing pairs used) and a missing_note describing missingness for the attribute and outcome.
+   - Determine direction (positive/negative/none) from the sign and rough magnitude of the summary statistic; keep it descriptive.
+3. Implement run_bivariate_screening to orchestrate the four screening functions, assemble the compact finding dict, write the four required evidence artifacts, and return the finding structure. It must:
+   - Load the raw data via the responsibility-local loader.
+   - Perform documented temporary numeric conversion of streams (and other string-typed numeric fields used) via coerce_numeric_with_tracking / coerce_string_numeric_fields, capturing converted_count, failure_count, and example_failures.
+   - Write evidence CSVs and the PNG under output/runs/spotify_plan_01/evidence/R2_T4/ (create directories as needed).
+   - Include in the finding an explicit statement that no formal inferential tests, models, or causal claims were performed and results are for prioritization only.
+4. Update pipeline.py so that --task-id T4 dispatches to run_bivariate_screening and writes output/runs/spotify_plan_01/findings/R2_T4.json. Preserve existing T1/T2/T3 behavior and the full-responsibility (all-tasks) mode.
+
+EVIDENCE ARTIFACTS (all mandatory; generate from actual execution; do not fabricate or truncate)
+- R2_T4_E01: output/runs/spotify_plan_01/evidence/R2_T4/bivariate_screening_table.csv — CSV. Full descriptive bivariate screening table for each candidate attribute against each popularity outcome. Required columns: attribute, outcome, method, statistic, direction, n, missing_note. Include one row per attribute-outcome-method combination (e.g., Pearson and Spearman rows for numeric pairs; grouped-summary rows for categorical). Supports the screening conclusions.
+- R2_T4_E02: output/runs/spotify_plan_01/evidence/R2_T4/grouped_medians_by_attribute.csv — CSV. Grouped medians and means of popularity outcomes by binned or categorical candidate attributes, with group sample sizes. Required columns: attribute, group, outcome, n, median, mean. Include all groups produced by the binned/categorical screening. Supports grouped-summary conclusions.
+- R2_T4_E03: output/runs/spotify_plan_01/evidence/R2_T4/streams_conversion_failures.csv — CSV. Record of temporary numeric conversion outcomes for streams used in T4 screening. Required columns: field, total_rows, converted_count, failure_count, example_failures. Supports the documented conversion requirement.
+- R2_T4_E04: output/runs/spotify_plan_01/evidence/R2_T4/screening_effect_direction_summary.png — PNG. Visual summary of effect directions and relative magnitudes across screened attribute-outcome pairs (e.g., a heatmap or bar chart of correlation statistics with sign). Supports prioritization conclusions.
+All evidence must be derived from actual execution results. If any required artifact cannot be generated, report the failure in errors and limitations, do not claim the file exists, and reflect the failure in status.
+
+FINDINGS OUTPUT
+Write the compact structured finding to output/runs/spotify_plan_01/findings/R2_T4.json. Keep it compact but retain: key screening results per attribute-outcome pair (direction, statistic, n, missingness caveat), the most pronounced preliminary patterns, the explicit no-inference/no-causality statement, streams conversion outcomes (converted_count, failure_count, example_failures), validation/check outcomes, limitations, and evidence artifact references. Do not overwrite other tasks' findings or prior runs.
+
+VALIDATION (run actual execution; do not create tests)
+- Execute the pipeline for T4, e.g.: python -m src.responsibilities.descriptive_distribution_analysis.pipeline --run-id spotify_plan_01 --responsibility-id R2 --task-id T4 (adjust invocation to match the existing pipeline entry point). Inspect the real exit status.
+- Confirm output/runs/spotify_plan_01/findings/R2_T4.json exists and is valid JSON containing the required screening results and the no-inference statement.
+- Confirm all four evidence artifacts exist at the declared paths and are non-empty, and that the CSVs contain the required columns.
+- Confirm no files under data/raw/ were modified and no transformed datasets were written to output/ or src/.
+- Do not claim any check passed unless it actually ran and passed.
+
+RETURN VALUE
+Return STRICT JSON only (no Markdown fences) with at least these fields: responsibility_id ("R2"), task_id ("T4"), status (completed|partial|blocked|failed), findings (object with actual calculated/observed results), evidence (array of source columns, counts, calculations, or output references), evidence_artifacts (array of references to the four evidence files), checks (array of {name, passed, details}), execution (object with exit_code, files_created, files_modified, functions_added, functions_reused), artifacts (array of warehouse-relative paths), limitations (array), errors (array). Report the real execution result honestly; if implementation, execution, or validation fails, report that rather than claiming completion.

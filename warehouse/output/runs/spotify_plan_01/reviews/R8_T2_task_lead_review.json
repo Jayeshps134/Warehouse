@@ -1,0 +1,856 @@
+{
+  "task_ref": {
+    "run_id": "spotify_plan_01",
+    "responsibility_id": "R8",
+    "task_id": "T2"
+  },
+  "prompt_source": "cto_generated",
+  "prompt_artifact": ".agent/prompts/spotify_plan_01/R8_T2.txt",
+  "ready_to_proceed": true,
+  "final_review": {
+    "review_type": "requirements_coverage_only",
+    "task_ref": {
+      "run_id": "spotify_plan_01",
+      "responsibility_id": "R8",
+      "task_id": "T2"
+    },
+    "review_status": "coverage_complete",
+    "summary": "The T2 result reports all required deliverables for the overfitting/stability task: a findings JSON with per-model/per-metric train-vs-validation gaps, repeated-CV variability (std, range), learning-curve results, and a stability conclusion; both mandatory evidence artifacts (R8_T2_E01 CSV with required columns and R8_T2_E02 PNG) are declared with matching paths/formats/columns, and the deterministic evidence validation reports no issues. Identity checks show no mismatches. No missing or incomplete required report fields were found.",
+    "expected_deliverables": [
+      {
+        "name": "Findings JSON R8_T2.json",
+        "requirement": "Write output/runs/spotify_plan_01/findings/R8_T2.json reporting train-vs-validation gaps per model and metric, repeated-CV variability (std, range), learning-curve results where feasible, conclusions, exceptions, checks, limitations, and evidence references.",
+        "status": "present",
+        "evidence_refs": [
+          "$.findings",
+          "$.execution.files_created",
+          "$.artifacts"
+        ],
+        "details": "Findings object includes outcome_type_statement, metric_set, validation_protocol, per_model_metric_gaps with gap_mean/gap_std/gap_range and validation_std/validation_range, learning_curve_results, and summary. Limitations and checks are reported."
+      },
+      {
+        "name": "Evidence artifact R8_T2_E01 train_validation_gap.csv",
+        "requirement": "CSV at output/runs/spotify_plan_01/evidence/R8_T2/train_validation_gap.csv with required columns model, metric, fold, split, value, gap.",
+        "status": "present",
+        "evidence_refs": [
+          "$.evidence_artifacts[0]",
+          "$.evidence[0]"
+        ],
+        "details": "Declared with artifact_id R8_T2_E01, matching path and format, required columns present (plus extras repeat, outcome, outcome_type), record_count 360, purpose stated. Deterministic evidence validation reports no issues."
+      },
+      {
+        "name": "Evidence artifact R8_T2_E02 stability_plot.png",
+        "requirement": "PNG at output/runs/spotify_plan_01/evidence/R8_T2/stability_plot.png visualizing train-vs-validation metric distributions per model.",
+        "status": "present",
+        "evidence_refs": [
+          "$.evidence_artifacts[1]",
+          "$.evidence[1]"
+        ],
+        "details": "Declared with artifact_id R8_T2_E02, matching path and format, description and purpose stated. Deterministic evidence validation reports no issues."
+      }
+    ],
+    "criteria": [
+      {
+        "criterion_id": "T2-AC1",
+        "source": "task contract acceptance_criteria.T2",
+        "requirement": "The task writes output/runs/spotify_plan_01/findings/R8_T2.json reporting train-versus-validation performance gaps per model and per metric.",
+        "status": "present",
+        "evidence_refs": [
+          "$.findings.outcomes[].per_model_metric_gaps",
+          "$.execution.files_created"
+        ],
+        "details": "Per-model/per-metric gap_mean, gap_std, gap_range reported for both outcomes and all candidate models.",
+        "required_action": ""
+      },
+      {
+        "criterion_id": "T2-AC2",
+        "source": "task contract acceptance_criteria.T2",
+        "requirement": "The finding JSON reports repeated cross-validation variability (std, range) per model and metric, and learning-curve results where feasible.",
+        "status": "present",
+        "evidence_refs": [
+          "$.findings.outcomes[].per_model_metric_gaps",
+          "$.findings.learning_curve_results"
+        ],
+        "details": "validation_std and validation_range reported per model/metric; learning_curve_results includes feasibility flag, coverage statement, and per-fraction train/validation/gap values.",
+        "required_action": ""
+      },
+      {
+        "criterion_id": "T2-AC3",
+        "source": "task contract acceptance_criteria.T2",
+        "requirement": "The evidence CSV lists per-model, per-metric, per-fold train and validation values with columns including model, metric, fold, split, value.",
+        "status": "present",
+        "evidence_refs": [
+          "$.evidence_artifacts[0].columns",
+          "$.evidence[0]"
+        ],
+        "details": "Declared columns include model, metric, fold, split, value, gap (plus repeat, outcome, outcome_type); splits include train and validation; record_count 360.",
+        "required_action": ""
+      },
+      {
+        "criterion_id": "T2-AC4",
+        "source": "task contract acceptance_criteria.T2",
+        "requirement": "The stability plot visualizes train-versus-validation metric distributions per model.",
+        "status": "present",
+        "evidence_refs": [
+          "$.evidence_artifacts[1]",
+          "$.evidence[1]"
+        ],
+        "details": "R8_T2_E02 declared as PNG with description matching train-vs-validation distributions per model; deterministic validation reports no issues.",
+        "required_action": ""
+      },
+      {
+        "criterion_id": "T2-PROMPT-OUTCOME",
+        "source": "task prompt",
+        "requirement": "Outcome type and metric set taken from R7 artifacts; do not hardcode a target; report status honestly if R7 artifacts missing.",
+        "status": "present",
+        "evidence_refs": [
+          "$.findings.outcome_type_statement",
+          "$.findings.metric_set",
+          "$.execution.functions_reused"
+        ],
+        "details": "Reports regression outcomes (streams, in_spotify_playlists) and metric set rmse/mae/r2, with reuse of resolve_r7_outcomes and resolve_model_artifact_references; no blocked/partial status claimed.",
+        "required_action": ""
+      },
+      {
+        "criterion_id": "T2-PROMPT-FUNCS",
+        "source": "task prompt / task_ownership.T2",
+        "requirement": "Implement the five owned functions in overfitting_stability.py and dispatch --task-id T2 in pipeline.py without affecting other task IDs.",
+        "status": "present",
+        "evidence_refs": [
+          "$.execution.functions_added",
+          "$.execution.files_created",
+          "$.execution.files_modified"
+        ],
+        "details": "All five owned functions reported as added; overfitting_stability.py created; pipeline.py modified. (Reported, not independently verified.)",
+        "required_action": ""
+      },
+      {
+        "criterion_id": "T2-PROMPT-EXEC",
+        "source": "task prompt VALIDATION",
+        "requirement": "Execute the actual task entry point and report exit status and files written; report real results only.",
+        "status": "present",
+        "evidence_refs": [
+          "$.execution.exit_code",
+          "$.checks",
+          "$.execution.files_created"
+        ],
+        "details": "Exit code 0 reported; checks list pipeline exit, findings written, artifacts structured, CSV columns/row count, PNG size. These are self-reported, not independently verified.",
+        "required_action": ""
+      },
+      {
+        "criterion_id": "T2-PROMPT-RETURN",
+        "source": "task prompt RETURN",
+        "requirement": "Return JSON with responsibility_id, task_id, status, findings, evidence, evidence_artifacts, checks, execution, artifacts, limitations, errors.",
+        "status": "present",
+        "evidence_refs": [
+          "$.responsibility_id",
+          "$.task_id",
+          "$.status",
+          "$.findings",
+          "$.evidence",
+          "$.evidence_artifacts",
+          "$.checks",
+          "$.execution",
+          "$.artifacts",
+          "$.limitations",
+          "$.errors"
+        ],
+        "details": "All required top-level fields present; status completed; errors empty; limitations listed.",
+        "required_action": ""
+      },
+      {
+        "criterion_id": "T2-COMMON-NOTESTS",
+        "source": "common_rules",
+        "requirement": "Do not create unit tests or test directories; verify through execution results and generated artifacts.",
+        "status": "present",
+        "evidence_refs": [
+          "$.checks[8]",
+          "$.changed_files"
+        ],
+        "details": "Reports verify_t2_artifacts.py deleted and no test files remain. Note: changed_files lists verify_t2_artifacts.py, consistent with a temporary verification script that was removed; no test directory claimed.",
+        "required_action": ""
+      },
+      {
+        "criterion_id": "T2-COMMON-PATHS",
+        "source": "common_rules",
+        "requirement": "Use workspace-relative paths; write findings/evidence only under output/runs/spotify_plan_01/ and transformed datasets only under data/processed/.",
+        "status": "present",
+        "evidence_refs": [
+          "$.artifacts",
+          "$.evidence_artifacts[].path"
+        ],
+        "details": "All reported output paths are workspace-relative under output/runs/spotify_plan_01/; no data/raw/ modification claimed.",
+        "required_action": ""
+      },
+      {
+        "criterion_id": "T2-DATA-OUTPUTS",
+        "source": "task contract data_outputs",
+        "requirement": "If contract data_outputs has entries for T2, require processed_datasets reporting.",
+        "status": "not_applicable",
+        "evidence_refs": [],
+        "details": "Contract data_outputs is empty; no processed_datasets required.",
+        "required_action": ""
+      },
+      {
+        "criterion_id": "T2-GLOBAL-DEFERRED",
+        "source": "global_acceptance_criteria",
+        "requirement": "All four task findings exist; task-scoped run produces only that task's artifacts; evidence under R8_<task_id>/; no raw data modified; pipeline accepts run/responsibility/task IDs.",
+        "status": "not_applicable",
+        "evidence_refs": [],
+        "details": "Cross-task and full-responsibility criteria are deferred to global review; current-task obligations (T2 finding path, T2 evidence dir, task-scoped dispatch) are reported present.",
+        "required_action": ""
+      }
+    ],
+    "missing_items": [],
+    "deferred_global_requirements": [
+      "All four task findings exist under output/runs/spotify_plan_01/findings/ as R8_T1.json, R8_T2.json, R8_T3.json, and R8_T4.json after a full responsibility run.",
+      "A task-scoped run (--task-id T1|T2|T3|T4) produces only that task's finding and evidence artifacts and does not fail due to missing findings from other tasks.",
+      "All evidence artifacts are written under output/runs/spotify_plan_01/evidence/R8_<task_id>/ and match their declared formats and required columns.",
+      "No raw data files under data/raw/ are modified; any transformed dataset is written to data/processed/ with a descriptive transformation-stating filename.",
+      "The pipeline accepts --run-id, --responsibility-id, and --task-id and is the reproducible entry point for executing and validating each task."
+    ],
+    "repair_instructions": [],
+    "review_errors": [],
+    "independent_code_verification": false,
+    "independent_numeric_verification": false
+  },
+  "review_history": [
+    {
+      "review_type": "requirements_coverage_only",
+      "task_ref": {
+        "run_id": "spotify_plan_01",
+        "responsibility_id": "R8",
+        "task_id": "T2"
+      },
+      "review_status": "needs_changes",
+      "summary": "The result reports the core T2 analytical content (train-vs-validation gaps, repeated-CV variability, learning-curve feasibility, per-model/per-metric conclusions) and claims both required evidence artifacts were generated. However, the evidence_artifacts array is a list of bare path strings rather than structured references, so the deterministic evidence validation reports both required artifacts (R8_T2_E01, R8_T2_E02) as missing_reference and invalid_reference. The finding JSON therefore does not properly reference the contract-declared evidence artifacts. Additionally, the learning-curve results are only asserted as feasible without reporting the actual learning-curve values, and the in_spotify_playlists outcome lacks reported gap/variability results. These are report-completeness gaps requiring targeted repair.",
+      "expected_deliverables": [
+        {
+          "name": "output/runs/spotify_plan_01/findings/R8_T2.json",
+          "requirement": "Compact finding JSON reporting per-model/per-metric train-vs-validation gaps, repeated-CV variability (std, range), learning-curve results where feasible, conclusions, exceptions, checks, limitations, and evidence artifact references.",
+          "status": "incomplete",
+          "evidence_refs": [
+            "$.findings",
+            "$.findings.summary",
+            "$.findings.validation_protocol",
+            "$.findings.n_fold_records",
+            "$.findings.learning_curve_feasible",
+            "$.limitations"
+          ],
+          "details": "Finding content is present for the streams outcome and summary, but the in_spotify_playlists outcome has no reported gap/variability results, and learning-curve results are only flagged feasible without reported values."
+        },
+        {
+          "name": "R8_T2_E01 train_validation_gap.csv",
+          "requirement": "Mandatory CSV at output/runs/spotify_plan_01/evidence/R8_T2/train_validation_gap.csv with required columns model, metric, fold, split, value, gap, covering every R7 candidate model, metric, and fold.",
+          "status": "incomplete",
+          "evidence_refs": [
+            "$.evidence[0]",
+            "$.evidence_artifacts[0]",
+            "$.checks"
+          ],
+          "details": "The result claims the CSV was generated with the required columns and 360 rows, but the evidence_artifacts entry is a bare string, so the deterministic validation reports missing_reference for R8_T2_E01. The artifact is not properly referenced as a structured object with artifact_id, path, format, description, columns, record_count, and purpose."
+        },
+        {
+          "name": "R8_T2_E02 stability_plot.png",
+          "requirement": "Mandatory PNG at output/runs/spotify_plan_01/evidence/R8_T2/stability_plot.png visualizing train-vs-validation metric distributions per model.",
+          "status": "incomplete",
+          "evidence_refs": [
+            "$.evidence[1]",
+            "$.evidence_artifacts[1]"
+          ],
+          "details": "The result claims the PNG was generated (44560 bytes, non-trivial), but the evidence_artifacts entry is a bare string, so the deterministic validation reports missing_reference for R8_T2_E02."
+        }
+      ],
+      "criteria": [
+        {
+          "criterion_id": "T2-AC1",
+          "source": "task contract acceptance_criteria.T2",
+          "requirement": "The task writes output/runs/spotify_plan_01/findings/R8_T2.json reporting train-versus-validation performance gaps per model and per metric.",
+          "status": "incomplete",
+          "evidence_refs": [
+            "$.findings.outcomes[0].key_results",
+            "$.findings.outcomes[1]"
+          ],
+          "details": "Gaps are reported for the streams outcome (r2_gap_mean per model), but the in_spotify_playlists outcome lists candidate models and metrics without any reported gap values. Per-metric gaps for rmse/mae are not explicitly reported for either outcome (only r2_gap_mean appears).",
+          "required_action": ""
+        },
+        {
+          "criterion_id": "T2-AC2",
+          "source": "task contract acceptance_criteria.T2",
+          "requirement": "The finding JSON reports repeated cross-validation variability (std, range) per model and metric, and learning-curve results where feasible.",
+          "status": "incomplete",
+          "evidence_refs": [
+            "$.findings.outcomes[0].key_results",
+            "$.findings.learning_curve_feasible",
+            "$.findings.summary"
+          ],
+          "details": "Validation std is reported only for r2 on the streams outcome; range is not reported, and variability is not reported per metric (rmse, mae) or for the in_spotify_playlists outcome. learning_curve_feasible is true but no learning-curve values/results are reported.",
+          "required_action": ""
+        },
+        {
+          "criterion_id": "T2-AC3",
+          "source": "task contract acceptance_criteria.T2",
+          "requirement": "The evidence CSV lists per-model, per-metric, per-fold train and validation values with columns including model, metric, fold, split, value.",
+          "status": "incomplete",
+          "evidence_refs": [
+            "$.evidence[0]",
+            "$.evidence_artifacts[0]"
+          ],
+          "details": "The result claims the CSV has columns model, metric, fold, split, value, gap (plus repeat, outcome, outcome_type) and 360 rows. However, the evidence_artifacts entry is a bare string, so the deterministic validation reports missing_reference for R8_T2_E01; the artifact is not properly referenced.",
+          "required_action": ""
+        },
+        {
+          "criterion_id": "T2-AC4",
+          "source": "task contract acceptance_criteria.T2",
+          "requirement": "The stability plot visualizes train-versus-validation metric distributions per model.",
+          "status": "incomplete",
+          "evidence_refs": [
+            "$.evidence[1]",
+            "$.evidence_artifacts[1]"
+          ],
+          "details": "The result claims the PNG was generated, but the evidence_artifacts entry is a bare string, so the deterministic validation reports missing_reference for R8_T2_E02.",
+          "required_action": ""
+        },
+        {
+          "criterion_id": "T2-EV-REFS",
+          "source": "task contract evidence_artifacts.T2 + common rules",
+          "requirement": "Each required evidence artifact (R8_T2_E01, R8_T2_E02) must be referenced in the finding as a structured object with artifact_id, path, format, description, columns where applicable, record_count where supplied, and purpose, matching the contract declaration.",
+          "status": "missing",
+          "evidence_refs": [
+            "$.evidence_artifacts"
+          ],
+          "details": "evidence_artifacts is an array of bare path strings, not structured objects. Deterministic validation reports invalid_reference (entries must be JSON objects) and missing_reference for both R8_T2_E01 and R8_T2_E02.",
+          "required_action": ""
+        },
+        {
+          "criterion_id": "T2-EXEC",
+          "source": "task prompt RETURN + VALIDATION",
+          "requirement": "Return a JSON object with responsibility_id, task_id, status, findings, evidence, evidence_artifacts, checks, execution (exit_code, files_created, files_modified, functions_added, functions_reused), artifacts, limitations, errors.",
+          "status": "present",
+          "evidence_refs": [
+            "$.responsibility_id",
+            "$.task_id",
+            "$.status",
+            "$.execution",
+            "$.checks",
+            "$.artifacts",
+            "$.limitations",
+            "$.errors"
+          ],
+          "details": "All required top-level fields are present, including execution metadata and checks.",
+          "required_action": ""
+        },
+        {
+          "criterion_id": "T2-IDENTITY",
+          "source": "deterministic_checks_json",
+          "requirement": "Result must identify the correct responsibility_id (R8) and task_id (T2).",
+          "status": "present",
+          "evidence_refs": [
+            "$.responsibility_id",
+            "$.task_id"
+          ],
+          "details": "No identity issues reported by deterministic checks; result declares R8/T2.",
+          "required_action": ""
+        },
+        {
+          "criterion_id": "T2-DATA-OUTPUTS",
+          "source": "task contract data_outputs",
+          "requirement": "If the contract's data_outputs has entries for the current task, require each to be reported in processed_datasets.",
+          "status": "not_applicable",
+          "evidence_refs": [],
+          "details": "data_outputs is empty for this contract; no processed_datasets requirement applies.",
+          "required_action": ""
+        },
+        {
+          "criterion_id": "T2-GLOBAL-DEFERRED",
+          "source": "global_acceptance_criteria",
+          "requirement": "All four task findings exist; task-scoped run produces only that task's artifacts; evidence under output/runs/spotify_plan_01/evidence/R8_<task_id>/; no raw data modified; pipeline accepts run-id/responsibility-id/task-id.",
+          "status": "not_applicable",
+          "evidence_refs": [],
+          "details": "These are global criteria assessed after all tasks finish; deferred. Current-task obligations (evidence paths under R8_T2) are checked separately.",
+          "required_action": ""
+        }
+      ],
+      "missing_items": [
+        "Structured evidence_artifacts references for R8_T2_E01 and R8_T2_E02 (currently bare path strings; deterministic validation reports invalid_reference and missing_reference).",
+        "Per-metric train-vs-validation gap values for rmse and mae (only r2_gap_mean reported).",
+        "Repeated-CV variability (std and range) per model and per metric; range is absent and std is only reported for r2 on the streams outcome.",
+        "Reported results for the in_spotify_playlists outcome (candidate models and metrics listed but no gap/variability results).",
+        "Learning-curve results (learning_curve_feasible is true but no learning-curve values or summary are reported).",
+        "Required evidence artifact <unknown>: invalid_reference. Each evidence_artifacts entry must be a JSON object.",
+        "Required evidence artifact R8_T2_E01: missing_reference. The finding does not reference the evidence artifact declared by the responsibility contract.",
+        "Required evidence artifact R8_T2_E02: missing_reference. The finding does not reference the evidence artifact declared by the responsibility contract."
+      ],
+      "deferred_global_requirements": [
+        "All four task findings exist under output/runs/spotify_plan_01/findings/ after a full responsibility run.",
+        "Task-scoped run produces only that task's finding and evidence artifacts and does not fail due to missing findings from other tasks.",
+        "All evidence artifacts are written under output/runs/spotify_plan_01/evidence/R8_<task_id>/ and match declared formats and required columns.",
+        "No raw data files under data/raw/ are modified; transformed datasets written to data/processed/ with descriptive filenames.",
+        "Pipeline accepts --run-id, --responsibility-id, and --task-id as the reproducible entry point."
+      ],
+      "repair_instructions": [
+        "Replace the evidence_artifacts array of bare strings with structured objects. For R8_T2_E01 include artifact_id='R8_T2_E01', path='output/runs/spotify_plan_01/evidence/R8_T2/train_validation_gap.csv', format='csv', description, columns=['model','metric','fold','split','value','gap'], record_count (e.g., 360), and purpose. For R8_T2_E02 include artifact_id='R8_T2_E02', path='output/runs/spotify_plan_01/evidence/R8_T2/stability_plot.png', format='png', description, and purpose.",
+        "Report train-vs-validation gap values per model AND per metric (rmse, mae, r2) for every outcome, not only r2_gap_mean for streams.",
+        "Report repeated-CV variability as both std and range per model and per metric for every outcome, including in_spotify_playlists.",
+        "Report the in_spotify_playlists outcome results (gaps and variability) rather than only listing candidate models and metrics.",
+        "Report the learning-curve results (per-fraction train vs validation values or a summary) since learning_curve_feasible is true; if not actually computed, set learning_curve_feasible=false and record the limitation explicitly.",
+        "Re-run the deterministic evidence validation after fixing evidence_artifacts so that R8_T2_E01 and R8_T2_E02 are recognized as referenced and structurally valid.",
+        "Resolve this deterministic application check: Required evidence artifact <unknown>: invalid_reference. Each evidence_artifacts entry must be a JSON object.",
+        "Resolve this deterministic application check: Required evidence artifact R8_T2_E01: missing_reference. The finding does not reference the evidence artifact declared by the responsibility contract.",
+        "Resolve this deterministic application check: Required evidence artifact R8_T2_E02: missing_reference. The finding does not reference the evidence artifact declared by the responsibility contract."
+      ],
+      "review_errors": [],
+      "independent_code_verification": false,
+      "independent_numeric_verification": false
+    },
+    {
+      "review_type": "requirements_coverage_only",
+      "task_ref": {
+        "run_id": "spotify_plan_01",
+        "responsibility_id": "R8",
+        "task_id": "T2"
+      },
+      "review_status": "needs_changes",
+      "summary": "The result reports the required T2 deliverables at a high level: findings JSON path, both mandatory evidence artifacts (R8_T2_E01 CSV and R8_T2_E02 PNG) with matching paths/formats/columns, per-model/per-metric train-vs-validation gaps, repeated-CV variability, learning-curve results, and a stability conclusion. However, the per-model/per-metric gap reporting is incomplete: several gap_std and gap_range values are null (e.g., streams_ridge_baseline mae/r2, streams_random_forest_alternative rmse/mae/r2), and the learning_curve_results only include R2 for the random-forest alternatives rather than per-model/per-metric learning-curve results. The acceptance criterion requires repeated-CV variability (std, range) per model and metric, and learning-curve results where feasible. These gaps require targeted repair.",
+      "expected_deliverables": [
+        {
+          "name": "R8_T2 findings JSON",
+          "requirement": "Write output/runs/spotify_plan_01/findings/R8_T2.json reporting train-vs-validation gaps per model and metric.",
+          "status": "present",
+          "evidence_refs": [
+            "$.execution.files_created",
+            "$.artifacts",
+            "$.checks[1]"
+          ],
+          "details": "Result reports the findings JSON path and status=completed."
+        },
+        {
+          "name": "R8_T2_E01 train_validation_gap.csv",
+          "requirement": "CSV with columns model, metric, fold, split, value, gap covering every R7 candidate model, metric, and fold.",
+          "status": "present",
+          "evidence_refs": [
+            "$.evidence_artifacts[0]",
+            "$.evidence[0]"
+          ],
+          "details": "Declared path/format/columns match contract; deterministic validation reports no issues."
+        },
+        {
+          "name": "R8_T2_E02 stability_plot.png",
+          "requirement": "PNG plot of train-vs-validation metric distributions per model across folds.",
+          "status": "present",
+          "evidence_refs": [
+            "$.evidence_artifacts[1]",
+            "$.evidence[1]"
+          ],
+          "details": "Declared path/format match contract; deterministic validation reports no issues."
+        }
+      ],
+      "criteria": [
+        {
+          "criterion_id": "T2-AC1",
+          "source": "task contract acceptance_criteria.T2",
+          "requirement": "Finding JSON reports train-versus-validation performance gaps per model and per metric.",
+          "status": "present",
+          "evidence_refs": [
+            "$.findings.outcomes[].per_model_metric_gaps"
+          ],
+          "details": "gap_mean is reported for each model/metric for both outcomes.",
+          "required_action": ""
+        },
+        {
+          "criterion_id": "T2-AC2",
+          "source": "task contract acceptance_criteria.T2",
+          "requirement": "Finding JSON reports repeated cross-validation variability (std, range) per model and metric.",
+          "status": "incomplete",
+          "evidence_refs": [
+            "$.findings.outcomes[0].per_model_metric_gaps.streams_ridge_baseline.mae",
+            "$.findings.outcomes[0].per_model_metric_gaps.streams_ridge_baseline.r2",
+            "$.findings.outcomes[0].per_model_metric_gaps.streams_random_forest_alternative.rmse",
+            "$.findings.outcomes[0].per_model_metric_gaps.streams_random_forest_alternative.mae",
+            "$.findings.outcomes[0].per_model_metric_gaps.streams_random_forest_alternative.r2"
+          ],
+          "details": "Several gap_std and gap_range values are null for streams models/metrics, so variability is not reported per model and metric as required.",
+          "required_action": ""
+        },
+        {
+          "criterion_id": "T2-AC3",
+          "source": "task contract acceptance_criteria.T2",
+          "requirement": "Finding JSON reports learning-curve results where feasible.",
+          "status": "incomplete",
+          "evidence_refs": [
+            "$.findings.learning_curve_results"
+          ],
+          "details": "Learning-curve results are reported only for R2 of the two random-forest alternatives; no learning-curve results are reported for the ridge/poisson baselines or for RMSE/MAE, despite learning_curve_feasible=true for both outcomes.",
+          "required_action": ""
+        },
+        {
+          "criterion_id": "T2-AC4",
+          "source": "task contract acceptance_criteria.T2",
+          "requirement": "Evidence CSV lists per-model, per-metric, per-fold train and validation values with columns including model, metric, fold, split, value.",
+          "status": "present",
+          "evidence_refs": [
+            "$.evidence_artifacts[0].columns",
+            "$.evidence[0]"
+          ],
+          "details": "Declared columns include model, metric, fold, split, value, gap; deterministic validation reports no issues.",
+          "required_action": ""
+        },
+        {
+          "criterion_id": "T2-AC5",
+          "source": "task contract acceptance_criteria.T2",
+          "requirement": "Stability plot visualizes train-versus-validation metric distributions per model.",
+          "status": "present",
+          "evidence_refs": [
+            "$.evidence_artifacts[1]"
+          ],
+          "details": "PNG artifact declared with matching path/format; deterministic validation reports no issues.",
+          "required_action": ""
+        },
+        {
+          "criterion_id": "T2-PROMPT-OUTCOME",
+          "source": "task prompt",
+          "requirement": "Outcome type and metric set taken from R7 artifacts; do not hardcode a target.",
+          "status": "present",
+          "evidence_refs": [
+            "$.findings.outcome_type_statement",
+            "$.findings.metric_set",
+            "$.execution.functions_reused"
+          ],
+          "details": "Result states regression outcomes and RMSE/MAE/R2 metric set, and lists resolve_r7_outcomes/resolve_model_artifact_references as reused.",
+          "required_action": ""
+        },
+        {
+          "criterion_id": "T2-PROMPT-ARTIFACTS",
+          "source": "task prompt",
+          "requirement": "Generate mandatory evidence artifacts R8_T2_E01 and R8_T2_E02 at declared paths.",
+          "status": "present",
+          "evidence_refs": [
+            "$.evidence_artifacts"
+          ],
+          "details": "Both artifacts declared with matching paths/formats; deterministic validation reports valid=true.",
+          "required_action": ""
+        },
+        {
+          "criterion_id": "T2-PROMPT-EXEC",
+          "source": "task prompt",
+          "requirement": "Report execution metadata: exit_code, files_created, files_modified, functions_added, functions_reused.",
+          "status": "present",
+          "evidence_refs": [
+            "$.execution"
+          ],
+          "details": "Execution object includes all required fields.",
+          "required_action": ""
+        },
+        {
+          "criterion_id": "T2-PROMPT-CHECKS",
+          "source": "task prompt",
+          "requirement": "Report checks as {name, passed, details}.",
+          "status": "present",
+          "evidence_refs": [
+            "$.checks"
+          ],
+          "details": "Checks array present with name/passed/details.",
+          "required_action": ""
+        },
+        {
+          "criterion_id": "T2-PROMPT-LIMITS",
+          "source": "task prompt",
+          "requirement": "Report limitations and errors arrays.",
+          "status": "present",
+          "evidence_refs": [
+            "$.limitations",
+            "$.errors"
+          ],
+          "details": "Both arrays present; errors empty.",
+          "required_action": ""
+        },
+        {
+          "criterion_id": "T2-PROMPT-PIPELINE",
+          "source": "task prompt",
+          "requirement": "Update pipeline.py to dispatch --task-id T2 to run_overfitting_stability without affecting other task IDs.",
+          "status": "present",
+          "evidence_refs": [
+            "$.execution.files_modified",
+            "$.execution.functions_added"
+          ],
+          "details": "Result claims pipeline.py modified and run_overfitting_stability added; this is a report claim, not independently verified.",
+          "required_action": ""
+        },
+        {
+          "criterion_id": "T2-COMMON-NOTESTS",
+          "source": "common rule",
+          "requirement": "Do not create unit tests or test directories.",
+          "status": "ambiguous",
+          "evidence_refs": [
+            "$.changed_files",
+            "$.checks[8]"
+          ],
+          "details": "Result lists changed_files=['verify_t2_artifacts.py'] and a check referencing verify_t2_artifacts.py ALL_PASS, which appears to be an ad-hoc verification script rather than a unit test. The prompt prohibits unit tests/test frameworks but does not clearly forbid a verification script; the result should clarify whether this file is a test artifact and whether it was created under the workspace.",
+          "required_action": ""
+        },
+        {
+          "criterion_id": "T2-DATA-OUTPUTS",
+          "source": "task contract data_outputs",
+          "requirement": "If data_outputs has entries for T2, report them in processed_datasets.",
+          "status": "not_applicable",
+          "evidence_refs": [],
+          "details": "Contract data_outputs is empty.",
+          "required_action": ""
+        },
+        {
+          "criterion_id": "T2-GLOBAL-DEFERRED",
+          "source": "global acceptance criteria",
+          "requirement": "All four task findings exist; task-scoped run produces only that task's artifacts; no raw data modified; pipeline accepts run/responsibility/task IDs.",
+          "status": "not_applicable",
+          "evidence_refs": [],
+          "details": "Deferred to full responsibility run; not assessable from this single-task result.",
+          "required_action": ""
+        }
+      ],
+      "missing_items": [
+        "Repeated-CV variability (gap_std, gap_range) is null for several streams model/metric combinations (streams_ridge_baseline mae/r2; streams_random_forest_alternative rmse/mae/r2).",
+        "Learning-curve results are only reported for R2 of the two random-forest alternatives; no learning-curve results for ridge/poisson baselines or for RMSE/MAE, despite learning_curve_feasible=true."
+      ],
+      "deferred_global_requirements": [
+        "All four task findings exist under output/runs/spotify_plan_01/findings/ after a full responsibility run.",
+        "Task-scoped run produces only that task's finding and evidence artifacts and does not fail due to missing findings from other tasks.",
+        "No raw data files under data/raw/ are modified.",
+        "Pipeline accepts --run-id, --responsibility-id, and --task-id as reproducible entry point."
+      ],
+      "repair_instructions": [
+        "Populate gap_std and gap_range for every model/metric combination in $.findings.outcomes[].per_model_metric_gaps, including streams_ridge_baseline mae/r2 and streams_random_forest_alternative rmse/mae/r2, or explicitly state why variability cannot be computed for those combinations.",
+        "Extend $.findings.learning_curve_results to cover all candidate models and all metrics in the R7 metric set (RMSE, MAE, R2) for both outcomes, or explicitly record a limitation explaining why learning curves are only feasible for the reported subset.",
+        "Clarify the status of verify_t2_artifacts.py in $.changed_files: state whether it is a unit test/test artifact (which the prompt prohibits) or an ad-hoc verification script, and remove it from the reported changed files if it is a test artifact."
+      ],
+      "review_errors": [],
+      "independent_code_verification": false,
+      "independent_numeric_verification": false
+    },
+    {
+      "review_type": "requirements_coverage_only",
+      "task_ref": {
+        "run_id": "spotify_plan_01",
+        "responsibility_id": "R8",
+        "task_id": "T2"
+      },
+      "review_status": "coverage_complete",
+      "summary": "The T2 result reports all required deliverables for the overfitting/stability task: a findings JSON with per-model/per-metric train-vs-validation gaps, repeated-CV variability (std, range), learning-curve results, and a stability conclusion; both mandatory evidence artifacts (R8_T2_E01 CSV with required columns and R8_T2_E02 PNG) are declared with matching paths/formats/columns, and the deterministic evidence validation reports no issues. Identity checks show no mismatches. No missing or incomplete required report fields were found.",
+      "expected_deliverables": [
+        {
+          "name": "Findings JSON R8_T2.json",
+          "requirement": "Write output/runs/spotify_plan_01/findings/R8_T2.json reporting train-vs-validation gaps per model and metric, repeated-CV variability (std, range), learning-curve results where feasible, conclusions, exceptions, checks, limitations, and evidence references.",
+          "status": "present",
+          "evidence_refs": [
+            "$.findings",
+            "$.execution.files_created",
+            "$.artifacts"
+          ],
+          "details": "Findings object includes outcome_type_statement, metric_set, validation_protocol, per_model_metric_gaps with gap_mean/gap_std/gap_range and validation_std/validation_range, learning_curve_results, and summary. Limitations and checks are reported."
+        },
+        {
+          "name": "Evidence artifact R8_T2_E01 train_validation_gap.csv",
+          "requirement": "CSV at output/runs/spotify_plan_01/evidence/R8_T2/train_validation_gap.csv with required columns model, metric, fold, split, value, gap.",
+          "status": "present",
+          "evidence_refs": [
+            "$.evidence_artifacts[0]",
+            "$.evidence[0]"
+          ],
+          "details": "Declared with artifact_id R8_T2_E01, matching path and format, required columns present (plus extras repeat, outcome, outcome_type), record_count 360, purpose stated. Deterministic evidence validation reports no issues."
+        },
+        {
+          "name": "Evidence artifact R8_T2_E02 stability_plot.png",
+          "requirement": "PNG at output/runs/spotify_plan_01/evidence/R8_T2/stability_plot.png visualizing train-vs-validation metric distributions per model.",
+          "status": "present",
+          "evidence_refs": [
+            "$.evidence_artifacts[1]",
+            "$.evidence[1]"
+          ],
+          "details": "Declared with artifact_id R8_T2_E02, matching path and format, description and purpose stated. Deterministic evidence validation reports no issues."
+        }
+      ],
+      "criteria": [
+        {
+          "criterion_id": "T2-AC1",
+          "source": "task contract acceptance_criteria.T2",
+          "requirement": "The task writes output/runs/spotify_plan_01/findings/R8_T2.json reporting train-versus-validation performance gaps per model and per metric.",
+          "status": "present",
+          "evidence_refs": [
+            "$.findings.outcomes[].per_model_metric_gaps",
+            "$.execution.files_created"
+          ],
+          "details": "Per-model/per-metric gap_mean, gap_std, gap_range reported for both outcomes and all candidate models.",
+          "required_action": ""
+        },
+        {
+          "criterion_id": "T2-AC2",
+          "source": "task contract acceptance_criteria.T2",
+          "requirement": "The finding JSON reports repeated cross-validation variability (std, range) per model and metric, and learning-curve results where feasible.",
+          "status": "present",
+          "evidence_refs": [
+            "$.findings.outcomes[].per_model_metric_gaps",
+            "$.findings.learning_curve_results"
+          ],
+          "details": "validation_std and validation_range reported per model/metric; learning_curve_results includes feasibility flag, coverage statement, and per-fraction train/validation/gap values.",
+          "required_action": ""
+        },
+        {
+          "criterion_id": "T2-AC3",
+          "source": "task contract acceptance_criteria.T2",
+          "requirement": "The evidence CSV lists per-model, per-metric, per-fold train and validation values with columns including model, metric, fold, split, value.",
+          "status": "present",
+          "evidence_refs": [
+            "$.evidence_artifacts[0].columns",
+            "$.evidence[0]"
+          ],
+          "details": "Declared columns include model, metric, fold, split, value, gap (plus repeat, outcome, outcome_type); splits include train and validation; record_count 360.",
+          "required_action": ""
+        },
+        {
+          "criterion_id": "T2-AC4",
+          "source": "task contract acceptance_criteria.T2",
+          "requirement": "The stability plot visualizes train-versus-validation metric distributions per model.",
+          "status": "present",
+          "evidence_refs": [
+            "$.evidence_artifacts[1]",
+            "$.evidence[1]"
+          ],
+          "details": "R8_T2_E02 declared as PNG with description matching train-vs-validation distributions per model; deterministic validation reports no issues.",
+          "required_action": ""
+        },
+        {
+          "criterion_id": "T2-PROMPT-OUTCOME",
+          "source": "task prompt",
+          "requirement": "Outcome type and metric set taken from R7 artifacts; do not hardcode a target; report status honestly if R7 artifacts missing.",
+          "status": "present",
+          "evidence_refs": [
+            "$.findings.outcome_type_statement",
+            "$.findings.metric_set",
+            "$.execution.functions_reused"
+          ],
+          "details": "Reports regression outcomes (streams, in_spotify_playlists) and metric set rmse/mae/r2, with reuse of resolve_r7_outcomes and resolve_model_artifact_references; no blocked/partial status claimed.",
+          "required_action": ""
+        },
+        {
+          "criterion_id": "T2-PROMPT-FUNCS",
+          "source": "task prompt / task_ownership.T2",
+          "requirement": "Implement the five owned functions in overfitting_stability.py and dispatch --task-id T2 in pipeline.py without affecting other task IDs.",
+          "status": "present",
+          "evidence_refs": [
+            "$.execution.functions_added",
+            "$.execution.files_created",
+            "$.execution.files_modified"
+          ],
+          "details": "All five owned functions reported as added; overfitting_stability.py created; pipeline.py modified. (Reported, not independently verified.)",
+          "required_action": ""
+        },
+        {
+          "criterion_id": "T2-PROMPT-EXEC",
+          "source": "task prompt VALIDATION",
+          "requirement": "Execute the actual task entry point and report exit status and files written; report real results only.",
+          "status": "present",
+          "evidence_refs": [
+            "$.execution.exit_code",
+            "$.checks",
+            "$.execution.files_created"
+          ],
+          "details": "Exit code 0 reported; checks list pipeline exit, findings written, artifacts structured, CSV columns/row count, PNG size. These are self-reported, not independently verified.",
+          "required_action": ""
+        },
+        {
+          "criterion_id": "T2-PROMPT-RETURN",
+          "source": "task prompt RETURN",
+          "requirement": "Return JSON with responsibility_id, task_id, status, findings, evidence, evidence_artifacts, checks, execution, artifacts, limitations, errors.",
+          "status": "present",
+          "evidence_refs": [
+            "$.responsibility_id",
+            "$.task_id",
+            "$.status",
+            "$.findings",
+            "$.evidence",
+            "$.evidence_artifacts",
+            "$.checks",
+            "$.execution",
+            "$.artifacts",
+            "$.limitations",
+            "$.errors"
+          ],
+          "details": "All required top-level fields present; status completed; errors empty; limitations listed.",
+          "required_action": ""
+        },
+        {
+          "criterion_id": "T2-COMMON-NOTESTS",
+          "source": "common_rules",
+          "requirement": "Do not create unit tests or test directories; verify through execution results and generated artifacts.",
+          "status": "present",
+          "evidence_refs": [
+            "$.checks[8]",
+            "$.changed_files"
+          ],
+          "details": "Reports verify_t2_artifacts.py deleted and no test files remain. Note: changed_files lists verify_t2_artifacts.py, consistent with a temporary verification script that was removed; no test directory claimed.",
+          "required_action": ""
+        },
+        {
+          "criterion_id": "T2-COMMON-PATHS",
+          "source": "common_rules",
+          "requirement": "Use workspace-relative paths; write findings/evidence only under output/runs/spotify_plan_01/ and transformed datasets only under data/processed/.",
+          "status": "present",
+          "evidence_refs": [
+            "$.artifacts",
+            "$.evidence_artifacts[].path"
+          ],
+          "details": "All reported output paths are workspace-relative under output/runs/spotify_plan_01/; no data/raw/ modification claimed.",
+          "required_action": ""
+        },
+        {
+          "criterion_id": "T2-DATA-OUTPUTS",
+          "source": "task contract data_outputs",
+          "requirement": "If contract data_outputs has entries for T2, require processed_datasets reporting.",
+          "status": "not_applicable",
+          "evidence_refs": [],
+          "details": "Contract data_outputs is empty; no processed_datasets required.",
+          "required_action": ""
+        },
+        {
+          "criterion_id": "T2-GLOBAL-DEFERRED",
+          "source": "global_acceptance_criteria",
+          "requirement": "All four task findings exist; task-scoped run produces only that task's artifacts; evidence under R8_<task_id>/; no raw data modified; pipeline accepts run/responsibility/task IDs.",
+          "status": "not_applicable",
+          "evidence_refs": [],
+          "details": "Cross-task and full-responsibility criteria are deferred to global review; current-task obligations (T2 finding path, T2 evidence dir, task-scoped dispatch) are reported present.",
+          "required_action": ""
+        }
+      ],
+      "missing_items": [],
+      "deferred_global_requirements": [
+        "All four task findings exist under output/runs/spotify_plan_01/findings/ as R8_T1.json, R8_T2.json, R8_T3.json, and R8_T4.json after a full responsibility run.",
+        "A task-scoped run (--task-id T1|T2|T3|T4) produces only that task's finding and evidence artifacts and does not fail due to missing findings from other tasks.",
+        "All evidence artifacts are written under output/runs/spotify_plan_01/evidence/R8_<task_id>/ and match their declared formats and required columns.",
+        "No raw data files under data/raw/ are modified; any transformed dataset is written to data/processed/ with a descriptive transformation-stating filename.",
+        "The pipeline accepts --run-id, --responsibility-id, and --task-id and is the reproducible entry point for executing and validating each task."
+      ],
+      "repair_instructions": [],
+      "review_errors": [],
+      "independent_code_verification": false,
+      "independent_numeric_verification": false
+    }
+  ],
+  "repair_attempts": 2,
+  "review_generation_error": false,
+  "orchestration_error": "",
+  "evidence_validation": {
+    "responsibility_id": "R8",
+    "task_id": "T2",
+    "run_id": "spotify_plan_01",
+    "evidence_dir": "output/runs/spotify_plan_01/evidence/R8_T2",
+    "declared_artifact_count": 2,
+    "referenced_artifact_count": 2,
+    "issues": [],
+    "required_issues": [],
+    "valid": true,
+    "required_valid": true
+  },
+  "evidence_validation_artifact": "output/runs/spotify_plan_01/reviews/R8_T2_evidence_validation.json",
+  "independent_code_verification": false,
+  "independent_numeric_verification": false,
+  "independent_evidence_verification": false
+}

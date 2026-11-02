@@ -1,0 +1,1712 @@
+{
+  "task_ref": {
+    "run_id": "spotify_plan_01",
+    "responsibility_id": "R6",
+    "task_id": "T3"
+  },
+  "prompt_source": "cto_generated",
+  "prompt_artifact": ".agent/prompts/spotify_plan_01/R6_T3.txt",
+  "ready_to_proceed": false,
+  "final_review": {
+    "review_type": "requirements_coverage_only",
+    "task_ref": {
+      "run_id": "spotify_plan_01",
+      "responsibility_id": "R6",
+      "task_id": "T3"
+    },
+    "review_status": "needs_changes",
+    "summary": "The supplied result is again not a valid T3 result envelope. It is a repair-run wrapper (task/requirements/approach/decision/tool_name/status/changed_files) that terminated at max_iterations_reached with a non-JSON final output. It contains no findings, no evidence_artifacts array, no checks, no execution metadata, and no limitations. The deterministic pre-checks confirm evidence_artifacts is not a JSON array and neither R6_T3_E01 nor R6_T3_E02 is referenced. All T3 acceptance criteria are missing or incomplete in the supplied result.",
+    "expected_deliverables": [
+      {
+        "name": "Finding JSON R6_T3.json",
+        "requirement": "Compact finding JSON at output/runs/spotify_plan_01/findings/R6_T3.json with anomaly count, atypical songs with characteristics, per-song conclusions, key/mode and implausible-value handling, platform/stream comparison, evidence references, and limitations.",
+        "status": "missing",
+        "evidence_refs": [
+          "$.findings",
+          "$.status"
+        ],
+        "details": "The supplied result contains no findings object; it is a repair-run wrapper with status max_iterations_reached and no reported finding content."
+      },
+      {
+        "name": "Evidence artifact R6_T3_E01",
+        "requirement": "CSV at output/runs/spotify_plan_01/evidence/R6_T3/audio_anomaly_scores.csv with columns track_name, artist, anomaly_score, anomaly_flag, key_missing, mode_missing, audio_features_used; full coverage; deterministic ordering.",
+        "status": "missing",
+        "evidence_refs": [
+          "$.evidence_artifacts"
+        ],
+        "details": "No evidence_artifacts array is present in the supplied result; deterministic validation reports invalid_evidence_artifacts_field and missing_reference for R6_T3_E01."
+      },
+      {
+        "name": "Evidence artifact R6_T3_E02",
+        "requirement": "CSV at output/runs/spotify_plan_01/evidence/R6_T3/flagged_song_audio_platform_comparison.csv with columns track_name, artist, audio_feature, flagged_value, rest_median, rest_iqr, streams, spotify_playlists, apple_playlists, deezer_charts, shazam_charts; full coverage; deterministic ordering.",
+        "status": "missing",
+        "evidence_refs": [
+          "$.evidence_artifacts"
+        ],
+        "details": "No evidence_artifacts array is present in the supplied result; deterministic validation reports missing_reference for R6_T3_E02."
+      }
+    ],
+    "criteria": [
+      {
+        "criterion_id": "T3-AC1-count",
+        "source": "task contract acceptance_criteria.T3[0]",
+        "requirement": "Finding JSON reports the number of songs flagged as multivariate audio anomalies.",
+        "status": "missing",
+        "evidence_refs": [
+          "$.findings"
+        ],
+        "details": "No findings object supplied; the result is a repair-run wrapper.",
+        "required_action": "Report n_flagged_anomalies and n_songs_scored in findings."
+      },
+      {
+        "criterion_id": "T3-AC1-atypical-list",
+        "source": "task contract acceptance_criteria.T3[0]",
+        "requirement": "Finding JSON lists the most atypical songs with distinguishing audio characteristics.",
+        "status": "missing",
+        "evidence_refs": [
+          "$.findings"
+        ],
+        "details": "No atypical-song list supplied.",
+        "required_action": "Include findings.most_atypical_songs with track_name, artist, anomaly_score, and distinguishing characteristics."
+      },
+      {
+        "criterion_id": "T3-AC1-per-song-conclusion",
+        "source": "task contract acceptance_criteria.T3[0]",
+        "requirement": "Finding JSON contains a conclusion on distinct musical profile versus data-quality issue for each flagged song.",
+        "status": "missing",
+        "evidence_refs": [
+          "$.findings"
+        ],
+        "details": "No per-song conclusions supplied in the result.",
+        "required_action": "Include findings.per_song_conclusions (or equivalent) with per-flagged-song conclusion entries."
+      },
+      {
+        "criterion_id": "T3-AC2-missing-handling",
+        "source": "task contract acceptance_criteria.T3[1]",
+        "requirement": "Finding JSON reports how missing key/mode values and implausible audio values were handled and whether flagged songs coincide with missing or implausible audio values.",
+        "status": "missing",
+        "evidence_refs": [
+          "$.findings"
+        ],
+        "details": "No key/mode handling or data-quality coincidence reporting supplied.",
+        "required_action": "Report key/mode missing counts, handling approach, implausible-value counts, and coincidence with flagged songs."
+      },
+      {
+        "criterion_id": "T3-AC3-platform-comparison",
+        "source": "task contract acceptance_criteria.T3[2]",
+        "requirement": "Finding JSON compares platform playlist/chart and stream metrics of flagged songs against the rest of the dataset and reports the comparison results.",
+        "status": "missing",
+        "evidence_refs": [
+          "$.findings"
+        ],
+        "details": "No platform/stream comparison supplied.",
+        "required_action": "Report flagged-vs-rest comparison for streams and platform playlist/chart metrics."
+      },
+      {
+        "criterion_id": "T3-AC4-evidence-artifacts",
+        "source": "task contract acceptance_criteria.T3[3]",
+        "requirement": "Evidence artifacts R6_T3_E01 and R6_T3_E02 are written under output/runs/spotify_plan_01/evidence/R6_T3/ with the declared columns.",
+        "status": "missing",
+        "evidence_refs": [
+          "$.evidence_artifacts"
+        ],
+        "details": "Deterministic validation reports evidence_artifacts is not a JSON array and both required artifacts are unreferenced.",
+        "required_action": "Provide evidence_artifacts as a JSON array with entries for R6_T3_E01 and R6_T3_E02 including artifact_id, path, format, description, columns, record_count, and purpose."
+      },
+      {
+        "criterion_id": "T3-AC5-evidence-refs-limitations",
+        "source": "task contract acceptance_criteria.T3[4]",
+        "requirement": "Finding JSON references the evidence artifact paths and states limitations of the multivariate method used.",
+        "status": "missing",
+        "evidence_refs": [
+          "$.evidence_artifacts",
+          "$.limitations"
+        ],
+        "details": "No evidence references and no limitations supplied.",
+        "required_action": "Reference both artifact paths and state limitations of the multivariate method."
+      },
+      {
+        "criterion_id": "T3-return-value",
+        "source": "task prompt RETURN VALUE",
+        "requirement": "Return JSON with responsibility_id, task_id, status, findings, evidence, evidence_artifacts, checks, execution, artifacts, limitations, errors.",
+        "status": "missing",
+        "evidence_refs": [
+          "$.status",
+          "$.changed_files"
+        ],
+        "details": "The supplied object is a repair-run wrapper (task/requirements/approach/decision/tool_name/status/changed_files) with status max_iterations_reached; none of the required return-value fields are present.",
+        "required_action": "Return one complete JSON object matching the original T3 RETURN VALUE schema, not a repair-run wrapper."
+      },
+      {
+        "criterion_id": "T3-identity",
+        "source": "common rule / deterministic pre-check",
+        "requirement": "Result identifies responsibility R6 and task T3.",
+        "status": "missing",
+        "evidence_refs": [
+          "$.responsibility_id",
+          "$.task_id"
+        ],
+        "details": "No responsibility_id or task_id fields in the supplied result; deterministic identity_issues is empty only because the fields are absent.",
+        "required_action": "Include responsibility_id \"R6\" and task_id \"T3\" in the returned result."
+      },
+      {
+        "criterion_id": "T3-data-outputs",
+        "source": "contract data_outputs",
+        "requirement": "If data_outputs has entries for T3, require processed_datasets reporting.",
+        "status": "not_applicable",
+        "evidence_refs": [],
+        "details": "data_outputs is empty for T3.",
+        "required_action": ""
+      },
+      {
+        "criterion_id": "T3-no-raw-writes",
+        "source": "common rule",
+        "requirement": "No writes to data/raw/.",
+        "status": "ambiguous",
+        "evidence_refs": [
+          "$.changed_files"
+        ],
+        "details": "changed_files lists only helper scripts (assemble_t3_result.py, build_final_t3.py, compact_final_t3.py, extract_t3_conclusions.py, verify_t3_final.py); no data/raw/ path is reported, but the result does not report artifacts or execution metadata to confirm.",
+        "required_action": "Report artifacts and execution.files_created/files_modified so raw-write status is explicit."
+      },
+      {
+        "criterion_id": "T3-no-tests",
+        "source": "common rule",
+        "requirement": "Do not create unit-test files or test directories.",
+        "status": "ambiguous",
+        "evidence_refs": [
+          "$.changed_files"
+        ],
+        "details": "changed_files lists multiple helper scripts (assemble_t3_result.py, build_final_t3.py, compact_final_t3.py, extract_t3_conclusions.py, verify_t3_final.py); the result does not state whether any test files or test directories remain.",
+        "required_action": "State explicitly that no test files or test directories remain, and remove or account for helper scripts."
+      }
+    ],
+    "missing_items": [
+      "Complete T3 result envelope: responsibility_id, task_id, status, findings, evidence, evidence_artifacts, checks, execution, artifacts, limitations, errors.",
+      "Number of songs flagged as multivariate audio anomalies and number scored.",
+      "List of most atypical songs with distinguishing audio characteristics.",
+      "Per-flagged-song conclusion (distinct musical profile vs data-quality issue).",
+      "Reporting of key/mode missing handling and implausible audio value handling, with coincidence counts for flagged songs.",
+      "Comparison of flagged songs' platform playlist/chart and stream metrics against the rest of the dataset.",
+      "evidence_artifacts JSON array referencing R6_T3_E01 and R6_T3_E02 with artifact_id, path, format, description, columns, record_count, and purpose.",
+      "Limitations of the multivariate method used.",
+      "Execution metadata (exit_code, files_created, files_modified, functions_added, functions_reused) and checks array.",
+      "Required evidence artifact <unknown>: invalid_evidence_artifacts_field. Coding result evidence_artifacts must be a JSON array.",
+      "Required evidence artifact R6_T3_E01: missing_reference. The finding does not reference the evidence artifact declared by the responsibility contract.",
+      "Required evidence artifact R6_T3_E02: missing_reference. The finding does not reference the evidence artifact declared by the responsibility contract."
+    ],
+    "deferred_global_requirements": [
+      "All four task findings R6_T1.json through R6_T4.json written when responsibility runs without task filter.",
+      "No task writes to another task's finding or evidence paths.",
+      "All evidence artifacts match declared format and required columns across tasks.",
+      "Pipeline accepts --run-id, --responsibility-id, --task-id and is the reproducible entry point.",
+      "Numeric parsing flags for streams, in_deezer_playlists, in_shazam_charts reused consistently across tasks via data_loader."
+    ],
+    "repair_instructions": [
+      "Return one complete JSON object matching the original T3 RETURN VALUE schema (responsibility_id, task_id, status, findings, evidence, evidence_artifacts, checks, execution, artifacts, limitations, errors). Do not return a repair-run wrapper or a nested JSON string.",
+      "Include findings.n_flagged_anomalies and findings.n_songs_scored.",
+      "Include findings.most_atypical_songs with track_name, artist, anomaly_score, and distinguishing audio characteristics.",
+      "Include per-flagged-song conclusions (e.g., findings.per_song_conclusions) with track_name, artist, anomaly_score, driver_summary, conclusion, and rationale for each flagged song.",
+      "Report key/mode missing counts and handling, implausible audio value counts, and whether flagged songs coincide with missing or implausible audio values.",
+      "Report flagged-vs-rest comparison for streams and platform playlist/chart metrics.",
+      "Provide evidence_artifacts as a JSON array with entries for R6_T3_E01 (output/runs/spotify_plan_01/evidence/R6_T3/audio_anomaly_scores.csv) and R6_T3_E02 (output/runs/spotify_plan_01/evidence/R6_T3/flagged_song_audio_platform_comparison.csv), each with artifact_id, path, format, description, columns matching the contract, record_count, and purpose.",
+      "State limitations of the multivariate method used.",
+      "Include execution metadata (exit_code, files_created, files_modified, functions_added, functions_reused) and a checks array reflecting actual execution results.",
+      "State explicitly that no test files or test directories remain, and account for or remove helper scripts such as assemble_t3_result.py, build_final_t3.py, compact_final_t3.py, extract_t3_conclusions.py, and verify_t3_final.py.",
+      "Resolve this deterministic application check: Required evidence artifact <unknown>: invalid_evidence_artifacts_field. Coding result evidence_artifacts must be a JSON array.",
+      "Resolve this deterministic application check: Required evidence artifact R6_T3_E01: missing_reference. The finding does not reference the evidence artifact declared by the responsibility contract.",
+      "Resolve this deterministic application check: Required evidence artifact R6_T3_E02: missing_reference. The finding does not reference the evidence artifact declared by the responsibility contract."
+    ],
+    "review_errors": [],
+    "independent_code_verification": false,
+    "independent_numeric_verification": false
+  },
+  "review_history": [
+    {
+      "review_type": "requirements_coverage_only",
+      "task_ref": {
+        "run_id": "spotify_plan_01",
+        "responsibility_id": "R6",
+        "task_id": "T3"
+      },
+      "review_status": "needs_changes",
+      "summary": "The result reports the core T3 analytical content (flagged count, atypical songs with characteristics, key/mode handling, platform comparison, data-quality checks, limitations) but fails evidence-artifact reporting requirements. The evidence_artifacts array contains bare strings instead of JSON objects with artifact_id, path, format, description, columns, record_count, and purpose, and the deterministic validation reports both required artifacts R6_T3_E01 and R6_T3_E02 as missing_reference. Additionally, the per-song conclusions and platform comparison are referenced only as 'see finding JSON ...' rather than being present in the supplied result, and the result reports creating a verify_t3.py file, which conflicts with the no-test-files rule.",
+      "expected_deliverables": [
+        {
+          "name": "Finding JSON R6_T3.json",
+          "requirement": "Compact finding JSON at output/runs/spotify_plan_01/findings/R6_T3.json with flagged count, atypical songs with characteristics, per-song conclusions, key/mode and implausible-value handling, platform comparison, evidence references, and limitations.",
+          "status": "incomplete",
+          "evidence_refs": [
+            "$.findings",
+            "$.checks[1]"
+          ],
+          "details": "Flagged count, atypical song list with characteristics, key/mode handling, and limitations are reported. However, per_song_conclusions and platform_comparison are only referenced as 'see finding JSON ...' rather than being present in the supplied result, so the required per-flagged-song conclusion and comparison results are not actually reported here."
+        },
+        {
+          "name": "Evidence artifact R6_T3_E01 reference",
+          "requirement": "Reference to output/runs/spotify_plan_01/evidence/R6_T3/audio_anomaly_scores.csv as a structured object with artifact_id, path, format, description, required columns, record_count, and purpose.",
+          "status": "missing",
+          "evidence_refs": [
+            "$.evidence_artifacts[0]",
+            "$.checks[2]"
+          ],
+          "details": "The path appears only as a bare string in evidence_artifacts; the deterministic validation reports missing_reference and invalid_reference for R6_T3_E01."
+        },
+        {
+          "name": "Evidence artifact R6_T3_E02 reference",
+          "requirement": "Reference to output/runs/spotify_plan_01/evidence/R6_T3/flagged_song_audio_platform_comparison.csv as a structured object with artifact_id, path, format, description, required columns, record_count, and purpose.",
+          "status": "missing",
+          "evidence_refs": [
+            "$.evidence_artifacts[1]",
+            "$.checks[3]"
+          ],
+          "details": "The path appears only as a bare string in evidence_artifacts; the deterministic validation reports missing_reference and invalid_reference for R6_T3_E02."
+        }
+      ],
+      "criteria": [
+        {
+          "criterion_id": "T3-AC1",
+          "source": "task contract acceptance_criteria.T3",
+          "requirement": "Finding JSON reports the number of songs flagged as multivariate audio anomalies, the list of most atypical songs with distinguishing audio characteristics, and a conclusion on distinct musical profile versus data-quality issue for each flagged song.",
+          "status": "incomplete",
+          "evidence_refs": [
+            "$.findings.n_flagged_anomalies",
+            "$.findings.most_atypical_songs",
+            "$.findings.per_song_conclusions"
+          ],
+          "details": "Flagged count (648) and top-5 atypical songs with characteristics are present. The per-song conclusion is only a pointer ('see finding JSON per_song_conclusions') and the actual per-flagged-song conclusions are not present in the supplied result.",
+          "required_action": "Include the per-flagged-song conclusions (distinct_musical_profile vs data_quality_issue) directly in the result, or supply the full finding JSON content."
+        },
+        {
+          "criterion_id": "T3-AC2",
+          "source": "task contract acceptance_criteria.T3",
+          "requirement": "Finding JSON reports how missing key/mode values and implausible audio values were handled and whether flagged songs coincide with missing or implausible audio values.",
+          "status": "incomplete",
+          "evidence_refs": [
+            "$.findings.key_mode_handling",
+            "$.findings.data_quality"
+          ],
+          "details": "key_mode_handling states key/mode were excluded and flags recorded. data_quality is only a pointer ('see finding JSON data_quality'); the actual coincidence counts with missing/implausible audio values are not reported in the supplied result.",
+          "required_action": "Report the data-quality coincidence counts (flagged songs with missing key/mode, out-of-range percentages, etc.) directly in the result."
+        },
+        {
+          "criterion_id": "T3-AC3",
+          "source": "task contract acceptance_criteria.T3",
+          "requirement": "Finding JSON compares platform playlist/chart and stream metrics of flagged songs against the rest of the dataset and reports the comparison results.",
+          "status": "incomplete",
+          "evidence_refs": [
+            "$.findings.platform_comparison"
+          ],
+          "details": "platform_comparison is only a pointer ('see finding JSON platform_comparison'); the actual comparison results (medians/IQRs for flagged vs rest) are not present in the supplied result.",
+          "required_action": "Include the platform/stream comparison results directly in the result."
+        },
+        {
+          "criterion_id": "T3-AC4",
+          "source": "task contract acceptance_criteria.T3",
+          "requirement": "Evidence artifacts R6_T3_E01 and R6_T3_E02 are written under output/runs/spotify_plan_01/evidence/R6_T3/ with the declared columns.",
+          "status": "missing",
+          "evidence_refs": [
+            "$.evidence_artifacts",
+            "$.checks[2]",
+            "$.checks[3]"
+          ],
+          "details": "The deterministic evidence validation reports both required artifacts as missing_reference and invalid_reference because evidence_artifacts entries are bare strings, not structured objects. The result's self-reported checks claim columns and coverage, but the deterministic report does not confirm valid references.",
+          "required_action": "Replace the bare-string evidence_artifacts entries with structured objects containing artifact_id, path, format, description, required columns, record_count, and purpose for R6_T3_E01 and R6_T3_E02."
+        },
+        {
+          "criterion_id": "T3-AC5",
+          "source": "task contract acceptance_criteria.T3",
+          "requirement": "Finding JSON references the evidence artifact paths and states limitations of the multivariate method used.",
+          "status": "incomplete",
+          "evidence_refs": [
+            "$.evidence_artifacts",
+            "$.limitations"
+          ],
+          "details": "Limitations are stated. Evidence paths appear only as bare strings and the deterministic validation reports them as missing references; a proper structured reference is required.",
+          "required_action": "Provide structured evidence_artifacts references with artifact_id and path matching the contract declarations."
+        },
+        {
+          "criterion_id": "T3-PROMPT-RETURN",
+          "source": "task prompt RETURN VALUE",
+          "requirement": "Return a JSON object with responsibility_id, task_id, status, findings, evidence, evidence_artifacts, checks, execution, artifacts, limitations, errors.",
+          "status": "present",
+          "evidence_refs": [
+            "$.responsibility_id",
+            "$.task_id",
+            "$.status",
+            "$.findings",
+            "$.evidence",
+            "$.evidence_artifacts",
+            "$.checks",
+            "$.execution",
+            "$.artifacts",
+            "$.limitations",
+            "$.errors"
+          ],
+          "details": "All top-level return fields are present.",
+          "required_action": ""
+        },
+        {
+          "criterion_id": "T3-PROMPT-EXEC",
+          "source": "task prompt VALIDATION",
+          "requirement": "Execute the task via pipeline and report actual exit status; do not claim a check passed unless it actually ran.",
+          "status": "present",
+          "evidence_refs": [
+            "$.execution.exit_code",
+            "$.checks[0]"
+          ],
+          "details": "Reports exit_code 0 and a pipeline check. This is a self-reported claim, not independently verified.",
+          "required_action": ""
+        },
+        {
+          "criterion_id": "T3-PROMPT-NOTEST",
+          "source": "task prompt CONSTRAINTS / common_rules",
+          "requirement": "Do not create unit-test files or test directories.",
+          "status": "conflict",
+          "evidence_refs": [
+            "$.changed_files"
+          ],
+          "details": "changed_files lists 'verify_t3.py', which appears to be a verification/test script, conflicting with the no-test-files rule. The result does not explain what this file is.",
+          "required_action": "Remove verify_t3.py or explain that it is not a test file; do not create test/verification scripts."
+        },
+        {
+          "criterion_id": "T3-PROMPT-OWNERSHIP",
+          "source": "task prompt FILES AND OWNERSHIP",
+          "requirement": "Implement the seven owned functions in audio_profile_anomalies.py and wire T3 dispatch in pipeline.py without modifying other task modules.",
+          "status": "present",
+          "evidence_refs": [
+            "$.execution.functions_added",
+            "$.execution.files_created",
+            "$.execution.files_modified"
+          ],
+          "details": "All seven owned functions are reported as added; audio_profile_anomalies.py created; pipeline.py modified. Self-reported, not independently verified.",
+          "required_action": ""
+        },
+        {
+          "criterion_id": "T3-PROMPT-REUSE",
+          "source": "task prompt CONSTRAINTS / common_rules",
+          "requirement": "Reuse data_loader.py and robust_outlier_detection.py rather than duplicating parsing or multivariate scoring logic.",
+          "status": "present",
+          "evidence_refs": [
+            "$.execution.functions_reused"
+          ],
+          "details": "Reports reuse of load_parsed_songs, parsing_summary, compute_multivariate_anomaly_scores, compute_univariate_outlier_flags. Self-reported.",
+          "required_action": ""
+        },
+        {
+          "criterion_id": "T3-PROMPT-RAW",
+          "source": "common_rules",
+          "requirement": "Read raw inputs only from data/raw/spotify-songs-2023.csv; never modify raw files; no writes to data/raw/.",
+          "status": "present",
+          "evidence_refs": [
+            "$.evidence.source_columns",
+            "$.artifacts"
+          ],
+          "details": "No reported writes to data/raw/; artifacts list does not include raw paths. Self-reported.",
+          "required_action": ""
+        },
+        {
+          "criterion_id": "T3-PROMPT-PATHS",
+          "source": "common_rules",
+          "requirement": "Use workspace-relative paths only; no absolute paths or '..'.",
+          "status": "present",
+          "evidence_refs": [
+            "$.artifacts",
+            "$.evidence_artifacts"
+          ],
+          "details": "Reported paths are workspace-relative.",
+          "required_action": ""
+        },
+        {
+          "criterion_id": "T3-PROMPT-DATAOUT",
+          "source": "task contract data_outputs / common_rules",
+          "requirement": "data_outputs is empty for T3; do not write transformed datasets to output/.",
+          "status": "not_applicable",
+          "evidence_refs": [],
+          "details": "No data_outputs entries for T3; no processed_datasets required.",
+          "required_action": ""
+        },
+        {
+          "criterion_id": "T3-PROMPT-DISCREPANCY",
+          "source": "task prompt CONSTRAINTS",
+          "requirement": "Report discrepancies from profile_evidence rather than manipulating results to match it.",
+          "status": "present",
+          "evidence_refs": [
+            "$.limitations"
+          ],
+          "details": "Limitations note the high flag rate and heavy-tailed instrumentalness_% distribution, consistent with reporting rather than forcing profile expectations.",
+          "required_action": ""
+        },
+        {
+          "criterion_id": "T3-GLOBAL-DEFERRED",
+          "source": "global_acceptance_criteria",
+          "requirement": "Global criteria (all four findings written on unfiltered run, no cross-task writes, pipeline entry point, consistent parsing reuse) are assessed after all tasks finish.",
+          "status": "not_applicable",
+          "evidence_refs": [],
+          "details": "Deferred to global review.",
+          "required_action": ""
+        }
+      ],
+      "missing_items": [
+        "Structured evidence_artifacts objects for R6_T3_E01 and R6_T3_E02 (artifact_id, path, format, description, required columns, record_count, purpose); deterministic validation reports both as missing_reference/invalid_reference.",
+        "Per-flagged-song conclusions (distinct musical profile vs data-quality issue) present in the supplied result rather than only referenced.",
+        "Data-quality coincidence counts for flagged songs with missing/implausible audio values present in the supplied result.",
+        "Platform/stream comparison results (flagged vs rest medians/IQRs) present in the supplied result.",
+        "Explanation or removal of verify_t3.py, which conflicts with the no-test-files rule.",
+        "Required evidence artifact <unknown>: invalid_reference. Each evidence_artifacts entry must be a JSON object.",
+        "Required evidence artifact R6_T3_E01: missing_reference. The finding does not reference the evidence artifact declared by the responsibility contract.",
+        "Required evidence artifact R6_T3_E02: missing_reference. The finding does not reference the evidence artifact declared by the responsibility contract."
+      ],
+      "deferred_global_requirements": [
+        "All four task findings written to output/runs/spotify_plan_01/findings/R6_T1.json through R6_T4.json on unfiltered run; only requested task finding on task-scoped run.",
+        "No task writes to another task's finding or evidence paths; no code writes to data/raw/.",
+        "All evidence artifacts under output/runs/spotify_plan_01/evidence/R6_<task_id>/ match declared format and required columns.",
+        "Pipeline imports responsibility-local modules and src/common utilities, accepts --run-id/--responsibility-id/--task-id, and is the reproducible entry point.",
+        "Numeric parsing of streams, in_deezer_playlists, in_shazam_charts preserves missing/parse flags and is reused consistently via data_loader."
+      ],
+      "repair_instructions": [
+        "Replace the evidence_artifacts array with two structured JSON objects: one for R6_T3_E01 at output/runs/spotify_plan_01/evidence/R6_T3/audio_anomaly_scores.csv (format csv, required columns track_name, artist, anomaly_score, anomaly_flag, key_missing, mode_missing, audio_features_used, record_count, purpose) and one for R6_T3_E02 at output/runs/spotify_plan_01/evidence/R6_T3/flagged_song_audio_platform_comparison.csv (format csv, required columns track_name, artist, audio_feature, flagged_value, rest_median, rest_iqr, streams, spotify_playlists, apple_playlists, deezer_charts, shazam_charts, record_count, purpose).",
+        "Include the actual per-flagged-song conclusions (distinct_musical_profile vs data_quality_issue) in the result rather than a pointer to the finding JSON.",
+        "Include the actual data-quality coincidence counts (flagged songs with missing key/mode, out-of-range audio percentages) in the result.",
+        "Include the actual platform/stream comparison results (flagged vs rest medians/IQRs) in the result.",
+        "Remove verify_t3.py from changed_files or explain that it is not a test/verification script; do not create test files.",
+        "Resolve this deterministic application check: Required evidence artifact <unknown>: invalid_reference. Each evidence_artifacts entry must be a JSON object.",
+        "Resolve this deterministic application check: Required evidence artifact R6_T3_E01: missing_reference. The finding does not reference the evidence artifact declared by the responsibility contract.",
+        "Resolve this deterministic application check: Required evidence artifact R6_T3_E02: missing_reference. The finding does not reference the evidence artifact declared by the responsibility contract."
+      ],
+      "review_errors": [],
+      "independent_code_verification": false,
+      "independent_numeric_verification": false
+    },
+    {
+      "review_type": "requirements_coverage_only",
+      "task_ref": {
+        "run_id": "spotify_plan_01",
+        "responsibility_id": "R6",
+        "task_id": "T3"
+      },
+      "review_status": "needs_changes",
+      "summary": "The supplied result is not a valid T3 result envelope. The top-level object is a repair-agent wrapper (task/requirements/approach/decision/tool_name/status/changed_files/action_records) whose status is 'max_iterations_reached' and whose _final_output_parse_error states the final output was not a JSON object. It contains no responsibility_id/task_id, no findings, no evidence_artifacts array, no checks, no execution metadata, and no limitations/errors for T3. The deterministic pre-checks and evidence validation both report evidence_artifacts as invalid (not a JSON array) and both required artifacts R6_T3_E01 and R6_T3_E02 as missing_reference. The wrapper also reports creating verify_t3_artifacts.py, conflicting with the no-test-files rule. No T3 deliverable can be confirmed as reported.",
+      "expected_deliverables": [
+        {
+          "name": "Finding JSON R6_T3.json",
+          "requirement": "Compact finding JSON at output/runs/spotify_plan_01/findings/R6_T3.json with flagged count, atypical songs with distinguishing characteristics, per-flagged-song conclusions, key/mode and implausible-value handling with coincidence counts, platform/stream comparison results, evidence references, and limitations.",
+          "status": "missing",
+          "evidence_refs": [
+            "$.findings",
+            "$.status"
+          ],
+          "details": "The supplied result contains no findings object and no T3 content; it is a repair-agent wrapper with status 'max_iterations_reached' and a final-output parse error."
+        },
+        {
+          "name": "Evidence artifact R6_T3_E01 reference",
+          "requirement": "Structured reference to output/runs/spotify_plan_01/evidence/R6_T3/audio_anomaly_scores.csv with artifact_id, path, format, description, required columns (track_name, artist, anomaly_score, anomaly_flag, key_missing, mode_missing, audio_features_used), record_count, and purpose.",
+          "status": "missing",
+          "evidence_refs": [
+            "$.evidence_artifacts"
+          ],
+          "details": "No evidence_artifacts array is present; deterministic validation reports invalid_evidence_artifacts_field and missing_reference for R6_T3_E01."
+        },
+        {
+          "name": "Evidence artifact R6_T3_E02 reference",
+          "requirement": "Structured reference to output/runs/spotify_plan_01/evidence/R6_T3/flagged_song_audio_platform_comparison.csv with artifact_id, path, format, description, required columns (track_name, artist, audio_feature, flagged_value, rest_median, rest_iqr, streams, spotify_playlists, apple_playlists, deezer_charts, shazam_charts), record_count, and purpose.",
+          "status": "missing",
+          "evidence_refs": [
+            "$.evidence_artifacts"
+          ],
+          "details": "No evidence_artifacts array is present; deterministic validation reports missing_reference for R6_T3_E02."
+        }
+      ],
+      "criteria": [
+        {
+          "criterion_id": "T3-IDENTITY",
+          "source": "task reference / identity",
+          "requirement": "Result identifies responsibility_id R6 and task_id T3.",
+          "status": "missing",
+          "evidence_refs": [
+            "$.responsibility_id",
+            "$.task_id"
+          ],
+          "details": "No responsibility_id or task_id fields are present in the supplied result. Deterministic identity check reported no mismatch, but the fields themselves are absent.",
+          "required_action": "Return a result envelope that explicitly declares responsibility_id 'R6' and task_id 'T3'."
+        },
+        {
+          "criterion_id": "T3-AC1",
+          "source": "task contract acceptance_criteria.T3",
+          "requirement": "Finding JSON reports the number of songs flagged as multivariate audio anomalies, the list of most atypical songs with distinguishing audio characteristics, and a per-flagged-song conclusion on distinct musical profile versus data-quality issue.",
+          "status": "missing",
+          "evidence_refs": [
+            "$.findings"
+          ],
+          "details": "No findings object is present in the supplied result.",
+          "required_action": "Report n_flagged_anomalies, most_atypical_songs with distinguishing characteristics, and per-flagged-song conclusions directly in the result."
+        },
+        {
+          "criterion_id": "T3-AC2",
+          "source": "task contract acceptance_criteria.T3",
+          "requirement": "Finding JSON reports how missing key/mode values and implausible audio values were handled and whether flagged songs coincide with missing or implausible audio values.",
+          "status": "missing",
+          "evidence_refs": [
+            "$.findings"
+          ],
+          "details": "No key/mode handling or data-quality coincidence reporting is present.",
+          "required_action": "Report key/mode handling and coincidence counts with missing/implausible audio values."
+        },
+        {
+          "criterion_id": "T3-AC3",
+          "source": "task contract acceptance_criteria.T3",
+          "requirement": "Finding JSON compares platform playlist/chart and stream metrics of flagged songs against the rest of the dataset and reports the comparison results.",
+          "status": "missing",
+          "evidence_refs": [
+            "$.findings"
+          ],
+          "details": "No platform/stream comparison results are present.",
+          "required_action": "Report flagged-vs-rest medians/IQRs for streams and platform playlist/chart metrics."
+        },
+        {
+          "criterion_id": "T3-AC4",
+          "source": "task contract acceptance_criteria.T3",
+          "requirement": "Evidence artifacts R6_T3_E01 and R6_T3_E02 are written under output/runs/spotify_plan_01/evidence/R6_T3/ with the declared columns.",
+          "status": "missing",
+          "evidence_refs": [
+            "$.evidence_artifacts"
+          ],
+          "details": "Deterministic evidence validation reports invalid_evidence_artifacts_field and missing_reference for both required artifacts.",
+          "required_action": "Provide a JSON array evidence_artifacts with structured objects for R6_T3_E01 and R6_T3_E02 matching the contract paths and required columns."
+        },
+        {
+          "criterion_id": "T3-AC5",
+          "source": "task contract acceptance_criteria.T3",
+          "requirement": "Finding JSON references the evidence artifact paths and states limitations of the multivariate method used.",
+          "status": "missing",
+          "evidence_refs": [
+            "$.evidence_artifacts",
+            "$.limitations"
+          ],
+          "details": "No evidence references and no limitations are present in the supplied result.",
+          "required_action": "Include structured evidence references and a limitations section describing the multivariate method's constraints."
+        },
+        {
+          "criterion_id": "T3-PROMPT-RETURN",
+          "source": "task prompt RETURN VALUE",
+          "requirement": "Return a JSON object with responsibility_id, task_id, status, findings, evidence, evidence_artifacts, checks, execution, artifacts, limitations, errors.",
+          "status": "missing",
+          "evidence_refs": [
+            "$.status",
+            "$.changed_files"
+          ],
+          "details": "The supplied object is a repair-agent wrapper (task/requirements/approach/decision/tool_name/status/changed_files/action_records) with status 'max_iterations_reached' and _final_output_parse_error; none of the required T3 return fields are present.",
+          "required_action": "Return one complete T3 result envelope with all required top-level fields; do not nest it as a string or wrap it in a repair-agent object."
+        },
+        {
+          "criterion_id": "T3-PROMPT-EXEC",
+          "source": "task prompt VALIDATION",
+          "requirement": "Execute the task via pipeline and report actual exit status; do not claim a check passed unless it actually ran.",
+          "status": "missing",
+          "evidence_refs": [
+            "$.execution",
+            "$.checks"
+          ],
+          "details": "No execution metadata or checks are present; the wrapper reports max_iterations_reached and an unparsed final output.",
+          "required_action": "Run the pipeline for T3 and report exit_code, files_created, files_modified, functions_added, functions_reused, and checks with actual results."
+        },
+        {
+          "criterion_id": "T3-PROMPT-NOTEST",
+          "source": "task prompt CONSTRAINTS / common_rules",
+          "requirement": "Do not create unit-test files or test directories.",
+          "status": "conflict",
+          "evidence_refs": [
+            "$.changed_files"
+          ],
+          "details": "changed_files lists 'verify_t3_artifacts.py', which conflicts with the no-test/verification-script rule.",
+          "required_action": "Remove verify_t3_artifacts.py (and any other verification scripts) and do not create test/verification files."
+        },
+        {
+          "criterion_id": "T3-PROMPT-OWNERSHIP",
+          "source": "task prompt FILES AND OWNERSHIP",
+          "requirement": "Implement the seven owned functions in audio_profile_anomalies.py and wire T3 dispatch in pipeline.py without modifying other task modules.",
+          "status": "missing",
+          "evidence_refs": [
+            "$.execution"
+          ],
+          "details": "No execution metadata reporting functions_added or files_created/modified is present.",
+          "required_action": "Report the seven owned functions and the audio_profile_anomalies.py / pipeline.py changes in execution metadata."
+        },
+        {
+          "criterion_id": "T3-PROMPT-REUSE",
+          "source": "task prompt CONSTRAINTS / common_rules",
+          "requirement": "Reuse data_loader.py and robust_outlier_detection.py rather than duplicating parsing or multivariate scoring logic.",
+          "status": "missing",
+          "evidence_refs": [
+            "$.execution"
+          ],
+          "details": "No functions_reused reporting is present.",
+          "required_action": "Report reuse of load_parsed_songs, parsing_summary, and compute_multivariate_anomaly_scores."
+        },
+        {
+          "criterion_id": "T3-PROMPT-RAW",
+          "source": "common_rules",
+          "requirement": "Read raw inputs only from data/raw/spotify-songs-2023.csv; never modify raw files; no writes to data/raw/.",
+          "status": "ambiguous",
+          "evidence_refs": [
+            "$.artifacts"
+          ],
+          "details": "No artifacts list is present to confirm no raw writes; cannot be assessed from the supplied result.",
+          "required_action": "Report artifacts and confirm no writes to data/raw/."
+        },
+        {
+          "criterion_id": "T3-PROMPT-PATHS",
+          "source": "common_rules",
+          "requirement": "Use workspace-relative paths only; no absolute paths or '..'.",
+          "status": "ambiguous",
+          "evidence_refs": [
+            "$.artifacts"
+          ],
+          "details": "No artifact paths are reported in the supplied result.",
+          "required_action": "Report workspace-relative artifact paths."
+        },
+        {
+          "criterion_id": "T3-PROMPT-DATAOUT",
+          "source": "task contract data_outputs / common_rules",
+          "requirement": "data_outputs is empty for T3; do not write transformed datasets to output/.",
+          "status": "not_applicable",
+          "evidence_refs": [],
+          "details": "No data_outputs entries for T3; no processed_datasets required.",
+          "required_action": ""
+        },
+        {
+          "criterion_id": "T3-PROMPT-DISCREPANCY",
+          "source": "task prompt CONSTRAINTS",
+          "requirement": "Report discrepancies from profile_evidence rather than manipulating results to match it.",
+          "status": "missing",
+          "evidence_refs": [
+            "$.limitations"
+          ],
+          "details": "No limitations or discrepancy reporting is present.",
+          "required_action": "Report any discrepancies from profile_evidence in limitations."
+        },
+        {
+          "criterion_id": "T3-GLOBAL-DEFERRED",
+          "source": "global_acceptance_criteria",
+          "requirement": "Global criteria (all four findings on unfiltered run, no cross-task writes, pipeline entry point, consistent parsing reuse) are assessed after all tasks finish.",
+          "status": "not_applicable",
+          "evidence_refs": [],
+          "details": "Deferred to global review.",
+          "required_action": ""
+        }
+      ],
+      "missing_items": [
+        "Complete T3 result envelope: responsibility_id, task_id, status, findings, evidence, evidence_artifacts, checks, execution, artifacts, limitations, errors.",
+        "Findings: n_flagged_anomalies, most_atypical_songs with distinguishing characteristics, per-flagged-song conclusions.",
+        "Key/mode handling and data-quality coincidence counts for flagged songs.",
+        "Platform/stream comparison results (flagged vs rest medians/IQRs).",
+        "Structured evidence_artifacts array with objects for R6_T3_E01 and R6_T3_E02 (artifact_id, path, format, description, required columns, record_count, purpose).",
+        "Execution metadata (exit_code, files_created, files_modified, functions_added, functions_reused) and checks.",
+        "Limitations of the multivariate method.",
+        "Removal of verify_t3_artifacts.py (conflicts with no-test-files rule).",
+        "Deterministic check: Required evidence artifact <unknown>: invalid_evidence_artifacts_field. Coding result evidence_artifacts must be a JSON array.",
+        "Deterministic check: Required evidence artifact R6_T3_E01: missing_reference.",
+        "Deterministic check: Required evidence artifact R6_T3_E02: missing_reference.",
+        "Required evidence artifact <unknown>: invalid_evidence_artifacts_field. Coding result evidence_artifacts must be a JSON array.",
+        "Required evidence artifact R6_T3_E01: missing_reference. The finding does not reference the evidence artifact declared by the responsibility contract.",
+        "Required evidence artifact R6_T3_E02: missing_reference. The finding does not reference the evidence artifact declared by the responsibility contract."
+      ],
+      "deferred_global_requirements": [
+        "All four task findings written to output/runs/spotify_plan_01/findings/R6_T1.json through R6_T4.json on unfiltered run; only requested task finding on task-scoped run.",
+        "No task writes to another task's finding or evidence paths; no code writes to data/raw/.",
+        "All evidence artifacts under output/runs/spotify_plan_01/evidence/R6_<task_id>/ match declared format and required columns.",
+        "Pipeline imports responsibility-local modules and src/common utilities, accepts --run-id/--responsibility-id/--task-id, and is the reproducible entry point.",
+        "Numeric parsing of streams, in_deezer_playlists, in_shazam_charts preserves missing/parse flags and is reused consistently via data_loader."
+      ],
+      "repair_instructions": [
+        "Return one complete T3 result JSON object (not a repair-agent wrapper, not a nested string) with responsibility_id 'R6', task_id 'T3', status, findings, evidence, evidence_artifacts, checks, execution, artifacts, limitations, errors.",
+        "Replace evidence_artifacts with a JSON array of two structured objects: R6_T3_E01 at output/runs/spotify_plan_01/evidence/R6_T3/audio_anomaly_scores.csv (format csv; required columns track_name, artist, anomaly_score, anomaly_flag, key_missing, mode_missing, audio_features_used; record_count; purpose) and R6_T3_E02 at output/runs/spotify_plan_01/evidence/R6_T3/flagged_song_audio_platform_comparison.csv (format csv; required columns track_name, artist, audio_feature, flagged_value, rest_median, rest_iqr, streams, spotify_playlists, apple_playlists, deezer_charts, shazam_charts; record_count; purpose).",
+        "Include actual findings: n_flagged_anomalies, most_atypical_songs with distinguishing characteristics, per-flagged-song conclusions (distinct_musical_profile vs data_quality_issue), key/mode handling, data-quality coincidence counts, and platform/stream comparison results.",
+        "Include execution metadata (exit_code, files_created, files_modified, functions_added, functions_reused) and checks with actual results from running the T3 pipeline.",
+        "Include limitations of the multivariate method and any discrepancies from profile_evidence.",
+        "Remove verify_t3_artifacts.py and any other verification/test scripts; do not create test files.",
+        "Resolve deterministic checks: evidence_artifacts must be a JSON array; R6_T3_E01 and R6_T3_E02 must be referenced with matching paths.",
+        "Resolve this deterministic application check: Required evidence artifact <unknown>: invalid_evidence_artifacts_field. Coding result evidence_artifacts must be a JSON array.",
+        "Resolve this deterministic application check: Required evidence artifact R6_T3_E01: missing_reference. The finding does not reference the evidence artifact declared by the responsibility contract.",
+        "Resolve this deterministic application check: Required evidence artifact R6_T3_E02: missing_reference. The finding does not reference the evidence artifact declared by the responsibility contract."
+      ],
+      "review_errors": [],
+      "independent_code_verification": false,
+      "independent_numeric_verification": false
+    },
+    {
+      "review_type": "requirements_coverage_only",
+      "task_ref": {
+        "run_id": "spotify_plan_01",
+        "responsibility_id": "R6",
+        "task_id": "T3"
+      },
+      "review_status": "needs_changes",
+      "summary": "The result reports the core T3 deliverables: anomaly counts, most atypical songs with distinguishing characteristics, key/mode handling, data-quality coincidence, platform/stream comparison, both evidence artifact references with required columns, and limitations. However, the task prompt requires a per-flagged-song conclusion (distinct musical profile vs data-quality issue) in the finding JSON, and the result only provides an aggregate summary claiming 648 per-song conclusions are stored in a 'per_song_conclusions' array that is not actually present in the supplied result. The finding JSON also does not include the required list of most atypical songs beyond the top 5 (acceptable as 'most atypical'), but the per-song conclusion gap is a genuine missing required field. Additionally, the result reports a 'changed_files' entry 'verify_t3_artifacts.py' that conflicts with the checks claim that it was deleted, and the task prompt prohibits creating test/verification scripts; this is a reporting inconsistency that should be clarified.",
+      "expected_deliverables": [
+        {
+          "name": "Finding JSON R6_T3.json",
+          "requirement": "Compact finding JSON at output/runs/spotify_plan_01/findings/R6_T3.json with anomaly count, atypical song list with characteristics, per-flagged-song conclusion, key/mode and implausible-value handling, platform/stream comparison, evidence references, and limitations.",
+          "status": "incomplete",
+          "evidence_refs": [
+            "$.findings.n_flagged_anomalies",
+            "$.findings.most_atypical_songs",
+            "$.findings.per_song_conclusions_summary",
+            "$.findings.key_mode_handling",
+            "$.findings.data_quality",
+            "$.findings.platform_comparison",
+            "$.evidence_artifacts",
+            "$.limitations"
+          ],
+          "details": "Most required sections are present, but the per-flagged-song conclusion array is referenced as existing ('per_song_conclusions array (648 entries)') yet is not included in the supplied result. The task prompt requires the finding JSON to contain per-flagged-song conclusions."
+        },
+        {
+          "name": "Evidence artifact R6_T3_E01",
+          "requirement": "CSV at output/runs/spotify_plan_01/evidence/R6_T3/audio_anomaly_scores.csv with columns track_name, artist, anomaly_score, anomaly_flag, key_missing, mode_missing, audio_features_used; full coverage; deterministic ordering.",
+          "status": "present",
+          "evidence_refs": [
+            "$.evidence_artifacts[0]"
+          ],
+          "details": "Reference includes artifact_id, path, format, description, columns matching the contract, record_count 953, and purpose. Deterministic validation reports no issues."
+        },
+        {
+          "name": "Evidence artifact R6_T3_E02",
+          "requirement": "CSV at output/runs/spotify_plan_01/evidence/R6_T3/flagged_song_audio_platform_comparison.csv with columns track_name, artist, audio_feature, flagged_value, rest_median, rest_iqr, streams, spotify_playlists, apple_playlists, deezer_charts, shazam_charts; full coverage; deterministic ordering.",
+          "status": "present",
+          "evidence_refs": [
+            "$.evidence_artifacts[1]"
+          ],
+          "details": "Reference includes artifact_id, path, format, description, columns matching the contract, record_count 5184, and purpose. Deterministic validation reports no issues."
+        }
+      ],
+      "criteria": [
+        {
+          "criterion_id": "T3-AC1-count",
+          "source": "task contract acceptance_criteria.T3[0]",
+          "requirement": "Finding JSON reports the number of songs flagged as multivariate audio anomalies.",
+          "status": "present",
+          "evidence_refs": [
+            "$.findings.n_flagged_anomalies",
+            "$.findings.n_songs_scored"
+          ],
+          "details": "Reports 648 flagged out of 953 scored.",
+          "required_action": ""
+        },
+        {
+          "criterion_id": "T3-AC1-atypical-list",
+          "source": "task contract acceptance_criteria.T3[0]",
+          "requirement": "Finding JSON lists the most atypical songs with distinguishing audio characteristics.",
+          "status": "present",
+          "evidence_refs": [
+            "$.findings.most_atypical_songs"
+          ],
+          "details": "Five most atypical songs listed with anomaly_score and distinguishing_characteristics.",
+          "required_action": ""
+        },
+        {
+          "criterion_id": "T3-AC1-per-song-conclusion",
+          "source": "task contract acceptance_criteria.T3[0]",
+          "requirement": "Finding JSON contains a conclusion on distinct musical profile versus data-quality issue for each flagged song.",
+          "status": "missing",
+          "evidence_refs": [
+            "$.findings.per_song_conclusions_summary"
+          ],
+          "details": "Only an aggregate summary is present; it claims a per_song_conclusions array of 648 entries exists in the finding JSON, but that array is not included in the supplied result. The required per-flagged-song conclusions are therefore not reported.",
+          "required_action": ""
+        },
+        {
+          "criterion_id": "T3-AC2-key-mode-handling",
+          "source": "task contract acceptance_criteria.T3[1]",
+          "requirement": "Finding JSON reports how missing key/mode values were handled.",
+          "status": "present",
+          "evidence_refs": [
+            "$.findings.key_mode_handling"
+          ],
+          "details": "Reports key_missing_count 95, mode_missing_count 0, exclusion from numeric matrix, and no silent imputation.",
+          "required_action": ""
+        },
+        {
+          "criterion_id": "T3-AC2-implausible-handling",
+          "source": "task contract acceptance_criteria.T3[1]",
+          "requirement": "Finding JSON reports how implausible audio values were handled and whether flagged songs coincide with missing or implausible audio values.",
+          "status": "present",
+          "evidence_refs": [
+            "$.findings.data_quality"
+          ],
+          "details": "Reports implausible_percent_counts per feature, any_implausible false, flagged_key_missing 60, flagged_mode_missing 0, flagged_without_usable_audio 0.",
+          "required_action": ""
+        },
+        {
+          "criterion_id": "T3-AC3-platform-comparison",
+          "source": "task contract acceptance_criteria.T3[2]",
+          "requirement": "Finding JSON compares platform playlist/chart and stream metrics of flagged songs against the rest of the dataset and reports the comparison results.",
+          "status": "present",
+          "evidence_refs": [
+            "$.findings.platform_comparison"
+          ],
+          "details": "Reports flagged vs rest medians and counts for streams, in_spotify_playlists, in_spotify_charts, in_apple_playlists, in_apple_charts, in_deezer_playlists, in_deezer_charts, in_shazam_charts.",
+          "required_action": ""
+        },
+        {
+          "criterion_id": "T3-AC4-evidence-artifacts",
+          "source": "task contract acceptance_criteria.T3[3]",
+          "requirement": "Evidence artifacts R6_T3_E01 and R6_T3_E02 are written under output/runs/spotify_plan_01/evidence/R6_T3/ with the declared columns.",
+          "status": "present",
+          "evidence_refs": [
+            "$.evidence_artifacts[0]",
+            "$.evidence_artifacts[1]"
+          ],
+          "details": "Both artifacts referenced with matching paths, formats, required columns, record counts, and purposes. Deterministic evidence validation reports valid=true and no issues.",
+          "required_action": ""
+        },
+        {
+          "criterion_id": "T3-AC5-evidence-refs-limitations",
+          "source": "task contract acceptance_criteria.T3[4]",
+          "requirement": "Finding JSON references the evidence artifact paths and states limitations of the multivariate method used.",
+          "status": "present",
+          "evidence_refs": [
+            "$.evidence_artifacts",
+            "$.limitations"
+          ],
+          "details": "Both artifact paths referenced; limitations state the scorer is robust z-score Euclidean norm rather than full Mahalanobis, threshold sensitivity, categorical exclusion, and missing-row exclusion.",
+          "required_action": ""
+        },
+        {
+          "criterion_id": "T3-prompt-return-value",
+          "source": "task prompt RETURN VALUE",
+          "requirement": "Return JSON with responsibility_id, task_id, status, findings, evidence, evidence_artifacts, checks, execution, artifacts, limitations, errors.",
+          "status": "present",
+          "evidence_refs": [
+            "$.responsibility_id",
+            "$.task_id",
+            "$.status",
+            "$.findings",
+            "$.evidence",
+            "$.evidence_artifacts",
+            "$.checks",
+            "$.execution",
+            "$.artifacts",
+            "$.limitations",
+            "$.errors"
+          ],
+          "details": "All required top-level fields are present.",
+          "required_action": ""
+        },
+        {
+          "criterion_id": "T3-common-missing-handling",
+          "source": "common_rules",
+          "requirement": "Each task must handle missing and non-parseable values explicitly and report how they were treated in its finding JSON.",
+          "status": "present",
+          "evidence_refs": [
+            "$.findings.key_mode_handling",
+            "$.findings.data_quality",
+            "$.findings.parsing_summary"
+          ],
+          "details": "Reports key/mode missingness handling, implausible value counts, and parsing summary for streams, in_deezer_playlists, in_shazam_charts.",
+          "required_action": ""
+        },
+        {
+          "criterion_id": "T3-common-no-test-files",
+          "source": "common_rules",
+          "requirement": "Do not create unit-test files or test directories; verify functionality through execution results and generated artifacts.",
+          "status": "conflict",
+          "evidence_refs": [
+            "$.changed_files",
+            "$.checks[4]"
+          ],
+          "details": "checks[4] claims 'verify_t3_artifacts.py deleted; no verify_t3.py present', but changed_files lists 'verify_t3_artifacts.py'. This is a contradictory report about whether a verification script was created/remains. The task prompt prohibits creating such scripts.",
+          "required_action": ""
+        },
+        {
+          "criterion_id": "T3-common-raw-readonly",
+          "source": "common_rules",
+          "requirement": "Read raw inputs only from data/raw/spotify-songs-2023.csv; never modify, overwrite, rename, or delete raw files.",
+          "status": "present",
+          "evidence_refs": [
+            "$.evidence.source_columns",
+            "$.execution.files_modified"
+          ],
+          "details": "No reported modification of raw files; files_modified lists only pipeline.py.",
+          "required_action": ""
+        },
+        {
+          "criterion_id": "T3-common-relative-paths",
+          "source": "common_rules",
+          "requirement": "Use workspace-relative paths only; no absolute paths or '..'.",
+          "status": "present",
+          "evidence_refs": [
+            "$.evidence_artifacts",
+            "$.artifacts"
+          ],
+          "details": "All reported paths are workspace-relative.",
+          "required_action": ""
+        },
+        {
+          "criterion_id": "T3-common-reuse-modules",
+          "source": "common_rules",
+          "requirement": "Reuse data_loader.py and robust_outlier_detection.py rather than duplicating parsing or outlier logic.",
+          "status": "present",
+          "evidence_refs": [
+            "$.execution.functions_reused"
+          ],
+          "details": "Reports reuse of load_parsed_songs, parsing_summary, compute_multivariate_anomaly_scores, compute_univariate_outlier_flags.",
+          "required_action": ""
+        },
+        {
+          "criterion_id": "T3-common-no-output-datasets",
+          "source": "common_rules",
+          "requirement": "Do not write transformed datasets to output/; derived datasets go to data/processed/ and are declared in data_outputs.",
+          "status": "present",
+          "evidence_refs": [
+            "$.execution.files_created",
+            "$.artifacts"
+          ],
+          "details": "No transformed dataset reported in output/; data_outputs is empty for T3 and no processed dataset is claimed.",
+          "required_action": ""
+        },
+        {
+          "criterion_id": "T3-identity",
+          "source": "deterministic_checks_json",
+          "requirement": "Result must identify the correct responsibility and task.",
+          "status": "present",
+          "evidence_refs": [
+            "$.responsibility_id",
+            "$.task_id"
+          ],
+          "details": "Reports R6 and T3; deterministic identity_issues is empty.",
+          "required_action": ""
+        },
+        {
+          "criterion_id": "T3-data-outputs",
+          "source": "contract data_outputs",
+          "requirement": "If data_outputs has entries for T3, require processed_datasets reporting.",
+          "status": "not_applicable",
+          "evidence_refs": [],
+          "details": "data_outputs is empty for T3.",
+          "required_action": ""
+        }
+      ],
+      "missing_items": [
+        "Per-flagged-song conclusions (distinct musical profile vs data-quality issue) are not actually included in the supplied finding JSON; only an aggregate summary claims a per_song_conclusions array of 648 entries exists.",
+        "Contradictory reporting about verify_t3_artifacts.py: checks claim it was deleted while changed_files lists it."
+      ],
+      "deferred_global_requirements": [
+        "All four task findings written when responsibility runs without task filter (T1-T4).",
+        "No task writes to another task's finding or evidence paths.",
+        "All evidence artifacts match declared format and required columns across tasks.",
+        "Pipeline accepts --run-id, --responsibility-id, --task-id and is the reproducible entry point.",
+        "Numeric parsing flags preserved and reused consistently across tasks via data_loader."
+      ],
+      "repair_instructions": [
+        "Include the per_song_conclusions array (or equivalent per-flagged-song conclusion field) directly in the finding JSON R6_T3.json, with at least track_name, artist, anomaly_score, driver_summary, conclusion (distinct_musical_profile vs data_quality_issue), and rationale for each of the 648 flagged songs. Do not merely reference it in a summary string.",
+        "Resolve the contradiction between checks[4] and changed_files regarding verify_t3_artifacts.py: either confirm the file was deleted and remove it from changed_files, or report accurately that it exists. Per task constraints, no verification/test scripts should remain.",
+        "Re-run the pipeline and re-report the finding JSON and evidence artifact references after the per-song conclusions are actually embedded."
+      ],
+      "review_errors": [],
+      "independent_code_verification": false,
+      "independent_numeric_verification": false
+    },
+    {
+      "review_type": "requirements_coverage_only",
+      "task_ref": {
+        "run_id": "spotify_plan_01",
+        "responsibility_id": "R6",
+        "task_id": "T3"
+      },
+      "review_status": "needs_changes",
+      "summary": "The result reports most T3 deliverables: anomaly counts, atypical songs with characteristics, key/mode handling, data-quality checks, platform/stream comparison, both evidence artifact references with required columns, and limitations. However, the per-song conclusion (distinct musical profile vs data-quality issue) is not present in the supplied result JSON; it is only claimed to be embedded in the finding file, which the reviewer cannot inspect. The supplied result also does not include the required per-flagged-song conclusion array, so acceptance criterion 1 is incomplete. All other T3 criteria appear present.",
+      "expected_deliverables": [
+        {
+          "name": "Finding JSON R6_T3.json",
+          "requirement": "Compact finding JSON at output/runs/spotify_plan_01/findings/R6_T3.json with anomaly count, atypical songs, per-song conclusions, key/mode handling, data-quality coincidence, platform comparison, evidence references, and limitations.",
+          "status": "incomplete",
+          "evidence_refs": [
+            "$.findings",
+            "$.artifacts",
+            "$.checks[1]"
+          ],
+          "details": "Most required content is reported in the result, but the per-song conclusion array is not included in the supplied result; it is only described as embedded in the finding file."
+        },
+        {
+          "name": "Evidence artifact R6_T3_E01",
+          "requirement": "CSV at output/runs/spotify_plan_01/evidence/R6_T3/audio_anomaly_scores.csv with columns track_name, artist, anomaly_score, anomaly_flag, key_missing, mode_missing, audio_features_used; full coverage; deterministic ordering.",
+          "status": "present",
+          "evidence_refs": [
+            "$.evidence_artifacts[0]",
+            "$.evidence.counts.e01_rows"
+          ],
+          "details": "Reference includes artifact_id, path, format, description, columns matching the contract, record_count 953, and purpose. Deterministic validation reports no issues."
+        },
+        {
+          "name": "Evidence artifact R6_T3_E02",
+          "requirement": "CSV at output/runs/spotify_plan_01/evidence/R6_T3/flagged_song_audio_platform_comparison.csv with columns track_name, artist, audio_feature, flagged_value, rest_median, rest_iqr, streams, spotify_playlists, apple_playlists, deezer_charts, shazam_charts; full coverage; deterministic ordering.",
+          "status": "present",
+          "evidence_refs": [
+            "$.evidence_artifacts[1]",
+            "$.evidence.counts.e02_rows"
+          ],
+          "details": "Reference includes artifact_id, path, format, description, columns matching the contract, record_count 5184, and purpose. Deterministic validation reports no issues."
+        }
+      ],
+      "criteria": [
+        {
+          "criterion_id": "T3-AC1-count",
+          "source": "task contract acceptance_criteria.T3[0]",
+          "requirement": "Finding JSON reports the number of songs flagged as multivariate audio anomalies.",
+          "status": "present",
+          "evidence_refs": [
+            "$.findings.n_flagged_anomalies",
+            "$.findings.n_songs_scored"
+          ],
+          "details": "Reports 648 flagged out of 953 scored.",
+          "required_action": ""
+        },
+        {
+          "criterion_id": "T3-AC1-atypical-list",
+          "source": "task contract acceptance_criteria.T3[0]",
+          "requirement": "Finding JSON lists the most atypical songs with distinguishing audio characteristics.",
+          "status": "present",
+          "evidence_refs": [
+            "$.findings.most_atypical_songs"
+          ],
+          "details": "Five songs listed with anomaly_score and distinguishing_characteristics.",
+          "required_action": ""
+        },
+        {
+          "criterion_id": "T3-AC1-per-song-conclusion",
+          "source": "task contract acceptance_criteria.T3[0]",
+          "requirement": "Finding JSON contains a conclusion on distinct musical profile versus data-quality issue for each flagged song.",
+          "status": "incomplete",
+          "evidence_refs": [
+            "$.findings.per_song_conclusions_summary",
+            "$.checks[2]"
+          ],
+          "details": "The supplied result only provides a summary string claiming 648 per-song conclusions are embedded in the finding file. The actual per-song conclusion entries are not present in the supplied result JSON, so the reviewer cannot confirm the required per-flagged-song conclusions are reported. A self-reported check is not independent verification.",
+          "required_action": ""
+        },
+        {
+          "criterion_id": "T3-AC2-missing-handling",
+          "source": "task contract acceptance_criteria.T3[1]",
+          "requirement": "Finding JSON reports how missing key/mode values and implausible audio values were handled and whether flagged songs coincide with missing or implausible audio values.",
+          "status": "present",
+          "evidence_refs": [
+            "$.findings.key_mode_handling",
+            "$.findings.data_quality"
+          ],
+          "details": "Reports key_missing_count 95, mode_missing_count 0, exclusion from numeric matrix with flags, no silent imputation; flagged_key_missing 60; implausible counts all zero; any_implausible false.",
+          "required_action": ""
+        },
+        {
+          "criterion_id": "T3-AC3-platform-comparison",
+          "source": "task contract acceptance_criteria.T3[2]",
+          "requirement": "Finding JSON compares platform playlist/chart and stream metrics of flagged songs against the rest of the dataset and reports the comparison results.",
+          "status": "present",
+          "evidence_refs": [
+            "$.findings.platform_comparison"
+          ],
+          "details": "Reports flagged vs rest medians and counts for streams and platform metrics.",
+          "required_action": ""
+        },
+        {
+          "criterion_id": "T3-AC4-evidence-artifacts",
+          "source": "task contract acceptance_criteria.T3[3]",
+          "requirement": "Evidence artifacts R6_T3_E01 and R6_T3_E02 are written under output/runs/spotify_plan_01/evidence/R6_T3/ with the declared columns.",
+          "status": "present",
+          "evidence_refs": [
+            "$.evidence_artifacts[0]",
+            "$.evidence_artifacts[1]"
+          ],
+          "details": "Both artifacts referenced with matching paths, formats, and required columns; deterministic evidence validation reports valid=true and no issues.",
+          "required_action": ""
+        },
+        {
+          "criterion_id": "T3-AC5-evidence-refs-limitations",
+          "source": "task contract acceptance_criteria.T3[4]",
+          "requirement": "Finding JSON references the evidence artifact paths and states limitations of the multivariate method used.",
+          "status": "present",
+          "evidence_refs": [
+            "$.evidence_artifacts",
+            "$.limitations"
+          ],
+          "details": "Both artifact paths referenced; limitations state the scorer is robust z-score Euclidean norm rather than full Mahalanobis, threshold sensitivity, categorical exclusion, and missing-row exclusion.",
+          "required_action": ""
+        },
+        {
+          "criterion_id": "T3-return-value",
+          "source": "task prompt RETURN VALUE",
+          "requirement": "Return JSON with responsibility_id, task_id, status, findings, evidence, evidence_artifacts, checks, execution, artifacts, limitations, errors.",
+          "status": "present",
+          "evidence_refs": [
+            "$.responsibility_id",
+            "$.task_id",
+            "$.status",
+            "$.findings",
+            "$.evidence",
+            "$.evidence_artifacts",
+            "$.checks",
+            "$.execution",
+            "$.artifacts",
+            "$.limitations",
+            "$.errors"
+          ],
+          "details": "All required top-level fields present.",
+          "required_action": ""
+        },
+        {
+          "criterion_id": "T3-identity",
+          "source": "common rule / deterministic pre-check",
+          "requirement": "Result identifies responsibility R6 and task T3.",
+          "status": "present",
+          "evidence_refs": [
+            "$.responsibility_id",
+            "$.task_id"
+          ],
+          "details": "Matches; deterministic identity_issues empty.",
+          "required_action": ""
+        },
+        {
+          "criterion_id": "T3-data-outputs",
+          "source": "contract data_outputs",
+          "requirement": "If data_outputs has entries for T3, require processed_datasets reporting.",
+          "status": "not_applicable",
+          "evidence_refs": [],
+          "details": "data_outputs is empty for T3.",
+          "required_action": ""
+        },
+        {
+          "criterion_id": "T3-no-raw-writes",
+          "source": "common rule",
+          "requirement": "No writes to data/raw/.",
+          "status": "present",
+          "evidence_refs": [
+            "$.artifacts",
+            "$.execution.files_created",
+            "$.execution.files_modified"
+          ],
+          "details": "Reported artifacts and file changes do not include data/raw/ paths.",
+          "required_action": ""
+        },
+        {
+          "criterion_id": "T3-no-tests",
+          "source": "common rule",
+          "requirement": "Do not create unit-test files or test directories.",
+          "status": "ambiguous",
+          "evidence_refs": [
+            "$.changed_files",
+            "$.checks[5]"
+          ],
+          "details": "changed_files lists verify_t3_tmp.py, and checks[5] claims it was deleted. The result does not clearly state whether any test file remains; this is a minor ambiguity, not a core deliverable gap.",
+          "required_action": ""
+        }
+      ],
+      "missing_items": [
+        "Per-flagged-song conclusion entries (distinct musical profile vs data-quality issue) are not present in the supplied result JSON; only a summary string claims they are embedded in the finding file."
+      ],
+      "deferred_global_requirements": [
+        "All four task findings R6_T1.json through R6_T4.json written when responsibility runs without task filter.",
+        "No task writes to another task's finding or evidence paths.",
+        "All evidence artifacts match declared format and required columns across tasks.",
+        "Pipeline accepts --run-id, --responsibility-id, --task-id and is the reproducible entry point.",
+        "Numeric parsing flags for streams, in_deezer_playlists, in_shazam_charts reused consistently across tasks via data_loader."
+      ],
+      "repair_instructions": [
+        "Include the per-flagged-song conclusions directly in the returned result JSON (e.g., a findings.per_song_conclusions array with track_name, artist, anomaly_score, driver_summary, conclusion, rationale for each of the 648 flagged songs), rather than only a summary string claiming they are embedded in the finding file.",
+        "Clarify the status of verify_t3_tmp.py: state explicitly that no test files or test directories remain in the workspace, or remove the reference if it was never created."
+      ],
+      "review_errors": [],
+      "independent_code_verification": false,
+      "independent_numeric_verification": false
+    },
+    {
+      "review_type": "requirements_coverage_only",
+      "task_ref": {
+        "run_id": "spotify_plan_01",
+        "responsibility_id": "R6",
+        "task_id": "T3"
+      },
+      "review_status": "needs_changes",
+      "summary": "The supplied result is not a valid T3 result envelope. It is a repair-run wrapper (task/requirements/approach/decision/tool_name/status/changed_files) that terminated at max_iterations_reached with a non-JSON final output. It contains no findings, no evidence_artifacts array, no checks, no execution metadata, and no limitations. The deterministic pre-checks confirm evidence_artifacts is not a JSON array and neither R6_T3_E01 nor R6_T3_E02 is referenced. All T3 acceptance criteria are therefore missing or incomplete in the supplied result.",
+      "expected_deliverables": [
+        {
+          "name": "Finding JSON R6_T3.json",
+          "requirement": "Compact finding JSON at output/runs/spotify_plan_01/findings/R6_T3.json with anomaly count, atypical songs with characteristics, per-song conclusions, key/mode and implausible-value handling, platform/stream comparison, evidence references, and limitations.",
+          "status": "missing",
+          "evidence_refs": [
+            "$.findings",
+            "$.status"
+          ],
+          "details": "The supplied result contains no findings object; it is a repair-run wrapper with status max_iterations_reached and no reported finding content."
+        },
+        {
+          "name": "Evidence artifact R6_T3_E01",
+          "requirement": "CSV at output/runs/spotify_plan_01/evidence/R6_T3/audio_anomaly_scores.csv with columns track_name, artist, anomaly_score, anomaly_flag, key_missing, mode_missing, audio_features_used; full coverage; deterministic ordering.",
+          "status": "missing",
+          "evidence_refs": [
+            "$.evidence_artifacts"
+          ],
+          "details": "No evidence_artifacts array is present in the supplied result; deterministic validation reports invalid_evidence_artifacts_field and missing_reference for R6_T3_E01."
+        },
+        {
+          "name": "Evidence artifact R6_T3_E02",
+          "requirement": "CSV at output/runs/spotify_plan_01/evidence/R6_T3/flagged_song_audio_platform_comparison.csv with columns track_name, artist, audio_feature, flagged_value, rest_median, rest_iqr, streams, spotify_playlists, apple_playlists, deezer_charts, shazam_charts; full coverage; deterministic ordering.",
+          "status": "missing",
+          "evidence_refs": [
+            "$.evidence_artifacts"
+          ],
+          "details": "No evidence_artifacts array is present in the supplied result; deterministic validation reports missing_reference for R6_T3_E02."
+        }
+      ],
+      "criteria": [
+        {
+          "criterion_id": "T3-AC1-count",
+          "source": "task contract acceptance_criteria.T3[0]",
+          "requirement": "Finding JSON reports the number of songs flagged as multivariate audio anomalies.",
+          "status": "missing",
+          "evidence_refs": [
+            "$.findings"
+          ],
+          "details": "No findings object supplied; the result is a repair-run wrapper.",
+          "required_action": "Report n_flagged_anomalies and n_songs_scored in findings."
+        },
+        {
+          "criterion_id": "T3-AC1-atypical-list",
+          "source": "task contract acceptance_criteria.T3[0]",
+          "requirement": "Finding JSON lists the most atypical songs with distinguishing audio characteristics.",
+          "status": "missing",
+          "evidence_refs": [
+            "$.findings"
+          ],
+          "details": "No atypical-song list supplied.",
+          "required_action": "Include findings.most_atypical_songs with track_name, artist, anomaly_score, and distinguishing characteristics."
+        },
+        {
+          "criterion_id": "T3-AC1-per-song-conclusion",
+          "source": "task contract acceptance_criteria.T3[0]",
+          "requirement": "Finding JSON contains a conclusion on distinct musical profile versus data-quality issue for each flagged song.",
+          "status": "missing",
+          "evidence_refs": [
+            "$.findings"
+          ],
+          "details": "No per-song conclusions supplied in the result.",
+          "required_action": "Include findings.per_song_conclusions (or equivalent) with per-flagged-song conclusion entries."
+        },
+        {
+          "criterion_id": "T3-AC2-missing-handling",
+          "source": "task contract acceptance_criteria.T3[1]",
+          "requirement": "Finding JSON reports how missing key/mode values and implausible audio values were handled and whether flagged songs coincide with missing or implausible audio values.",
+          "status": "missing",
+          "evidence_refs": [
+            "$.findings"
+          ],
+          "details": "No key/mode handling or data-quality coincidence reporting supplied.",
+          "required_action": "Report key/mode missing counts, handling approach, implausible-value counts, and coincidence with flagged songs."
+        },
+        {
+          "criterion_id": "T3-AC3-platform-comparison",
+          "source": "task contract acceptance_criteria.T3[2]",
+          "requirement": "Finding JSON compares platform playlist/chart and stream metrics of flagged songs against the rest of the dataset and reports the comparison results.",
+          "status": "missing",
+          "evidence_refs": [
+            "$.findings"
+          ],
+          "details": "No platform/stream comparison supplied.",
+          "required_action": "Report flagged-vs-rest comparison for streams and platform playlist/chart metrics."
+        },
+        {
+          "criterion_id": "T3-AC4-evidence-artifacts",
+          "source": "task contract acceptance_criteria.T3[3]",
+          "requirement": "Evidence artifacts R6_T3_E01 and R6_T3_E02 are written under output/runs/spotify_plan_01/evidence/R6_T3/ with the declared columns.",
+          "status": "missing",
+          "evidence_refs": [
+            "$.evidence_artifacts"
+          ],
+          "details": "Deterministic validation reports evidence_artifacts is not a JSON array and both required artifacts are unreferenced.",
+          "required_action": "Provide evidence_artifacts as a JSON array with entries for R6_T3_E01 and R6_T3_E02 including artifact_id, path, format, description, columns, record_count, and purpose."
+        },
+        {
+          "criterion_id": "T3-AC5-evidence-refs-limitations",
+          "source": "task contract acceptance_criteria.T3[4]",
+          "requirement": "Finding JSON references the evidence artifact paths and states limitations of the multivariate method used.",
+          "status": "missing",
+          "evidence_refs": [
+            "$.evidence_artifacts",
+            "$.limitations"
+          ],
+          "details": "No evidence references and no limitations supplied.",
+          "required_action": "Reference both artifact paths and state limitations of the multivariate method."
+        },
+        {
+          "criterion_id": "T3-return-value",
+          "source": "task prompt RETURN VALUE",
+          "requirement": "Return JSON with responsibility_id, task_id, status, findings, evidence, evidence_artifacts, checks, execution, artifacts, limitations, errors.",
+          "status": "missing",
+          "evidence_refs": [
+            "$.status",
+            "$.changed_files"
+          ],
+          "details": "The supplied object is a repair-run wrapper (task/requirements/approach/decision/tool_name/status/changed_files) with status max_iterations_reached; none of the required return-value fields are present.",
+          "required_action": "Return one complete JSON object matching the original T3 RETURN VALUE schema, not a repair-run wrapper."
+        },
+        {
+          "criterion_id": "T3-identity",
+          "source": "common rule / deterministic pre-check",
+          "requirement": "Result identifies responsibility R6 and task T3.",
+          "status": "missing",
+          "evidence_refs": [
+            "$.responsibility_id",
+            "$.task_id"
+          ],
+          "details": "No responsibility_id or task_id fields in the supplied result; deterministic identity_issues is empty only because the fields are absent.",
+          "required_action": "Include responsibility_id \"R6\" and task_id \"T3\" in the returned result."
+        },
+        {
+          "criterion_id": "T3-data-outputs",
+          "source": "contract data_outputs",
+          "requirement": "If data_outputs has entries for T3, require processed_datasets reporting.",
+          "status": "not_applicable",
+          "evidence_refs": [],
+          "details": "data_outputs is empty for T3.",
+          "required_action": ""
+        },
+        {
+          "criterion_id": "T3-no-raw-writes",
+          "source": "common rule",
+          "requirement": "No writes to data/raw/.",
+          "status": "ambiguous",
+          "evidence_refs": [
+            "$.changed_files"
+          ],
+          "details": "changed_files lists only extract_t3_conclusions.py; no data/raw/ path is reported, but the result does not report artifacts or execution metadata to confirm.",
+          "required_action": "Report artifacts and execution.files_created/files_modified so raw-write status is explicit."
+        },
+        {
+          "criterion_id": "T3-no-tests",
+          "source": "common rule",
+          "requirement": "Do not create unit-test files or test directories.",
+          "status": "ambiguous",
+          "evidence_refs": [
+            "$.changed_files"
+          ],
+          "details": "changed_files lists extract_t3_conclusions.py, a helper script; the result does not state whether any test files or test directories remain.",
+          "required_action": "State explicitly that no test files or test directories remain, and remove or account for helper scripts."
+        }
+      ],
+      "missing_items": [
+        "Complete T3 result envelope: responsibility_id, task_id, status, findings, evidence, evidence_artifacts, checks, execution, artifacts, limitations, errors.",
+        "Number of songs flagged as multivariate audio anomalies and number scored.",
+        "List of most atypical songs with distinguishing audio characteristics.",
+        "Per-flagged-song conclusion (distinct musical profile vs data-quality issue).",
+        "Reporting of key/mode missing handling and implausible audio value handling, with coincidence counts for flagged songs.",
+        "Comparison of flagged songs' platform playlist/chart and stream metrics against the rest of the dataset.",
+        "evidence_artifacts JSON array referencing R6_T3_E01 and R6_T3_E02 with artifact_id, path, format, description, columns, record_count, and purpose.",
+        "Limitations of the multivariate method used.",
+        "Execution metadata (exit_code, files_created, files_modified, functions_added, functions_reused) and checks array.",
+        "Required evidence artifact <unknown>: invalid_evidence_artifacts_field. Coding result evidence_artifacts must be a JSON array.",
+        "Required evidence artifact R6_T3_E01: missing_reference. The finding does not reference the evidence artifact declared by the responsibility contract.",
+        "Required evidence artifact R6_T3_E02: missing_reference. The finding does not reference the evidence artifact declared by the responsibility contract."
+      ],
+      "deferred_global_requirements": [
+        "All four task findings R6_T1.json through R6_T4.json written when responsibility runs without task filter.",
+        "No task writes to another task's finding or evidence paths.",
+        "All evidence artifacts match declared format and required columns across tasks.",
+        "Pipeline accepts --run-id, --responsibility-id, --task-id and is the reproducible entry point.",
+        "Numeric parsing flags for streams, in_deezer_playlists, in_shazam_charts reused consistently across tasks via data_loader."
+      ],
+      "repair_instructions": [
+        "Return one complete JSON object matching the original T3 RETURN VALUE schema (responsibility_id, task_id, status, findings, evidence, evidence_artifacts, checks, execution, artifacts, limitations, errors). Do not return a repair-run wrapper or a nested JSON string.",
+        "Include findings.n_flagged_anomalies and findings.n_songs_scored.",
+        "Include findings.most_atypical_songs with track_name, artist, anomaly_score, and distinguishing audio characteristics.",
+        "Include per-flagged-song conclusions (e.g., findings.per_song_conclusions) with track_name, artist, anomaly_score, driver_summary, conclusion, and rationale for each flagged song.",
+        "Report key/mode missing counts and handling, implausible audio value counts, and whether flagged songs coincide with missing or implausible audio values.",
+        "Report flagged-vs-rest comparison for streams and platform playlist/chart metrics.",
+        "Provide evidence_artifacts as a JSON array with entries for R6_T3_E01 (output/runs/spotify_plan_01/evidence/R6_T3/audio_anomaly_scores.csv) and R6_T3_E02 (output/runs/spotify_plan_01/evidence/R6_T3/flagged_song_audio_platform_comparison.csv), each with artifact_id, path, format, description, columns matching the contract, record_count, and purpose.",
+        "State limitations of the multivariate method used.",
+        "Include execution metadata (exit_code, files_created, files_modified, functions_added, functions_reused) and a checks array reflecting actual execution results.",
+        "State explicitly that no test files or test directories remain, and account for or remove helper scripts such as extract_t3_conclusions.py.",
+        "Resolve this deterministic application check: Required evidence artifact <unknown>: invalid_evidence_artifacts_field. Coding result evidence_artifacts must be a JSON array.",
+        "Resolve this deterministic application check: Required evidence artifact R6_T3_E01: missing_reference. The finding does not reference the evidence artifact declared by the responsibility contract.",
+        "Resolve this deterministic application check: Required evidence artifact R6_T3_E02: missing_reference. The finding does not reference the evidence artifact declared by the responsibility contract."
+      ],
+      "review_errors": [],
+      "independent_code_verification": false,
+      "independent_numeric_verification": false
+    },
+    {
+      "review_type": "requirements_coverage_only",
+      "task_ref": {
+        "run_id": "spotify_plan_01",
+        "responsibility_id": "R6",
+        "task_id": "T3"
+      },
+      "review_status": "needs_changes",
+      "summary": "The supplied result is again not a valid T3 result envelope. It is a repair-run wrapper (task/requirements/approach/decision/tool_name/status/changed_files) that terminated at max_iterations_reached with a non-JSON final output. It contains no findings, no evidence_artifacts array, no checks, no execution metadata, and no limitations. The deterministic pre-checks confirm evidence_artifacts is not a JSON array and neither R6_T3_E01 nor R6_T3_E02 is referenced. All T3 acceptance criteria are missing or incomplete in the supplied result.",
+      "expected_deliverables": [
+        {
+          "name": "Finding JSON R6_T3.json",
+          "requirement": "Compact finding JSON at output/runs/spotify_plan_01/findings/R6_T3.json with anomaly count, atypical songs with characteristics, per-song conclusions, key/mode and implausible-value handling, platform/stream comparison, evidence references, and limitations.",
+          "status": "missing",
+          "evidence_refs": [
+            "$.findings",
+            "$.status"
+          ],
+          "details": "The supplied result contains no findings object; it is a repair-run wrapper with status max_iterations_reached and no reported finding content."
+        },
+        {
+          "name": "Evidence artifact R6_T3_E01",
+          "requirement": "CSV at output/runs/spotify_plan_01/evidence/R6_T3/audio_anomaly_scores.csv with columns track_name, artist, anomaly_score, anomaly_flag, key_missing, mode_missing, audio_features_used; full coverage; deterministic ordering.",
+          "status": "missing",
+          "evidence_refs": [
+            "$.evidence_artifacts"
+          ],
+          "details": "No evidence_artifacts array is present in the supplied result; deterministic validation reports invalid_evidence_artifacts_field and missing_reference for R6_T3_E01."
+        },
+        {
+          "name": "Evidence artifact R6_T3_E02",
+          "requirement": "CSV at output/runs/spotify_plan_01/evidence/R6_T3/flagged_song_audio_platform_comparison.csv with columns track_name, artist, audio_feature, flagged_value, rest_median, rest_iqr, streams, spotify_playlists, apple_playlists, deezer_charts, shazam_charts; full coverage; deterministic ordering.",
+          "status": "missing",
+          "evidence_refs": [
+            "$.evidence_artifacts"
+          ],
+          "details": "No evidence_artifacts array is present in the supplied result; deterministic validation reports missing_reference for R6_T3_E02."
+        }
+      ],
+      "criteria": [
+        {
+          "criterion_id": "T3-AC1-count",
+          "source": "task contract acceptance_criteria.T3[0]",
+          "requirement": "Finding JSON reports the number of songs flagged as multivariate audio anomalies.",
+          "status": "missing",
+          "evidence_refs": [
+            "$.findings"
+          ],
+          "details": "No findings object supplied; the result is a repair-run wrapper.",
+          "required_action": "Report n_flagged_anomalies and n_songs_scored in findings."
+        },
+        {
+          "criterion_id": "T3-AC1-atypical-list",
+          "source": "task contract acceptance_criteria.T3[0]",
+          "requirement": "Finding JSON lists the most atypical songs with distinguishing audio characteristics.",
+          "status": "missing",
+          "evidence_refs": [
+            "$.findings"
+          ],
+          "details": "No atypical-song list supplied.",
+          "required_action": "Include findings.most_atypical_songs with track_name, artist, anomaly_score, and distinguishing characteristics."
+        },
+        {
+          "criterion_id": "T3-AC1-per-song-conclusion",
+          "source": "task contract acceptance_criteria.T3[0]",
+          "requirement": "Finding JSON contains a conclusion on distinct musical profile versus data-quality issue for each flagged song.",
+          "status": "missing",
+          "evidence_refs": [
+            "$.findings"
+          ],
+          "details": "No per-song conclusions supplied in the result.",
+          "required_action": "Include findings.per_song_conclusions (or equivalent) with per-flagged-song conclusion entries."
+        },
+        {
+          "criterion_id": "T3-AC2-missing-handling",
+          "source": "task contract acceptance_criteria.T3[1]",
+          "requirement": "Finding JSON reports how missing key/mode values and implausible audio values were handled and whether flagged songs coincide with missing or implausible audio values.",
+          "status": "missing",
+          "evidence_refs": [
+            "$.findings"
+          ],
+          "details": "No key/mode handling or data-quality coincidence reporting supplied.",
+          "required_action": "Report key/mode missing counts, handling approach, implausible-value counts, and coincidence with flagged songs."
+        },
+        {
+          "criterion_id": "T3-AC3-platform-comparison",
+          "source": "task contract acceptance_criteria.T3[2]",
+          "requirement": "Finding JSON compares platform playlist/chart and stream metrics of flagged songs against the rest of the dataset and reports the comparison results.",
+          "status": "missing",
+          "evidence_refs": [
+            "$.findings"
+          ],
+          "details": "No platform/stream comparison supplied.",
+          "required_action": "Report flagged-vs-rest comparison for streams and platform playlist/chart metrics."
+        },
+        {
+          "criterion_id": "T3-AC4-evidence-artifacts",
+          "source": "task contract acceptance_criteria.T3[3]",
+          "requirement": "Evidence artifacts R6_T3_E01 and R6_T3_E02 are written under output/runs/spotify_plan_01/evidence/R6_T3/ with the declared columns.",
+          "status": "missing",
+          "evidence_refs": [
+            "$.evidence_artifacts"
+          ],
+          "details": "Deterministic validation reports evidence_artifacts is not a JSON array and both required artifacts are unreferenced.",
+          "required_action": "Provide evidence_artifacts as a JSON array with entries for R6_T3_E01 and R6_T3_E02 including artifact_id, path, format, description, columns, record_count, and purpose."
+        },
+        {
+          "criterion_id": "T3-AC5-evidence-refs-limitations",
+          "source": "task contract acceptance_criteria.T3[4]",
+          "requirement": "Finding JSON references the evidence artifact paths and states limitations of the multivariate method used.",
+          "status": "missing",
+          "evidence_refs": [
+            "$.evidence_artifacts",
+            "$.limitations"
+          ],
+          "details": "No evidence references and no limitations supplied.",
+          "required_action": "Reference both artifact paths and state limitations of the multivariate method."
+        },
+        {
+          "criterion_id": "T3-return-value",
+          "source": "task prompt RETURN VALUE",
+          "requirement": "Return JSON with responsibility_id, task_id, status, findings, evidence, evidence_artifacts, checks, execution, artifacts, limitations, errors.",
+          "status": "missing",
+          "evidence_refs": [
+            "$.status",
+            "$.changed_files"
+          ],
+          "details": "The supplied object is a repair-run wrapper (task/requirements/approach/decision/tool_name/status/changed_files) with status max_iterations_reached; none of the required return-value fields are present.",
+          "required_action": "Return one complete JSON object matching the original T3 RETURN VALUE schema, not a repair-run wrapper."
+        },
+        {
+          "criterion_id": "T3-identity",
+          "source": "common rule / deterministic pre-check",
+          "requirement": "Result identifies responsibility R6 and task T3.",
+          "status": "missing",
+          "evidence_refs": [
+            "$.responsibility_id",
+            "$.task_id"
+          ],
+          "details": "No responsibility_id or task_id fields in the supplied result; deterministic identity_issues is empty only because the fields are absent.",
+          "required_action": "Include responsibility_id \"R6\" and task_id \"T3\" in the returned result."
+        },
+        {
+          "criterion_id": "T3-data-outputs",
+          "source": "contract data_outputs",
+          "requirement": "If data_outputs has entries for T3, require processed_datasets reporting.",
+          "status": "not_applicable",
+          "evidence_refs": [],
+          "details": "data_outputs is empty for T3.",
+          "required_action": ""
+        },
+        {
+          "criterion_id": "T3-no-raw-writes",
+          "source": "common rule",
+          "requirement": "No writes to data/raw/.",
+          "status": "ambiguous",
+          "evidence_refs": [
+            "$.changed_files"
+          ],
+          "details": "changed_files lists only helper scripts (assemble_t3_result.py, build_final_t3.py, compact_final_t3.py, extract_t3_conclusions.py, verify_t3_final.py); no data/raw/ path is reported, but the result does not report artifacts or execution metadata to confirm.",
+          "required_action": "Report artifacts and execution.files_created/files_modified so raw-write status is explicit."
+        },
+        {
+          "criterion_id": "T3-no-tests",
+          "source": "common rule",
+          "requirement": "Do not create unit-test files or test directories.",
+          "status": "ambiguous",
+          "evidence_refs": [
+            "$.changed_files"
+          ],
+          "details": "changed_files lists multiple helper scripts (assemble_t3_result.py, build_final_t3.py, compact_final_t3.py, extract_t3_conclusions.py, verify_t3_final.py); the result does not state whether any test files or test directories remain.",
+          "required_action": "State explicitly that no test files or test directories remain, and remove or account for helper scripts."
+        }
+      ],
+      "missing_items": [
+        "Complete T3 result envelope: responsibility_id, task_id, status, findings, evidence, evidence_artifacts, checks, execution, artifacts, limitations, errors.",
+        "Number of songs flagged as multivariate audio anomalies and number scored.",
+        "List of most atypical songs with distinguishing audio characteristics.",
+        "Per-flagged-song conclusion (distinct musical profile vs data-quality issue).",
+        "Reporting of key/mode missing handling and implausible audio value handling, with coincidence counts for flagged songs.",
+        "Comparison of flagged songs' platform playlist/chart and stream metrics against the rest of the dataset.",
+        "evidence_artifacts JSON array referencing R6_T3_E01 and R6_T3_E02 with artifact_id, path, format, description, columns, record_count, and purpose.",
+        "Limitations of the multivariate method used.",
+        "Execution metadata (exit_code, files_created, files_modified, functions_added, functions_reused) and checks array.",
+        "Required evidence artifact <unknown>: invalid_evidence_artifacts_field. Coding result evidence_artifacts must be a JSON array.",
+        "Required evidence artifact R6_T3_E01: missing_reference. The finding does not reference the evidence artifact declared by the responsibility contract.",
+        "Required evidence artifact R6_T3_E02: missing_reference. The finding does not reference the evidence artifact declared by the responsibility contract."
+      ],
+      "deferred_global_requirements": [
+        "All four task findings R6_T1.json through R6_T4.json written when responsibility runs without task filter.",
+        "No task writes to another task's finding or evidence paths.",
+        "All evidence artifacts match declared format and required columns across tasks.",
+        "Pipeline accepts --run-id, --responsibility-id, --task-id and is the reproducible entry point.",
+        "Numeric parsing flags for streams, in_deezer_playlists, in_shazam_charts reused consistently across tasks via data_loader."
+      ],
+      "repair_instructions": [
+        "Return one complete JSON object matching the original T3 RETURN VALUE schema (responsibility_id, task_id, status, findings, evidence, evidence_artifacts, checks, execution, artifacts, limitations, errors). Do not return a repair-run wrapper or a nested JSON string.",
+        "Include findings.n_flagged_anomalies and findings.n_songs_scored.",
+        "Include findings.most_atypical_songs with track_name, artist, anomaly_score, and distinguishing audio characteristics.",
+        "Include per-flagged-song conclusions (e.g., findings.per_song_conclusions) with track_name, artist, anomaly_score, driver_summary, conclusion, and rationale for each flagged song.",
+        "Report key/mode missing counts and handling, implausible audio value counts, and whether flagged songs coincide with missing or implausible audio values.",
+        "Report flagged-vs-rest comparison for streams and platform playlist/chart metrics.",
+        "Provide evidence_artifacts as a JSON array with entries for R6_T3_E01 (output/runs/spotify_plan_01/evidence/R6_T3/audio_anomaly_scores.csv) and R6_T3_E02 (output/runs/spotify_plan_01/evidence/R6_T3/flagged_song_audio_platform_comparison.csv), each with artifact_id, path, format, description, columns matching the contract, record_count, and purpose.",
+        "State limitations of the multivariate method used.",
+        "Include execution metadata (exit_code, files_created, files_modified, functions_added, functions_reused) and a checks array reflecting actual execution results.",
+        "State explicitly that no test files or test directories remain, and account for or remove helper scripts such as assemble_t3_result.py, build_final_t3.py, compact_final_t3.py, extract_t3_conclusions.py, and verify_t3_final.py.",
+        "Resolve this deterministic application check: Required evidence artifact <unknown>: invalid_evidence_artifacts_field. Coding result evidence_artifacts must be a JSON array.",
+        "Resolve this deterministic application check: Required evidence artifact R6_T3_E01: missing_reference. The finding does not reference the evidence artifact declared by the responsibility contract.",
+        "Resolve this deterministic application check: Required evidence artifact R6_T3_E02: missing_reference. The finding does not reference the evidence artifact declared by the responsibility contract."
+      ],
+      "review_errors": [],
+      "independent_code_verification": false,
+      "independent_numeric_verification": false
+    }
+  ],
+  "repair_attempts": 5,
+  "review_generation_error": false,
+  "orchestration_error": "",
+  "evidence_validation": {
+    "responsibility_id": "R6",
+    "task_id": "T3",
+    "run_id": "spotify_plan_01",
+    "evidence_dir": "output/runs/spotify_plan_01/evidence/R6_T3",
+    "declared_artifact_count": 2,
+    "referenced_artifact_count": 0,
+    "issues": [
+      {
+        "artifact_id": "",
+        "path": "",
+        "required": true,
+        "kind": "invalid_evidence_artifacts_field",
+        "detail": "Coding result evidence_artifacts must be a JSON array."
+      },
+      {
+        "artifact_id": "R6_T3_E01",
+        "path": "output/runs/spotify_plan_01/evidence/R6_T3/audio_anomaly_scores.csv",
+        "required": true,
+        "kind": "missing_reference",
+        "detail": "The finding does not reference the evidence artifact declared by the responsibility contract."
+      },
+      {
+        "artifact_id": "R6_T3_E02",
+        "path": "output/runs/spotify_plan_01/evidence/R6_T3/flagged_song_audio_platform_comparison.csv",
+        "required": true,
+        "kind": "missing_reference",
+        "detail": "The finding does not reference the evidence artifact declared by the responsibility contract."
+      }
+    ],
+    "required_issues": [
+      {
+        "artifact_id": "",
+        "path": "",
+        "required": true,
+        "kind": "invalid_evidence_artifacts_field",
+        "detail": "Coding result evidence_artifacts must be a JSON array."
+      },
+      {
+        "artifact_id": "R6_T3_E01",
+        "path": "output/runs/spotify_plan_01/evidence/R6_T3/audio_anomaly_scores.csv",
+        "required": true,
+        "kind": "missing_reference",
+        "detail": "The finding does not reference the evidence artifact declared by the responsibility contract."
+      },
+      {
+        "artifact_id": "R6_T3_E02",
+        "path": "output/runs/spotify_plan_01/evidence/R6_T3/flagged_song_audio_platform_comparison.csv",
+        "required": true,
+        "kind": "missing_reference",
+        "detail": "The finding does not reference the evidence artifact declared by the responsibility contract."
+      }
+    ],
+    "valid": false,
+    "required_valid": false
+  },
+  "evidence_validation_artifact": "output/runs/spotify_plan_01/reviews/R6_T3_evidence_validation.json",
+  "independent_code_verification": false,
+  "independent_numeric_verification": false,
+  "independent_evidence_verification": false
+}

@@ -1,0 +1,1078 @@
+{
+  "task_ref": {
+    "run_id": "spotify_plan_01",
+    "responsibility_id": "R4",
+    "task_id": "T1"
+  },
+  "prompt_source": "cto_generated",
+  "prompt_artifact": ".agent/prompts/spotify_plan_01/R4_T1.txt",
+  "ready_to_proceed": true,
+  "final_review": {
+    "review_type": "requirements_coverage_only",
+    "task_ref": {
+      "run_id": "spotify_plan_01",
+      "responsibility_id": "R4",
+      "task_id": "T1"
+    },
+    "review_status": "coverage_complete",
+    "summary": "The T1 result reports all required deliverables: numeric conversion of streams, in_deezer_playlists, and in_shazam_charts with missing values preserved and a conversion-failure record; a candidate engagement variable table covering all eight platform fields with unit, observed min/max, zero count, missing count, and comparability note; explicit scale-difference references (in_spotify_playlists max vs in_apple_playlists max vs in_deezer_charts max); a processed dataset at a transformation-descriptive path; and a compact finding JSON referencing the declared evidence artifacts. Deterministic pre-checks report no identity or evidence-artifact issues, and the evidence validation report is valid. No data_outputs entries are declared for T1, so processed_datasets reporting is not applicable. Global criteria that depend on T2-T4 are deferred.",
+    "expected_deliverables": [
+      {
+        "name": "Numeric conversion of streams, in_deezer_playlists, in_shazam_charts with missing preserved",
+        "requirement": "Convert the three string fields to numeric dtype preserving missing values (not coerced to zero) and document every conversion failure.",
+        "status": "present",
+        "evidence_refs": [
+          "$.findings.converted_fields",
+          "$.findings.conversion_summary",
+          "$.findings.conversion_failure_total",
+          "$.findings.exceptions"
+        ],
+        "details": "Result reports float64 dtypes, missing counts (streams=1, in_shazam_charts=50), and a conversion-failure total of 1 with per-column failure counts."
+      },
+      {
+        "name": "Conversion-failure record (R4_T1_E01)",
+        "requirement": "Complete list of every value that failed numeric conversion with column, raw_value, occurrence_count.",
+        "status": "present",
+        "evidence_refs": [
+          "$.findings.evidence_artifacts[0]",
+          "$.evidence_artifacts[0]"
+        ],
+        "details": "E01 declared with required columns and record_count=1; deterministic evidence validation reports no issues."
+      },
+      {
+        "name": "Candidate engagement variable table (R4_T1_E02)",
+        "requirement": "Table covering all eight platform fields with unit, observed_min, observed_max, zero_count, missing_count, comparability_note.",
+        "status": "present",
+        "evidence_refs": [
+          "$.findings.candidate_engagement_variable_table",
+          "$.findings.evidence_artifacts[1]"
+        ],
+        "details": "All eight variables reported inline with all required fields; E02 declared with required columns and record_count=8; deterministic validation reports no issues."
+      },
+      {
+        "name": "Platform scale comparability assessment",
+        "requirement": "Comparability conclusion explicitly citing observed scale differences across platforms (e.g., in_spotify_playlists max vs in_apple_playlists max vs in_deezer_charts max).",
+        "status": "present",
+        "evidence_refs": [
+          "$.findings.platform_scale_comparability",
+          "$.findings.candidate_engagement_variable_table[*].comparability_note"
+        ],
+        "details": "Conclusion cites in_spotify_playlists=9974.0, in_apple_playlists=98.0, in_deezer_charts=9.0, in_shazam_charts=1451.0, streams=3703895074.0; composite_built=false."
+      },
+      {
+        "name": "Processed dataset with numeric-converted engagement fields",
+        "requirement": "Write processed dataset to data/processed/ with a transformation-descriptive filename (not the raw filename).",
+        "status": "present",
+        "evidence_refs": [
+          "$.findings.processed_dataset",
+          "$.execution.files_created",
+          "$.artifacts"
+        ],
+        "details": "Reported path data/processed/spotify_songs_platform_engagement_numeric.csv is transformation-descriptive and not the raw filename."
+      },
+      {
+        "name": "Compact task finding JSON at output/runs/spotify_plan_01/findings/R4_T1.json",
+        "requirement": "Finding JSON is compact and references detailed evidence artifacts.",
+        "status": "present",
+        "evidence_refs": [
+          "$.findings.evidence_artifacts",
+          "$.execution.files_created"
+        ],
+        "details": "Finding references E01/E02/E03 and keeps key results inline; exhaustive lists moved to evidence artifacts."
+      },
+      {
+        "name": "Optional PNG artifact (R4_T1_E03)",
+        "requirement": "Optional visual comparison of observed ranges; create only if plotting library available, otherwise note in limitations.",
+        "status": "present",
+        "evidence_refs": [
+          "$.findings.evidence_artifacts[2]",
+          "$.execution.files_created"
+        ],
+        "details": "E03 declared and listed in files_created; optional artifact, deterministic validation reports no issues."
+      }
+    ],
+    "criteria": [
+      {
+        "criterion_id": "T1-AC1",
+        "source": "task contract acceptance_criteria.T1",
+        "requirement": "streams, in_deezer_playlists, and in_shazam_charts converted to numeric dtype with missing values preserved (not coerced to zero); conversion-failure record lists every failed value with source column and count.",
+        "status": "present",
+        "evidence_refs": [
+          "$.findings.conversion_summary",
+          "$.findings.conversion_failure_total",
+          "$.findings.evidence_artifacts[0]"
+        ],
+        "details": "Reported dtypes float64; missing counts preserved; failure record declared with required columns.",
+        "required_action": ""
+      },
+      {
+        "criterion_id": "T1-AC2",
+        "source": "task contract acceptance_criteria.T1",
+        "requirement": "Candidate engagement variable table covers all eight platform fields with unit, observed min/max, zero count, missing count, and comparability note.",
+        "status": "present",
+        "evidence_refs": [
+          "$.findings.candidate_engagement_variable_table",
+          "$.findings.evidence_artifacts[1]"
+        ],
+        "details": "Eight entries present with all required fields.",
+        "required_action": ""
+      },
+      {
+        "criterion_id": "T1-AC3",
+        "source": "task contract acceptance_criteria.T1",
+        "requirement": "Platform-specific playlist and chart fields retained as separate measures (no composite); comparability note explicitly references observed scale differences.",
+        "status": "present",
+        "evidence_refs": [
+          "$.findings.composite_built",
+          "$.findings.platform_scale_comparability",
+          "$.findings.candidate_engagement_variable_table[*].comparability_note"
+        ],
+        "details": "composite_built=false; notes cite in_spotify_playlists max vs in_apple_playlists max vs in_deezer_charts max.",
+        "required_action": ""
+      },
+      {
+        "criterion_id": "T1-AC4",
+        "source": "task contract acceptance_criteria.T1",
+        "requirement": "Processed dataset with numeric-converted engagement fields written to data/processed/ with transformation-descriptive filename (not raw filename).",
+        "status": "present",
+        "evidence_refs": [
+          "$.findings.processed_dataset",
+          "$.execution.files_created"
+        ],
+        "details": "Reported path data/processed/spotify_songs_platform_engagement_numeric.csv.",
+        "required_action": ""
+      },
+      {
+        "criterion_id": "T1-AC5",
+        "source": "task contract acceptance_criteria.T1",
+        "requirement": "Task finding JSON at output/runs/spotify_plan_01/findings/R4_T1.json is compact and references detailed evidence artifacts.",
+        "status": "present",
+        "evidence_refs": [
+          "$.findings.evidence_artifacts",
+          "$.execution.files_created"
+        ],
+        "details": "Finding references E01/E02/E03 and keeps key results inline.",
+        "required_action": ""
+      },
+      {
+        "criterion_id": "T1-PROMPT-DISCREPANCY",
+        "source": "task prompt",
+        "requirement": "Report discrepancies between profile claims and observed data rather than forcing agreement.",
+        "status": "present",
+        "evidence_refs": [
+          "$.findings.discrepancies_vs_profile_claims"
+        ],
+        "details": "Result reports observed maxima differing from profile claims and confirms in_shazam_charts missing count of 50.",
+        "required_action": ""
+      },
+      {
+        "criterion_id": "T1-PROMPT-RETURN",
+        "source": "task prompt RETURN VALUE",
+        "requirement": "Return JSON with responsibility_id, task_id, status, findings, evidence, evidence_artifacts, checks, execution, artifacts, limitations, errors.",
+        "status": "present",
+        "evidence_refs": [
+          "$.responsibility_id",
+          "$.task_id",
+          "$.status",
+          "$.findings",
+          "$.evidence",
+          "$.evidence_artifacts",
+          "$.checks",
+          "$.execution",
+          "$.artifacts",
+          "$.limitations",
+          "$.errors"
+        ],
+        "details": "All required top-level fields present.",
+        "required_action": ""
+      },
+      {
+        "criterion_id": "T1-PROMPT-EVIDENCE-REFS",
+        "source": "task prompt EVIDENCE ARTIFACTS",
+        "requirement": "Evidence artifact references include artifact_id, path, format, description, columns where applicable, record_count where supplied, and purpose; paths/formats/columns match contract declarations.",
+        "status": "present",
+        "evidence_refs": [
+          "$.findings.evidence_artifacts",
+          "$.evidence_artifacts"
+        ],
+        "details": "E01/E02 include columns and record_count; E03 includes empty columns; paths and formats match contract; deterministic validation reports no issues.",
+        "required_action": ""
+      },
+      {
+        "criterion_id": "T1-IDENTITY",
+        "source": "common rule / deterministic pre-check",
+        "requirement": "Result identifies the correct responsibility and task.",
+        "status": "present",
+        "evidence_refs": [
+          "$.responsibility_id",
+          "$.task_id"
+        ],
+        "details": "responsibility_id=R4, task_id=T1; deterministic identity_issues empty.",
+        "required_action": ""
+      },
+      {
+        "criterion_id": "T1-DATA-OUTPUTS",
+        "source": "contract data_outputs",
+        "requirement": "If contract data_outputs has entries for T1, require processed_datasets reporting with path, source, rows_in, rows_out, columns, transformation.",
+        "status": "not_applicable",
+        "evidence_refs": [],
+        "details": "Contract data_outputs is empty; no processed_datasets reporting required.",
+        "required_action": ""
+      },
+      {
+        "criterion_id": "T1-SCOPE",
+        "source": "task prompt SCOPE LIMITS",
+        "requirement": "Implement only T1; do not implement T2/T3/T4.",
+        "status": "present",
+        "evidence_refs": [
+          "$.execution.functions_added",
+          "$.execution.files_created"
+        ],
+        "details": "Functions added match T1 ownership; no T2/T3/T4 modules reported as created.",
+        "required_action": ""
+      },
+      {
+        "criterion_id": "T1-RAW-READONLY",
+        "source": "common rule",
+        "requirement": "Read raw CSV read-only; do not modify raw files.",
+        "status": "present",
+        "evidence_refs": [
+          "$.findings.dataset.path",
+          "$.execution.files_modified"
+        ],
+        "details": "Raw path reported as input; files_modified lists only the task module, not raw data.",
+        "required_action": ""
+      },
+      {
+        "criterion_id": "T1-PATHS",
+        "source": "common rule",
+        "requirement": "Workspace-relative paths only; no absolute paths or '..'.",
+        "status": "present",
+        "evidence_refs": [
+          "$.artifacts",
+          "$.findings.processed_dataset"
+        ],
+        "details": "All reported paths are workspace-relative.",
+        "required_action": ""
+      }
+    ],
+    "missing_items": [],
+    "deferred_global_requirements": [
+      "All four task findings exist at output/runs/spotify_plan_01/findings/R4_T1.json through R4_T4.json after a full responsibility run (depends on T2-T4).",
+      "Every declared evidence artifact exists at its declared path with declared format and required columns, and none is written outside output/runs/spotify_plan_01/evidence/R4_<task_id>/ (T1 portion validated; full responsibility check deferred).",
+      "Every processed dataset is written under data/processed/ with a transformation-descriptive filename and no code writes to data/raw/ (T1 portion reported; full responsibility check deferred).",
+      "pipeline.py accepts --run-id, --responsibility-id, --task-id and executes only the requested task for a task-scoped run (T1 run reported; full responsibility check deferred).",
+      "No unit-test files or test directories are created, and no source file is named with an opaque responsibility or task ID (full responsibility check deferred).",
+      "The responsibility-local data_loader.py is the single shared loader used by all four task modules, and no responsibility-specific helper is placed in src/common/ (full responsibility check deferred)."
+    ],
+    "repair_instructions": [],
+    "review_errors": [],
+    "independent_code_verification": false,
+    "independent_numeric_verification": false
+  },
+  "review_history": [
+    {
+      "review_type": "requirements_coverage_only",
+      "task_ref": {
+        "run_id": "spotify_plan_01",
+        "responsibility_id": "R4",
+        "task_id": "T1"
+      },
+      "review_status": "needs_changes",
+      "summary": "The T1 result reports most required analytical content (conversion summary, 8-variable candidate table, comparability conclusion, processed dataset path, compact finding). However, the deterministic evidence validation reports that the finding's evidence_artifacts entries are not valid JSON objects and that required artifacts R4_T1_E01 and R4_T1_E02 are not properly referenced. The candidate engagement variable table in the finding also omits the required comparability_note per variable, and the evidence_artifacts references lack required fields (description, columns, purpose). These are report-completeness gaps requiring targeted repair.",
+      "expected_deliverables": [
+        {
+          "name": "Conversion-failure record (R4_T1_E01)",
+          "requirement": "Complete list of every value that failed numeric conversion for streams, in_deezer_playlists, in_shazam_charts with columns column, raw_value, occurrence_count.",
+          "status": "incomplete",
+          "evidence_refs": [
+            "$.findings.conversion_summary",
+            "$.findings.conversion_failure_total",
+            "$.findings.evidence_artifacts[0]"
+          ],
+          "details": "Finding reports conversion failure counts and references E01, but the deterministic evidence validation reports missing_reference for R4_T1_E01 and invalid_reference for evidence_artifacts entries. The reference lacks description, columns, and purpose fields."
+        },
+        {
+          "name": "Candidate engagement variable table (R4_T1_E02)",
+          "requirement": "Full table covering all eight platform fields with variable, unit, observed_min, observed_max, zero_count, missing_count, comparability_note.",
+          "status": "incomplete",
+          "evidence_refs": [
+            "$.findings.candidate_engagement_variable_table",
+            "$.findings.evidence_artifacts[1]"
+          ],
+          "details": "All eight variables are present with unit/min/max/zero/missing, but the per-variable comparability_note field is absent from the finding table. Deterministic validation reports missing_reference for R4_T1_E02 and invalid_reference for the evidence_artifacts entry."
+        },
+        {
+          "name": "Optional scale comparison PNG (R4_T1_E03)",
+          "requirement": "Optional visual comparison of observed ranges across the eight platform engagement fields.",
+          "status": "incomplete",
+          "evidence_refs": [
+            "$.findings.evidence_artifacts[2]"
+          ],
+          "details": "Optional artifact is referenced but the reference lacks description/purpose and the deterministic validation reports invalid_reference for evidence_artifacts entries. Optional, so not failing on its own."
+        },
+        {
+          "name": "Processed dataset path",
+          "requirement": "Processed dataset with numeric-converted engagement fields written to data/processed/ with transformation-descriptive filename.",
+          "status": "present",
+          "evidence_refs": [
+            "$.findings.processed_dataset",
+            "$.artifacts"
+          ],
+          "details": "Reported as data/processed/spotify_songs_platform_engagement_numeric.csv; not independently verified."
+        },
+        {
+          "name": "Compact task finding JSON",
+          "requirement": "Finding at output/runs/spotify_plan_01/findings/R4_T1.json, compact, referencing detailed evidence artifacts.",
+          "status": "incomplete",
+          "evidence_refs": [
+            "$.findings",
+            "$.evidence_artifacts"
+          ],
+          "details": "Finding content is compact, but evidence_artifacts references are structurally invalid per deterministic validation and lack required reference fields."
+        }
+      ],
+      "criteria": [
+        {
+          "criterion_id": "T1-AC1",
+          "source": "task contract acceptance_criteria.T1",
+          "requirement": "streams, in_deezer_playlists, in_shazam_charts converted to numeric with missing preserved; conversion-failure record lists every failed value with source column and count.",
+          "status": "incomplete",
+          "evidence_refs": [
+            "$.findings.conversion_summary",
+            "$.findings.conversion_failure_total",
+            "$.findings.exceptions"
+          ],
+          "details": "Conversion summary and failure counts are reported, but the required evidence artifact R4_T1_E01 is reported by deterministic validation as missing_reference and the evidence_artifacts entry is invalid_reference. The finding does not include the full failure list inline (acceptable if artifact reference is valid).",
+          "required_action": "Provide a valid evidence_artifacts object for R4_T1_E01 with artifact_id, path, format, description, columns, record_count, and purpose, and ensure the finding references it."
+        },
+        {
+          "criterion_id": "T1-AC2",
+          "source": "task contract acceptance_criteria.T1",
+          "requirement": "Candidate engagement variable table covers all eight platform fields with unit, observed min/max, zero count, missing count, and a comparability note.",
+          "status": "incomplete",
+          "evidence_refs": [
+            "$.findings.candidate_engagement_variable_table"
+          ],
+          "details": "All eight variables present with unit/min/max/zero/missing, but the per-variable comparability_note field is absent from the finding table. Deterministic validation also reports missing_reference for R4_T1_E02.",
+          "required_action": "Add comparability_note to each row of the candidate table in the finding (or clearly state it is only in E02 with a valid artifact reference), and provide a valid evidence_artifacts object for R4_T1_E02."
+        },
+        {
+          "criterion_id": "T1-AC3",
+          "source": "task contract acceptance_criteria.T1",
+          "requirement": "Platform-specific fields retained as separate measures (no composite) and comparability note explicitly references observed scale differences (e.g., in_spotify_playlists max vs in_apple_playlists max vs in_deezer_charts max).",
+          "status": "present",
+          "evidence_refs": [
+            "$.findings.platform_scale_comparability",
+            "$.findings.composite_built"
+          ],
+          "details": "Conclusion cites in_spotify_playlists=9974, in_apple_playlists=98, in_deezer_charts=9, and states no composite built.",
+          "required_action": ""
+        },
+        {
+          "criterion_id": "T1-AC4",
+          "source": "task contract acceptance_criteria.T1",
+          "requirement": "Processed dataset with numeric-converted engagement fields written to data/processed/ with transformation-descriptive filename (not raw filename).",
+          "status": "present",
+          "evidence_refs": [
+            "$.findings.processed_dataset",
+            "$.artifacts"
+          ],
+          "details": "Reported path data/processed/spotify_songs_platform_engagement_numeric.csv is transformation-descriptive and not the raw filename. Not independently verified.",
+          "required_action": ""
+        },
+        {
+          "criterion_id": "T1-AC5",
+          "source": "task contract acceptance_criteria.T1",
+          "requirement": "Task finding JSON at output/runs/spotify_plan_01/findings/R4_T1.json is compact and references the detailed evidence artifacts.",
+          "status": "incomplete",
+          "evidence_refs": [
+            "$.findings.evidence_artifacts",
+            "$.evidence_artifacts"
+          ],
+          "details": "Finding is compact, but deterministic validation reports invalid_reference for evidence_artifacts entries and missing_reference for required artifacts E01 and E02. References lack description, columns, and purpose.",
+          "required_action": ""
+        },
+        {
+          "criterion_id": "T1-EVREF",
+          "source": "task contract evidence_artifacts.T1",
+          "requirement": "Each evidence reference includes artifact_id, path, format, description, columns where applicable, record_count where supplied, and purpose; path/format/columns match contract.",
+          "status": "incomplete",
+          "evidence_refs": [
+            "$.findings.evidence_artifacts"
+          ],
+          "details": "Entries include artifact_id, path, format, record_count but omit description, columns, and purpose. Deterministic validation flags them as invalid_reference.",
+          "required_action": ""
+        },
+        {
+          "criterion_id": "T1-DISCREPANCY",
+          "source": "task prompt",
+          "requirement": "Report discrepancies vs profile claims rather than forcing agreement.",
+          "status": "present",
+          "evidence_refs": [
+            "$.findings.discrepancies_vs_profile_claims"
+          ],
+          "details": "Discrepancies for in_spotify_playlists, in_apple_playlists, in_deezer_charts maxima are reported.",
+          "required_action": ""
+        },
+        {
+          "criterion_id": "T1-RETURN",
+          "source": "task prompt RETURN VALUE",
+          "requirement": "Return JSON with responsibility_id, task_id, status, findings, evidence, evidence_artifacts, checks, execution, artifacts, limitations, errors.",
+          "status": "present",
+          "evidence_refs": [
+            "$.responsibility_id",
+            "$.task_id",
+            "$.status",
+            "$.findings",
+            "$.evidence",
+            "$.evidence_artifacts",
+            "$.checks",
+            "$.execution",
+            "$.artifacts",
+            "$.limitations",
+            "$.errors"
+          ],
+          "details": "All required top-level fields are present.",
+          "required_action": ""
+        },
+        {
+          "criterion_id": "T1-IDENTITY",
+          "source": "common rule / deterministic checks",
+          "requirement": "Result identifies the correct responsibility and task.",
+          "status": "present",
+          "evidence_refs": [
+            "$.responsibility_id",
+            "$.task_id"
+          ],
+          "details": "responsibility_id=R4, task_id=T1; deterministic identity_issues is empty.",
+          "required_action": ""
+        },
+        {
+          "criterion_id": "T1-SCOPE",
+          "source": "task prompt SCOPE LIMITS",
+          "requirement": "Implement only T1; do not implement T2/T3/T4.",
+          "status": "present",
+          "evidence_refs": [
+            "$.execution.functions_added",
+            "$.execution.files_created"
+          ],
+          "details": "Only T1-owned functions and files are reported; no T2/T3/T4 modules reported.",
+          "required_action": ""
+        },
+        {
+          "criterion_id": "T1-DATAOUTPUTS",
+          "source": "contract data_outputs",
+          "requirement": "If contract data_outputs has entries for current task, require processed_datasets reporting.",
+          "status": "not_applicable",
+          "evidence_refs": [],
+          "details": "Contract data_outputs is empty; no processed_datasets requirement applies.",
+          "required_action": ""
+        },
+        {
+          "criterion_id": "GLOBAL-DEFERRED",
+          "source": "global_acceptance_criteria",
+          "requirement": "All four findings exist; all evidence artifacts valid; pipeline accepts args; no tests; shared loader used by all tasks.",
+          "status": "not_applicable",
+          "evidence_refs": [],
+          "details": "Deferred to full responsibility run; not assessed for T1 alone.",
+          "required_action": ""
+        }
+      ],
+      "missing_items": [
+        "Valid evidence_artifacts object for R4_T1_E01 (conversion_failures.csv) with artifact_id, path, format, description, columns, record_count, purpose.",
+        "Valid evidence_artifacts object for R4_T1_E02 (candidate_engagement_variable_table.csv) with artifact_id, path, format, description, columns, record_count, purpose.",
+        "Per-variable comparability_note in the candidate engagement variable table reported in the finding (or explicit statement that it resides only in E02 with a valid reference).",
+        "Valid evidence_artifacts object for optional R4_T1_E03 (platform_scale_comparison.png) with description and purpose, or explicit statement that it was not generated.",
+        "Required evidence artifact <unknown>: invalid_reference. Each evidence_artifacts entry must be a JSON object.",
+        "Required evidence artifact R4_T1_E01: missing_reference. The finding does not reference the evidence artifact declared by the responsibility contract.",
+        "Required evidence artifact R4_T1_E02: missing_reference. The finding does not reference the evidence artifact declared by the responsibility contract."
+      ],
+      "deferred_global_requirements": [
+        "All four task findings exist at output/runs/spotify_plan_01/findings/R4_T1.json through R4_T4.json after a full responsibility run.",
+        "Every declared evidence artifact exists at its declared path with declared format and required columns.",
+        "Every processed dataset is under data/processed/ with transformation-descriptive filename; no writes to data/raw/.",
+        "pipeline.py accepts --run-id, --responsibility-id, --task-id and executes only the requested task.",
+        "No unit-test files or test directories created; no opaque task-ID-named source files.",
+        "data_loader.py is the single shared loader used by all four task modules; no responsibility-specific helpers in src/common/."
+      ],
+      "repair_instructions": [
+        "Rewrite $.findings.evidence_artifacts as an array of JSON objects (not strings) for R4_T1_E01, R4_T1_E02, and R4_T1_E03, each including artifact_id, path, format, description, columns (for CSVs: column, raw_value, occurrence_count for E01; variable, unit, observed_min, observed_max, zero_count, missing_count, comparability_note for E02), record_count where supplied, and purpose.",
+        "Ensure the finding explicitly references R4_T1_E01 and R4_T1_E02 so deterministic validation no longer reports missing_reference.",
+        "Add a comparability_note field to each row of $.findings.candidate_engagement_variable_table (or explicitly state the notes are only in E02 and reference E02), so the per-variable comparability note requirement is satisfied in the reported result.",
+        "For optional R4_T1_E03, either provide a valid evidence_artifacts object with description and purpose, or state in limitations that the PNG was not generated.",
+        "Re-run the task entry point and re-emit the finding JSON so the deterministic evidence validation passes for required artifacts.",
+        "Resolve this deterministic application check: Required evidence artifact <unknown>: invalid_reference. Each evidence_artifacts entry must be a JSON object.",
+        "Resolve this deterministic application check: Required evidence artifact R4_T1_E01: missing_reference. The finding does not reference the evidence artifact declared by the responsibility contract.",
+        "Resolve this deterministic application check: Required evidence artifact R4_T1_E02: missing_reference. The finding does not reference the evidence artifact declared by the responsibility contract."
+      ],
+      "review_errors": [],
+      "independent_code_verification": false,
+      "independent_numeric_verification": false
+    },
+    {
+      "review_type": "requirements_coverage_only",
+      "task_ref": {
+        "run_id": "spotify_plan_01",
+        "responsibility_id": "R4",
+        "task_id": "T1"
+      },
+      "review_status": "needs_changes",
+      "summary": "The result reports the substantive T1 analytical content (conversion summary, 8-field candidate engagement variable table with unit/min/max/zero/missing/comparability_note, scale-comparability conclusion citing cross-platform maxima, no composite, processed dataset path, discrepancies vs profile claims). However, the deterministic evidence validation reports that the finding does not reference the required evidence artifacts R4_T1_E01 and R4_T1_E02 (missing_reference), and reports invalid_reference issues for evidence_artifacts entries. The result's $.findings.evidence_artifacts array does contain object entries for E01/E02/E03, but the deterministic validator did not register them as valid references, so the required evidence-artifact reference obligation is not satisfied as reported. Repair is needed to make the finding's evidence_artifacts references valid and recognized.",
+      "expected_deliverables": [
+        {
+          "name": "Conversion-failure record (R4_T1_E01)",
+          "requirement": "Complete list of every value that failed numeric conversion for streams, in_deezer_playlists, in_shazam_charts with columns column, raw_value, occurrence_count.",
+          "status": "incomplete",
+          "evidence_refs": [
+            "$.findings.conversion_summary",
+            "$.findings.conversion_failure_total",
+            "$.findings.evidence_artifacts[0]",
+            "$.evidence_artifacts[0]"
+          ],
+          "details": "The finding reports conversion failure counts and includes an E01 object reference in $.findings.evidence_artifacts[0] with the required columns and record_count. However, the deterministic evidence validation reports R4_T1_E01 as missing_reference and reports invalid_reference issues, so the required reference is not recognized as valid."
+        },
+        {
+          "name": "Candidate engagement variable table (R4_T1_E02)",
+          "requirement": "Full table covering all eight platform fields with variable, unit, observed_min, observed_max, zero_count, missing_count, comparability_note.",
+          "status": "incomplete",
+          "evidence_refs": [
+            "$.findings.candidate_engagement_variable_table",
+            "$.findings.evidence_artifacts[1]",
+            "$.evidence_artifacts[1]"
+          ],
+          "details": "The finding includes an 8-row candidate_engagement_variable_table with all required fields and an E02 object reference in $.findings.evidence_artifacts[1]. However, the deterministic evidence validation reports R4_T1_E02 as missing_reference and reports invalid_reference issues, so the required reference is not recognized as valid."
+        },
+        {
+          "name": "Optional platform scale comparison PNG (R4_T1_E03)",
+          "requirement": "Optional visual comparison of observed ranges across the eight platform engagement fields.",
+          "status": "incomplete",
+          "evidence_refs": [
+            "$.findings.evidence_artifacts[2]",
+            "$.evidence_artifacts[2]"
+          ],
+          "details": "Optional artifact; the finding references E03 and lists it in files_created. The deterministic report flags E03 as missing_reference (optional). Since it is optional, this does not by itself fail the task, but the reference should be made valid or the artifact dropped from the report if not produced."
+        },
+        {
+          "name": "Processed dataset with numeric-converted engagement fields",
+          "requirement": "Processed dataset written to data/processed/ with a transformation-descriptive filename (not the raw filename).",
+          "status": "present",
+          "evidence_refs": [
+            "$.findings.processed_dataset",
+            "$.artifacts[4]",
+            "$.execution.files_created[4]"
+          ],
+          "details": "Reported path data/processed/spotify_songs_platform_engagement_numeric.csv is transformation-descriptive and not the raw filename. This is a report of the path; existence is not independently verified."
+        },
+        {
+          "name": "Compact task finding JSON at output/runs/spotify_plan_01/findings/R4_T1.json",
+          "requirement": "Compact primary finding JSON referencing detailed evidence artifacts.",
+          "status": "incomplete",
+          "evidence_refs": [
+            "$.artifacts[5]",
+            "$.execution.files_created[5]",
+            "$.findings.evidence_artifacts"
+          ],
+          "details": "The finding JSON path is reported and the finding is compact with key results retained. However, the required evidence-artifact references are not recognized as valid by the deterministic validator, so the 'references the detailed evidence artifacts' portion is incomplete."
+        }
+      ],
+      "criteria": [
+        {
+          "criterion_id": "T1-AC1",
+          "source": "task contract acceptance_criteria.T1",
+          "requirement": "streams, in_deezer_playlists, and in_shazam_charts are converted to numeric dtype with missing values preserved (not coerced to zero); a conversion-failure record lists every value that failed parsing with its source column and count.",
+          "status": "incomplete",
+          "evidence_refs": [
+            "$.findings.conversion_summary",
+            "$.findings.conversion_failure_total",
+            "$.findings.exceptions",
+            "$.findings.evidence_artifacts[0]"
+          ],
+          "details": "The finding reports float64 dtypes, preserved missing counts (streams=1, in_shazam_charts=50), and a conversion-failure total of 1 with an E01 reference object containing column/raw_value/occurrence_count. The deterministic evidence validation, however, reports R4_T1_E01 as missing_reference and invalid_reference, so the required evidence reference is not validly reported.",
+          "required_action": "Ensure the finding's evidence_artifacts entry for R4_T1_E01 is a valid JSON object reference recognized by the validator (artifact_id, path, format, description, columns, record_count, purpose) and that the deterministic validation no longer reports missing_reference/invalid_reference for E01."
+        },
+        {
+          "criterion_id": "T1-AC2",
+          "source": "task contract acceptance_criteria.T1",
+          "requirement": "A candidate engagement variable table is produced covering streams, in_spotify_playlists, in_spotify_charts, in_apple_playlists, in_apple_charts, in_deezer_playlists, in_deezer_charts, and in_shazam_charts, with columns for unit, observed min/max, zero count, missing count, and a comparability note.",
+          "status": "incomplete",
+          "evidence_refs": [
+            "$.findings.candidate_engagement_variable_table",
+            "$.findings.evidence_artifacts[1]"
+          ],
+          "details": "The finding's candidate_engagement_variable_table contains all eight variables with unit, observed_min, observed_max, zero_count, missing_count, and comparability_note. The E02 reference object is present in the finding, but the deterministic validator reports R4_T1_E02 as missing_reference and invalid_reference.",
+          "required_action": "Make the R4_T1_E02 evidence reference valid and recognized by the deterministic validator."
+        },
+        {
+          "criterion_id": "T1-AC3",
+          "source": "task contract acceptance_criteria.T1",
+          "requirement": "Platform-specific playlist and chart fields are retained as separate measures (no collapsing into a single composite) and the comparability note explicitly references the observed scale differences (e.g., in_spotify_playlists max vs in_apple_playlists max vs in_deezer_charts max).",
+          "status": "present",
+          "evidence_refs": [
+            "$.findings.composite_built",
+            "$.findings.platform_scale_comparability",
+            "$.findings.candidate_engagement_variable_table[*].comparability_note"
+          ],
+          "details": "composite_built=false; the comparability notes and platform_scale_comparability conclusion explicitly cite in_spotify_playlists max=9974.0, in_apple_playlists max=98.0, in_deezer_charts max=9.0, and other maxima. This is a report of the content, not independent verification of the numbers.",
+          "required_action": ""
+        },
+        {
+          "criterion_id": "T1-AC4",
+          "source": "task contract acceptance_criteria.T1",
+          "requirement": "A processed dataset with the numeric-converted engagement fields is written to data/processed/ with a transformation-descriptive filename (not the raw filename).",
+          "status": "present",
+          "evidence_refs": [
+            "$.findings.processed_dataset",
+            "$.artifacts[4]"
+          ],
+          "details": "Reported path data/processed/spotify_songs_platform_engagement_numeric.csv is transformation-descriptive and not the raw filename. Existence is not independently verified.",
+          "required_action": ""
+        },
+        {
+          "criterion_id": "T1-AC5",
+          "source": "task contract acceptance_criteria.T1",
+          "requirement": "The task finding JSON at output/runs/spotify_plan_01/findings/R4_T1.json is compact and references the detailed evidence artifacts.",
+          "status": "incomplete",
+          "evidence_refs": [
+            "$.artifacts[5]",
+            "$.findings.evidence_artifacts"
+          ],
+          "details": "The finding is compact and retains key results, but the required evidence-artifact references are not recognized as valid by the deterministic validator (missing_reference for E01/E02, invalid_reference entries).",
+          "required_action": "Repair the evidence_artifacts references so the deterministic validator recognizes E01 and E02 as valid references."
+        },
+        {
+          "criterion_id": "T1-EVIDENCE-REFS",
+          "source": "task contract evidence_artifacts.T1 + deterministic evidence validation",
+          "requirement": "Required evidence artifacts R4_T1_E01 and R4_T1_E02 must be referenced in the finding with artifact_id, path, format, description, columns, record_count where supplied, and purpose, matching the contract declaration.",
+          "status": "incomplete",
+          "evidence_refs": [
+            "$.findings.evidence_artifacts",
+            "$.evidence_artifacts"
+          ],
+          "details": "The result's $.findings.evidence_artifacts array contains object entries for E01/E02/E03 with the expected fields, but the deterministic evidence validation reports missing_reference for E01 and E02 and invalid_reference issues, indicating the references were not registered as valid. The top-level $.evidence_artifacts is a string array, which the validator flags as invalid_reference.",
+          "required_action": "Ensure the finding's evidence_artifacts entries are valid JSON objects with the required fields and that the deterministic validator registers E01 and E02 as referenced. Avoid mixing string paths and object references in a way that produces invalid_reference."
+        },
+        {
+          "criterion_id": "T1-DISCREPANCY-REPORTING",
+          "source": "task prompt (profile evidence as claims to verify)",
+          "requirement": "Report any discrepancies actually observed vs the profile claims rather than forcing agreement.",
+          "status": "present",
+          "evidence_refs": [
+            "$.findings.discrepancies_vs_profile_claims"
+          ],
+          "details": "The finding reports discrepancies for in_spotify_playlists, in_apple_playlists, and in_deezer_charts maxima and confirms the in_shazam_charts missing count. This is a report of the claims, not independent verification.",
+          "required_action": ""
+        },
+        {
+          "criterion_id": "T1-RETURN-VALUE",
+          "source": "task prompt RETURN VALUE",
+          "requirement": "Return a JSON object with at least responsibility_id, task_id, status, findings, evidence, evidence_artifacts, checks, execution, artifacts, limitations, errors.",
+          "status": "present",
+          "evidence_refs": [
+            "$.responsibility_id",
+            "$.task_id",
+            "$.status",
+            "$.findings",
+            "$.evidence",
+            "$.evidence_artifacts",
+            "$.checks",
+            "$.execution",
+            "$.artifacts",
+            "$.limitations",
+            "$.errors"
+          ],
+          "details": "All required top-level fields are present. Note: $.evidence_artifacts is a string array, which the deterministic validator flags as invalid_reference; the object references live under $.findings.evidence_artifacts.",
+          "required_action": ""
+        },
+        {
+          "criterion_id": "T1-IDENTITY",
+          "source": "deterministic identity pre-check",
+          "requirement": "Result must identify responsibility R4 and task T1 for run spotify_plan_01.",
+          "status": "present",
+          "evidence_refs": [
+            "$.responsibility_id",
+            "$.task_id"
+          ],
+          "details": "responsibility_id=R4, task_id=T1; deterministic identity_issues is empty.",
+          "required_action": ""
+        },
+        {
+          "criterion_id": "T1-DATA-OUTPUTS",
+          "source": "task contract data_outputs",
+          "requirement": "If the contract's data_outputs has entries for the current task, require each in processed_datasets with path, source, rows_in, rows_out, columns, transformation.",
+          "status": "not_applicable",
+          "evidence_refs": [],
+          "details": "The contract's data_outputs is empty, so no processed_datasets requirement applies.",
+          "required_action": ""
+        },
+        {
+          "criterion_id": "GLOBAL-FINDINGS-EXIST",
+          "source": "global_acceptance_criteria",
+          "requirement": "All four task findings exist at output/runs/spotify_plan_01/findings/R4_T1.json through R4_T4.json after a full responsibility run.",
+          "status": "not_applicable",
+          "evidence_refs": [],
+          "details": "Deferred: only assessable after all tasks finish; T1 is task-scoped.",
+          "required_action": ""
+        },
+        {
+          "criterion_id": "GLOBAL-EVIDENCE-PATHS",
+          "source": "global_acceptance_criteria",
+          "requirement": "Every declared evidence artifact exists at its declared path with the declared format and required columns, and no evidence artifact is written outside output/runs/spotify_plan_01/evidence/R4_<task_id>/.",
+          "status": "not_applicable",
+          "evidence_refs": [],
+          "details": "Deferred global criterion; the current-task portion (declared paths under output/runs/spotify_plan_01/evidence/R4_T1/) is reported correctly, but existence/format/columns are not independently verified here.",
+          "required_action": ""
+        },
+        {
+          "criterion_id": "GLOBAL-PROCESSED-DATASETS",
+          "source": "global_acceptance_criteria",
+          "requirement": "Every processed dataset is written under data/processed/ with a transformation-descriptive filename that does not reuse the raw filename, and no code writes to data/raw/.",
+          "status": "not_applicable",
+          "evidence_refs": [],
+          "details": "Deferred global criterion; the T1 reported path complies, but the full responsibility check is deferred.",
+          "required_action": ""
+        },
+        {
+          "criterion_id": "GLOBAL-PIPELINE",
+          "source": "global_acceptance_criteria",
+          "requirement": "pipeline.py accepts --run-id, --responsibility-id, --task-id, executes only the requested task for a task-scoped run, and writes that task's finding to output/runs/<run_id>/findings/R4_<task_id>.json.",
+          "status": "not_applicable",
+          "evidence_refs": [
+            "$.execution.files_created[3]",
+            "$.checks[0]"
+          ],
+          "details": "Deferred global criterion; the result reports pipeline.py created and exit code 0, but this is a self-reported check and not independently verified.",
+          "required_action": ""
+        },
+        {
+          "criterion_id": "GLOBAL-NO-TESTS",
+          "source": "global_acceptance_criteria",
+          "requirement": "No unit-test files or test directories are created, and no source file is named with an opaque responsibility or task ID.",
+          "status": "not_applicable",
+          "evidence_refs": [],
+          "details": "Deferred global criterion; not assessable from the reported result alone.",
+          "required_action": ""
+        },
+        {
+          "criterion_id": "GLOBAL-SHARED-LOADER",
+          "source": "global_acceptance_criteria",
+          "requirement": "The responsibility-local data_loader.py is the single shared loader used by all four task modules, and no responsibility-specific helper is placed in src/common/.",
+          "status": "not_applicable",
+          "evidence_refs": [],
+          "details": "Deferred global criterion; only assessable after all tasks finish.",
+          "required_action": ""
+        }
+      ],
+      "missing_items": [
+        "Valid, deterministic-validator-recognized evidence reference for required artifact R4_T1_E01 (conversion_failures.csv).",
+        "Valid, deterministic-validator-recognized evidence reference for required artifact R4_T1_E02 (candidate_engagement_variable_table.csv).",
+        "Resolution of invalid_reference issues reported for evidence_artifacts entries (likely caused by the top-level $.evidence_artifacts string array or malformed reference entries).",
+        "Required evidence artifact <unknown>: invalid_reference. Each evidence_artifacts entry must be a JSON object.",
+        "Required evidence artifact R4_T1_E01: missing_reference. The finding does not reference the evidence artifact declared by the responsibility contract.",
+        "Required evidence artifact R4_T1_E02: missing_reference. The finding does not reference the evidence artifact declared by the responsibility contract."
+      ],
+      "deferred_global_requirements": [
+        "All four task findings exist at output/runs/spotify_plan_01/findings/R4_T1.json through R4_T4.json after a full responsibility run.",
+        "Every declared evidence artifact exists at its declared path with the declared format and required columns, and no evidence artifact is written outside output/runs/spotify_plan_01/evidence/R4_<task_id>/.",
+        "Every processed dataset is written under data/processed/ with a transformation-descriptive filename that does not reuse the raw filename, and no code writes to data/raw/.",
+        "pipeline.py accepts --run-id, --responsibility-id, --task-id, executes only the requested task for a task-scoped run, and writes that task's finding to output/runs/<run_id>/findings/R4_<task_id>.json.",
+        "No unit-test files or test directories are created, and no source file is named with an opaque responsibility or task ID.",
+        "The responsibility-local data_loader.py is the single shared loader used by all four task modules, and no responsibility-specific helper is placed in src/common/."
+      ],
+      "repair_instructions": [
+        "Update the finding JSON so that the required evidence artifacts R4_T1_E01 and R4_T1_E02 are referenced in a form the deterministic evidence validator recognizes. Ensure each entry in the finding's evidence_artifacts array is a JSON object with artifact_id, path, format, description, columns, record_count (where supplied), and purpose, and that the path/format/columns match the contract declaration.",
+        "Resolve the invalid_reference issues reported by the deterministic validator. In particular, do not present evidence_artifacts as a bare string array at the top level; use object references (or ensure the validator's expected location contains valid object entries).",
+        "Re-run the task entry point and the deterministic evidence validation to confirm that R4_T1_E01 and R4_T1_E02 are registered as referenced and that no required_issues remain.",
+        "If the optional R4_T1_E03 PNG was not actually produced, remove it from the reported evidence_artifacts and files_created, or note in limitations that it was skipped; if it was produced, ensure its reference is valid.",
+        "Resolve this deterministic application check: Required evidence artifact <unknown>: invalid_reference. Each evidence_artifacts entry must be a JSON object.",
+        "Resolve this deterministic application check: Required evidence artifact R4_T1_E01: missing_reference. The finding does not reference the evidence artifact declared by the responsibility contract.",
+        "Resolve this deterministic application check: Required evidence artifact R4_T1_E02: missing_reference. The finding does not reference the evidence artifact declared by the responsibility contract."
+      ],
+      "review_errors": [],
+      "independent_code_verification": false,
+      "independent_numeric_verification": false
+    },
+    {
+      "review_type": "requirements_coverage_only",
+      "task_ref": {
+        "run_id": "spotify_plan_01",
+        "responsibility_id": "R4",
+        "task_id": "T1"
+      },
+      "review_status": "coverage_complete",
+      "summary": "The T1 result reports all required deliverables: numeric conversion of streams, in_deezer_playlists, and in_shazam_charts with missing values preserved and a conversion-failure record; a candidate engagement variable table covering all eight platform fields with unit, observed min/max, zero count, missing count, and comparability note; explicit scale-difference references (in_spotify_playlists max vs in_apple_playlists max vs in_deezer_charts max); a processed dataset at a transformation-descriptive path; and a compact finding JSON referencing the declared evidence artifacts. Deterministic pre-checks report no identity or evidence-artifact issues, and the evidence validation report is valid. No data_outputs entries are declared for T1, so processed_datasets reporting is not applicable. Global criteria that depend on T2-T4 are deferred.",
+      "expected_deliverables": [
+        {
+          "name": "Numeric conversion of streams, in_deezer_playlists, in_shazam_charts with missing preserved",
+          "requirement": "Convert the three string fields to numeric dtype preserving missing values (not coerced to zero) and document every conversion failure.",
+          "status": "present",
+          "evidence_refs": [
+            "$.findings.converted_fields",
+            "$.findings.conversion_summary",
+            "$.findings.conversion_failure_total",
+            "$.findings.exceptions"
+          ],
+          "details": "Result reports float64 dtypes, missing counts (streams=1, in_shazam_charts=50), and a conversion-failure total of 1 with per-column failure counts."
+        },
+        {
+          "name": "Conversion-failure record (R4_T1_E01)",
+          "requirement": "Complete list of every value that failed numeric conversion with column, raw_value, occurrence_count.",
+          "status": "present",
+          "evidence_refs": [
+            "$.findings.evidence_artifacts[0]",
+            "$.evidence_artifacts[0]"
+          ],
+          "details": "E01 declared with required columns and record_count=1; deterministic evidence validation reports no issues."
+        },
+        {
+          "name": "Candidate engagement variable table (R4_T1_E02)",
+          "requirement": "Table covering all eight platform fields with unit, observed_min, observed_max, zero_count, missing_count, comparability_note.",
+          "status": "present",
+          "evidence_refs": [
+            "$.findings.candidate_engagement_variable_table",
+            "$.findings.evidence_artifacts[1]"
+          ],
+          "details": "All eight variables reported inline with all required fields; E02 declared with required columns and record_count=8; deterministic validation reports no issues."
+        },
+        {
+          "name": "Platform scale comparability assessment",
+          "requirement": "Comparability conclusion explicitly citing observed scale differences across platforms (e.g., in_spotify_playlists max vs in_apple_playlists max vs in_deezer_charts max).",
+          "status": "present",
+          "evidence_refs": [
+            "$.findings.platform_scale_comparability",
+            "$.findings.candidate_engagement_variable_table[*].comparability_note"
+          ],
+          "details": "Conclusion cites in_spotify_playlists=9974.0, in_apple_playlists=98.0, in_deezer_charts=9.0, in_shazam_charts=1451.0, streams=3703895074.0; composite_built=false."
+        },
+        {
+          "name": "Processed dataset with numeric-converted engagement fields",
+          "requirement": "Write processed dataset to data/processed/ with a transformation-descriptive filename (not the raw filename).",
+          "status": "present",
+          "evidence_refs": [
+            "$.findings.processed_dataset",
+            "$.execution.files_created",
+            "$.artifacts"
+          ],
+          "details": "Reported path data/processed/spotify_songs_platform_engagement_numeric.csv is transformation-descriptive and not the raw filename."
+        },
+        {
+          "name": "Compact task finding JSON at output/runs/spotify_plan_01/findings/R4_T1.json",
+          "requirement": "Finding JSON is compact and references detailed evidence artifacts.",
+          "status": "present",
+          "evidence_refs": [
+            "$.findings.evidence_artifacts",
+            "$.execution.files_created"
+          ],
+          "details": "Finding references E01/E02/E03 and keeps key results inline; exhaustive lists moved to evidence artifacts."
+        },
+        {
+          "name": "Optional PNG artifact (R4_T1_E03)",
+          "requirement": "Optional visual comparison of observed ranges; create only if plotting library available, otherwise note in limitations.",
+          "status": "present",
+          "evidence_refs": [
+            "$.findings.evidence_artifacts[2]",
+            "$.execution.files_created"
+          ],
+          "details": "E03 declared and listed in files_created; optional artifact, deterministic validation reports no issues."
+        }
+      ],
+      "criteria": [
+        {
+          "criterion_id": "T1-AC1",
+          "source": "task contract acceptance_criteria.T1",
+          "requirement": "streams, in_deezer_playlists, and in_shazam_charts converted to numeric dtype with missing values preserved (not coerced to zero); conversion-failure record lists every failed value with source column and count.",
+          "status": "present",
+          "evidence_refs": [
+            "$.findings.conversion_summary",
+            "$.findings.conversion_failure_total",
+            "$.findings.evidence_artifacts[0]"
+          ],
+          "details": "Reported dtypes float64; missing counts preserved; failure record declared with required columns.",
+          "required_action": ""
+        },
+        {
+          "criterion_id": "T1-AC2",
+          "source": "task contract acceptance_criteria.T1",
+          "requirement": "Candidate engagement variable table covers all eight platform fields with unit, observed min/max, zero count, missing count, and comparability note.",
+          "status": "present",
+          "evidence_refs": [
+            "$.findings.candidate_engagement_variable_table",
+            "$.findings.evidence_artifacts[1]"
+          ],
+          "details": "Eight entries present with all required fields.",
+          "required_action": ""
+        },
+        {
+          "criterion_id": "T1-AC3",
+          "source": "task contract acceptance_criteria.T1",
+          "requirement": "Platform-specific playlist and chart fields retained as separate measures (no composite); comparability note explicitly references observed scale differences.",
+          "status": "present",
+          "evidence_refs": [
+            "$.findings.composite_built",
+            "$.findings.platform_scale_comparability",
+            "$.findings.candidate_engagement_variable_table[*].comparability_note"
+          ],
+          "details": "composite_built=false; notes cite in_spotify_playlists max vs in_apple_playlists max vs in_deezer_charts max.",
+          "required_action": ""
+        },
+        {
+          "criterion_id": "T1-AC4",
+          "source": "task contract acceptance_criteria.T1",
+          "requirement": "Processed dataset with numeric-converted engagement fields written to data/processed/ with transformation-descriptive filename (not raw filename).",
+          "status": "present",
+          "evidence_refs": [
+            "$.findings.processed_dataset",
+            "$.execution.files_created"
+          ],
+          "details": "Reported path data/processed/spotify_songs_platform_engagement_numeric.csv.",
+          "required_action": ""
+        },
+        {
+          "criterion_id": "T1-AC5",
+          "source": "task contract acceptance_criteria.T1",
+          "requirement": "Task finding JSON at output/runs/spotify_plan_01/findings/R4_T1.json is compact and references detailed evidence artifacts.",
+          "status": "present",
+          "evidence_refs": [
+            "$.findings.evidence_artifacts",
+            "$.execution.files_created"
+          ],
+          "details": "Finding references E01/E02/E03 and keeps key results inline.",
+          "required_action": ""
+        },
+        {
+          "criterion_id": "T1-PROMPT-DISCREPANCY",
+          "source": "task prompt",
+          "requirement": "Report discrepancies between profile claims and observed data rather than forcing agreement.",
+          "status": "present",
+          "evidence_refs": [
+            "$.findings.discrepancies_vs_profile_claims"
+          ],
+          "details": "Result reports observed maxima differing from profile claims and confirms in_shazam_charts missing count of 50.",
+          "required_action": ""
+        },
+        {
+          "criterion_id": "T1-PROMPT-RETURN",
+          "source": "task prompt RETURN VALUE",
+          "requirement": "Return JSON with responsibility_id, task_id, status, findings, evidence, evidence_artifacts, checks, execution, artifacts, limitations, errors.",
+          "status": "present",
+          "evidence_refs": [
+            "$.responsibility_id",
+            "$.task_id",
+            "$.status",
+            "$.findings",
+            "$.evidence",
+            "$.evidence_artifacts",
+            "$.checks",
+            "$.execution",
+            "$.artifacts",
+            "$.limitations",
+            "$.errors"
+          ],
+          "details": "All required top-level fields present.",
+          "required_action": ""
+        },
+        {
+          "criterion_id": "T1-PROMPT-EVIDENCE-REFS",
+          "source": "task prompt EVIDENCE ARTIFACTS",
+          "requirement": "Evidence artifact references include artifact_id, path, format, description, columns where applicable, record_count where supplied, and purpose; paths/formats/columns match contract declarations.",
+          "status": "present",
+          "evidence_refs": [
+            "$.findings.evidence_artifacts",
+            "$.evidence_artifacts"
+          ],
+          "details": "E01/E02 include columns and record_count; E03 includes empty columns; paths and formats match contract; deterministic validation reports no issues.",
+          "required_action": ""
+        },
+        {
+          "criterion_id": "T1-IDENTITY",
+          "source": "common rule / deterministic pre-check",
+          "requirement": "Result identifies the correct responsibility and task.",
+          "status": "present",
+          "evidence_refs": [
+            "$.responsibility_id",
+            "$.task_id"
+          ],
+          "details": "responsibility_id=R4, task_id=T1; deterministic identity_issues empty.",
+          "required_action": ""
+        },
+        {
+          "criterion_id": "T1-DATA-OUTPUTS",
+          "source": "contract data_outputs",
+          "requirement": "If contract data_outputs has entries for T1, require processed_datasets reporting with path, source, rows_in, rows_out, columns, transformation.",
+          "status": "not_applicable",
+          "evidence_refs": [],
+          "details": "Contract data_outputs is empty; no processed_datasets reporting required.",
+          "required_action": ""
+        },
+        {
+          "criterion_id": "T1-SCOPE",
+          "source": "task prompt SCOPE LIMITS",
+          "requirement": "Implement only T1; do not implement T2/T3/T4.",
+          "status": "present",
+          "evidence_refs": [
+            "$.execution.functions_added",
+            "$.execution.files_created"
+          ],
+          "details": "Functions added match T1 ownership; no T2/T3/T4 modules reported as created.",
+          "required_action": ""
+        },
+        {
+          "criterion_id": "T1-RAW-READONLY",
+          "source": "common rule",
+          "requirement": "Read raw CSV read-only; do not modify raw files.",
+          "status": "present",
+          "evidence_refs": [
+            "$.findings.dataset.path",
+            "$.execution.files_modified"
+          ],
+          "details": "Raw path reported as input; files_modified lists only the task module, not raw data.",
+          "required_action": ""
+        },
+        {
+          "criterion_id": "T1-PATHS",
+          "source": "common rule",
+          "requirement": "Workspace-relative paths only; no absolute paths or '..'.",
+          "status": "present",
+          "evidence_refs": [
+            "$.artifacts",
+            "$.findings.processed_dataset"
+          ],
+          "details": "All reported paths are workspace-relative.",
+          "required_action": ""
+        }
+      ],
+      "missing_items": [],
+      "deferred_global_requirements": [
+        "All four task findings exist at output/runs/spotify_plan_01/findings/R4_T1.json through R4_T4.json after a full responsibility run (depends on T2-T4).",
+        "Every declared evidence artifact exists at its declared path with declared format and required columns, and none is written outside output/runs/spotify_plan_01/evidence/R4_<task_id>/ (T1 portion validated; full responsibility check deferred).",
+        "Every processed dataset is written under data/processed/ with a transformation-descriptive filename and no code writes to data/raw/ (T1 portion reported; full responsibility check deferred).",
+        "pipeline.py accepts --run-id, --responsibility-id, --task-id and executes only the requested task for a task-scoped run (T1 run reported; full responsibility check deferred).",
+        "No unit-test files or test directories are created, and no source file is named with an opaque responsibility or task ID (full responsibility check deferred).",
+        "The responsibility-local data_loader.py is the single shared loader used by all four task modules, and no responsibility-specific helper is placed in src/common/ (full responsibility check deferred)."
+      ],
+      "repair_instructions": [],
+      "review_errors": [],
+      "independent_code_verification": false,
+      "independent_numeric_verification": false
+    }
+  ],
+  "repair_attempts": 2,
+  "review_generation_error": false,
+  "orchestration_error": "",
+  "evidence_validation": {
+    "responsibility_id": "R4",
+    "task_id": "T1",
+    "run_id": "spotify_plan_01",
+    "evidence_dir": "output/runs/spotify_plan_01/evidence/R4_T1",
+    "declared_artifact_count": 3,
+    "referenced_artifact_count": 3,
+    "issues": [],
+    "required_issues": [],
+    "valid": true,
+    "required_valid": true
+  },
+  "evidence_validation_artifact": "output/runs/spotify_plan_01/reviews/R4_T1_evidence_validation.json",
+  "independent_code_verification": false,
+  "independent_numeric_verification": false,
+  "independent_evidence_verification": false
+}

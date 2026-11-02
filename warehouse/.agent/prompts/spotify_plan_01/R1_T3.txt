@@ -1,0 +1,60 @@
+You are implementing task T3 of responsibility R1 (dataset quality profiling) for the Spotify songs dataset. Work only on T3. Do not implement, answer, or modify anything for T1, T2, or T4.
+
+TASK ID: T3
+RESPONSIBILITY ID: R1
+RUN ID: spotify_plan_01
+
+ANALYTICAL OBJECTIVE
+Quantify completeness and coverage of the available variables and identify which missing or structurally absent values could limit downstream comparisons. Specifically:
+- Quantify missingness for every field (all 24 columns).
+- Examine co-missingness among key fields, especially `key` and `in_shazam_charts`.
+- Distinguish missing values from zero values in platform chart and playlist metrics, and discuss whether zeros mean "no presence" versus "unavailable/ambiguous" given documented field meanings.
+- Assess coverage across release years, platforms, artists, and audio features.
+- Report fields with incomplete or uneven coverage and their implications for subgroup and cross-platform analyses.
+
+PROFILE EVIDENCE TO VERIFY (treat as claims to confirm or correct against the actual data, not values to reproduce blindly):
+- `key` has 95 missing values (9.97%) and `in_shazam_charts` has 50 missing values (5.25%); all other profiled columns have missing_count = 0.
+- `in_shazam_charts` has 344 zero values and 73 values equal to 1 among its top categories, alongside 50 missing entries.
+- Platform metrics include zeros: `in_spotify_charts` min 0, `in_apple_playlists` min 0, `in_apple_charts` min 0, `in_deezer_charts` min 0.
+- `released_year` spans 1930-2023 with median 2022 and mean 2018.24; `released_month` and `released_day` span 1-12 and 1-31 respectively.
+
+FILES AND OWNERSHIP
+- Implement T3 in the contract-specified file `src/responsibilities/dataset_quality_profiling/missingness_coverage.py`. This file does NOT yet exist in the workspace snapshot; create it directly with `write_file` (which creates parent directories). Do not repeatedly list its parent directory.
+- Owned functions to implement in that file: `quantify_missingness`, `analyze_co_missingness`, `distinguish_zero_vs_missing`, `assess_coverage_by_group`, `run_missingness_coverage`.
+- Reuse the existing loader `load_spotify_songs` from `src/responsibilities/dataset_quality_profiling/data_loader.py` (already exists). Read the raw CSV only through this loader. Do not re-implement loading.
+- The responsibility entry point `src/responsibilities/dataset_quality_profiling/pipeline.py` already exists and dispatches by task id. Read it before editing to confirm how it imports and calls the T3 module and how it writes findings/evidence. If it already dispatches T3 correctly, do not change it; if it needs a minimal wiring update to call `run_missingness_coverage`, make only that minimal change and preserve existing T1/T2 behavior.
+- Do not modify `data/raw/spotify-songs-2023.csv` or any file under `data/raw/`.
+- Do not create unit tests or test directories.
+- Do not add third-party dependencies beyond pandas and the standard library.
+- Use workspace-relative paths only; no absolute paths or `..`.
+
+IMPLEMENTATION STEPS
+1. Read `src/responsibilities/dataset_quality_profiling/data_loader.py` and `src/responsibilities/dataset_quality_profiling/pipeline.py` to confirm the loader signature, the dispatch mechanism, and the finding/evidence output conventions. Read `src/responsibilities/dataset_quality_profiling/type_format_audit.py` only if you need to reuse an existing missing-marker helper (e.g. `_is_missing`) — reuse it rather than duplicating logic if suitable.
+2. Create `src/responsibilities/dataset_quality_profiling/missingness_coverage.py` implementing the five owned functions with clear boundaries and type hints consistent with the existing modules:
+   - `quantify_missingness(df)`: per-column missing_count, missing_pct, zero_count, non_null_count for all 24 columns. Treat empty strings and whitespace-only strings as missing where the loader leaves them as text; document the missing-marker rule used.
+   - `analyze_co_missingness(df, fields)`: for `key` and `in_shazam_charts`, report counts of rows missing both, missing only key, missing only in_shazam_charts, and missing neither.
+   - `distinguish_zero_vs_missing(df)`: zero counts for `in_shazam_charts` and for platform chart/playlist metrics (`in_spotify_charts`, `in_apple_playlists`, `in_apple_charts`, `in_deezer_charts`, and other platform metrics present), plus a reasoned statement on whether zeros indicate no presence versus unavailable/ambiguous data given documented field meanings.
+   - `assess_coverage_by_group(df)`: coverage across release years (row_count, key_missing_count, in_shazam_charts_missing_count, platform_metric_zero_count per year), plus coverage summaries across platforms, artists (e.g. top artists by record count and their missingness), and audio features (non-null coverage per audio-feature column).
+   - `run_missingness_coverage(run_id, responsibility_id, task_id)`: orchestrate the above, write the finding JSON and the two evidence CSVs, and return the structured result.
+3. Write the primary finding JSON to `output/runs/spotify_plan_01/findings/R1_T3.json`. Keep it compact but retain all essential conclusions: per-column missing counts/percentages (or a compact summary plus pointer to the evidence CSV), explicit confirmation/correction of the `key` (95, 9.97%) and `in_shazam_charts` (50, 5.25%) profile claims, the co-missingness breakdown, zero counts and the zero-vs-missing interpretation, coverage findings across release years/platforms/artists/audio features, fields with incomplete/uneven coverage and their downstream implications, checks, limitations, and evidence artifact references.
+4. Write the two required evidence artifacts (see below) from actual computed results. Do not truncate; include all rows in scope with deterministic ordering and preserved column names/dtypes.
+
+EVIDENCE ARTIFACTS (mandatory, generated from actual execution)
+- R1_T3_E01: `output/runs/spotify_plan_01/evidence/R1_T3/per_field_missingness.csv` — CSV, complete per-field missingness table for all 24 columns including zero counts for platform metrics. Required columns: `column`, `missing_count`, `missing_pct`, `zero_count`, `non_null_count`. Supports completeness and zero-vs-missing conclusions.
+- R1_T3_E02: `output/runs/spotify_plan_01/evidence/R1_T3/coverage_by_release_year.csv` — CSV, complete coverage table by release year for key fields (`key`, `in_shazam_charts`, platform metrics, audio features). Required columns: `released_year`, `row_count`, `key_missing_count`, `in_shazam_charts_missing_count`, `platform_metric_zero_count`. Supports coverage-across-release-periods conclusions.
+If a required artifact cannot be generated, record the failure in `errors` and `limitations`, do not claim the file exists, and set `status` accordingly.
+
+EXECUTION AND VALIDATION
+- Run the task via the responsibility pipeline, e.g. `python -m src.responsibilities.dataset_quality_profiling.pipeline --run-id spotify_plan_01 --responsibility-id R1 --task-id T3` (adjust invocation to match the actual pipeline interface you read). Confirm the process exit status.
+- After execution, confirm that `output/runs/spotify_plan_01/findings/R1_T3.json`, `output/runs/spotify_plan_01/evidence/R1_T3/per_field_missingness.csv`, and `output/runs/spotify_plan_01/evidence/R1_T3/coverage_by_release_year.csv` were actually written, and inspect their contents to confirm required columns and completeness.
+- Verify the finding JSON explicitly confirms or corrects the profile evidence for `key` and `in_shazam_charts`, reports the co-missingness breakdown, reports zero counts and the zero-vs-missing interpretation, and reports coverage across release years/platforms/artists/audio features.
+- Do not claim any check passed unless it actually ran and passed. Report real results honestly.
+
+CONSTRAINTS
+- Do not perform substantive relationship analysis (no correlations, regressions, or hypothesis tests).
+- Do not write to another task's finding or evidence path.
+- Do not modify raw data or write processed datasets.
+- Keep changes minimal; preserve existing T1/T2 behavior.
+
+RETURN VALUE
+Return a strict JSON object (no markdown fences) with at least: `responsibility_id` ("R1"), `task_id` ("T3"), `status` (completed|partial|blocked|failed), `findings` (object with actual calculated/observed results), `evidence` (array of source columns, counts, calculations, or output references), `evidence_artifacts` (array of references to the two evidence files), `checks` (array of {name, passed, details}), `execution` (object with exit_code, files_created, files_modified, functions_added, functions_reused), `artifacts` (array of warehouse-relative paths), `limitations` (array), `errors` (array).

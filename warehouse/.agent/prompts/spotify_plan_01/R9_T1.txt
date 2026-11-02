@@ -1,0 +1,49 @@
+You are implementing task T1 of responsibility R9 (interpretation_synthesis) in the warehouse workspace. Run ID: spotify_plan_01. Do not implement or answer any other task (T2, T3, T4).
+
+OBJECTIVE
+Consolidate the supplied dataset-profile evidence and any upstream data-quality findings into a structured limitation register for the Spotify songs dataset. For each material data-quality or coverage issue, record the affected variables, the likely consequence for interpretation or comparability of conclusions about music popularity, and the qualifying language that must accompany any conclusion depending on it. The named issues to cover are: missing 'key' values (~9.97%), missing 'in_shazam_charts' values (~5.25%), 'streams' stored as text, 'in_deezer_playlists' stored as text, absence of a designated target column (target_column = None, target_type = None), the wide release-year span (1930–2023, std ~11.1), and unequal platform metric ranges (e.g., in_spotify_playlists max 52,898 vs in_deezer_charts max 58). Treat the profile_evidence numbers as claims to VERIFY against the actual dataset, not values to reproduce blindly. If your measured values differ, report the discrepancy honestly in the findings and use the measured values in the register.
+
+FILES TO CREATE (none of these exist yet per the workspace snapshot; create them directly with write_file, which creates parent directories — do not repeatedly list parent directories):
+- src/responsibilities/interpretation_synthesis/__init__.py  (package marker)
+- src/responsibilities/interpretation_synthesis/data_loader.py  (shared loader; see below)
+- src/responsibilities/interpretation_synthesis/limitation_register.py  (T1 implementation)
+- src/responsibilities/interpretation_synthesis/pipeline.py  (responsibility entry point; must accept --run-id, --responsibility-id, --task-id and dispatch only the requested task; for this task it must run T1 and write R9_T1.json)
+
+OWNED FUNCTIONS in limitation_register.py (implement all):
+load_profile_evidence, load_upstream_quality_findings, build_limitation_register, attach_qualifying_language, write_limitation_register_evidence, run_limitation_register.
+
+SHARED LOADER (data_loader.py):
+Provide a responsibility-local loader that resolves workspace-relative paths for output/runs/<run_id>/findings/ and output/runs/<run_id>/evidence/, reads upstream findings JSONs and evidence artifacts, and exposes typed accessors. All task modules must reuse this loader; do not duplicate loading logic. Use workspace-relative paths only; never absolute paths or '..'. Do not read or write data/raw/ directly. Do not modify upstream responsibility modules.
+
+DATA SOURCES TO USE:
+- The raw dataset is data/raw/spotify-songs-2023.csv (already identified in the snapshot; do not search the workspace for it). Read only what you need (e.g., header plus the specific columns 'key', 'in_shazam_charts', 'streams', 'in_deezer_playlists', 'released_year', and the platform metric columns) to validate the profile evidence. Do not read the entire large dataset unnecessarily.
+- Upstream data-quality findings: read any existing findings JSONs under output/runs/spotify_plan_01/findings/ produced by the dataset_quality_profiling responsibility (e.g., missingness_coverage, type_format_audit, scale_reliability, structure_inventory) if present. If none exist, proceed using the raw-data validation and the supplied profile_evidence, and note in limitations that upstream findings were unavailable. Do not fabricate upstream findings.
+
+IMPLEMENTATION STEPS
+1. In data_loader.py, implement path resolution and JSON/CSV readers for findings and evidence under output/runs/spotify_plan_01/.
+2. In limitation_register.py, implement load_profile_evidence (return the supplied profile_evidence items as structured records) and load_upstream_quality_findings (read available upstream quality findings via the loader).
+3. Implement build_limitation_register: for each of the seven named issues, compute the observed value from the actual dataset (missing counts and percentages for 'key' and 'in_shazam_charts'; dtype/parseability for 'streams' and 'in_deezer_playlists'; presence/absence of a designated target column; min/max/std of released_year; min/max ranges of platform metrics). Assign a stable limitation_id per issue. Record affected_variables, observed_value, likely_consequence, and evidence_source.
+4. Implement attach_qualifying_language: attach a qualifying_language string to each limitation describing the exact wording that must accompany conclusions depending on it (e.g., 'Conclusions involving key must note ~X% missing and treat missing as a distinct category, not a value.').
+5. Implement write_limitation_register_evidence to write the two required evidence artifacts (below) from the actual register.
+6. Implement run_limitation_register to orchestrate: load evidence, build register, attach language, write evidence, and return the findings dict.
+7. In pipeline.py, implement argument parsing for --run-id, --responsibility-id, --task-id; when --task-id T1 (or no task-id for a full run, but here only T1 is in scope) run T1 and write output/runs/spotify_plan_01/findings/R9_T1.json. Do not run T2–T4.
+
+REQUIRED EVIDENCE ARTIFACTS (generate from actual execution; do not fabricate; if one cannot be produced, record the failure in errors and limitations and do not claim it exists):
+- R9_T1_E01: output/runs/spotify_plan_01/evidence/R9_T1/limitation_register.csv — format csv, mandatory. Required columns exactly: limitation_id, affected_variables, observed_value, likely_consequence, qualifying_language, evidence_source. One row per limitation covering all seven named issues. Supports the limitation register conclusions.
+- R9_T1_E02: output/runs/spotify_plan_01/evidence/R9_T1/limitation_register.md — format md, mandatory. Human-readable rendering with one section per limitation, each including the qualifying language. Supports the limitation register conclusions.
+Write complete artifacts (no truncation, no partial samples); use deterministic ordering (e.g., by limitation_id).
+
+PRIMARY FINDINGS JSON: output/runs/spotify_plan_01/findings/R9_T1.json — keep compact but retain: the limitation register entries (each with limitation_id, affected_variables, observed_value, likely_consequence, qualifying_language), a validation outcome confirming each profile_evidence item was checked against the actual dataset (with measured vs claimed values and any discrepancies), references to both evidence artifacts by artifact_id and path, limitations, and errors. Do not overwrite other tasks' findings or prior runs.
+
+ACCEPTANCE CRITERIA (verify by actually running the pipeline and inspecting outputs):
+- Running pipeline.py with --task-id T1 writes output/runs/spotify_plan_01/findings/R9_T1.json containing at least one entry for each of the seven named issues.
+- Each limitation entry includes affected_variables, likely_consequence, and qualifying_language, and the missingness percentages are validated against the actual data rather than copied from the profile.
+- R9_T1_E01 exists with the exact required columns.
+- R9_T1_E02 exists with one section per limitation.
+- R9_T1.json references both evidence artifacts and reports a validation outcome confirming each profile-evidence item was checked against the actual dataset.
+
+CONSTRAINTS
+- Workspace-relative paths only; all writes under output/runs/spotify_plan_01/ (and source files under src/). No writes to data/raw/. No new third-party dependencies; use stdlib and packages already present. Do not create unit tests or test directories. Do not refactor unrelated modules. Preserve existing behavior of any shared utilities you touch.
+
+EXECUTION AND REPORTING
+Run the actual pipeline for T1, inspect the exit status, and confirm the expected files were written. Do not claim a check passed unless it actually ran and passed. Return STRICT JSON only (no markdown fences) with at least these fields: responsibility_id ('R9'), task_id ('T1'), status (completed|partial|blocked|failed), findings (object with actual observed results), evidence (array of source columns, counts, calculations, or output references), evidence_artifacts (array of references to the two evidence files), checks (array of {name, passed, details}), execution (object with exit_code, files_created, files_modified, functions_added, functions_reused), artifacts (array of warehouse-relative paths), limitations (array), errors (array).

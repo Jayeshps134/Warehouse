@@ -1,0 +1,719 @@
+{
+  "task_ref": {
+    "run_id": "spotify_plan_01",
+    "responsibility_id": "R6",
+    "task_id": "T1"
+  },
+  "prompt_source": "cto_generated",
+  "prompt_artifact": ".agent/prompts/spotify_plan_01/R6_T1.txt",
+  "ready_to_proceed": true,
+  "final_review": {
+    "review_type": "requirements_coverage_only",
+    "task_ref": {
+      "run_id": "spotify_plan_01",
+      "responsibility_id": "R6",
+      "task_id": "T1"
+    },
+    "review_status": "coverage_complete",
+    "summary": "The T1 result reports all required deliverables: identity fields, per-metric outlier counts and percentages (IQR, modified z-score, combined), a capped extreme-songs list with track name, artist, release year, metric values and directions, parsing/missing counts for the three string fields, coincidence cross-tabulation with release-year-extreme rule, per-metric and overall plausibility conclusions, references to both evidence artifacts, and stated limitations. Both declared evidence artifacts are referenced with matching paths, formats, required columns, record counts, and purposes, and the deterministic evidence validation reports no issues. No identity mismatches were reported. Coverage is complete; correctness of numbers is not independently verified.",
+    "expected_deliverables": [
+      {
+        "name": "Finding JSON R6_T1.json",
+        "requirement": "Pipeline run with --task-id T1 writes output/runs/spotify_plan_01/findings/R6_T1.json with compact summary, counts/percentages, extreme songs, parsing/missing counts, coincidence cross-tab, conclusion, artifact references, and limitations.",
+        "status": "present",
+        "evidence_refs": [
+          "$.findings",
+          "$.artifacts",
+          "$.execution.files_created"
+        ],
+        "details": "Result reports the finding path in $.artifacts and $.execution.files_created and includes the required content sections under $.findings."
+      },
+      {
+        "name": "Evidence artifact R6_T1_E01",
+        "requirement": "output/runs/spotify_plan_01/evidence/R6_T1/song_outlier_flags.csv with exact required columns, long format covering all songs × eight metrics.",
+        "status": "present",
+        "evidence_refs": [
+          "$.evidence_artifacts[0]",
+          "$.checks[1]"
+        ],
+        "details": "Reference declares artifact_id R6_T1_E01, matching path, csv format, all ten required columns, record_count 7624, and purpose. Deterministic evidence validation reports no issues."
+      },
+      {
+        "name": "Evidence artifact R6_T1_E02",
+        "requirement": "output/runs/spotify_plan_01/evidence/R6_T1/outlier_quality_coincidence.csv with exact required columns.",
+        "status": "present",
+        "evidence_refs": [
+          "$.evidence_artifacts[1]",
+          "$.checks[2]"
+        ],
+        "details": "Reference declares artifact_id R6_T1_E02, matching path, csv format, all seven required columns, record_count 16, and purpose. Deterministic evidence validation reports no issues."
+      }
+    ],
+    "criteria": [
+      {
+        "criterion_id": "T1-IDENTITY",
+        "source": "task prompt / contract",
+        "requirement": "Result identifies responsibility R6, task T1, run spotify_plan_01.",
+        "status": "present",
+        "evidence_refs": [
+          "$.responsibility_id",
+          "$.task_id",
+          "$.run_id"
+        ],
+        "details": "Identity fields match the task reference; deterministic pre-check reports no identity issues.",
+        "required_action": ""
+      },
+      {
+        "criterion_id": "T1-AC1-COUNTS",
+        "source": "task contract acceptance_criteria T1",
+        "requirement": "Finding JSON contains counts and percentages of songs flagged as outliers per metric (IQR, modified z-score, combined).",
+        "status": "present",
+        "evidence_refs": [
+          "$.findings.flag_counts.per_metric"
+        ],
+        "details": "Per-metric entries include n, iqr_count/iqr_pct, modified_z_count/modified_z_pct, combined_count/combined_pct for all eight metrics.",
+        "required_action": ""
+      },
+      {
+        "criterion_id": "T1-AC1-EXTREME-SONGS",
+        "source": "task contract acceptance_criteria T1",
+        "requirement": "Finding JSON lists extreme songs with track name, artist, release year, metric values, and outlier direction, with cap noted.",
+        "status": "present",
+        "evidence_refs": [
+          "$.findings.extreme_songs",
+          "$.findings.extreme_songs_cap",
+          "$.findings.extreme_songs_note"
+        ],
+        "details": "Extreme songs include track_name, artist, released_year, metric_values, outlier_directions, and n_flagged_metrics; cap of 25 and total 515 are noted.",
+        "required_action": ""
+      },
+      {
+        "criterion_id": "T1-AC1-CONCLUSION",
+        "source": "task contract acceptance_criteria T1",
+        "requirement": "Finding JSON contains a conclusion on exceptional performance versus data-quality/measurement artifacts.",
+        "status": "present",
+        "evidence_refs": [
+          "$.findings.plausibility.per_metric",
+          "$.findings.plausibility.overall_conclusion"
+        ],
+        "details": "Per-metric verdicts and an overall conclusion are reported.",
+        "required_action": ""
+      },
+      {
+        "criterion_id": "T1-AC2-PARSING",
+        "source": "task contract acceptance_criteria T1",
+        "requirement": "Finding JSON reports non-parseable or missing entries for streams, in_deezer_playlists, and in_shazam_charts after parsing.",
+        "status": "present",
+        "evidence_refs": [
+          "$.findings.parsing_summary"
+        ],
+        "details": "Missing and parse-failure counts are reported for all three fields.",
+        "required_action": ""
+      },
+      {
+        "criterion_id": "T1-AC2-COINCIDENCE",
+        "source": "task contract acceptance_criteria T1",
+        "requirement": "Finding JSON cross-tabulates outlier flags against missingness/parsing flags and release-year extremes.",
+        "status": "present",
+        "evidence_refs": [
+          "$.findings.coincidence_summary",
+          "$.findings.coincidence_summary.release_year_extreme_rule"
+        ],
+        "details": "Coincidence summary includes key counts per metric and states the release-year-extreme rule; full table referenced to R6_T1_E02.",
+        "required_action": ""
+      },
+      {
+        "criterion_id": "T1-AC3-EVIDENCE",
+        "source": "task contract acceptance_criteria T1",
+        "requirement": "Evidence artifacts R6_T1_E01 and R6_T1_E02 written under output/runs/spotify_plan_01/evidence/R6_T1/ with declared columns.",
+        "status": "present",
+        "evidence_refs": [
+          "$.evidence_artifacts[0]",
+          "$.evidence_artifacts[1]"
+        ],
+        "details": "Both artifacts referenced with matching paths, formats, required columns, record counts, and purposes; deterministic evidence validation reports valid=true with no issues.",
+        "required_action": ""
+      },
+      {
+        "criterion_id": "T1-AC4-REFS-LIMITS",
+        "source": "task contract acceptance_criteria T1",
+        "requirement": "Finding JSON references evidence artifact paths and states limitations of the outlier method.",
+        "status": "present",
+        "evidence_refs": [
+          "$.evidence_artifacts",
+          "$.limitations"
+        ],
+        "details": "Both artifact paths are referenced and limitations cover univariate sensitivity to skew, MAD fallback, and the release-year-extreme rule.",
+        "required_action": ""
+      },
+      {
+        "criterion_id": "T1-RETURN-SHAPE",
+        "source": "task prompt RETURN VALUE",
+        "requirement": "Return object includes responsibility_id, task_id, status, findings, evidence, evidence_artifacts, checks, execution, artifacts, limitations, errors.",
+        "status": "present",
+        "evidence_refs": [
+          "$.status",
+          "$.findings",
+          "$.evidence",
+          "$.evidence_artifacts",
+          "$.checks",
+          "$.execution",
+          "$.artifacts",
+          "$.limitations",
+          "$.errors"
+        ],
+        "details": "All required top-level fields are present.",
+        "required_action": ""
+      },
+      {
+        "criterion_id": "T1-EXECUTION-METADATA",
+        "source": "task prompt RETURN VALUE / VALIDATION",
+        "requirement": "Report execution exit code, files created/modified, functions added/reused, and checks with pass/fail details.",
+        "status": "present",
+        "evidence_refs": [
+          "$.execution",
+          "$.checks"
+        ],
+        "details": "Execution reports exit_code 0, files created/modified, functions added/reused; checks array reports pass status and details. These are self-reported and not independently verified.",
+        "required_action": ""
+      },
+      {
+        "criterion_id": "T1-NO-DATA-OUTPUTS",
+        "source": "contract data_outputs / task prompt",
+        "requirement": "No data_outputs declared for T1; processed_datasets not required.",
+        "status": "not_applicable",
+        "evidence_refs": [],
+        "details": "Contract data_outputs is empty; no processed dataset reporting required.",
+        "required_action": ""
+      },
+      {
+        "criterion_id": "T1-COMMON-NO-RAW-MOD",
+        "source": "common rule",
+        "requirement": "Raw data not modified; workspace-relative paths only.",
+        "status": "present",
+        "evidence_refs": [
+          "$.findings.dataset.path",
+          "$.artifacts"
+        ],
+        "details": "Reported paths are workspace-relative and raw path is read-only reference; no claim of raw modification. Not independently verified.",
+        "required_action": ""
+      },
+      {
+        "criterion_id": "T1-COMMON-NO-TESTS",
+        "source": "common rule",
+        "requirement": "No unit-test files or test directories created.",
+        "status": "present",
+        "evidence_refs": [
+          "$.checks[4]"
+        ],
+        "details": "Result claims no test files created; self-reported, not independently verified.",
+        "required_action": ""
+      },
+      {
+        "criterion_id": "T1-COMMON-MISSING-HANDLING",
+        "source": "common rule",
+        "requirement": "Task handles missing and non-parseable values explicitly and reports treatment.",
+        "status": "present",
+        "evidence_refs": [
+          "$.findings.parsing_summary",
+          "$.findings.coincidence_summary",
+          "$.limitations"
+        ],
+        "details": "Parsing/missing counts and coincidence with missingness/parse failures are reported.",
+        "required_action": ""
+      }
+    ],
+    "missing_items": [],
+    "deferred_global_requirements": [
+      "All four task findings R6_T1.json through R6_T4.json written when responsibility executed without task filter (only T1 in scope here).",
+      "No task writes to another task's finding or evidence paths (cross-task check deferred).",
+      "All evidence artifacts across R6_T1–R6_T4 match declared format and columns (only T1 artifacts validated here).",
+      "Pipeline is the reproducible entry point for all tasks and accepts --run-id/--responsibility-id/--task-id (T1 dispatch reported; full multi-task dispatch deferred).",
+      "Numeric parsing flags reused consistently across tasks via responsibility-local data_loader (cross-task reuse deferred)."
+    ],
+    "repair_instructions": [],
+    "review_errors": [],
+    "independent_code_verification": false,
+    "independent_numeric_verification": false
+  },
+  "review_history": [
+    {
+      "review_type": "requirements_coverage_only",
+      "task_ref": {
+        "run_id": "spotify_plan_01",
+        "responsibility_id": "R6",
+        "task_id": "T1"
+      },
+      "review_status": "needs_changes",
+      "summary": "The result envelope reports T1 execution metadata, checks, limitations, and artifact paths, but the primary findings object is a stub that defers the required T1 findings to the finding JSON file rather than reporting them. Required per-metric flag counts/percentages, the extreme-song list with metric values and directions, parsing/missing counts for streams/in_deezer_playlists/in_shazam_charts, the coincidence cross-tab summary, and the per-metric/overall plausibility conclusion are not present in the supplied result. Additionally, evidence_artifacts is a bare array of path strings rather than objects with artifact_id/path/format/description/columns/purpose, which the deterministic evidence validation flags as invalid_reference and missing_reference for both R6_T1_E01 and R6_T1_E02. The result also lists verify_t1.py in changed_files, which conflicts with the no-unit-tests/no-test-directories constraint and is not explained.",
+      "expected_deliverables": [
+        {
+          "name": "Finding JSON output/runs/spotify_plan_01/findings/R6_T1.json",
+          "requirement": "Compact T1 finding JSON with identity fields, per-metric outlier counts/percentages, extreme-song list, parsing/missing counts, coincidence summary, plausibility conclusion, evidence references, and limitations.",
+          "status": "incomplete",
+          "evidence_refs": [
+            "$.findings.note",
+            "$.checks[3].details",
+            "$.artifacts"
+          ],
+          "details": "The result claims the finding JSON exists and contains the required sections, but the supplied result does not include those findings; it only points to the file path. The required content is not reported in the result."
+        },
+        {
+          "name": "R6_T1_E01 song_outlier_flags.csv",
+          "requirement": "Full per-song outlier flag table with exact required columns, referenced as a structured evidence artifact object.",
+          "status": "incomplete",
+          "evidence_refs": [
+            "$.evidence_artifacts[0]",
+            "$.checks[1]"
+          ],
+          "details": "Path is reported as a bare string; no artifact_id, format, description, columns, record_count, or purpose. Deterministic validation reports invalid_reference and missing_reference for R6_T1_E01."
+        },
+        {
+          "name": "R6_T1_E02 outlier_quality_coincidence.csv",
+          "requirement": "Outlier coincidence cross-tab with exact required columns, referenced as a structured evidence artifact object.",
+          "status": "incomplete",
+          "evidence_refs": [
+            "$.evidence_artifacts[1]",
+            "$.checks[2]"
+          ],
+          "details": "Path is reported as a bare string; no artifact_id, format, description, columns, record_count, or purpose. Deterministic validation reports invalid_reference and missing_reference for R6_T1_E02."
+        }
+      ],
+      "criteria": [
+        {
+          "criterion_id": "T1-IDENTITY",
+          "source": "task prompt / contract",
+          "requirement": "Result identifies responsibility_id R6, task_id T1, run_id spotify_plan_01.",
+          "status": "present",
+          "evidence_refs": [
+            "$.responsibility_id",
+            "$.task_id"
+          ],
+          "details": "Identity fields present and match; deterministic identity_issues is empty. run_id is not explicitly in the top-level result but is implied by paths.",
+          "required_action": ""
+        },
+        {
+          "criterion_id": "T1-AC1-COUNTS",
+          "source": "task contract acceptance_criteria T1",
+          "requirement": "Finding JSON contains counts and percentages of songs flagged as outliers per metric (IQR, modified z-score, combined).",
+          "status": "missing",
+          "evidence_refs": [
+            "$.findings.note",
+            "$.checks[3].details"
+          ],
+          "details": "The result only states these are in the finding JSON file; no per-metric counts or percentages are reported in the supplied result.",
+          "required_action": ""
+        },
+        {
+          "criterion_id": "T1-AC1-EXTREME-SONGS",
+          "source": "task contract acceptance_criteria T1",
+          "requirement": "Finding JSON contains the list of extreme songs with track_name, artist, released_year, metric values, and outlier direction, with cap noted.",
+          "status": "missing",
+          "evidence_refs": [
+            "$.findings.extreme_songs_total",
+            "$.findings.extreme_songs_cap",
+            "$.findings.note"
+          ],
+          "details": "Only totals (515) and cap (25) are reported; the actual extreme-song list with metric values and directions is not present in the result.",
+          "required_action": ""
+        },
+        {
+          "criterion_id": "T1-AC1-CONCLUSION",
+          "source": "task contract acceptance_criteria T1",
+          "requirement": "Finding JSON contains a conclusion on exceptional performance versus data-quality/measurement artifacts.",
+          "status": "missing",
+          "evidence_refs": [
+            "$.findings.note"
+          ],
+          "details": "No plausibility conclusion is reported in the supplied result; it is deferred to the finding JSON file.",
+          "required_action": ""
+        },
+        {
+          "criterion_id": "T1-AC2-PARSING",
+          "source": "task contract acceptance_criteria T1",
+          "requirement": "Finding JSON reports number of non-parseable or missing entries for streams, in_deezer_playlists, and in_shazam_charts after parsing.",
+          "status": "missing",
+          "evidence_refs": [
+            "$.findings.note"
+          ],
+          "details": "No parsing/missing counts are reported in the supplied result.",
+          "required_action": ""
+        },
+        {
+          "criterion_id": "T1-AC2-COINCIDENCE",
+          "source": "task contract acceptance_criteria T1",
+          "requirement": "Finding JSON cross-tabulates outlier flags against missingness/parsing flags and release-year extremes.",
+          "status": "missing",
+          "evidence_refs": [
+            "$.findings.note",
+            "$.evidence.calculations"
+          ],
+          "details": "The calculation method is described, but no coincidence cross-tab summary or key counts are reported in the result.",
+          "required_action": ""
+        },
+        {
+          "criterion_id": "T1-AC3-EVIDENCE-REFS",
+          "source": "task contract acceptance_criteria T1 / evidence_artifacts",
+          "requirement": "Evidence artifacts R6_T1_E01 and R6_T1_E02 are referenced with artifact_id, path, format, description, required columns, and purpose.",
+          "status": "incomplete",
+          "evidence_refs": [
+            "$.evidence_artifacts[0]",
+            "$.evidence_artifacts[1]"
+          ],
+          "details": "Only bare path strings are supplied. Deterministic validation reports invalid_reference for both entries and missing_reference for R6_T1_E01 and R6_T1_E02.",
+          "required_action": ""
+        },
+        {
+          "criterion_id": "T1-AC4-LIMITATIONS",
+          "source": "task contract acceptance_criteria T1",
+          "requirement": "Finding JSON states limitations of the outlier method used.",
+          "status": "present",
+          "evidence_refs": [
+            "$.limitations"
+          ],
+          "details": "Limitations list IQR/modified z-score univariate sensitivity, MAD fallback, and release-year-extreme rule.",
+          "required_action": ""
+        },
+        {
+          "criterion_id": "T1-EXECUTION-METADATA",
+          "source": "task prompt RETURN VALUE",
+          "requirement": "Result reports execution metadata: exit_code, files_created, files_modified, functions_added, functions_reused.",
+          "status": "present",
+          "evidence_refs": [
+            "$.execution"
+          ],
+          "details": "Execution block present with exit_code 0 and file/function lists.",
+          "required_action": ""
+        },
+        {
+          "criterion_id": "T1-CHECKS",
+          "source": "task prompt VALIDATION",
+          "requirement": "Result reports checks with name, passed, details.",
+          "status": "present",
+          "evidence_refs": [
+            "$.checks"
+          ],
+          "details": "Four checks reported. These are self-reported and not independently verified.",
+          "required_action": ""
+        },
+        {
+          "criterion_id": "T1-NO-TESTS",
+          "source": "task prompt CONSTRAINTS / common_rules",
+          "requirement": "Do not create unit tests or test directories.",
+          "status": "conflict",
+          "evidence_refs": [
+            "$.changed_files"
+          ],
+          "details": "changed_files includes verify_t1.py, which is not explained and appears to conflict with the no-tests constraint. The result does not clarify whether this is a test file or a verification script, nor whether it was removed.",
+          "required_action": ""
+        },
+        {
+          "criterion_id": "T1-DATA-OUTPUTS",
+          "source": "contract data_outputs",
+          "requirement": "No data_outputs declared for T1; processed_datasets not required.",
+          "status": "not_applicable",
+          "evidence_refs": [],
+          "details": "Contract data_outputs is empty.",
+          "required_action": ""
+        },
+        {
+          "criterion_id": "GLOBAL-FINDINGS-PATHS",
+          "source": "global_acceptance_criteria",
+          "requirement": "All four task findings written when run without filter; only requested task finding for task-scoped run.",
+          "status": "not_applicable",
+          "evidence_refs": [],
+          "details": "Deferred to global review after T1-T4 complete.",
+          "required_action": ""
+        },
+        {
+          "criterion_id": "GLOBAL-NO-RAW-WRITES",
+          "source": "global_acceptance_criteria / common_rules",
+          "requirement": "No code writes to data/raw/ and no task writes to another task's paths.",
+          "status": "not_applicable",
+          "evidence_refs": [],
+          "details": "Deferred to global review; not assessable from this result alone.",
+          "required_action": ""
+        }
+      ],
+      "missing_items": [
+        "Per-metric outlier counts and percentages (IQR, modified z-score, combined) are not reported in the result.",
+        "Extreme-song list with track_name, artist, released_year, metric values, and outlier direction is not reported in the result.",
+        "Parsing/missing counts for streams, in_deezer_playlists, and in_shazam_charts after parsing are not reported in the result.",
+        "Coincidence cross-tab summary (or key counts) against missingness, parse failures, and release-year extremes is not reported in the result.",
+        "Per-metric and overall plausibility conclusion (exceptional performance vs data-quality/measurement artifacts) is not reported in the result.",
+        "evidence_artifacts entries are bare path strings, not structured objects with artifact_id, path, format, description, columns, record_count, and purpose; deterministic validation flags invalid_reference and missing_reference for R6_T1_E01 and R6_T1_E02.",
+        "verify_t1.py appears in changed_files without explanation, conflicting with the no-tests constraint.",
+        "Required evidence artifact <unknown>: invalid_reference. Each evidence_artifacts entry must be a JSON object.",
+        "Required evidence artifact R6_T1_E01: missing_reference. The finding does not reference the evidence artifact declared by the responsibility contract.",
+        "Required evidence artifact R6_T1_E02: missing_reference. The finding does not reference the evidence artifact declared by the responsibility contract."
+      ],
+      "deferred_global_requirements": [
+        "All four task findings written to output/runs/spotify_plan_01/findings/R6_T1.json through R6_T4.json when run without a task filter, and only the requested task finding for a task-scoped run.",
+        "No task writes to another task's finding or evidence paths, and no code writes to data/raw/.",
+        "All evidence artifacts written under output/runs/spotify_plan_01/evidence/R6_<task_id>/ and match declared format and required columns.",
+        "Pipeline imports responsibility-local modules and any reused src/common utilities, accepts --run-id, --responsibility-id, and --task-id, and is the reproducible entry point.",
+        "Numeric parsing of streams, in_deezer_playlists, and in_shazam_charts preserves flags for missing and non-parseable entries and is reused consistently across tasks via the responsibility-local data_loader."
+      ],
+      "repair_instructions": [
+        "In the returned result, include the actual T1 findings content rather than only a pointer to output/runs/spotify_plan_01/findings/R6_T1.json: per-metric outlier counts and percentages for IQR, modified z-score, and combined; the extreme-song list (capped, with cap noted) containing track_name, artist, released_year, metric values, and outlier_direction; parsing/missing counts for streams, in_deezer_playlists, and in_shazam_charts; the coincidence cross-tab summary or key counts; and the per-metric and overall plausibility conclusion.",
+        "Replace the evidence_artifacts array of bare strings with structured objects for R6_T1_E01 and R6_T1_E02, each including artifact_id, path, format, description, required columns (matching the contract exactly), record_count where supplied, and purpose. Ensure the paths match the contract declarations.",
+        "Clarify or remove verify_t1.py from changed_files; if it is a test/verification script, remove it and confirm no unit tests or test directories were created, consistent with the task constraints.",
+        "Ensure the finding JSON at output/runs/spotify_plan_01/findings/R6_T1.json contains the required fields (responsibility_id, task_id, run_id, flag_counts, extreme_songs, parsing_summary, coincidence_summary, plausibility, evidence_artifacts, limitations) and that the result reports those contents, not just their existence.",
+        "Resolve this deterministic application check: Required evidence artifact <unknown>: invalid_reference. Each evidence_artifacts entry must be a JSON object.",
+        "Resolve this deterministic application check: Required evidence artifact R6_T1_E01: missing_reference. The finding does not reference the evidence artifact declared by the responsibility contract.",
+        "Resolve this deterministic application check: Required evidence artifact R6_T1_E02: missing_reference. The finding does not reference the evidence artifact declared by the responsibility contract."
+      ],
+      "review_errors": [],
+      "independent_code_verification": false,
+      "independent_numeric_verification": false
+    },
+    {
+      "review_type": "requirements_coverage_only",
+      "task_ref": {
+        "run_id": "spotify_plan_01",
+        "responsibility_id": "R6",
+        "task_id": "T1"
+      },
+      "review_status": "coverage_complete",
+      "summary": "The T1 result reports all required deliverables: identity fields, per-metric outlier counts and percentages (IQR, modified z-score, combined), a capped extreme-songs list with track name, artist, release year, metric values and directions, parsing/missing counts for the three string fields, coincidence cross-tabulation with release-year-extreme rule, per-metric and overall plausibility conclusions, references to both evidence artifacts, and stated limitations. Both declared evidence artifacts are referenced with matching paths, formats, required columns, record counts, and purposes, and the deterministic evidence validation reports no issues. No identity mismatches were reported. Coverage is complete; correctness of numbers is not independently verified.",
+      "expected_deliverables": [
+        {
+          "name": "Finding JSON R6_T1.json",
+          "requirement": "Pipeline run with --task-id T1 writes output/runs/spotify_plan_01/findings/R6_T1.json with compact summary, counts/percentages, extreme songs, parsing/missing counts, coincidence cross-tab, conclusion, artifact references, and limitations.",
+          "status": "present",
+          "evidence_refs": [
+            "$.findings",
+            "$.artifacts",
+            "$.execution.files_created"
+          ],
+          "details": "Result reports the finding path in $.artifacts and $.execution.files_created and includes the required content sections under $.findings."
+        },
+        {
+          "name": "Evidence artifact R6_T1_E01",
+          "requirement": "output/runs/spotify_plan_01/evidence/R6_T1/song_outlier_flags.csv with exact required columns, long format covering all songs × eight metrics.",
+          "status": "present",
+          "evidence_refs": [
+            "$.evidence_artifacts[0]",
+            "$.checks[1]"
+          ],
+          "details": "Reference declares artifact_id R6_T1_E01, matching path, csv format, all ten required columns, record_count 7624, and purpose. Deterministic evidence validation reports no issues."
+        },
+        {
+          "name": "Evidence artifact R6_T1_E02",
+          "requirement": "output/runs/spotify_plan_01/evidence/R6_T1/outlier_quality_coincidence.csv with exact required columns.",
+          "status": "present",
+          "evidence_refs": [
+            "$.evidence_artifacts[1]",
+            "$.checks[2]"
+          ],
+          "details": "Reference declares artifact_id R6_T1_E02, matching path, csv format, all seven required columns, record_count 16, and purpose. Deterministic evidence validation reports no issues."
+        }
+      ],
+      "criteria": [
+        {
+          "criterion_id": "T1-IDENTITY",
+          "source": "task prompt / contract",
+          "requirement": "Result identifies responsibility R6, task T1, run spotify_plan_01.",
+          "status": "present",
+          "evidence_refs": [
+            "$.responsibility_id",
+            "$.task_id",
+            "$.run_id"
+          ],
+          "details": "Identity fields match the task reference; deterministic pre-check reports no identity issues.",
+          "required_action": ""
+        },
+        {
+          "criterion_id": "T1-AC1-COUNTS",
+          "source": "task contract acceptance_criteria T1",
+          "requirement": "Finding JSON contains counts and percentages of songs flagged as outliers per metric (IQR, modified z-score, combined).",
+          "status": "present",
+          "evidence_refs": [
+            "$.findings.flag_counts.per_metric"
+          ],
+          "details": "Per-metric entries include n, iqr_count/iqr_pct, modified_z_count/modified_z_pct, combined_count/combined_pct for all eight metrics.",
+          "required_action": ""
+        },
+        {
+          "criterion_id": "T1-AC1-EXTREME-SONGS",
+          "source": "task contract acceptance_criteria T1",
+          "requirement": "Finding JSON lists extreme songs with track name, artist, release year, metric values, and outlier direction, with cap noted.",
+          "status": "present",
+          "evidence_refs": [
+            "$.findings.extreme_songs",
+            "$.findings.extreme_songs_cap",
+            "$.findings.extreme_songs_note"
+          ],
+          "details": "Extreme songs include track_name, artist, released_year, metric_values, outlier_directions, and n_flagged_metrics; cap of 25 and total 515 are noted.",
+          "required_action": ""
+        },
+        {
+          "criterion_id": "T1-AC1-CONCLUSION",
+          "source": "task contract acceptance_criteria T1",
+          "requirement": "Finding JSON contains a conclusion on exceptional performance versus data-quality/measurement artifacts.",
+          "status": "present",
+          "evidence_refs": [
+            "$.findings.plausibility.per_metric",
+            "$.findings.plausibility.overall_conclusion"
+          ],
+          "details": "Per-metric verdicts and an overall conclusion are reported.",
+          "required_action": ""
+        },
+        {
+          "criterion_id": "T1-AC2-PARSING",
+          "source": "task contract acceptance_criteria T1",
+          "requirement": "Finding JSON reports non-parseable or missing entries for streams, in_deezer_playlists, and in_shazam_charts after parsing.",
+          "status": "present",
+          "evidence_refs": [
+            "$.findings.parsing_summary"
+          ],
+          "details": "Missing and parse-failure counts are reported for all three fields.",
+          "required_action": ""
+        },
+        {
+          "criterion_id": "T1-AC2-COINCIDENCE",
+          "source": "task contract acceptance_criteria T1",
+          "requirement": "Finding JSON cross-tabulates outlier flags against missingness/parsing flags and release-year extremes.",
+          "status": "present",
+          "evidence_refs": [
+            "$.findings.coincidence_summary",
+            "$.findings.coincidence_summary.release_year_extreme_rule"
+          ],
+          "details": "Coincidence summary includes key counts per metric and states the release-year-extreme rule; full table referenced to R6_T1_E02.",
+          "required_action": ""
+        },
+        {
+          "criterion_id": "T1-AC3-EVIDENCE",
+          "source": "task contract acceptance_criteria T1",
+          "requirement": "Evidence artifacts R6_T1_E01 and R6_T1_E02 written under output/runs/spotify_plan_01/evidence/R6_T1/ with declared columns.",
+          "status": "present",
+          "evidence_refs": [
+            "$.evidence_artifacts[0]",
+            "$.evidence_artifacts[1]"
+          ],
+          "details": "Both artifacts referenced with matching paths, formats, required columns, record counts, and purposes; deterministic evidence validation reports valid=true with no issues.",
+          "required_action": ""
+        },
+        {
+          "criterion_id": "T1-AC4-REFS-LIMITS",
+          "source": "task contract acceptance_criteria T1",
+          "requirement": "Finding JSON references evidence artifact paths and states limitations of the outlier method.",
+          "status": "present",
+          "evidence_refs": [
+            "$.evidence_artifacts",
+            "$.limitations"
+          ],
+          "details": "Both artifact paths are referenced and limitations cover univariate sensitivity to skew, MAD fallback, and the release-year-extreme rule.",
+          "required_action": ""
+        },
+        {
+          "criterion_id": "T1-RETURN-SHAPE",
+          "source": "task prompt RETURN VALUE",
+          "requirement": "Return object includes responsibility_id, task_id, status, findings, evidence, evidence_artifacts, checks, execution, artifacts, limitations, errors.",
+          "status": "present",
+          "evidence_refs": [
+            "$.status",
+            "$.findings",
+            "$.evidence",
+            "$.evidence_artifacts",
+            "$.checks",
+            "$.execution",
+            "$.artifacts",
+            "$.limitations",
+            "$.errors"
+          ],
+          "details": "All required top-level fields are present.",
+          "required_action": ""
+        },
+        {
+          "criterion_id": "T1-EXECUTION-METADATA",
+          "source": "task prompt RETURN VALUE / VALIDATION",
+          "requirement": "Report execution exit code, files created/modified, functions added/reused, and checks with pass/fail details.",
+          "status": "present",
+          "evidence_refs": [
+            "$.execution",
+            "$.checks"
+          ],
+          "details": "Execution reports exit_code 0, files created/modified, functions added/reused; checks array reports pass status and details. These are self-reported and not independently verified.",
+          "required_action": ""
+        },
+        {
+          "criterion_id": "T1-NO-DATA-OUTPUTS",
+          "source": "contract data_outputs / task prompt",
+          "requirement": "No data_outputs declared for T1; processed_datasets not required.",
+          "status": "not_applicable",
+          "evidence_refs": [],
+          "details": "Contract data_outputs is empty; no processed dataset reporting required.",
+          "required_action": ""
+        },
+        {
+          "criterion_id": "T1-COMMON-NO-RAW-MOD",
+          "source": "common rule",
+          "requirement": "Raw data not modified; workspace-relative paths only.",
+          "status": "present",
+          "evidence_refs": [
+            "$.findings.dataset.path",
+            "$.artifacts"
+          ],
+          "details": "Reported paths are workspace-relative and raw path is read-only reference; no claim of raw modification. Not independently verified.",
+          "required_action": ""
+        },
+        {
+          "criterion_id": "T1-COMMON-NO-TESTS",
+          "source": "common rule",
+          "requirement": "No unit-test files or test directories created.",
+          "status": "present",
+          "evidence_refs": [
+            "$.checks[4]"
+          ],
+          "details": "Result claims no test files created; self-reported, not independently verified.",
+          "required_action": ""
+        },
+        {
+          "criterion_id": "T1-COMMON-MISSING-HANDLING",
+          "source": "common rule",
+          "requirement": "Task handles missing and non-parseable values explicitly and reports treatment.",
+          "status": "present",
+          "evidence_refs": [
+            "$.findings.parsing_summary",
+            "$.findings.coincidence_summary",
+            "$.limitations"
+          ],
+          "details": "Parsing/missing counts and coincidence with missingness/parse failures are reported.",
+          "required_action": ""
+        }
+      ],
+      "missing_items": [],
+      "deferred_global_requirements": [
+        "All four task findings R6_T1.json through R6_T4.json written when responsibility executed without task filter (only T1 in scope here).",
+        "No task writes to another task's finding or evidence paths (cross-task check deferred).",
+        "All evidence artifacts across R6_T1–R6_T4 match declared format and columns (only T1 artifacts validated here).",
+        "Pipeline is the reproducible entry point for all tasks and accepts --run-id/--responsibility-id/--task-id (T1 dispatch reported; full multi-task dispatch deferred).",
+        "Numeric parsing flags reused consistently across tasks via responsibility-local data_loader (cross-task reuse deferred)."
+      ],
+      "repair_instructions": [],
+      "review_errors": [],
+      "independent_code_verification": false,
+      "independent_numeric_verification": false
+    }
+  ],
+  "repair_attempts": 1,
+  "review_generation_error": false,
+  "orchestration_error": "",
+  "evidence_validation": {
+    "responsibility_id": "R6",
+    "task_id": "T1",
+    "run_id": "spotify_plan_01",
+    "evidence_dir": "output/runs/spotify_plan_01/evidence/R6_T1",
+    "declared_artifact_count": 2,
+    "referenced_artifact_count": 2,
+    "issues": [],
+    "required_issues": [],
+    "valid": true,
+    "required_valid": true
+  },
+  "evidence_validation_artifact": "output/runs/spotify_plan_01/reviews/R6_T1_evidence_validation.json",
+  "independent_code_verification": false,
+  "independent_numeric_verification": false,
+  "independent_evidence_verification": false
+}

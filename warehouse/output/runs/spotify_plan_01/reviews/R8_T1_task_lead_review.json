@@ -1,0 +1,907 @@
+{
+  "task_ref": {
+    "run_id": "spotify_plan_01",
+    "responsibility_id": "R8",
+    "task_id": "T1"
+  },
+  "prompt_source": "cto_generated",
+  "prompt_artifact": ".agent/prompts/spotify_plan_01/R8_T1.txt",
+  "ready_to_proceed": true,
+  "final_review": {
+    "review_type": "requirements_coverage_only",
+    "task_ref": {
+      "run_id": "spotify_plan_01",
+      "responsibility_id": "R8",
+      "task_id": "T1"
+    },
+    "review_status": "coverage_complete",
+    "summary": "The T1 result reports all required deliverables: per-candidate-model and per-baseline outcome-appropriate metrics (RMSE, MAE, R2) for both R7 outcomes under a repeated 5-fold x 3 CV protocol, fold-level variability (mean/std/min/max, n_folds) for every metric, an explicit outcome-type statement (regression) and metric set, and both mandatory evidence artifacts (R8_T1_E01 CSV with required columns model/baseline/metric/fold/value, and R8_T1_E02 PNG). Deterministic pre-checks report no identity or evidence-artifact issues, and the evidence validation report is valid. No missing, incomplete, ambiguous, or conflicting items were found for the current task. Global criteria spanning T1-T4 are deferred.",
+    "expected_deliverables": [
+      {
+        "name": "R8_T1 findings JSON",
+        "requirement": "output/runs/spotify_plan_01/findings/R8_T1.json with per-model/per-baseline metrics, variability, outcome type, and metric set.",
+        "status": "present",
+        "evidence_refs": [
+          "$.findings.outcome_type_statement",
+          "$.findings.metric_set",
+          "$.findings.outcomes",
+          "$.execution.files_created"
+        ],
+        "details": "Findings object reports validation protocol, outcome type statement, metric set, and per-outcome summaries with candidate models and baselines."
+      },
+      {
+        "name": "R8_T1_E01 candidate_vs_baseline_metrics.csv",
+        "requirement": "CSV with columns including model, baseline, metric, fold, value.",
+        "status": "present",
+        "evidence_refs": [
+          "$.evidence_artifacts[0]",
+          "$.evidence[0]"
+        ],
+        "details": "Declared with path, format csv, columns including model/baseline/metric/fold/value (plus repeat/outcome/outcome_type), record_count 360, purpose. Deterministic evidence validation reports no issues."
+      },
+      {
+        "name": "R8_T1_E02 candidate_vs_baseline_plot.png",
+        "requirement": "PNG plot of candidate-versus-baseline metric distributions across folds.",
+        "status": "present",
+        "evidence_refs": [
+          "$.evidence_artifacts[1]",
+          "$.evidence[1]"
+        ],
+        "details": "Declared with path, format png, description, purpose. Deterministic evidence validation reports no issues."
+      }
+    ],
+    "criteria": [
+      {
+        "criterion_id": "T1-AC1",
+        "source": "task contract acceptance_criteria.T1",
+        "requirement": "Finding JSON contains, for each R7 candidate model and each baseline, outcome-appropriate metric values on held-out test set or repeated CV folds.",
+        "status": "present",
+        "evidence_refs": [
+          "$.findings.outcomes[0].summary",
+          "$.findings.outcomes[1].summary"
+        ],
+        "details": "Both outcomes (streams, in_spotify_playlists) report candidate models and baselines (baseline_mean, baseline_median) with rmse/mae/r2 values.",
+        "required_action": ""
+      },
+      {
+        "criterion_id": "T1-AC2",
+        "source": "task contract acceptance_criteria.T1",
+        "requirement": "Finding JSON reports fold-level or resampling variability (mean, std, min, max across folds) for every reported metric.",
+        "status": "present",
+        "evidence_refs": [
+          "$.findings.outcomes[0].summary",
+          "$.findings.outcomes[1].summary"
+        ],
+        "details": "Each model/baseline/metric entry includes mean, std, min, max, n_folds=15.",
+        "required_action": ""
+      },
+      {
+        "criterion_id": "T1-AC3",
+        "source": "task contract acceptance_criteria.T1",
+        "requirement": "Finding JSON explicitly states outcome type (regression or classification) and metric set used, consistent with R7 outcome selection.",
+        "status": "present",
+        "evidence_refs": [
+          "$.findings.outcome_type_statement",
+          "$.findings.metric_set",
+          "$.findings.outcomes[*].outcome_type"
+        ],
+        "details": "States all R7 outcomes are regression targets and metric set is rmse/mae/r2; per-outcome outcome_type also reported.",
+        "required_action": ""
+      },
+      {
+        "criterion_id": "T1-AC4",
+        "source": "task contract acceptance_criteria.T1",
+        "requirement": "Evidence CSV lists per-model, per-baseline, per-metric, per-fold values with columns including model, baseline, metric, fold, value.",
+        "status": "present",
+        "evidence_refs": [
+          "$.evidence_artifacts[0].columns",
+          "$.evidence_artifacts[0].record_count"
+        ],
+        "details": "Columns include model, baseline, metric, fold, value; record_count 360. Deterministic evidence validation reports no required issues.",
+        "required_action": ""
+      },
+      {
+        "criterion_id": "T1-AC5",
+        "source": "task contract acceptance_criteria.T1",
+        "requirement": "Comparison plot visualizes candidate-versus-baseline metric distributions across folds.",
+        "status": "present",
+        "evidence_refs": [
+          "$.evidence_artifacts[1]"
+        ],
+        "details": "PNG artifact declared with matching description and purpose; deterministic evidence validation reports no issues.",
+        "required_action": ""
+      },
+      {
+        "criterion_id": "T1-PROMPT-VALIDATION",
+        "source": "task prompt VALIDATION",
+        "requirement": "Pipeline entry point executed and exit status reported; files written confirmed.",
+        "status": "present",
+        "evidence_refs": [
+          "$.execution.exit_code",
+          "$.checks[0]",
+          "$.execution.files_created"
+        ],
+        "details": "Reports exit_code 0 and lists created files including findings JSON and both evidence artifacts. Self-reported, not independently verified.",
+        "required_action": ""
+      },
+      {
+        "criterion_id": "T1-PROMPT-RETURN",
+        "source": "task prompt RETURN VALUE",
+        "requirement": "Result includes responsibility_id, task_id, status, findings, evidence, evidence_artifacts, checks, execution, artifacts, limitations, errors.",
+        "status": "present",
+        "evidence_refs": [
+          "$.responsibility_id",
+          "$.task_id",
+          "$.status",
+          "$.findings",
+          "$.evidence",
+          "$.evidence_artifacts",
+          "$.checks",
+          "$.execution",
+          "$.artifacts",
+          "$.limitations",
+          "$.errors"
+        ],
+        "details": "All required top-level fields are present.",
+        "required_action": ""
+      },
+      {
+        "criterion_id": "T1-COMMON-REUSE",
+        "source": "common_rules",
+        "requirement": "Reuse R7 model artifacts and outcome definition; do not refit outside evaluation protocol.",
+        "status": "present",
+        "evidence_refs": [
+          "$.execution.functions_reused",
+          "$.findings.outcomes[*].candidate_models"
+        ],
+        "details": "Reports reuse of R7 loader functions and R7 candidate model names. Self-reported; not independently verified.",
+        "required_action": ""
+      },
+      {
+        "criterion_id": "T1-COMMON-PROTOCOL",
+        "source": "common_rules",
+        "requirement": "Single consistent validation protocol via validation_protocol.py with fixed seed.",
+        "status": "present",
+        "evidence_refs": [
+          "$.findings.validation_protocol",
+          "$.execution.files_created"
+        ],
+        "details": "Reports repeated 5-fold x 3 CV, random_state 42, shared protocol module created.",
+        "required_action": ""
+      },
+      {
+        "criterion_id": "T1-COMMON-NO-TESTS",
+        "source": "common_rules",
+        "requirement": "No unit tests or test directories created.",
+        "status": "present",
+        "evidence_refs": [
+          "$.execution.files_created",
+          "$.artifacts"
+        ],
+        "details": "No test files listed among created artifacts.",
+        "required_action": ""
+      },
+      {
+        "criterion_id": "T1-COMMON-PATHS",
+        "source": "common_rules",
+        "requirement": "Findings/evidence only under output/runs/spotify_plan_01/; no raw data modification.",
+        "status": "present",
+        "evidence_refs": [
+          "$.artifacts",
+          "$.execution.files_modified"
+        ],
+        "details": "All reported output paths are under output/runs/spotify_plan_01/; no data/raw/ paths reported as modified.",
+        "required_action": ""
+      },
+      {
+        "criterion_id": "T1-DATA-OUTPUTS",
+        "source": "task contract data_outputs",
+        "requirement": "If data_outputs has entries for current task, require processed_datasets reporting.",
+        "status": "not_applicable",
+        "evidence_refs": [],
+        "details": "Contract data_outputs is empty; no processed_datasets required.",
+        "required_action": ""
+      },
+      {
+        "criterion_id": "T1-IDENTITY",
+        "source": "deterministic_checks_json",
+        "requirement": "No responsibility_id/task_id mismatch.",
+        "status": "present",
+        "evidence_refs": [
+          "$.responsibility_id",
+          "$.task_id"
+        ],
+        "details": "Result reports R8/T1; deterministic identity_issues is empty.",
+        "required_action": ""
+      }
+    ],
+    "missing_items": [],
+    "deferred_global_requirements": [
+      "All four task findings (R8_T1.json through R8_T4.json) exist after a full responsibility run.",
+      "Task-scoped run produces only that task's finding and evidence and does not fail due to missing other-task findings.",
+      "All evidence artifacts across tasks match declared formats and required columns.",
+      "No raw data files under data/raw/ are modified across the responsibility.",
+      "Pipeline accepts --run-id, --responsibility-id, --task-id as reproducible entry point for each task."
+    ],
+    "repair_instructions": [],
+    "review_errors": [],
+    "independent_code_verification": false,
+    "independent_numeric_verification": false
+  },
+  "review_history": [
+    {
+      "review_type": "requirements_coverage_only",
+      "task_ref": {
+        "run_id": "spotify_plan_01",
+        "responsibility_id": "R8",
+        "task_id": "T1"
+      },
+      "review_status": "needs_changes",
+      "summary": "The result reports the core T1 analytical content (outcome types, metric sets, candidate models, baselines, validation protocol, and a key result) and claims the two required evidence artifacts were generated. However, the evidence_artifacts array is a list of bare path strings rather than structured references, so the deterministic evidence validation reports both required artifacts (R8_T1_E01, R8_T1_E02) as missing_reference and invalid_reference. The finding JSON also does not report per-metric fold-level variability (mean/std/min/max) for every reported metric in the supplied result, and the second outcome (in_spotify_playlists) lacks a key_result/conclusion. These are report-completeness gaps requiring targeted repair.",
+      "expected_deliverables": [
+        {
+          "name": "output/runs/spotify_plan_01/findings/R8_T1.json",
+          "requirement": "Finding JSON with per-candidate/per-baseline outcome-appropriate metrics, fold-level variability, and explicit outcome type and metric set.",
+          "status": "incomplete",
+          "evidence_refs": [
+            "$.findings.validation_protocol",
+            "$.findings.outcomes",
+            "$.findings.n_fold_records"
+          ],
+          "details": "Outcome types and metric sets are stated per outcome, and a key_result is given for streams, but fold-level variability (mean/std/min/max) is not reported per metric in the supplied result, and the in_spotify_playlists outcome has no key_result/conclusion."
+        },
+        {
+          "name": "R8_T1_E01 candidate_vs_baseline_metrics.csv",
+          "requirement": "CSV with columns model, baseline, metric, fold, value (per-model, per-baseline, per-metric, per-fold).",
+          "status": "incomplete",
+          "evidence_refs": [
+            "$.evidence[0]",
+            "$.evidence_artifacts[0]"
+          ],
+          "details": "The result claims the CSV with required columns and 360 rows, but the evidence_artifacts entry is a bare string, so the deterministic validation reports missing_reference/invalid_reference for R8_T1_E01."
+        },
+        {
+          "name": "R8_T1_E02 candidate_vs_baseline_plot.png",
+          "requirement": "PNG plot of candidate-versus-baseline metric distributions across folds.",
+          "status": "incomplete",
+          "evidence_refs": [
+            "$.evidence[1]",
+            "$.evidence_artifacts[1]"
+          ],
+          "details": "The result claims the PNG (71146 bytes), but the evidence_artifacts entry is a bare string, so the deterministic validation reports missing_reference/invalid_reference for R8_T1_E02."
+        }
+      ],
+      "criteria": [
+        {
+          "criterion_id": "T1-AC1",
+          "source": "task contract acceptance_criteria.T1",
+          "requirement": "Finding JSON contains, for each R7 candidate model and each baseline, outcome-appropriate metric values on held-out test set or repeated CV folds.",
+          "status": "present",
+          "evidence_refs": [
+            "$.findings.outcomes[0]",
+            "$.findings.outcomes[1]",
+            "$.findings.n_fold_records"
+          ],
+          "details": "Both outcomes list candidate models, baselines, and metric sets; n_fold_records=360 indicates per-fold metric values were produced. Numeric correctness is not assessed.",
+          "required_action": ""
+        },
+        {
+          "criterion_id": "T1-AC2",
+          "source": "task contract acceptance_criteria.T1",
+          "requirement": "Finding JSON reports fold-level or resampling variability (mean, std, min, max across folds) for every reported metric.",
+          "status": "incomplete",
+          "evidence_refs": [
+            "$.findings.outcomes[0].key_result",
+            "$.checks[1].details"
+          ],
+          "details": "Only a single key_result with a mean r2/rmse for streams is reported; the supplied result does not show mean/std/min/max for every metric (rmse, mae, r2) for every model/baseline, nor for the in_spotify_playlists outcome. The check claims summaries exist in R8_T1.json, but the supplied result does not report them.",
+          "required_action": ""
+        },
+        {
+          "criterion_id": "T1-AC3",
+          "source": "task contract acceptance_criteria.T1",
+          "requirement": "Finding JSON explicitly states the outcome type (regression or classification) and the metric set used, consistent with R7 outcome selection.",
+          "status": "present",
+          "evidence_refs": [
+            "$.findings.outcomes[0].outcome_type",
+            "$.findings.outcomes[0].metrics",
+            "$.findings.outcomes[1].outcome_type",
+            "$.findings.outcomes[1].metrics"
+          ],
+          "details": "Both outcomes declare outcome_type=regression and metrics [rmse, mae, r2].",
+          "required_action": ""
+        },
+        {
+          "criterion_id": "T1-AC4",
+          "source": "task contract acceptance_criteria.T1",
+          "requirement": "Evidence CSV lists per-model, per-baseline, per-metric, per-fold values with columns including model, baseline, metric, fold, value.",
+          "status": "incomplete",
+          "evidence_refs": [
+            "$.evidence[0]",
+            "$.evidence_artifacts[0]"
+          ],
+          "details": "Claimed columns and row count are reported, but the evidence_artifacts entry is a bare string; deterministic validation reports missing_reference/invalid_reference for R8_T1_E01.",
+          "required_action": ""
+        },
+        {
+          "criterion_id": "T1-AC5",
+          "source": "task contract acceptance_criteria.T1",
+          "requirement": "Comparison plot visualizes candidate-versus-baseline metric distributions across folds.",
+          "status": "incomplete",
+          "evidence_refs": [
+            "$.evidence[1]",
+            "$.evidence_artifacts[1]"
+          ],
+          "details": "PNG claimed (71146 bytes), but the evidence_artifacts entry is a bare string; deterministic validation reports missing_reference/invalid_reference for R8_T1_E02.",
+          "required_action": ""
+        },
+        {
+          "criterion_id": "T1-EVREF",
+          "source": "task contract evidence_artifacts + common rules",
+          "requirement": "Each required evidence artifact is referenced as a structured object with artifact_id, path, format, description, columns where applicable, record_count where supplied, and purpose, matching the contract declaration.",
+          "status": "missing",
+          "evidence_refs": [
+            "$.evidence_artifacts"
+          ],
+          "details": "evidence_artifacts is an array of bare path strings, not objects. Deterministic validation reports invalid_reference for both entries and missing_reference for R8_T1_E01 and R8_T1_E02.",
+          "required_action": ""
+        },
+        {
+          "criterion_id": "T1-EXEC",
+          "source": "task prompt RETURN VALUE / VALIDATION",
+          "requirement": "Result reports execution metadata (exit_code, files_created, files_modified, functions_added, functions_reused) and validation checks.",
+          "status": "present",
+          "evidence_refs": [
+            "$.execution",
+            "$.checks"
+          ],
+          "details": "Execution block and checks are reported. These are self-reported claims, not independently verified.",
+          "required_action": ""
+        },
+        {
+          "criterion_id": "T1-STATUS",
+          "source": "task prompt RETURN VALUE",
+          "requirement": "Result reports status, limitations, and errors.",
+          "status": "present",
+          "evidence_refs": [
+            "$.status",
+            "$.limitations",
+            "$.errors"
+          ],
+          "details": "status=completed, one limitation about sample size, errors empty.",
+          "required_action": ""
+        },
+        {
+          "criterion_id": "T1-DATAOUT",
+          "source": "task contract data_outputs",
+          "requirement": "If data_outputs has entries for T1, require processed_datasets reporting.",
+          "status": "not_applicable",
+          "evidence_refs": [],
+          "details": "data_outputs is empty; no processed_datasets requirement applies.",
+          "required_action": ""
+        },
+        {
+          "criterion_id": "T1-SCOPE",
+          "source": "task prompt OWNERSHIP AND FILES",
+          "requirement": "Task implements only T1-owned functions/files and does not implement T2/T3/T4 modules.",
+          "status": "present",
+          "evidence_refs": [
+            "$.execution.functions_added",
+            "$.changed_files"
+          ],
+          "details": "Reported functions_added are the four T1 functions; changed_files list shared files plus baseline_comparison.py and pipeline.py, with no T2/T3/T4 modules reported.",
+          "required_action": ""
+        },
+        {
+          "criterion_id": "T1-CONCLUSION",
+          "source": "task prompt FINDINGS JSON",
+          "requirement": "Finding JSON retains key analytical conclusions for each outcome.",
+          "status": "incomplete",
+          "evidence_refs": [
+            "$.findings.outcomes[0].key_result",
+            "$.findings.outcomes[1]"
+          ],
+          "details": "streams has a key_result; in_spotify_playlists has no key_result or conclusion reported.",
+          "required_action": ""
+        }
+      ],
+      "missing_items": [
+        "Structured evidence_artifacts references (objects with artifact_id, path, format, description, columns, record_count, purpose) for R8_T1_E01 and R8_T1_E02.",
+        "Per-metric fold-level variability (mean, std, min, max) reported in the finding JSON for every reported metric and every model/baseline, for both outcomes.",
+        "Key result/conclusion for the in_spotify_playlists outcome.",
+        "Required evidence artifact <unknown>: invalid_reference. Each evidence_artifacts entry must be a JSON object.",
+        "Required evidence artifact R8_T1_E01: missing_reference. The finding does not reference the evidence artifact declared by the responsibility contract.",
+        "Required evidence artifact R8_T1_E02: missing_reference. The finding does not reference the evidence artifact declared by the responsibility contract."
+      ],
+      "deferred_global_requirements": [
+        "All four task findings (R8_T1.json through R8_T4.json) existing after a full responsibility run.",
+        "Task-scoped run producing only that task's finding and evidence without failing on other tasks' missing findings.",
+        "All evidence artifacts under output/runs/spotify_plan_01/evidence/R8_<task_id>/ matching declared formats and required columns.",
+        "No raw data under data/raw/ modified; transformed datasets written to data/processed/ with descriptive filenames.",
+        "Pipeline accepting --run-id, --responsibility-id, --task-id as reproducible entry point."
+      ],
+      "repair_instructions": [
+        "Replace the evidence_artifacts array of bare strings with structured objects. For R8_T1_E01 include artifact_id='R8_T1_E01', path='output/runs/spotify_plan_01/evidence/R8_T1/candidate_vs_baseline_metrics.csv', format='csv', description, columns=['model','baseline','metric','fold','value', ...], record_count=360, and purpose. For R8_T1_E02 include artifact_id='R8_T1_E02', path='output/runs/spotify_plan_01/evidence/R8_T1/candidate_vs_baseline_plot.png', format='png', description, and purpose.",
+        "In the finding JSON, report fold-level variability (mean, std, min, max across folds) for every reported metric (rmse, mae, r2) for every candidate model and baseline, for both outcomes (streams and in_spotify_playlists).",
+        "Add a key_result/conclusion for the in_spotify_playlists outcome, analogous to the streams key_result.",
+        "Ensure the finding JSON references both required evidence artifacts by artifact_id and path so deterministic evidence validation can match them.",
+        "Resolve this deterministic application check: Required evidence artifact <unknown>: invalid_reference. Each evidence_artifacts entry must be a JSON object.",
+        "Resolve this deterministic application check: Required evidence artifact R8_T1_E01: missing_reference. The finding does not reference the evidence artifact declared by the responsibility contract.",
+        "Resolve this deterministic application check: Required evidence artifact R8_T1_E02: missing_reference. The finding does not reference the evidence artifact declared by the responsibility contract."
+      ],
+      "review_errors": [],
+      "independent_code_verification": false,
+      "independent_numeric_verification": false
+    },
+    {
+      "review_type": "requirements_coverage_only",
+      "task_ref": {
+        "run_id": "spotify_plan_01",
+        "responsibility_id": "R8",
+        "task_id": "T1"
+      },
+      "review_status": "needs_changes",
+      "summary": "The result reports the required T1 deliverables: per-model/per-baseline metric values for both R7 outcomes, fold-level variability (mean/std/min/max) for every metric, an explicit outcome-type and metric-set statement, and both mandatory evidence artifacts (E01 CSV with required columns, E02 PNG). Deterministic pre-checks and evidence validation report no identity or artifact issues. However, the result's changed_files lists 'verify_r8_t1.py', which is outside the declared task ownership and violates the common rule against creating unit tests/test directories; this must be reconciled. Additionally, the result does not report creation of the required shared files (__init__.py, data_loader.py, evaluation_metrics.py, validation_protocol.py, pipeline.py) in files_created, so the shared-file obligation is not evidenced in the report.",
+      "expected_deliverables": [
+        {
+          "name": "R8_T1 findings JSON",
+          "requirement": "output/runs/spotify_plan_01/findings/R8_T1.json with per-model/per-baseline outcome-appropriate metrics, fold variability, and outcome-type/metric-set statement.",
+          "status": "present",
+          "evidence_refs": [
+            "$.findings.outcome_type_statement",
+            "$.findings.metric_set",
+            "$.findings.outcomes",
+            "$.execution.files_created"
+          ],
+          "details": "Both outcomes (streams, in_spotify_playlists) report candidate models and baselines with rmse/mae/r2 mean/std/min/max and n_folds=15."
+        },
+        {
+          "name": "R8_T1_E01 candidate_vs_baseline_metrics.csv",
+          "requirement": "CSV with columns model, baseline, metric, fold, value.",
+          "status": "present",
+          "evidence_refs": [
+            "$.evidence_artifacts[0]",
+            "$.evidence[0]"
+          ],
+          "details": "Declared with required columns plus repeat/outcome/outcome_type; record_count 360. Deterministic evidence validation reports no issues."
+        },
+        {
+          "name": "R8_T1_E02 candidate_vs_baseline_plot.png",
+          "requirement": "PNG plot of candidate-versus-baseline metric distributions across folds.",
+          "status": "present",
+          "evidence_refs": [
+            "$.evidence_artifacts[1]",
+            "$.evidence[1]"
+          ],
+          "details": "Declared with path/format/description/purpose; deterministic evidence validation reports no issues."
+        },
+        {
+          "name": "Shared responsibility files",
+          "requirement": "Create __init__.py, data_loader.py, evaluation_metrics.py, validation_protocol.py, pipeline.py under src/responsibilities/model_evaluation_validation/.",
+          "status": "incomplete",
+          "evidence_refs": [
+            "$.execution.files_created",
+            "$.execution.files_modified",
+            "$.changed_files"
+          ],
+          "details": "The result does not report creating the required shared files; files_created lists only findings/evidence outputs and files_modified lists only baseline_comparison.py. The task prompt explicitly requires creating these shared files."
+        }
+      ],
+      "criteria": [
+        {
+          "criterion_id": "T1-AC1",
+          "source": "task contract acceptance_criteria.T1",
+          "requirement": "Finding JSON contains, for each R7 candidate model and each baseline, outcome-appropriate metric values on held-out test set or repeated CV folds.",
+          "status": "present",
+          "evidence_refs": [
+            "$.findings.outcomes[0].summary",
+            "$.findings.outcomes[1].summary"
+          ],
+          "details": "Both outcomes list candidate models and baselines with rmse/mae/r2 values.",
+          "required_action": ""
+        },
+        {
+          "criterion_id": "T1-AC2",
+          "source": "task contract acceptance_criteria.T1",
+          "requirement": "Finding JSON reports fold-level or resampling variability (mean, std, min, max across folds) for every reported metric.",
+          "status": "present",
+          "evidence_refs": [
+            "$.findings.outcomes[*].summary"
+          ],
+          "details": "Each metric entry includes mean, std, min, max, n_folds.",
+          "required_action": ""
+        },
+        {
+          "criterion_id": "T1-AC3",
+          "source": "task contract acceptance_criteria.T1",
+          "requirement": "Finding JSON explicitly states outcome type (regression or classification) and metric set used, consistent with R7 outcome selection.",
+          "status": "present",
+          "evidence_refs": [
+            "$.findings.outcome_type_statement",
+            "$.findings.metric_set",
+            "$.findings.outcomes[*].outcome_type"
+          ],
+          "details": "States regression outcomes and metric set rmse/mae/r2.",
+          "required_action": ""
+        },
+        {
+          "criterion_id": "T1-AC4",
+          "source": "task contract acceptance_criteria.T1",
+          "requirement": "Evidence CSV lists per-model, per-baseline, per-metric, per-fold values with columns including model, baseline, metric, fold, value.",
+          "status": "present",
+          "evidence_refs": [
+            "$.evidence_artifacts[0].columns",
+            "$.evidence_artifacts[0].record_count"
+          ],
+          "details": "Required columns declared; deterministic evidence validation reports no issues.",
+          "required_action": ""
+        },
+        {
+          "criterion_id": "T1-AC5",
+          "source": "task contract acceptance_criteria.T1",
+          "requirement": "Comparison plot visualizes candidate-versus-baseline metric distributions across folds.",
+          "status": "present",
+          "evidence_refs": [
+            "$.evidence_artifacts[1]"
+          ],
+          "details": "PNG declared with matching description/purpose; deterministic evidence validation reports no issues.",
+          "required_action": ""
+        },
+        {
+          "criterion_id": "T1-SHARED-FILES",
+          "source": "task prompt OWNERSHIP AND FILES",
+          "requirement": "Create shared files __init__.py, data_loader.py, evaluation_metrics.py, validation_protocol.py, pipeline.py.",
+          "status": "incomplete",
+          "evidence_refs": [
+            "$.execution.files_created",
+            "$.execution.files_modified",
+            "$.changed_files"
+          ],
+          "details": "No report of creating the required shared files; only baseline_comparison.py is listed as modified.",
+          "required_action": ""
+        },
+        {
+          "criterion_id": "T1-OWNED-FUNCTIONS",
+          "source": "task contract task_ownership.T1",
+          "requirement": "Implement build_baseline_predictors, evaluate_candidate_models_against_baselines, summarize_baseline_comparison, run_baseline_comparison in baseline_comparison.py.",
+          "status": "present",
+          "evidence_refs": [
+            "$.execution.functions_added",
+            "$.execution.files_modified"
+          ],
+          "details": "All four functions reported as added; baseline_comparison.py reported modified.",
+          "required_action": ""
+        },
+        {
+          "criterion_id": "T1-NO-TESTS",
+          "source": "common_rules / task prompt",
+          "requirement": "Do not create unit tests or test directories.",
+          "status": "conflict",
+          "evidence_refs": [
+            "$.changed_files"
+          ],
+          "details": "changed_files lists 'verify_r8_t1.py', which is not a declared task file and appears to be a verification/test script, conflicting with the no-tests rule and task ownership.",
+          "required_action": ""
+        },
+        {
+          "criterion_id": "T1-NO-OTHER-TASKS",
+          "source": "task prompt / task_ownership",
+          "requirement": "Do not create or implement overfitting_stability.py, leakage_audit.py, subgroup_generalization.py.",
+          "status": "present",
+          "evidence_refs": [
+            "$.execution.files_created",
+            "$.execution.files_modified",
+            "$.changed_files"
+          ],
+          "details": "No T2/T3/T4 files reported.",
+          "required_action": ""
+        },
+        {
+          "criterion_id": "T1-EXECUTION-REPORT",
+          "source": "task prompt RETURN VALUE",
+          "requirement": "Report execution metadata (exit_code, files_created, files_modified, functions_added, functions_reused), artifacts, limitations, errors.",
+          "status": "present",
+          "evidence_refs": [
+            "$.execution",
+            "$.artifacts",
+            "$.limitations",
+            "$.errors"
+          ],
+          "details": "All required return fields present.",
+          "required_action": ""
+        },
+        {
+          "criterion_id": "T1-DATA-OUTPUTS",
+          "source": "contract data_outputs",
+          "requirement": "If data_outputs has entries for current task, require processed_datasets reporting.",
+          "status": "not_applicable",
+          "evidence_refs": [],
+          "details": "Contract data_outputs is empty.",
+          "required_action": ""
+        },
+        {
+          "criterion_id": "T1-IDENTITY",
+          "source": "deterministic_checks_json",
+          "requirement": "No responsibility_id/task_id mismatch.",
+          "status": "present",
+          "evidence_refs": [
+            "$.responsibility_id",
+            "$.task_id"
+          ],
+          "details": "R8/T1 matches; deterministic identity_issues empty.",
+          "required_action": ""
+        },
+        {
+          "criterion_id": "T1-EVIDENCE-VALIDATION",
+          "source": "evidence_validation_json",
+          "requirement": "Declared evidence artifacts present and structurally valid.",
+          "status": "present",
+          "evidence_refs": [
+            "$.evidence_artifacts"
+          ],
+          "details": "Deterministic evidence validation reports valid=true, required_valid=true, no issues.",
+          "required_action": ""
+        }
+      ],
+      "missing_items": [
+        "Report of creating required shared files: src/responsibilities/model_evaluation_validation/__init__.py, data_loader.py, evaluation_metrics.py, validation_protocol.py, pipeline.py.",
+        "Reconciliation of 'verify_r8_t1.py' in changed_files, which conflicts with the no-tests rule and task ownership."
+      ],
+      "deferred_global_requirements": [
+        "All four task findings (R8_T1..R8_T4) exist after a full responsibility run.",
+        "Task-scoped run produces only that task's finding/evidence and does not fail due to missing other-task findings.",
+        "All evidence artifacts under output/runs/spotify_plan_01/evidence/R8_<task_id>/ match declared formats/columns.",
+        "No raw data under data/raw/ modified; transformed datasets only under data/processed/ with descriptive filenames.",
+        "Pipeline accepts --run-id, --responsibility-id, --task-id as reproducible entry point."
+      ],
+      "repair_instructions": [
+        "Report creation of the required shared files in execution.files_created (or files_modified): src/responsibilities/model_evaluation_validation/__init__.py, data_loader.py, evaluation_metrics.py, validation_protocol.py, pipeline.py. If any were not created, state that explicitly and reflect it in status/limitations.",
+        "Remove or explain 'verify_r8_t1.py' from changed_files. The task forbids creating unit tests/test directories; if it is a verification script, delete it and remove it from changed_files, or clarify it is not a test artifact and is within allowed scope.",
+        "Do not alter the already-present findings, metric summaries, or evidence artifact declarations; they satisfy T1 acceptance criteria."
+      ],
+      "review_errors": [],
+      "independent_code_verification": false,
+      "independent_numeric_verification": false
+    },
+    {
+      "review_type": "requirements_coverage_only",
+      "task_ref": {
+        "run_id": "spotify_plan_01",
+        "responsibility_id": "R8",
+        "task_id": "T1"
+      },
+      "review_status": "coverage_complete",
+      "summary": "The T1 result reports all required deliverables: per-candidate-model and per-baseline outcome-appropriate metrics (RMSE, MAE, R2) for both R7 outcomes under a repeated 5-fold x 3 CV protocol, fold-level variability (mean/std/min/max, n_folds) for every metric, an explicit outcome-type statement (regression) and metric set, and both mandatory evidence artifacts (R8_T1_E01 CSV with required columns model/baseline/metric/fold/value, and R8_T1_E02 PNG). Deterministic pre-checks report no identity or evidence-artifact issues, and the evidence validation report is valid. No missing, incomplete, ambiguous, or conflicting items were found for the current task. Global criteria spanning T1-T4 are deferred.",
+      "expected_deliverables": [
+        {
+          "name": "R8_T1 findings JSON",
+          "requirement": "output/runs/spotify_plan_01/findings/R8_T1.json with per-model/per-baseline metrics, variability, outcome type, and metric set.",
+          "status": "present",
+          "evidence_refs": [
+            "$.findings.outcome_type_statement",
+            "$.findings.metric_set",
+            "$.findings.outcomes",
+            "$.execution.files_created"
+          ],
+          "details": "Findings object reports validation protocol, outcome type statement, metric set, and per-outcome summaries with candidate models and baselines."
+        },
+        {
+          "name": "R8_T1_E01 candidate_vs_baseline_metrics.csv",
+          "requirement": "CSV with columns including model, baseline, metric, fold, value.",
+          "status": "present",
+          "evidence_refs": [
+            "$.evidence_artifacts[0]",
+            "$.evidence[0]"
+          ],
+          "details": "Declared with path, format csv, columns including model/baseline/metric/fold/value (plus repeat/outcome/outcome_type), record_count 360, purpose. Deterministic evidence validation reports no issues."
+        },
+        {
+          "name": "R8_T1_E02 candidate_vs_baseline_plot.png",
+          "requirement": "PNG plot of candidate-versus-baseline metric distributions across folds.",
+          "status": "present",
+          "evidence_refs": [
+            "$.evidence_artifacts[1]",
+            "$.evidence[1]"
+          ],
+          "details": "Declared with path, format png, description, purpose. Deterministic evidence validation reports no issues."
+        }
+      ],
+      "criteria": [
+        {
+          "criterion_id": "T1-AC1",
+          "source": "task contract acceptance_criteria.T1",
+          "requirement": "Finding JSON contains, for each R7 candidate model and each baseline, outcome-appropriate metric values on held-out test set or repeated CV folds.",
+          "status": "present",
+          "evidence_refs": [
+            "$.findings.outcomes[0].summary",
+            "$.findings.outcomes[1].summary"
+          ],
+          "details": "Both outcomes (streams, in_spotify_playlists) report candidate models and baselines (baseline_mean, baseline_median) with rmse/mae/r2 values.",
+          "required_action": ""
+        },
+        {
+          "criterion_id": "T1-AC2",
+          "source": "task contract acceptance_criteria.T1",
+          "requirement": "Finding JSON reports fold-level or resampling variability (mean, std, min, max across folds) for every reported metric.",
+          "status": "present",
+          "evidence_refs": [
+            "$.findings.outcomes[0].summary",
+            "$.findings.outcomes[1].summary"
+          ],
+          "details": "Each model/baseline/metric entry includes mean, std, min, max, n_folds=15.",
+          "required_action": ""
+        },
+        {
+          "criterion_id": "T1-AC3",
+          "source": "task contract acceptance_criteria.T1",
+          "requirement": "Finding JSON explicitly states outcome type (regression or classification) and metric set used, consistent with R7 outcome selection.",
+          "status": "present",
+          "evidence_refs": [
+            "$.findings.outcome_type_statement",
+            "$.findings.metric_set",
+            "$.findings.outcomes[*].outcome_type"
+          ],
+          "details": "States all R7 outcomes are regression targets and metric set is rmse/mae/r2; per-outcome outcome_type also reported.",
+          "required_action": ""
+        },
+        {
+          "criterion_id": "T1-AC4",
+          "source": "task contract acceptance_criteria.T1",
+          "requirement": "Evidence CSV lists per-model, per-baseline, per-metric, per-fold values with columns including model, baseline, metric, fold, value.",
+          "status": "present",
+          "evidence_refs": [
+            "$.evidence_artifacts[0].columns",
+            "$.evidence_artifacts[0].record_count"
+          ],
+          "details": "Columns include model, baseline, metric, fold, value; record_count 360. Deterministic evidence validation reports no required issues.",
+          "required_action": ""
+        },
+        {
+          "criterion_id": "T1-AC5",
+          "source": "task contract acceptance_criteria.T1",
+          "requirement": "Comparison plot visualizes candidate-versus-baseline metric distributions across folds.",
+          "status": "present",
+          "evidence_refs": [
+            "$.evidence_artifacts[1]"
+          ],
+          "details": "PNG artifact declared with matching description and purpose; deterministic evidence validation reports no issues.",
+          "required_action": ""
+        },
+        {
+          "criterion_id": "T1-PROMPT-VALIDATION",
+          "source": "task prompt VALIDATION",
+          "requirement": "Pipeline entry point executed and exit status reported; files written confirmed.",
+          "status": "present",
+          "evidence_refs": [
+            "$.execution.exit_code",
+            "$.checks[0]",
+            "$.execution.files_created"
+          ],
+          "details": "Reports exit_code 0 and lists created files including findings JSON and both evidence artifacts. Self-reported, not independently verified.",
+          "required_action": ""
+        },
+        {
+          "criterion_id": "T1-PROMPT-RETURN",
+          "source": "task prompt RETURN VALUE",
+          "requirement": "Result includes responsibility_id, task_id, status, findings, evidence, evidence_artifacts, checks, execution, artifacts, limitations, errors.",
+          "status": "present",
+          "evidence_refs": [
+            "$.responsibility_id",
+            "$.task_id",
+            "$.status",
+            "$.findings",
+            "$.evidence",
+            "$.evidence_artifacts",
+            "$.checks",
+            "$.execution",
+            "$.artifacts",
+            "$.limitations",
+            "$.errors"
+          ],
+          "details": "All required top-level fields are present.",
+          "required_action": ""
+        },
+        {
+          "criterion_id": "T1-COMMON-REUSE",
+          "source": "common_rules",
+          "requirement": "Reuse R7 model artifacts and outcome definition; do not refit outside evaluation protocol.",
+          "status": "present",
+          "evidence_refs": [
+            "$.execution.functions_reused",
+            "$.findings.outcomes[*].candidate_models"
+          ],
+          "details": "Reports reuse of R7 loader functions and R7 candidate model names. Self-reported; not independently verified.",
+          "required_action": ""
+        },
+        {
+          "criterion_id": "T1-COMMON-PROTOCOL",
+          "source": "common_rules",
+          "requirement": "Single consistent validation protocol via validation_protocol.py with fixed seed.",
+          "status": "present",
+          "evidence_refs": [
+            "$.findings.validation_protocol",
+            "$.execution.files_created"
+          ],
+          "details": "Reports repeated 5-fold x 3 CV, random_state 42, shared protocol module created.",
+          "required_action": ""
+        },
+        {
+          "criterion_id": "T1-COMMON-NO-TESTS",
+          "source": "common_rules",
+          "requirement": "No unit tests or test directories created.",
+          "status": "present",
+          "evidence_refs": [
+            "$.execution.files_created",
+            "$.artifacts"
+          ],
+          "details": "No test files listed among created artifacts.",
+          "required_action": ""
+        },
+        {
+          "criterion_id": "T1-COMMON-PATHS",
+          "source": "common_rules",
+          "requirement": "Findings/evidence only under output/runs/spotify_plan_01/; no raw data modification.",
+          "status": "present",
+          "evidence_refs": [
+            "$.artifacts",
+            "$.execution.files_modified"
+          ],
+          "details": "All reported output paths are under output/runs/spotify_plan_01/; no data/raw/ paths reported as modified.",
+          "required_action": ""
+        },
+        {
+          "criterion_id": "T1-DATA-OUTPUTS",
+          "source": "task contract data_outputs",
+          "requirement": "If data_outputs has entries for current task, require processed_datasets reporting.",
+          "status": "not_applicable",
+          "evidence_refs": [],
+          "details": "Contract data_outputs is empty; no processed_datasets required.",
+          "required_action": ""
+        },
+        {
+          "criterion_id": "T1-IDENTITY",
+          "source": "deterministic_checks_json",
+          "requirement": "No responsibility_id/task_id mismatch.",
+          "status": "present",
+          "evidence_refs": [
+            "$.responsibility_id",
+            "$.task_id"
+          ],
+          "details": "Result reports R8/T1; deterministic identity_issues is empty.",
+          "required_action": ""
+        }
+      ],
+      "missing_items": [],
+      "deferred_global_requirements": [
+        "All four task findings (R8_T1.json through R8_T4.json) exist after a full responsibility run.",
+        "Task-scoped run produces only that task's finding and evidence and does not fail due to missing other-task findings.",
+        "All evidence artifacts across tasks match declared formats and required columns.",
+        "No raw data files under data/raw/ are modified across the responsibility.",
+        "Pipeline accepts --run-id, --responsibility-id, --task-id as reproducible entry point for each task."
+      ],
+      "repair_instructions": [],
+      "review_errors": [],
+      "independent_code_verification": false,
+      "independent_numeric_verification": false
+    }
+  ],
+  "repair_attempts": 2,
+  "review_generation_error": false,
+  "orchestration_error": "",
+  "evidence_validation": {
+    "responsibility_id": "R8",
+    "task_id": "T1",
+    "run_id": "spotify_plan_01",
+    "evidence_dir": "output/runs/spotify_plan_01/evidence/R8_T1",
+    "declared_artifact_count": 2,
+    "referenced_artifact_count": 2,
+    "issues": [],
+    "required_issues": [],
+    "valid": true,
+    "required_valid": true
+  },
+  "evidence_validation_artifact": "output/runs/spotify_plan_01/reviews/R8_T1_evidence_validation.json",
+  "independent_code_verification": false,
+  "independent_numeric_verification": false,
+  "independent_evidence_verification": false
+}

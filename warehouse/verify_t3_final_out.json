@@ -1,0 +1,1267 @@
+{
+  "finding_exists": true,
+  "e01_exists": true,
+  "e02_exists": true,
+  "e03_exists": true,
+  "e03_size": 96894,
+  "finding_status": "completed",
+  "n_feature_audit": 40,
+  "n_outcome_specs": 2,
+  "main_conclusions": [
+    "2 model/metric comparisons degrade materially when leakage is addressed (leakage-mitigated feature set or grouped splits).",
+    "No high-risk features present in the R7 predictor sets (platform popularity metrics already excluded by R7)."
+  ],
+  "n_fold_records": 480,
+  "target_prep": [
+    {
+      "outcome": "streams",
+      "outcome_dtype": "float64",
+      "outcome_n_missing": 1,
+      "outcome_n_unique": 948,
+      "parse_attempted": false,
+      "n_rows": 953,
+      "n_unique_track_name": 943,
+      "artist_column": "artist_name",
+      "n_unique_artist_name": 645,
+      "max_artist_frequency": 34
+    },
+    {
+      "outcome": "in_spotify_playlists",
+      "outcome_dtype": "float64",
+      "outcome_n_missing": 0,
+      "outcome_n_unique": 879,
+      "parse_attempted": false,
+      "n_rows": 953,
+      "n_unique_track_name": 943,
+      "artist_column": "artist_name",
+      "n_unique_artist_name": 645,
+      "max_artist_frequency": 34
+    }
+  ],
+  "errors": [],
+  "limitations": [
+    "Models refit inside each CV training fold using R7 hyperparameters; R7 persisted artifacts are not re-scored on a single held-out set.",
+    "Group-aware CV uses GroupKFold (single repeat) vs repeated random CV; fold counts differ.",
+    "Modest sample (~953 rows) limits precision of fold-level estimates."
+  ],
+  "finding_evidence_artifacts": [
+    {
+      "artifact_id": "R8_T3_E01",
+      "path": "output/runs/spotify_plan_01/evidence/R8_T3/leakage_feature_audit.csv",
+      "format": "csv",
+      "description": "Audit of each feature used by R7 models with leakage-risk classification and rationale.",
+      "columns": [
+        "feature",
+        "leakage_risk",
+        "rationale"
+      ],
+      "extra_columns": [
+        "outcomes"
+      ],
+      "record_count": 40,
+      "purpose": "Detailed supporting evidence for target-leakage risk assessment."
+    },
+    {
+      "artifact_id": "R8_T3_E02",
+      "path": "output/runs/spotify_plan_01/evidence/R8_T3/leakage_sensitivity_metrics.csv",
+      "format": "csv",
+      "description": "Per-model, per-metric, per-split-strategy, per-feature-set performance values.",
+      "columns": [
+        "model",
+        "metric",
+        "split_strategy",
+        "feature_set",
+        "value"
+      ],
+      "extra_columns": [
+        "fold",
+        "outcome",
+        "outcome_type"
+      ],
+      "record_count": 480,
+      "purpose": "Detailed supporting evidence for leakage-mitigating re-evaluation and grouped-split comparison."
+    },
+    {
+      "artifact_id": "R8_T3_E03",
+      "path": "output/runs/spotify_plan_01/evidence/R8_T3/leakage_sensitivity_plot.png",
+      "format": "png",
+      "description": "Plot of performance differences across feature sets and split strategies.",
+      "purpose": "Visual evidence supporting the leakage sensitivity conclusion."
+    }
+  ],
+  "high_risk_features": [],
+  "e01_columns": [
+    "feature",
+    "leakage_risk",
+    "rationale",
+    "outcomes"
+  ],
+  "e01_rows": 40,
+  "e01_has_required": true,
+  "e02_columns": [
+    "model",
+    "metric",
+    "split_strategy",
+    "feature_set",
+    "value",
+    "fold",
+    "outcome",
+    "outcome_type"
+  ],
+  "e02_rows": 480,
+  "e02_has_required": true,
+  "e02_split_strategies": [
+    "grouped_artist_name",
+    "grouped_track_name",
+    "random_cv"
+  ],
+  "e02_feature_sets": [
+    "full",
+    "leakage_mitigated"
+  ],
+  "e02_models": [
+    "platform_outcome_poisson_baseline",
+    "platform_outcome_random_forest_alternative",
+    "streams_random_forest_alternative",
+    "streams_ridge_baseline"
+  ],
+  "e02_metrics": [
+    "mae",
+    "r2",
+    "rmse"
+  ],
+  "outcome_specs_summary": [
+    {
+      "outcome": "streams",
+      "outcome_type": "regression",
+      "n_predictors_full": 40,
+      "n_predictors_mitigated": 40,
+      "removed_high_risk_features": [],
+      "candidate_models": [
+        "streams_ridge_baseline",
+        "streams_random_forest_alternative"
+      ],
+      "metrics": [
+        "rmse",
+        "mae",
+        "r2"
+      ],
+      "group_definitions": [
+        {
+          "group_definition": "artist_name",
+          "available": true,
+          "n_groups": 644,
+          "n_splits": 5,
+          "n_rows": 952,
+          "max_group_size": 34
+        },
+        {
+          "group_definition": "track_name",
+          "available": true,
+          "n_groups": 942,
+          "n_splits": 5,
+          "n_rows": 952,
+          "max_group_size": 2
+        }
+      ],
+      "deltas": [
+        {
+          "model": "streams_ridge_baseline",
+          "metric": "rmse",
+          "comparison": "leakage_mitigated_minus_full",
+          "split_strategy": "random_cv",
+          "full_mean": 596750354.505161,
+          "mitigated_mean": 596750354.505161,
+          "delta": 0.0
+        },
+        {
+          "model": "streams_ridge_baseline",
+          "metric": "rmse",
+          "comparison": "grouped_artist_name_minus_random_cv",
+          "split_strategy": "grouped_artist_name",
+          "random_mean": 596750354.505161,
+          "grouped_mean": 595436111.2405934,
+          "delta": -1314243.2645676136
+        },
+        {
+          "model": "streams_ridge_baseline",
+          "metric": "rmse",
+          "comparison": "grouped_track_name_minus_random_cv",
+          "split_strategy": "grouped_track_name",
+          "random_mean": 596750354.505161,
+          "grouped_mean": 611941301.51332,
+          "delta": 15190947.008158922
+        },
+        {
+          "model": "streams_ridge_baseline",
+          "metric": "mae",
+          "comparison": "leakage_mitigated_minus_full",
+          "split_strategy": "random_cv",
+          "full_mean": 363155808.12674814,
+          "mitigated_mean": 363155808.12674814,
+          "delta": 0.0
+        },
+        {
+          "model": "streams_ridge_baseline",
+          "metric": "mae",
+          "comparison": "grouped_artist_name_minus_random_cv",
+          "split_strategy": "grouped_artist_name",
+          "random_mean": 363155808.12674814,
+          "grouped_mean": 366777472.9499672,
+          "delta": 3621664.823219061
+        },
+        {
+          "model": "streams_ridge_baseline",
+          "metric": "mae",
+          "comparison": "grouped_track_name_minus_random_cv",
+          "split_strategy": "grouped_track_name",
+          "random_mean": 363155808.12674814,
+          "grouped_mean": 367896104.7320074,
+          "delta": 4740296.60525924
+        },
+        {
+          "model": "streams_ridge_baseline",
+          "metric": "r2",
+          "comparison": "leakage_mitigated_minus_full",
+          "split_strategy": "random_cv",
+          "full_mean": -0.12427273269688627,
+          "mitigated_mean": -0.12427273269688627,
+          "delta": 0.0
+        },
+        {
+          "model": "streams_ridge_baseline",
+          "metric": "r2",
+          "comparison": "grouped_artist_name_minus_random_cv",
+          "split_strategy": "grouped_artist_name",
+          "random_mean": -0.12427273269688627,
+          "grouped_mean": -0.1344761446082762,
+          "delta": -0.010203411911389931
+        },
+        {
+          "model": "streams_ridge_baseline",
+          "metric": "r2",
+          "comparison": "grouped_track_name_minus_random_cv",
+          "split_strategy": "grouped_track_name",
+          "random_mean": -0.12427273269688627,
+          "grouped_mean": -0.18734818837082576,
+          "delta": -0.06307545567393949
+        },
+        {
+          "model": "streams_random_forest_alternative",
+          "metric": "rmse",
+          "comparison": "leakage_mitigated_minus_full",
+          "split_strategy": "random_cv",
+          "full_mean": 445300717.5068969,
+          "mitigated_mean": 445300717.50689685,
+          "delta": -5.960464477539063e-08
+        },
+        {
+          "model": "streams_random_forest_alternative",
+          "metric": "rmse",
+          "comparison": "grouped_artist_name_minus_random_cv",
+          "split_strategy": "grouped_artist_name",
+          "random_mean": 445300717.5068969,
+          "grouped_mean": 447113499.346755,
+          "delta": 1812781.8398581147
+        },
+        {
+          "model": "streams_random_forest_alternative",
+          "metric": "rmse",
+          "comparison": "grouped_track_name_minus_random_cv",
+          "split_strategy": "grouped_track_name",
+          "random_mean": 445300717.5068969,
+          "grouped_mean": 447603469.4856307,
+          "delta": 2302751.978733778
+        },
+        {
+          "model": "streams_random_forest_alternative",
+          "metric": "mae",
+          "comparison": "leakage_mitigated_minus_full",
+          "split_strategy": "random_cv",
+          "full_mean": 262414644.35616153,
+          "mitigated_mean": 262414644.3561615,
+          "delta": -2.9802322387695312e-08
+        },
+        {
+          "model": "streams_random_forest_alternative",
+          "metric": "mae",
+          "comparison": "grouped_artist_name_minus_random_cv",
+          "split_strategy": "grouped_artist_name",
+          "random_mean": 262414644.35616153,
+          "grouped_mean": 265501750.8408149,
+          "delta": 3087106.4846533537
+        },
+        {
+          "model": "streams_random_forest_alternative",
+          "metric": "mae",
+          "comparison": "grouped_track_name_minus_random_cv",
+          "split_strategy": "grouped_track_name",
+          "random_mean": 262414644.35616153,
+          "grouped_mean": 265887112.87107784,
+          "delta": 3472468.514916301
+        },
+        {
+          "model": "streams_random_forest_alternative",
+          "metric": "r2",
+          "comparison": "leakage_mitigated_minus_full",
+          "split_strategy": "random_cv",
+          "full_mean": 0.3755001919334758,
+          "mitigated_mean": 0.3755001919334759,
+          "delta": 1.1102230246251565e-16
+        },
+        {
+          "model": "streams_random_forest_alternative",
+          "metric": "r2",
+          "comparison": "grouped_artist_name_minus_random_cv",
+          "split_strategy": "grouped_artist_name",
+          "random_mean": 0.3755001919334758,
+          "grouped_mean": 0.3645522345988348,
+          "delta": -0.01094795733464099
+        },
+        {
+          "model": "streams_random_forest_alternative",
+          "metric": "r2",
+          "comparison": "grouped_track_name_minus_random_cv",
+          "split_strategy": "grouped_track_name",
+          "random_mean": 0.3755001919334758,
+          "grouped_mean": 0.3703567154920161,
+          "delta": -0.005143476441459682
+        }
+      ],
+      "conclusions": [
+        {
+          "model": "streams_ridge_baseline",
+          "metric": "rmse",
+          "comparison": "feature_set",
+          "delta": 0.0,
+          "material": false,
+          "direction": "improved"
+        },
+        {
+          "model": "streams_ridge_baseline",
+          "metric": "rmse",
+          "comparison": "grouped_artist_name",
+          "delta": -1314243.2645676136,
+          "material": false,
+          "direction": "improved"
+        },
+        {
+          "model": "streams_ridge_baseline",
+          "metric": "rmse",
+          "comparison": "grouped_track_name",
+          "delta": 15190947.008158922,
+          "material": false,
+          "direction": "degraded"
+        },
+        {
+          "model": "streams_ridge_baseline",
+          "metric": "mae",
+          "comparison": "feature_set",
+          "delta": 0.0,
+          "material": false,
+          "direction": "improved"
+        },
+        {
+          "model": "streams_ridge_baseline",
+          "metric": "mae",
+          "comparison": "grouped_artist_name",
+          "delta": 3621664.823219061,
+          "material": false,
+          "direction": "degraded"
+        },
+        {
+          "model": "streams_ridge_baseline",
+          "metric": "mae",
+          "comparison": "grouped_track_name",
+          "delta": 4740296.60525924,
+          "material": false,
+          "direction": "degraded"
+        },
+        {
+          "model": "streams_ridge_baseline",
+          "metric": "r2",
+          "comparison": "feature_set",
+          "delta": 0.0,
+          "material": false,
+          "direction": "degraded"
+        },
+        {
+          "model": "streams_ridge_baseline",
+          "metric": "r2",
+          "comparison": "grouped_artist_name",
+          "delta": -0.010203411911389931,
+          "material": true,
+          "direction": "degraded"
+        },
+        {
+          "model": "streams_ridge_baseline",
+          "metric": "r2",
+          "comparison": "grouped_track_name",
+          "delta": -0.06307545567393949,
+          "material": true,
+          "direction": "degraded"
+        },
+        {
+          "model": "streams_random_forest_alternative",
+          "metric": "rmse",
+          "comparison": "feature_set",
+          "delta": -5.960464477539063e-08,
+          "material": false,
+          "direction": "improved"
+        },
+        {
+          "model": "streams_random_forest_alternative",
+          "metric": "rmse",
+          "comparison": "grouped_artist_name",
+          "delta": 1812781.8398581147,
+          "material": false,
+          "direction": "degraded"
+        },
+        {
+          "model": "streams_random_forest_alternative",
+          "metric": "rmse",
+          "comparison": "grouped_track_name",
+          "delta": 2302751.978733778,
+          "material": false,
+          "direction": "degraded"
+        },
+        {
+          "model": "streams_random_forest_alternative",
+          "metric": "mae",
+          "comparison": "feature_set",
+          "delta": -2.9802322387695312e-08,
+          "material": false,
+          "direction": "improved"
+        },
+        {
+          "model": "streams_random_forest_alternative",
+          "metric": "mae",
+          "comparison": "grouped_artist_name",
+          "delta": 3087106.4846533537,
+          "material": false,
+          "direction": "degraded"
+        },
+        {
+          "model": "streams_random_forest_alternative",
+          "metric": "mae",
+          "comparison": "grouped_track_name",
+          "delta": 3472468.514916301,
+          "material": false,
+          "direction": "degraded"
+        },
+        {
+          "model": "streams_random_forest_alternative",
+          "metric": "r2",
+          "comparison": "feature_set",
+          "delta": 1.1102230246251565e-16,
+          "material": false,
+          "direction": "improved"
+        },
+        {
+          "model": "streams_random_forest_alternative",
+          "metric": "r2",
+          "comparison": "grouped_artist_name",
+          "delta": -0.01094795733464099,
+          "material": false,
+          "direction": "degraded"
+        },
+        {
+          "model": "streams_random_forest_alternative",
+          "metric": "r2",
+          "comparison": "grouped_track_name",
+          "delta": -0.005143476441459682,
+          "material": false,
+          "direction": "degraded"
+        }
+      ],
+      "summary": {
+        "streams_ridge_baseline": {
+          "rmse": {
+            "random_cv": {
+              "full": {
+                "mean": 596750354.505161,
+                "std": 49988271.50260216,
+                "min": 516011319.75752807,
+                "max": 673159550.5018743,
+                "n_folds": 15
+              },
+              "leakage_mitigated": {
+                "mean": 596750354.505161,
+                "std": 49988271.50260216,
+                "min": 516011319.75752807,
+                "max": 673159550.5018743,
+                "n_folds": 15
+              }
+            },
+            "grouped_artist_name": {
+              "full": {
+                "mean": 595436111.2405934,
+                "std": 98457644.81705248,
+                "min": 468012734.21513903,
+                "max": 716653993.6226432,
+                "n_folds": 5
+              }
+            },
+            "grouped_track_name": {
+              "full": {
+                "mean": 611941301.51332,
+                "std": 61975665.82129428,
+                "min": 554183411.385529,
+                "max": 698672230.4950298,
+                "n_folds": 5
+              }
+            }
+          },
+          "mae": {
+            "random_cv": {
+              "full": {
+                "mean": 363155808.12674814,
+                "std": 24593209.69481464,
+                "min": 326001703.0099755,
+                "max": 399104796.61437476,
+                "n_folds": 15
+              },
+              "leakage_mitigated": {
+                "mean": 363155808.12674814,
+                "std": 24593209.69481464,
+                "min": 326001703.0099755,
+                "max": 399104796.61437476,
+                "n_folds": 15
+              }
+            },
+            "grouped_artist_name": {
+              "full": {
+                "mean": 366777472.9499672,
+                "std": 58428011.8054549,
+                "min": 305404134.6473164,
+                "max": 440244868.5293549,
+                "n_folds": 5
+              }
+            },
+            "grouped_track_name": {
+              "full": {
+                "mean": 367896104.7320074,
+                "std": 26294141.259813383,
+                "min": 341863522.9599782,
+                "max": 405746753.5804497,
+                "n_folds": 5
+              }
+            }
+          },
+          "r2": {
+            "random_cv": {
+              "full": {
+                "mean": -0.12427273269688627,
+                "std": 0.12805552714570495,
+                "min": -0.4938963408813839,
+                "max": 0.004630157935967882,
+                "n_folds": 15
+              },
+              "leakage_mitigated": {
+                "mean": -0.12427273269688627,
+                "std": 0.12805552714570495,
+                "min": -0.4938963408813839,
+                "max": 0.004630157935967882,
+                "n_folds": 15
+              }
+            },
+            "grouped_artist_name": {
+              "full": {
+                "mean": -0.1344761446082762,
+                "std": 0.16960725924833772,
+                "min": -0.42814698084560865,
+                "max": 0.0034543020203849917,
+                "n_folds": 5
+              }
+            },
+            "grouped_track_name": {
+              "full": {
+                "mean": -0.18734818837082576,
+                "std": 0.254436167967034,
+                "min": -0.6393864916613385,
+                "max": -0.044827390932688393,
+                "n_folds": 5
+              }
+            }
+          }
+        },
+        "streams_random_forest_alternative": {
+          "rmse": {
+            "random_cv": {
+              "full": {
+                "mean": 445300717.5068969,
+                "std": 38409945.782187805,
+                "min": 395131407.03371173,
+                "max": 501992038.3598279,
+                "n_folds": 15
+              },
+              "leakage_mitigated": {
+                "mean": 445300717.50689685,
+                "std": 38409945.78218773,
+                "min": 395131407.03371185,
+                "max": 501992038.3598279,
+                "n_folds": 15
+              }
+            },
+            "grouped_artist_name": {
+              "full": {
+                "mean": 447113499.346755,
+                "std": 80218366.16736396,
+                "min": 344059396.472921,
+                "max": 526285289.286634,
+                "n_folds": 5
+              }
+            },
+            "grouped_track_name": {
+              "full": {
+                "mean": 447603469.4856307,
+                "std": 34071049.01799156,
+                "min": 419605074.406859,
+                "max": 492217229.8806254,
+                "n_folds": 5
+              }
+            }
+          },
+          "mae": {
+            "random_cv": {
+              "full": {
+                "mean": 262414644.35616153,
+                "std": 23778982.547211587,
+                "min": 222760588.8614945,
+                "max": 312417176.9201377,
+                "n_folds": 15
+              },
+              "leakage_mitigated": {
+                "mean": 262414644.3561615,
+                "std": 23778982.547211565,
+                "min": 222760588.8614945,
+                "max": 312417176.9201375,
+                "n_folds": 15
+              }
+            },
+            "grouped_artist_name": {
+              "full": {
+                "mean": 265501750.8408149,
+                "std": 52120506.96876255,
+                "min": 210180056.2422038,
+                "max": 322515777.73823243,
+                "n_folds": 5
+              }
+            },
+            "grouped_track_name": {
+              "full": {
+                "mean": 265887112.87107784,
+                "std": 8352508.572856337,
+                "min": 252658547.3340658,
+                "max": 275297892.9765409,
+                "n_folds": 5
+              }
+            }
+          },
+          "r2": {
+            "random_cv": {
+              "full": {
+                "mean": 0.3755001919334758,
+                "std": 0.051803745584629336,
+                "min": 0.26232244130475457,
+                "max": 0.4751173950840675,
+                "n_folds": 15
+              },
+              "leakage_mitigated": {
+                "mean": 0.3755001919334759,
+                "std": 0.05180374558462916,
+                "min": 0.26232244130475546,
+                "max": 0.4751173950840669,
+                "n_folds": 15
+              }
+            },
+            "grouped_artist_name": {
+              "full": {
+                "mean": 0.3645522345988348,
+                "std": 0.07766458604074483,
+                "min": 0.27403259506549316,
+                "max": 0.46142185639764766,
+                "n_folds": 5
+              }
+            },
+            "grouped_track_name": {
+              "full": {
+                "mean": 0.3703567154920161,
+                "std": 0.060723301944392696,
+                "min": 0.26439399515091777,
+                "max": 0.4086891454918392,
+                "n_folds": 5
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "outcome": "in_spotify_playlists",
+      "outcome_type": "regression",
+      "n_predictors_full": 40,
+      "n_predictors_mitigated": 40,
+      "removed_high_risk_features": [],
+      "candidate_models": [
+        "platform_outcome_poisson_baseline",
+        "platform_outcome_random_forest_alternative"
+      ],
+      "metrics": [
+        "rmse",
+        "mae",
+        "r2"
+      ],
+      "group_definitions": [
+        {
+          "group_definition": "artist_name",
+          "available": true,
+          "n_groups": 645,
+          "n_splits": 5,
+          "n_rows": 953,
+          "max_group_size": 34
+        },
+        {
+          "group_definition": "track_name",
+          "available": true,
+          "n_groups": 943,
+          "n_splits": 5,
+          "n_rows": 953,
+          "max_group_size": 2
+        }
+      ],
+      "deltas": [
+        {
+          "model": "platform_outcome_poisson_baseline",
+          "metric": "rmse",
+          "comparison": "leakage_mitigated_minus_full",
+          "split_strategy": "random_cv",
+          "full_mean": 8308.479150662806,
+          "mitigated_mean": 8308.479150662806,
+          "delta": 0.0
+        },
+        {
+          "model": "platform_outcome_poisson_baseline",
+          "metric": "rmse",
+          "comparison": "grouped_artist_name_minus_random_cv",
+          "split_strategy": "grouped_artist_name",
+          "random_mean": 8308.479150662806,
+          "grouped_mean": 8082.171863234466,
+          "delta": -226.3072874283398
+        },
+        {
+          "model": "platform_outcome_poisson_baseline",
+          "metric": "rmse",
+          "comparison": "grouped_track_name_minus_random_cv",
+          "split_strategy": "grouped_track_name",
+          "random_mean": 8308.479150662806,
+          "grouped_mean": 7929.299812805062,
+          "delta": -379.17933785774403
+        },
+        {
+          "model": "platform_outcome_poisson_baseline",
+          "metric": "mae",
+          "comparison": "leakage_mitigated_minus_full",
+          "split_strategy": "random_cv",
+          "full_mean": 4671.534035401902,
+          "mitigated_mean": 4671.534035401902,
+          "delta": 0.0
+        },
+        {
+          "model": "platform_outcome_poisson_baseline",
+          "metric": "mae",
+          "comparison": "grouped_artist_name_minus_random_cv",
+          "split_strategy": "grouped_artist_name",
+          "random_mean": 4671.534035401902,
+          "grouped_mean": 4660.078878633653,
+          "delta": -11.455156768248344
+        },
+        {
+          "model": "platform_outcome_poisson_baseline",
+          "metric": "mae",
+          "comparison": "grouped_track_name_minus_random_cv",
+          "split_strategy": "grouped_track_name",
+          "random_mean": 4671.534035401902,
+          "grouped_mean": 4611.355613044971,
+          "delta": -60.17842235693115
+        },
+        {
+          "model": "platform_outcome_poisson_baseline",
+          "metric": "r2",
+          "comparison": "leakage_mitigated_minus_full",
+          "split_strategy": "random_cv",
+          "full_mean": -0.2999384237353066,
+          "mitigated_mean": -0.2999384237353066,
+          "delta": 0.0
+        },
+        {
+          "model": "platform_outcome_poisson_baseline",
+          "metric": "r2",
+          "comparison": "grouped_artist_name_minus_random_cv",
+          "split_strategy": "grouped_artist_name",
+          "random_mean": -0.2999384237353066,
+          "grouped_mean": -0.10493774177479734,
+          "delta": 0.19500068196050926
+        },
+        {
+          "model": "platform_outcome_poisson_baseline",
+          "metric": "r2",
+          "comparison": "grouped_track_name_minus_random_cv",
+          "split_strategy": "grouped_track_name",
+          "random_mean": -0.2999384237353066,
+          "grouped_mean": -0.03773702293226824,
+          "delta": 0.2622014008030384
+        },
+        {
+          "model": "platform_outcome_random_forest_alternative",
+          "metric": "rmse",
+          "comparison": "leakage_mitigated_minus_full",
+          "split_strategy": "random_cv",
+          "full_mean": 5840.8377767365355,
+          "mitigated_mean": 5840.8377767365355,
+          "delta": 0.0
+        },
+        {
+          "model": "platform_outcome_random_forest_alternative",
+          "metric": "rmse",
+          "comparison": "grouped_artist_name_minus_random_cv",
+          "split_strategy": "grouped_artist_name",
+          "random_mean": 5840.8377767365355,
+          "grouped_mean": 5960.898875181816,
+          "delta": 120.06109844528055
+        },
+        {
+          "model": "platform_outcome_random_forest_alternative",
+          "metric": "rmse",
+          "comparison": "grouped_track_name_minus_random_cv",
+          "split_strategy": "grouped_track_name",
+          "random_mean": 5840.8377767365355,
+          "grouped_mean": 5879.281409497931,
+          "delta": 38.44363276139575
+        },
+        {
+          "model": "platform_outcome_random_forest_alternative",
+          "metric": "mae",
+          "comparison": "leakage_mitigated_minus_full",
+          "split_strategy": "random_cv",
+          "full_mean": 3399.5853944285054,
+          "mitigated_mean": 3399.5853944285054,
+          "delta": 0.0
+        },
+        {
+          "model": "platform_outcome_random_forest_alternative",
+          "metric": "mae",
+          "comparison": "grouped_artist_name_minus_random_cv",
+          "split_strategy": "grouped_artist_name",
+          "random_mean": 3399.5853944285054,
+          "grouped_mean": 3419.360413721719,
+          "delta": 19.775019293213518
+        },
+        {
+          "model": "platform_outcome_random_forest_alternative",
+          "metric": "mae",
+          "comparison": "grouped_track_name_minus_random_cv",
+          "split_strategy": "grouped_track_name",
+          "random_mean": 3399.5853944285054,
+          "grouped_mean": 3391.299526811313,
+          "delta": -8.285867617192253
+        },
+        {
+          "model": "platform_outcome_random_forest_alternative",
+          "metric": "r2",
+          "comparison": "leakage_mitigated_minus_full",
+          "split_strategy": "random_cv",
+          "full_mean": 0.43301021065269957,
+          "mitigated_mean": 0.43301021065269957,
+          "delta": 0.0
+        },
+        {
+          "model": "platform_outcome_random_forest_alternative",
+          "metric": "r2",
+          "comparison": "grouped_artist_name_minus_random_cv",
+          "split_strategy": "grouped_artist_name",
+          "random_mean": 0.43301021065269957,
+          "grouped_mean": 0.4218598411731949,
+          "delta": -0.011150369479504652
+        },
+        {
+          "model": "platform_outcome_random_forest_alternative",
+          "metric": "r2",
+          "comparison": "grouped_track_name_minus_random_cv",
+          "split_strategy": "grouped_track_name",
+          "random_mean": 0.43301021065269957,
+          "grouped_mean": 0.4257208987693775,
+          "delta": -0.007289311883322047
+        }
+      ],
+      "conclusions": [
+        {
+          "model": "platform_outcome_poisson_baseline",
+          "metric": "rmse",
+          "comparison": "feature_set",
+          "delta": 0.0,
+          "material": false,
+          "direction": "improved"
+        },
+        {
+          "model": "platform_outcome_poisson_baseline",
+          "metric": "rmse",
+          "comparison": "grouped_artist_name",
+          "delta": -226.3072874283398,
+          "material": false,
+          "direction": "improved"
+        },
+        {
+          "model": "platform_outcome_poisson_baseline",
+          "metric": "rmse",
+          "comparison": "grouped_track_name",
+          "delta": -379.17933785774403,
+          "material": false,
+          "direction": "improved"
+        },
+        {
+          "model": "platform_outcome_poisson_baseline",
+          "metric": "mae",
+          "comparison": "feature_set",
+          "delta": 0.0,
+          "material": false,
+          "direction": "improved"
+        },
+        {
+          "model": "platform_outcome_poisson_baseline",
+          "metric": "mae",
+          "comparison": "grouped_artist_name",
+          "delta": -11.455156768248344,
+          "material": false,
+          "direction": "improved"
+        },
+        {
+          "model": "platform_outcome_poisson_baseline",
+          "metric": "mae",
+          "comparison": "grouped_track_name",
+          "delta": -60.17842235693115,
+          "material": false,
+          "direction": "improved"
+        },
+        {
+          "model": "platform_outcome_poisson_baseline",
+          "metric": "r2",
+          "comparison": "feature_set",
+          "delta": 0.0,
+          "material": false,
+          "direction": "degraded"
+        },
+        {
+          "model": "platform_outcome_poisson_baseline",
+          "metric": "r2",
+          "comparison": "grouped_artist_name",
+          "delta": 0.19500068196050926,
+          "material": true,
+          "direction": "improved"
+        },
+        {
+          "model": "platform_outcome_poisson_baseline",
+          "metric": "r2",
+          "comparison": "grouped_track_name",
+          "delta": 0.2622014008030384,
+          "material": true,
+          "direction": "improved"
+        },
+        {
+          "model": "platform_outcome_random_forest_alternative",
+          "metric": "rmse",
+          "comparison": "feature_set",
+          "delta": 0.0,
+          "material": false,
+          "direction": "improved"
+        },
+        {
+          "model": "platform_outcome_random_forest_alternative",
+          "metric": "rmse",
+          "comparison": "grouped_artist_name",
+          "delta": 120.06109844528055,
+          "material": false,
+          "direction": "degraded"
+        },
+        {
+          "model": "platform_outcome_random_forest_alternative",
+          "metric": "rmse",
+          "comparison": "grouped_track_name",
+          "delta": 38.44363276139575,
+          "material": false,
+          "direction": "degraded"
+        },
+        {
+          "model": "platform_outcome_random_forest_alternative",
+          "metric": "mae",
+          "comparison": "feature_set",
+          "delta": 0.0,
+          "material": false,
+          "direction": "improved"
+        },
+        {
+          "model": "platform_outcome_random_forest_alternative",
+          "metric": "mae",
+          "comparison": "grouped_artist_name",
+          "delta": 19.775019293213518,
+          "material": false,
+          "direction": "degraded"
+        },
+        {
+          "model": "platform_outcome_random_forest_alternative",
+          "metric": "mae",
+          "comparison": "grouped_track_name",
+          "delta": -8.285867617192253,
+          "material": false,
+          "direction": "improved"
+        },
+        {
+          "model": "platform_outcome_random_forest_alternative",
+          "metric": "r2",
+          "comparison": "feature_set",
+          "delta": 0.0,
+          "material": false,
+          "direction": "degraded"
+        },
+        {
+          "model": "platform_outcome_random_forest_alternative",
+          "metric": "r2",
+          "comparison": "grouped_artist_name",
+          "delta": -0.011150369479504652,
+          "material": false,
+          "direction": "degraded"
+        },
+        {
+          "model": "platform_outcome_random_forest_alternative",
+          "metric": "r2",
+          "comparison": "grouped_track_name",
+          "delta": -0.007289311883322047,
+          "material": false,
+          "direction": "degraded"
+        }
+      ],
+      "summary": {
+        "platform_outcome_poisson_baseline": {
+          "rmse": {
+            "random_cv": {
+              "full": {
+                "mean": 8308.479150662806,
+                "std": 2076.9183711998485,
+                "min": 6328.417478275203,
+                "max": 13044.247172793286,
+                "n_folds": 15
+              },
+              "leakage_mitigated": {
+                "mean": 8308.479150662806,
+                "std": 2076.9183711998485,
+                "min": 6328.417478275203,
+                "max": 13044.247172793286,
+                "n_folds": 15
+              }
+            },
+            "grouped_artist_name": {
+              "full": {
+                "mean": 8082.171863234466,
+                "std": 1880.1457717343708,
+                "min": 6725.341492160626,
+                "max": 11385.640693442067,
+                "n_folds": 5
+              }
+            },
+            "grouped_track_name": {
+              "full": {
+                "mean": 7929.299812805062,
+                "std": 2214.5664656216645,
+                "min": 5169.593767646849,
+                "max": 11338.026657467988,
+                "n_folds": 5
+              }
+            }
+          },
+          "mae": {
+            "random_cv": {
+              "full": {
+                "mean": 4671.534035401902,
+                "std": 355.47422897486865,
+                "min": 4142.69170600595,
+                "max": 5255.982604068103,
+                "n_folds": 15
+              },
+              "leakage_mitigated": {
+                "mean": 4671.534035401902,
+                "std": 355.47422897486865,
+                "min": 4142.69170600595,
+                "max": 5255.982604068103,
+                "n_folds": 15
+              }
+            },
+            "grouped_artist_name": {
+              "full": {
+                "mean": 4660.078878633653,
+                "std": 402.63326594526814,
+                "min": 4105.891382165771,
+                "max": 5134.174626775645,
+                "n_folds": 5
+              }
+            },
+            "grouped_track_name": {
+              "full": {
+                "mean": 4611.355613044971,
+                "std": 628.2823882106818,
+                "min": 3630.6311837721896,
+                "max": 5386.90782953054,
+                "n_folds": 5
+              }
+            }
+          },
+          "r2": {
+            "random_cv": {
+              "full": {
+                "mean": -0.2999384237353066,
+                "std": 0.9940727675839277,
+                "min": -2.8105509532645128,
+                "max": 0.24004698697639704,
+                "n_folds": 15
+              },
+              "leakage_mitigated": {
+                "mean": -0.2999384237353066,
+                "std": 0.9940727675839277,
+                "min": -2.8105509532645128,
+                "max": 0.24004698697639704,
+                "n_folds": 15
+              }
+            },
+            "grouped_artist_name": {
+              "full": {
+                "mean": -0.10493774177479734,
+                "std": 0.573461618413509,
+                "min": -1.1257034082082331,
+                "max": 0.21640499869391194,
+                "n_folds": 5
+              }
+            },
+            "grouped_track_name": {
+              "full": {
+                "mean": -0.03773702293226824,
+                "std": 0.42163996815170335,
+                "min": -0.7691018066686119,
+                "max": 0.2644589048961298,
+                "n_folds": 5
+              }
+            }
+          }
+        },
+        "platform_outcome_random_forest_alternative": {
+          "rmse": {
+            "random_cv": {
+              "full": {
+                "mean": 5840.8377767365355,
+                "std": 720.104111264684,
+                "min": 4734.224224105707,
+                "max": 7239.811742121156,
+                "n_folds": 15
+              },
+              "leakage_mitigated": {
+                "mean": 5840.8377767365355,
+                "std": 720.1041112646839,
+                "min": 4734.224224105707,
+                "max": 7239.811742121156,
+                "n_folds": 15
+              }
+            },
+            "grouped_artist_name": {
+              "full": {
+                "mean": 5960.898875181816,
+                "std": 294.9019899356285,
+                "min": 5519.695768024451,
+                "max": 6325.7492305528285,
+                "n_folds": 5
+              }
+            },
+            "grouped_track_name": {
+              "full": {
+                "mean": 5879.281409497931,
+                "std": 778.0064564914344,
+                "min": 4722.806939326414,
+                "max": 6682.36880265941,
+                "n_folds": 5
+              }
+            }
+          },
+          "mae": {
+            "random_cv": {
+              "full": {
+                "mean": 3399.5853944285054,
+                "std": 412.61160570103976,
+                "min": 2820.150612388715,
+                "max": 4077.0048881556336,
+                "n_folds": 15
+              },
+              "leakage_mitigated": {
+                "mean": 3399.5853944285054,
+                "std": 412.61160570103976,
+                "min": 2820.150612388715,
+                "max": 4077.0048881556336,
+                "n_folds": 15
+              }
+            },
+            "grouped_artist_name": {
+              "full": {
+                "mean": 3419.360413721719,
+                "std": 318.9656211358014,
+                "min": 3046.9207775670484,
+                "max": 3864.6838999353986,
+                "n_folds": 5
+              }
+            },
+            "grouped_track_name": {
+              "full": {
+                "mean": 3391.299526811313,
+                "std": 443.0817353653788,
+                "min": 2818.7044764129682,
+                "max": 3886.1507518316475,
+                "n_folds": 5
+              }
+            }
+          },
+          "r2": {
+            "random_cv": {
+              "full": {
+                "mean": 0.43301021065269957,
+                "std": 0.06807987928957777,
+                "min": 0.2582146160163875,
+                "max": 0.5219499999077968,
+                "n_folds": 15
+              },
+              "leakage_mitigated": {
+                "mean": 0.43301021065269957,
+                "std": 0.06807987928957777,
+                "min": 0.2582146160163875,
+                "max": 0.5219499999077968,
+                "n_folds": 15
+              }
+            },
+            "grouped_artist_name": {
+              "full": {
+                "mean": 0.4218598411731949,
+                "std": 0.07482234554501904,
+                "min": 0.34383711269520156,
+                "max": 0.5183529844896644,
+                "n_folds": 5
+              }
+            },
+            "grouped_track_name": {
+              "full": {
+                "mean": 0.4257208987693775,
+                "std": 0.10300999947782356,
+                "min": 0.29854465754101855,
+                "max": 0.5579544404997732,
+                "n_folds": 5
+              }
+            }
+          }
+        }
+      }
+    }
+  ]
+}

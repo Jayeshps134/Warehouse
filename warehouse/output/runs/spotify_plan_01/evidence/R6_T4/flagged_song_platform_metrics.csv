@@ -1,0 +1,50 @@
+track_name,artist,platform,raw_value,parsed_value,is_missing,is_parse_failure,within_platform_pct,platform_scale_min,platform_scale_max
+Barbie World (with Aqua) [From Barbie The Album],"Nicki Minaj, Aqua, Ice Spice",apple_charts,145,145.0,False,False,0.9548319327731093,0.0,275.0
+Barbie World (with Aqua) [From Barbie The Album],"Nicki Minaj, Aqua, Ice Spice",apple_playlists,82,82.0,False,False,0.7331932773109243,0.0,672.0
+Barbie World (with Aqua) [From Barbie The Album],"Nicki Minaj, Aqua, Ice Spice",deezer_charts,16,16.0,False,False,0.9574579831932774,0.0,58.0
+Barbie World (with Aqua) [From Barbie The Album],"Nicki Minaj, Aqua, Ice Spice",deezer_playlists,65,65.0,False,False,0.5877100840336135,0.0,12367.0
+Barbie World (with Aqua) [From Barbie The Album],"Nicki Minaj, Aqua, Ice Spice",shazam_charts,"1,133",1133.0,False,False,0.9955654101995566,0.0,1451.0
+Barbie World (with Aqua) [From Barbie The Album],"Nicki Minaj, Aqua, Ice Spice",spotify_charts,80,80.0,False,False,0.9847689075630253,0.0,147.0
+Barbie World (with Aqua) [From Barbie The Album],"Nicki Minaj, Aqua, Ice Spice",spotify_playlists,1117,1117.0,False,False,0.32037815126050423,31.0,52898.0
+New Jeans,NewJeans,apple_charts,166,166.0,False,False,0.9732142857142857,0.0,275.0
+New Jeans,NewJeans,apple_playlists,8,8.0,False,False,0.16334033613445378,0.0,672.0
+New Jeans,NewJeans,deezer_charts,4,4.0,False,False,0.821953781512605,0.0,58.0
+New Jeans,NewJeans,deezer_playlists,4,4.0,False,False,0.08403361344537816,0.0,12367.0
+New Jeans,NewJeans,shazam_charts,34,34.0,False,False,0.7378048780487805,0.0,1451.0
+New Jeans,NewJeans,spotify_charts,35,35.0,False,False,0.8891806722689075,0.0,147.0
+New Jeans,NewJeans,spotify_playlists,77,77.0,False,False,0.004201680672268907,31.0,52898.0
+Rush,Troye Sivan,apple_charts,135,135.0,False,False,0.944327731092437,0.0,275.0
+Rush,Troye Sivan,apple_playlists,71,71.0,False,False,0.6911764705882353,0.0,672.0
+Rush,Troye Sivan,deezer_charts,1,1.0,False,False,0.657563025210084,0.0,58.0
+Rush,Troye Sivan,deezer_playlists,50,50.0,False,False,0.5257352941176471,0.0,12367.0
+Rush,Troye Sivan,shazam_charts,294,294.0,False,False,0.9467849223946785,0.0,1451.0
+Rush,Troye Sivan,spotify_charts,78,78.0,False,False,0.9816176470588235,0.0,147.0
+Rush,Troye Sivan,spotify_playlists,864,864.0,False,False,0.24369747899159663,31.0,52898.0
+S91,Karol G,apple_charts,115,115.0,False,False,0.8834033613445378,0.0,275.0
+S91,Karol G,apple_playlists,34,34.0,False,False,0.49842436974789917,0.0,672.0
+S91,Karol G,deezer_charts,6,6.0,False,False,0.8597689075630253,0.0,58.0
+S91,Karol G,deezer_playlists,39,39.0,False,False,0.4721638655462185,0.0,12367.0
+S91,Karol G,shazam_charts,216,216.0,False,False,0.934589800443459,0.0,1451.0
+S91,Karol G,spotify_charts,41,41.0,False,False,0.9196428571428571,0.0,147.0
+S91,Karol G,spotify_playlists,525,525.0,False,False,0.12710084033613445,31.0,52898.0
+Super Shy,NewJeans,apple_charts,202,202.0,False,False,0.9873949579831933,0.0,275.0
+Super Shy,NewJeans,apple_playlists,37,37.0,False,False,0.5194327731092437,0.0,672.0
+Super Shy,NewJeans,deezer_charts,5,5.0,False,False,0.8408613445378151,0.0,58.0
+Super Shy,NewJeans,deezer_playlists,21,21.0,False,False,0.33718487394957986,0.0,12367.0
+Super Shy,NewJeans,shazam_charts,168,168.0,False,False,0.8968957871396895,0.0,1451.0
+Super Shy,NewJeans,spotify_charts,55,55.0,False,False,0.9595588235294118,0.0,147.0
+Super Shy,NewJeans,spotify_playlists,422,422.0,False,False,0.10504201680672269,31.0,52898.0
+TULUM,"Peso Pluma, Grupo Frontera",apple_charts,185,185.0,False,False,0.9810924369747899,0.0,275.0
+TULUM,"Peso Pluma, Grupo Frontera",apple_playlists,20,20.0,False,False,0.3492647058823529,0.0,672.0
+TULUM,"Peso Pluma, Grupo Frontera",deezer_charts,8,8.0,False,False,0.8807773109243697,0.0,58.0
+TULUM,"Peso Pluma, Grupo Frontera",deezer_playlists,13,13.0,False,False,0.2421218487394958,0.0,12367.0
+TULUM,"Peso Pluma, Grupo Frontera",shazam_charts,197,197.0,False,False,0.9168514412416852,0.0,1451.0
+TULUM,"Peso Pluma, Grupo Frontera",spotify_charts,34,34.0,False,False,0.8797268907563025,0.0,147.0
+TULUM,"Peso Pluma, Grupo Frontera",spotify_playlists,266,266.0,False,False,0.04779411764705882,31.0,52898.0
+"What Was I Made For? [From The Motion Picture ""Barbie""]",Billie Eilish,apple_charts,227,227.0,False,False,0.9968487394957983,0.0,275.0
+"What Was I Made For? [From The Motion Picture ""Barbie""]",Billie Eilish,apple_playlists,80,80.0,False,False,0.7216386554621849,0.0,672.0
+"What Was I Made For? [From The Motion Picture ""Barbie""]",Billie Eilish,deezer_charts,24,24.0,False,False,0.9852941176470589,0.0,58.0
+"What Was I Made For? [From The Motion Picture ""Barbie""]",Billie Eilish,deezer_playlists,95,95.0,False,False,0.6607142857142857,0.0,12367.0
+"What Was I Made For? [From The Motion Picture ""Barbie""]",Billie Eilish,shazam_charts,"1,173",1173.0,False,False,0.9977827050997783,0.0,1451.0
+"What Was I Made For? [From The Motion Picture ""Barbie""]",Billie Eilish,spotify_charts,104,104.0,False,False,0.9947478991596639,0.0,147.0
+"What Was I Made For? [From The Motion Picture ""Barbie""]",Billie Eilish,spotify_playlists,873,873.0,False,False,0.24894957983193278,31.0,52898.0

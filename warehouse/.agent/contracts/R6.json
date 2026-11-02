@@ -1,0 +1,314 @@
+{
+  "responsibility_id": "R6",
+  "objective": "Detect and characterize song-level, artist-level, audio-profile, and cross-platform engagement anomalies in the Spotify songs dataset, distinguishing plausible exceptional performance from data-quality, parsing, missingness, aggregation, or measurement artifacts.",
+  "code_structure": [
+    {
+      "path": "src/responsibilities/anomaly_outlier_analysis/__init__.py",
+      "purpose": "Package marker for the anomaly/outlier analysis responsibility."
+    },
+    {
+      "path": "src/responsibilities/anomaly_outlier_analysis/data_loader.py",
+      "purpose": "Responsibility-local loader that reads the raw Spotify songs CSV, normalizes column names, and exposes a numeric-parsed frame with parse/missing flags for streams, in_deezer_playlists, and in_shazam_charts, reused by all four tasks."
+    },
+    {
+      "path": "src/responsibilities/anomaly_outlier_analysis/robust_outlier_detection.py",
+      "purpose": "Responsibility-local shared helpers for robust univariate outlier flags (IQR and modified z-score) and multivariate anomaly scoring (Mahalanobis distance with missing handling), reused by T1, T2, and T3."
+    },
+    {
+      "path": "src/responsibilities/anomaly_outlier_analysis/song_metric_outliers.py",
+      "purpose": "T1 implementation: song-level robust outlier detection across streams and platform playlist/chart metrics, with coincidence checks against missingness, parsing flags, and release-year extremes."
+    },
+    {
+      "path": "src/responsibilities/anomaly_outlier_analysis/artist_aggregate_anomalies.py",
+      "purpose": "T2 implementation: artist-level aggregation from artist(s)_name and artist_count, catalog-size and aggregate/median performance anomaly flags, and naming/aggregation artifact inspection."
+    },
+    {
+      "path": "src/responsibilities/anomaly_outlier_analysis/audio_profile_anomalies.py",
+      "purpose": "T3 implementation: robust multivariate audio-feature anomaly detection, atypical-song listing, audio characterization, and comparison of platform/stream metrics against the rest of the dataset."
+    },
+    {
+      "path": "src/responsibilities/anomaly_outlier_analysis/cross_platform_engagement_anomalies.py",
+      "purpose": "T4 implementation: within-platform percentile/rank normalization, cross-platform inconsistency detection, and assessment against platform scale differences and missingness."
+    },
+    {
+      "path": "src/responsibilities/anomaly_outlier_analysis/pipeline.py",
+      "purpose": "Responsibility-level reproducible entry point accepting --run-id, --responsibility-id, and --task-id; dispatches to the requested task module and writes output/runs/<run_id>/findings/R6_<task_id>.json plus declared evidence artifacts."
+    }
+  ],
+  "shared_files": [
+    "src/responsibilities/anomaly_outlier_analysis/data_loader.py",
+    "src/responsibilities/anomaly_outlier_analysis/robust_outlier_detection.py"
+  ],
+  "task_ownership": {
+    "T1": {
+      "functions": [
+        "parse_numeric_with_flags",
+        "compute_univariate_outlier_flags",
+        "identify_extreme_songs",
+        "inspect_outlier_coincidence_with_quality",
+        "summarize_song_outlier_plausibility",
+        "run_song_metric_outliers"
+      ],
+      "files": [
+        "src/responsibilities/anomaly_outlier_analysis/song_metric_outliers.py"
+      ]
+    },
+    "T2": {
+      "functions": [
+        "build_artist_level_summary",
+        "flag_artist_catalog_and_performance_anomalies",
+        "inspect_artist_anomaly_drivers",
+        "check_artist_naming_artifacts",
+        "summarize_artist_anomaly_plausibility",
+        "run_artist_aggregate_anomalies"
+      ],
+      "files": [
+        "src/responsibilities/anomaly_outlier_analysis/artist_aggregate_anomalies.py"
+      ]
+    },
+    "T3": {
+      "functions": [
+        "prepare_audio_feature_matrix",
+        "detect_multivariate_audio_anomalies",
+        "characterize_atypical_audio_songs",
+        "compare_anomalous_songs_to_rest",
+        "check_audio_anomaly_data_quality",
+        "summarize_audio_anomaly_interpretation",
+        "run_audio_profile_anomalies"
+      ],
+      "files": [
+        "src/responsibilities/anomaly_outlier_analysis/audio_profile_anomalies.py"
+      ]
+    },
+    "T4": {
+      "functions": [
+        "build_within_platform_indicators",
+        "detect_cross_platform_inconsistencies",
+        "list_cross_platform_anomalous_songs",
+        "assess_platform_measurement_alignment",
+        "summarize_cross_platform_anomaly_interpretation",
+        "run_cross_platform_engagement_anomalies"
+      ],
+      "files": [
+        "src/responsibilities/anomaly_outlier_analysis/cross_platform_engagement_anomalies.py"
+      ]
+    }
+  },
+  "dependencies": {
+    "T1": [],
+    "T2": [],
+    "T3": [],
+    "T4": []
+  },
+  "acceptance_criteria": {
+    "T1": [
+      "Running pipeline.py with --task-id T1 writes output/runs/spotify_plan_01/findings/R6_T1.json containing a compact summary with counts and percentages of songs flagged as outliers per metric, the list of extreme songs with track name, artist, release year, metric values, and outlier direction, and a conclusion on exceptional performance versus data-quality/measurement artifacts.",
+      "The finding JSON reports the number of non-parseable or missing entries for streams, in_deezer_playlists, and in_shazam_charts after parsing, and cross-tabulates outlier flags against missingness/parsing flags and release-year extremes.",
+      "Evidence artifacts R6_T1_E01 (full per-song outlier flag table) and R6_T1_E02 (outlier coincidence summary) are written under output/runs/spotify_plan_01/evidence/R6_T1/ with the declared columns.",
+      "The finding JSON references the evidence artifact paths and states limitations of the outlier method used."
+    ],
+    "T2": [
+      "Running pipeline.py with --task-id T2 writes output/runs/spotify_plan_01/findings/R6_T2.json containing the number of distinct artist strings, the number of multi-artist records, the list of flagged artists with catalog size, median and total streams, aggregate platform metrics, and a conclusion on genuine exceptional catalogs versus naming/aggregation artifacts.",
+      "The finding JSON reports, for each flagged artist, whether the anomaly is driven by one or a few songs versus a broad catalog, and lists ambiguous or duplicate artist naming cases identified.",
+      "Evidence artifacts R6_T2_E01 (full artist-level summary table) and R6_T2_E02 (flagged-artist driver breakdown) are written under output/runs/spotify_plan_01/evidence/R6_T2/ with the declared columns.",
+      "The finding JSON references the evidence artifact paths and states limitations of artist-string grouping."
+    ],
+    "T3": [
+      "Running pipeline.py with --task-id T3 writes output/runs/spotify_plan_01/findings/R6_T3.json containing the number of songs flagged as multivariate audio anomalies, the list of most atypical songs with distinguishing audio characteristics, and a conclusion on distinct musical profile versus data-quality issue for each flagged song.",
+      "The finding JSON reports how missing key/mode values and implausible audio values were handled and whether flagged songs coincide with missing or implausible audio values.",
+      "The finding JSON compares platform playlist/chart and stream metrics of flagged songs against the rest of the dataset and reports the comparison results.",
+      "Evidence artifacts R6_T3_E01 (full anomaly score and flag table) and R6_T3_E02 (flagged-song audio and platform comparison table) are written under output/runs/spotify_plan_01/evidence/R6_T3/ with the declared columns.",
+      "The finding JSON references the evidence artifact paths and states limitations of the multivariate method used."
+    ],
+    "T4": [
+      "Running pipeline.py with --task-id T4 writes output/runs/spotify_plan_01/findings/R6_T4.json containing the number of songs flagged with inconsistent cross-platform profiles, the list of anomalous songs with platform metric values and missingness, and a conclusion on measurement/coverage differences versus exceptional engagement.",
+      "The finding JSON reports the within-platform normalization method used and the scale differences observed across Spotify, Apple, Deezer, and Shazam fields.",
+      "The finding JSON reports how missing in_shazam_charts and non-parseable in_deezer_playlists entries were handled and whether flagged inconsistencies align with that missingness.",
+      "Evidence artifacts R6_T4_E01 (full cross-platform indicator and inconsistency table) and R6_T4_E02 (flagged-song platform metric and missingness table) are written under output/runs/spotify_plan_01/evidence/R6_T4/ with the declared columns.",
+      "The finding JSON references the evidence artifact paths and states limitations of cross-platform comparability."
+    ]
+  },
+  "global_acceptance_criteria": [
+    "All four task findings are written to output/runs/spotify_plan_01/findings/R6_T1.json through R6_T4.json when the responsibility is executed without a task filter, and only the requested task finding is written for a task-scoped run.",
+    "No task writes to another task's finding or evidence paths, and no code writes to data/raw/.",
+    "All evidence artifacts are written under output/runs/spotify_plan_01/evidence/R6_<task_id>/ and match their declared format and required columns.",
+    "The pipeline imports responsibility-local modules and any reused src/common utilities, accepts --run-id, --responsibility-id, and --task-id, and is the reproducible entry point for execution.",
+    "Numeric parsing of streams, in_deezer_playlists, and in_shazam_charts preserves flags for missing and non-parseable entries and is reused consistently across tasks via the responsibility-local data_loader."
+  ],
+  "common_rules": [
+    "Read raw inputs only from data/raw/spotify-songs-2023.csv; never modify, overwrite, rename, or delete raw files.",
+    "Use workspace-relative paths only; do not use absolute paths or paths containing '..'.",
+    "Keep per-task findings compact in output/runs/spotify_plan_01/findings/R6_<task_id>.json and place exhaustive detail in declared evidence artifacts.",
+    "Reuse src/responsibilities/anomaly_outlier_analysis/data_loader.py and robust_outlier_detection.py across tasks rather than duplicating parsing or outlier logic.",
+    "Do not create unit-test files or test directories; verify functionality through execution results and generated artifacts.",
+    "Do not add new third-party dependencies unless genuinely required and permitted by the existing dependency-installation policy; prefer standard library and already-available packages.",
+    "Do not write transformed datasets to output/; if a task produces a derived dataset for downstream use, write it to data/processed/ with a descriptive transformation-stating filename and declare it in data_outputs.",
+    "Each task must handle missing and non-parseable values explicitly and report how they were treated in its finding JSON."
+  ],
+  "evidence_artifacts": {
+    "T1": [
+      {
+        "artifact_id": "R6_T1_E01",
+        "path": "output/runs/spotify_plan_01/evidence/R6_T1/song_outlier_flags.csv",
+        "format": "csv",
+        "description": "Complete per-song outlier flag table covering all 953 songs and all eight metrics (streams, in_spotify_playlists, in_spotify_charts, in_apple_playlists, in_apple_charts, in_deezer_playlists, in_deezer_charts, in_shazam_charts), including parsed values, missing/parse flags, IQR and modified z-score flags, and outlier direction per metric.",
+        "required_columns": [
+          "track_name",
+          "artist",
+          "released_year",
+          "metric",
+          "parsed_value",
+          "is_missing",
+          "is_parse_failure",
+          "iqr_flag",
+          "modified_z_flag",
+          "outlier_direction"
+        ],
+        "purpose": "Exhaustive supporting evidence for song-level outlier detection and coincidence checks.",
+        "required": true
+      },
+      {
+        "artifact_id": "R6_T1_E02",
+        "path": "output/runs/spotify_plan_01/evidence/R6_T1/outlier_quality_coincidence.csv",
+        "format": "csv",
+        "description": "Cross-tabulation of outlier flags against missingness, parsing failures, and release-year extremes for each metric, with counts and percentages.",
+        "required_columns": [
+          "metric",
+          "outlier_flag",
+          "missing_count",
+          "parse_failure_count",
+          "release_year_extreme_count",
+          "total_count",
+          "share"
+        ],
+        "purpose": "Supports the conclusion on whether outliers reflect exceptional performance or data-quality/measurement artifacts.",
+        "required": true
+      }
+    ],
+    "T2": [
+      {
+        "artifact_id": "R6_T2_E01",
+        "path": "output/runs/spotify_plan_01/evidence/R6_T2/artist_level_summary.csv",
+        "format": "csv",
+        "description": "Complete artist-level summary for every distinct artist string, including song count, median and total parsed streams, aggregate platform metrics, and anomaly flags.",
+        "required_columns": [
+          "artist_string",
+          "song_count",
+          "median_streams",
+          "total_streams",
+          "spotify_playlists_sum",
+          "spotify_charts_sum",
+          "apple_playlists_sum",
+          "apple_charts_sum",
+          "deezer_charts_sum",
+          "shazam_charts_sum",
+          "catalog_size_flag",
+          "performance_flag"
+        ],
+        "purpose": "Exhaustive supporting evidence for artist-level anomaly detection.",
+        "required": true
+      },
+      {
+        "artifact_id": "R6_T2_E02",
+        "path": "output/runs/spotify_plan_01/evidence/R6_T2/flagged_artist_drivers.csv",
+        "format": "csv",
+        "description": "Per-flagged-artist breakdown showing whether the anomaly is driven by one or a few songs versus a broad catalog, plus any ambiguous or duplicate naming cases.",
+        "required_columns": [
+          "artist_string",
+          "flag_type",
+          "top_song_share_of_total_streams",
+          "song_count",
+          "naming_artifact_note"
+        ],
+        "purpose": "Supports the conclusion on genuine exceptional catalogs versus naming/aggregation artifacts.",
+        "required": true
+      }
+    ],
+    "T3": [
+      {
+        "artifact_id": "R6_T3_E01",
+        "path": "output/runs/spotify_plan_01/evidence/R6_T3/audio_anomaly_scores.csv",
+        "format": "csv",
+        "description": "Complete per-song multivariate audio anomaly score and flag table covering all songs with usable audio features, including missing key/mode handling notes.",
+        "required_columns": [
+          "track_name",
+          "artist",
+          "anomaly_score",
+          "anomaly_flag",
+          "key_missing",
+          "mode_missing",
+          "audio_features_used"
+        ],
+        "purpose": "Exhaustive supporting evidence for multivariate audio anomaly detection.",
+        "required": true
+      },
+      {
+        "artifact_id": "R6_T3_E02",
+        "path": "output/runs/spotify_plan_01/evidence/R6_T3/flagged_song_audio_platform_comparison.csv",
+        "format": "csv",
+        "description": "Comparison of flagged atypical songs against the rest of the dataset on audio features, parsed streams, and platform playlist/chart metrics.",
+        "required_columns": [
+          "track_name",
+          "artist",
+          "audio_feature",
+          "flagged_value",
+          "rest_median",
+          "rest_iqr",
+          "streams",
+          "spotify_playlists",
+          "apple_playlists",
+          "deezer_charts",
+          "shazam_charts"
+        ],
+        "purpose": "Supports the characterization of anomalous songs as distinct musical profiles versus data-quality issues.",
+        "required": true
+      }
+    ],
+    "T4": [
+      {
+        "artifact_id": "R6_T4_E01",
+        "path": "output/runs/spotify_plan_01/evidence/R6_T4/cross_platform_indicators.csv",
+        "format": "csv",
+        "description": "Complete per-song within-platform percentile/rank indicators and cross-platform inconsistency scores for all songs, including missingness flags.",
+        "required_columns": [
+          "track_name",
+          "artist",
+          "spotify_playlists_pct",
+          "spotify_charts_pct",
+          "apple_playlists_pct",
+          "apple_charts_pct",
+          "deezer_playlists_pct",
+          "deezer_charts_pct",
+          "shazam_charts_pct",
+          "inconsistency_score",
+          "inconsistency_flag",
+          "shazam_missing",
+          "deezer_parse_failure"
+        ],
+        "purpose": "Exhaustive supporting evidence for cross-platform inconsistency detection.",
+        "required": true
+      },
+      {
+        "artifact_id": "R6_T4_E02",
+        "path": "output/runs/spotify_plan_01/evidence/R6_T4/flagged_song_platform_metrics.csv",
+        "format": "csv",
+        "description": "Platform metric values and missingness for each flagged inconsistent song, alongside the platform scale ranges used for normalization.",
+        "required_columns": [
+          "track_name",
+          "artist",
+          "platform",
+          "raw_value",
+          "parsed_value",
+          "is_missing",
+          "is_parse_failure",
+          "within_platform_pct",
+          "platform_scale_min",
+          "platform_scale_max"
+        ],
+        "purpose": "Supports the assessment of whether inconsistencies reflect measurement/coverage differences or exceptional engagement.",
+        "required": true
+      }
+    ]
+  },
+  "data_outputs": {}
+}

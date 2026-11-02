@@ -1,0 +1,1674 @@
+{
+  "task_ref": {
+    "run_id": "spotify_plan_01",
+    "responsibility_id": "R9",
+    "task_id": "T2"
+  },
+  "prompt_source": "cto_generated",
+  "prompt_artifact": ".agent/prompts/spotify_plan_01/R9_T2.txt",
+  "ready_to_proceed": true,
+  "final_review": {
+    "review_type": "requirements_coverage_only",
+    "task_ref": {
+      "run_id": "spotify_plan_01",
+      "responsibility_id": "R9",
+      "task_id": "T2"
+    },
+    "review_status": "coverage_complete",
+    "summary": "The T2 result reports all required deliverables for the association narrative task: a narrative of associations among audio features, platform indicators, and streams/popularity measures; per-relationship records with association phrasing, robustness labels from {robust, weak_or_noisy, inconclusive}, and upstream finding references; a causal_language_audit section; references to both required evidence artifacts R9_T2_E01 and R9_T2_E02 with matching paths, formats, and required columns; and execution/validation metadata. Deterministic pre-checks report no identity or evidence-artifact issues, and the evidence validation report marks both declared artifacts valid. No data_outputs are declared for this task, so processed_datasets is not required. This review is coverage-only and does not independently verify code, numbers, or artifact existence.",
+    "expected_deliverables": [
+      {
+        "name": "R9_T2.json findings file with association narrative",
+        "requirement": "Running pipeline.py with --task-id T2 writes output/runs/spotify_plan_01/findings/R9_T2.json containing a narrative of associations among audio features, platform indicators, and streams/popularity measures.",
+        "status": "present",
+        "evidence_refs": [
+          "$.findings.narrative_summary",
+          "$.findings.relationship_count",
+          "$.execution.files_created",
+          "$.checks[1]"
+        ],
+        "details": "Result reports status completed, narrative_summary, relationship_count 124, and claims the findings JSON was written. Deterministic checks report no identity issues."
+      },
+      {
+        "name": "Per-relationship association records with robustness labels and upstream references",
+        "requirement": "Every stated relationship in R9_T2.json is phrased as an association and includes a robustness label from {robust, weak_or_noisy, inconclusive} with the supporting upstream finding reference.",
+        "status": "present",
+        "evidence_refs": [
+          "$.findings.relationships",
+          "$.findings.robustness_labels_used",
+          "$.findings.robustness_counts",
+          "$.findings.robustness_thresholds",
+          "$.checks[2]",
+          "$.checks[3]",
+          "$.checks[4]"
+        ],
+        "details": "Result reports 124 relationships, all labels valid, all sentences containing explicit association phrasing, and each row carrying upstream_finding_reference. Robustness thresholds are documented."
+      },
+      {
+        "name": "causal_language_audit section",
+        "requirement": "R9_T2.json contains a causal_language_audit section listing any causal terms detected in the draft narrative and confirming they were removed or rephrased.",
+        "status": "present",
+        "evidence_refs": [
+          "$.findings.causal_language_audit",
+          "$.checks[5]"
+        ],
+        "details": "causal_language_audit reports terms_scanned, draft_sentences_scanned 124, detected [], rephrasings [], and all_removed_or_rephrased true."
+      },
+      {
+        "name": "R9_T2_E01 association_narrative_records.csv",
+        "requirement": "Evidence artifact R9_T2_E01 exists with columns relationship_id, variables, direction, robustness_label, upstream_finding_reference, and narrative_sentence.",
+        "status": "present",
+        "evidence_refs": [
+          "$.evidence_artifacts[0]",
+          "$.checks[7]"
+        ],
+        "details": "Reference declares artifact_id R9_T2_E01, path output/runs/spotify_plan_01/evidence/R9_T2/association_narrative_records.csv, format csv, required columns exactly as specified, record_count 124, and purpose. Evidence validation report shows no issues for this artifact."
+      },
+      {
+        "name": "R9_T2_E02 association_narrative.md",
+        "requirement": "Evidence artifact R9_T2_E02 exists and presents the plain-language narrative organized by feature family and platform indicator family.",
+        "status": "present",
+        "evidence_refs": [
+          "$.evidence_artifacts[1]",
+          "$.checks[8]"
+        ],
+        "details": "Reference declares artifact_id R9_T2_E02, path output/runs/spotify_plan_01/evidence/R9_T2/association_narrative.md, format md, description and purpose. Evidence validation report shows no issues for this artifact."
+      }
+    ],
+    "criteria": [
+      {
+        "criterion_id": "T2-AC1",
+        "source": "task contract acceptance_criteria.T2",
+        "requirement": "Running pipeline.py with --task-id T2 writes output/runs/spotify_plan_01/findings/R9_T2.json containing a narrative of associations among audio features, platform indicators, and streams/popularity measures.",
+        "status": "present",
+        "evidence_refs": [
+          "$.findings.narrative_summary",
+          "$.execution.exit_code",
+          "$.execution.files_created",
+          "$.checks[0]",
+          "$.checks[1]"
+        ],
+        "details": "Result reports exit_code 0, findings JSON in files_created, and narrative_summary covering audio features, platform indicators, and streams/popularity. Deterministic identity checks show no issues.",
+        "required_action": ""
+      },
+      {
+        "criterion_id": "T2-AC2",
+        "source": "task contract acceptance_criteria.T2",
+        "requirement": "Every stated relationship in R9_T2.json is phrased as an association and includes a robustness label drawn from {robust, weak_or_noisy, inconclusive} with the supporting upstream finding reference.",
+        "status": "present",
+        "evidence_refs": [
+          "$.findings.relationships",
+          "$.findings.robustness_labels_used",
+          "$.findings.robustness_counts",
+          "$.checks[2]",
+          "$.checks[3]",
+          "$.checks[4]"
+        ],
+        "details": "Result reports 124 relationships, valid labels, association phrasing, and upstream references per row. This is a report-level check only.",
+        "required_action": ""
+      },
+      {
+        "criterion_id": "T2-AC3",
+        "source": "task contract acceptance_criteria.T2",
+        "requirement": "R9_T2.json contains a causal_language_audit section listing any causal terms detected in the draft narrative and confirming they were removed or rephrased.",
+        "status": "present",
+        "evidence_refs": [
+          "$.findings.causal_language_audit",
+          "$.checks[5]"
+        ],
+        "details": "Audit section present with terms_scanned, detected list, rephrasings list, and all_removed_or_rephrased flag.",
+        "required_action": ""
+      },
+      {
+        "criterion_id": "T2-AC4",
+        "source": "task contract acceptance_criteria.T2",
+        "requirement": "Evidence artifact R9_T2_E01 (association_narrative_records.csv) exists with columns relationship_id, variables, direction, robustness_label, upstream_finding_reference, and narrative_sentence.",
+        "status": "present",
+        "evidence_refs": [
+          "$.evidence_artifacts[0]",
+          "$.checks[7]"
+        ],
+        "details": "Reference declares exact required columns and matching path/format. Evidence validation report shows no issues.",
+        "required_action": ""
+      },
+      {
+        "criterion_id": "T2-AC5",
+        "source": "task contract acceptance_criteria.T2",
+        "requirement": "Evidence artifact R9_T2_E02 (association_narrative.md) exists and presents the plain-language narrative organized by feature family and platform indicator family.",
+        "status": "present",
+        "evidence_refs": [
+          "$.evidence_artifacts[1]",
+          "$.checks[8]"
+        ],
+        "details": "Reference declares matching path/format and description; check reports organization by audio-feature and platform-indicator families. Evidence validation report shows no issues.",
+        "required_action": ""
+      },
+      {
+        "criterion_id": "T2-PROMPT-FUNCS",
+        "source": "task prompt",
+        "requirement": "Implement owned functions load_upstream_association_findings, extract_association_records, classify_association_robustness, compose_non_causal_narrative, write_association_narrative_evidence, run_association_narrative in association_narrative.py, reusing data_loader.",
+        "status": "present",
+        "evidence_refs": [
+          "$.execution.functions_added",
+          "$.execution.functions_reused",
+          "$.execution.files_created"
+        ],
+        "details": "Result reports all six owned functions added, data_loader functions reused, and association_narrative.py created. Not independently verified.",
+        "required_action": ""
+      },
+      {
+        "criterion_id": "T2-PROMPT-PIPELINE",
+        "source": "task prompt",
+        "requirement": "Update pipeline.py to dispatch --task-id T2 to run_association_narrative and write output/runs/spotify_plan_01/findings/R9_T2.json without breaking T1.",
+        "status": "present",
+        "evidence_refs": [
+          "$.execution.files_modified",
+          "$.execution.exit_code",
+          "$.checks[0]"
+        ],
+        "details": "Result reports pipeline.py modified and exit_code 0 for T2 invocation. T1 preservation is not independently verified.",
+        "required_action": ""
+      },
+      {
+        "criterion_id": "T2-PROMPT-PROFILE-EVIDENCE",
+        "source": "task prompt",
+        "requirement": "Treat profile_evidence as context to verify against actual upstream findings and report discrepancies honestly.",
+        "status": "present",
+        "evidence_refs": [
+          "$.findings.profile_evidence_comparison",
+          "$.checks[6]",
+          "$.limitations[2]"
+        ],
+        "details": "profile_evidence_comparison present with per-variable statuses including a not_verifiable_from_upstream entry for in_spotify_playlists, and a corresponding limitation is reported.",
+        "required_action": ""
+      },
+      {
+        "criterion_id": "T2-PROMPT-EXECUTION",
+        "source": "task prompt",
+        "requirement": "Run the actual entry point, inspect exit status, and report execution metadata (exit_code, files_created, files_modified, functions_added, functions_reused).",
+        "status": "present",
+        "evidence_refs": [
+          "$.execution",
+          "$.checks[0]"
+        ],
+        "details": "Execution object present with exit_code 0 and the required metadata fields.",
+        "required_action": ""
+      },
+      {
+        "criterion_id": "T2-PROMPT-STATUS",
+        "source": "task prompt",
+        "requirement": "Return strict JSON with responsibility_id R9, task_id T2, status, findings, evidence, evidence_artifacts, checks, execution, artifacts, limitations, errors.",
+        "status": "present",
+        "evidence_refs": [
+          "$.responsibility_id",
+          "$.task_id",
+          "$.status",
+          "$.findings",
+          "$.evidence",
+          "$.evidence_artifacts",
+          "$.checks",
+          "$.execution",
+          "$.artifacts",
+          "$.limitations",
+          "$.errors"
+        ],
+        "details": "All required top-level fields are present with correct identity values.",
+        "required_action": ""
+      },
+      {
+        "criterion_id": "T2-COMMON-DATA-OUTPUTS",
+        "source": "common rule / contract data_outputs",
+        "requirement": "No data_outputs for this task; processed_datasets not required.",
+        "status": "not_applicable",
+        "evidence_refs": [],
+        "details": "Contract data_outputs is empty and the task prompt states no data_outputs for this task.",
+        "required_action": ""
+      },
+      {
+        "criterion_id": "T2-COMMON-NO-TESTS",
+        "source": "common rule",
+        "requirement": "Do not create unit tests or test directories.",
+        "status": "present",
+        "evidence_refs": [
+          "$.checks[9]",
+          "$.changed_files"
+        ],
+        "details": "Result reports no test files created; a temporary verification script is reported deleted. Note: changed_files lists verify_r9t2_check.py, which the result says was deleted; this is a report-level observation, not a coverage gap for T2 deliverables.",
+        "required_action": ""
+      },
+      {
+        "criterion_id": "T2-COMMON-PATHS",
+        "source": "common rule",
+        "requirement": "Use workspace-relative paths only; never absolute paths or '..'.",
+        "status": "present",
+        "evidence_refs": [
+          "$.evidence_artifacts[0].path",
+          "$.evidence_artifacts[1].path",
+          "$.artifacts"
+        ],
+        "details": "All reported paths are workspace-relative.",
+        "required_action": ""
+      },
+      {
+        "criterion_id": "T2-COMMON-UPSTREAM-READONLY",
+        "source": "common rule",
+        "requirement": "Do not modify upstream responsibility modules; only read their outputs.",
+        "status": "present",
+        "evidence_refs": [
+          "$.execution.files_modified",
+          "$.evidence"
+        ],
+        "details": "files_modified lists only pipeline.py; evidence sources are upstream findings JSONs read from output/runs. Not independently verified.",
+        "required_action": ""
+      },
+      {
+        "criterion_id": "T2-COMMON-COMPACT-JSON",
+        "source": "common rule",
+        "requirement": "Keep primary finding JSONs compact; push exhaustive per-item detail into declared evidence artifacts.",
+        "status": "present",
+        "evidence_refs": [
+          "$.findings.relationships",
+          "$.evidence_artifacts[0]"
+        ],
+        "details": "Result reports per-relationship detail in R9_T2_E01 and a summary in findings; the result also states the same 124 records are embedded in R9_T2.json under 'relationships'. This is a report-level observation; the compactness rule is a soft guideline and the required detail is present in the declared artifact.",
+        "required_action": ""
+      }
+    ],
+    "missing_items": [],
+    "deferred_global_requirements": [
+      "Full responsibility run (no --task-id) produces all four task findings R9_T1.json through R9_T4.json and all declared evidence artifacts.",
+      "All findings and evidence are written beneath output/runs/spotify_plan_01/ and no source file writes outside that directory or data/processed/.",
+      "No task reads or writes data/raw/ files directly; upstream findings are read from output/runs/<run_id>/findings/ and evidence from output/runs/<run_id>/evidence/.",
+      "Every task finding JSON references its declared evidence artifacts by artifact_id and path (verified for T2; global check across all tasks deferred).",
+      "No unit-test files or test directories are created (global check across all tasks deferred)."
+    ],
+    "repair_instructions": [],
+    "review_errors": [],
+    "independent_code_verification": false,
+    "independent_numeric_verification": false
+  },
+  "review_history": [
+    {
+      "review_type": "requirements_coverage_only",
+      "task_ref": {
+        "run_id": "spotify_plan_01",
+        "responsibility_id": "R9",
+        "task_id": "T2"
+      },
+      "review_status": "needs_changes",
+      "summary": "The result reports the T2 association narrative, robustness labels, causal-language audit presence, and both required evidence artifacts with correct paths and columns. However, the deterministic evidence validation reports that both required evidence references (R9_T2_E01 and R9_T2_E02) are missing required metadata fields 'format', 'description', and 'purpose'. Additionally, the result does not report the causal_language_audit contents (detected terms and confirmation of removal/rephrasing) in the supplied JSON, only a boolean flag, and does not report the robustness classification thresholds in the finding JSON as the task prompt requires. These gaps require targeted repair.",
+      "expected_deliverables": [
+        {
+          "name": "R9_T2.json findings file",
+          "requirement": "Pipeline with --task-id T2 writes output/runs/spotify_plan_01/findings/R9_T2.json containing the association narrative.",
+          "status": "present",
+          "evidence_refs": [
+            "$.execution.files_created",
+            "$.checks[1]",
+            "$.findings.narrative_summary"
+          ],
+          "details": "Result claims the findings JSON was written and contains the narrative summary."
+        },
+        {
+          "name": "Association narrative with robustness labels and upstream references",
+          "requirement": "Every stated relationship is phrased as an association with a robustness label in {robust, weak_or_noisy, inconclusive} and a supporting upstream finding reference.",
+          "status": "incomplete",
+          "evidence_refs": [
+            "$.findings.relationship_count",
+            "$.findings.robustness_labels_used",
+            "$.findings.main_conclusions"
+          ],
+          "details": "Result reports 124 relationships and that all three labels are used, but does not include per-relationship records in the supplied JSON (they are pushed to E01, which is acceptable per the compact-JSON rule). However, the result does not report the robustness classification thresholds in the finding JSON as the task prompt explicitly requires ('Document the thresholds in code comments and in the finding JSON')."
+        },
+        {
+          "name": "causal_language_audit section",
+          "requirement": "R9_T2.json contains a causal_language_audit section listing any causal terms detected in the draft narrative and confirming they were removed or rephrased.",
+          "status": "incomplete",
+          "evidence_refs": [
+            "$.findings.causal_language_audit_present",
+            "$.checks[2]"
+          ],
+          "details": "Result only reports a boolean flag that the audit key is present. It does not report the detected causal terms or the confirmation of removal/rephrasing in the supplied JSON. The task prompt requires the audit section to list detected terms and confirm removal/rephrasing."
+        },
+        {
+          "name": "R9_T2_E01 association_narrative_records.csv",
+          "requirement": "CSV with exact columns relationship_id, variables, direction, robustness_label, upstream_finding_reference, narrative_sentence.",
+          "status": "incomplete",
+          "evidence_refs": [
+            "$.evidence_artifacts[0]",
+            "$.checks[3]"
+          ],
+          "details": "Path and columns are reported correctly, but the deterministic evidence validation reports the reference is missing required metadata fields 'format', 'description', and 'purpose'."
+        },
+        {
+          "name": "R9_T2_E02 association_narrative.md",
+          "requirement": "Markdown narrative organized by feature family and platform indicator family with robustness qualifiers and explicit association phrasing.",
+          "status": "incomplete",
+          "evidence_refs": [
+            "$.evidence_artifacts[1]",
+            "$.checks[4]"
+          ],
+          "details": "Path is reported correctly, but the deterministic evidence validation reports the reference is missing required metadata fields 'format', 'description', and 'purpose'."
+        }
+      ],
+      "criteria": [
+        {
+          "criterion_id": "T2-AC1",
+          "source": "task contract acceptance_criteria.T2",
+          "requirement": "Running pipeline.py with --task-id T2 writes output/runs/spotify_plan_01/findings/R9_T2.json containing a narrative of associations among audio features, platform indicators, and streams/popularity measures.",
+          "status": "present",
+          "evidence_refs": [
+            "$.execution.exit_code",
+            "$.execution.files_created",
+            "$.findings.narrative_summary"
+          ],
+          "details": "Result reports exit code 0 and the findings file created with a narrative summary covering audio features, platform indicators, and streams/popularity.",
+          "required_action": ""
+        },
+        {
+          "criterion_id": "T2-AC2",
+          "source": "task contract acceptance_criteria.T2",
+          "requirement": "Every stated relationship in R9_T2.json is phrased as an association and includes a robustness label drawn from {robust, weak_or_noisy, inconclusive} with the supporting upstream finding reference.",
+          "status": "incomplete",
+          "evidence_refs": [
+            "$.findings.relationship_count",
+            "$.findings.robustness_labels_used",
+            "$.findings.main_conclusions"
+          ],
+          "details": "Result reports 124 relationships and that all three labels are used, and states all relationships are phrased as associations. However, the supplied JSON does not include the per-relationship records (acceptable if pushed to E01), but the task prompt also requires the robustness classification thresholds to be documented in the finding JSON, which is not reported.",
+          "required_action": ""
+        },
+        {
+          "criterion_id": "T2-AC3",
+          "source": "task contract acceptance_criteria.T2",
+          "requirement": "R9_T2.json contains a causal_language_audit section listing any causal terms detected in the draft narrative and confirming they were removed or rephrased.",
+          "status": "incomplete",
+          "evidence_refs": [
+            "$.findings.causal_language_audit_present",
+            "$.checks[2]"
+          ],
+          "details": "Only a boolean presence flag is reported. The required listing of detected causal terms and confirmation of removal/rephrasing is not reported in the supplied JSON.",
+          "required_action": ""
+        },
+        {
+          "criterion_id": "T2-AC4",
+          "source": "task contract acceptance_criteria.T2",
+          "requirement": "Evidence artifact R9_T2_E01 (association_narrative_records.csv) exists with columns relationship_id, variables, direction, robustness_label, upstream_finding_reference, and narrative_sentence.",
+          "status": "incomplete",
+          "evidence_refs": [
+            "$.evidence_artifacts[0]",
+            "$.checks[3]"
+          ],
+          "details": "Path and columns are reported correctly, but the deterministic evidence validation reports the reference is missing required metadata fields 'format', 'description', and 'purpose'.",
+          "required_action": ""
+        },
+        {
+          "criterion_id": "T2-AC5",
+          "source": "task contract acceptance_criteria.T2",
+          "requirement": "Evidence artifact R9_T2_E02 (association_narrative.md) exists and presents the plain-language narrative organized by feature family and platform indicator family.",
+          "status": "incomplete",
+          "evidence_refs": [
+            "$.evidence_artifacts[1]",
+            "$.checks[4]"
+          ],
+          "details": "Path is reported correctly, but the deterministic evidence validation reports the reference is missing required metadata fields 'format', 'description', and 'purpose'.",
+          "required_action": ""
+        },
+        {
+          "criterion_id": "T2-PROMPT-THRESHOLDS",
+          "source": "task prompt",
+          "requirement": "classify_association_robustness must document thresholds in code comments and in the finding JSON.",
+          "status": "missing",
+          "evidence_refs": [
+            "$.findings"
+          ],
+          "details": "The task prompt explicitly requires the robustness classification thresholds to be documented in the finding JSON. The supplied findings object does not report any thresholds or classification rules.",
+          "required_action": ""
+        },
+        {
+          "criterion_id": "T2-PROMPT-AUDIT-CONTENT",
+          "source": "task prompt",
+          "requirement": "causal_language_audit must record each detected causal term and confirm it was removed or rephrased.",
+          "status": "incomplete",
+          "evidence_refs": [
+            "$.findings.causal_language_audit_present"
+          ],
+          "details": "Only a boolean presence flag is reported; the detected terms and removal/rephrasing confirmation are not reported in the supplied JSON.",
+          "required_action": ""
+        },
+        {
+          "criterion_id": "T2-PROMPT-EVIDENCE-METADATA",
+          "source": "task prompt + common rules",
+          "requirement": "Each evidence artifact reference must include artifact_id, path, format, description, columns where applicable, record_count where supplied, and purpose.",
+          "status": "incomplete",
+          "evidence_refs": [
+            "$.evidence_artifacts[0]",
+            "$.evidence_artifacts[1]"
+          ],
+          "details": "Deterministic evidence validation reports both references are missing 'format', 'description', and 'purpose'.",
+          "required_action": ""
+        },
+        {
+          "criterion_id": "T2-PROMPT-EXECUTION",
+          "source": "task prompt",
+          "requirement": "Run the actual entry point and report exit status, files created/modified, functions added/reused.",
+          "status": "present",
+          "evidence_refs": [
+            "$.execution",
+            "$.checks[0]"
+          ],
+          "details": "Execution object reports exit_code 0, files created/modified, functions added/reused.",
+          "required_action": ""
+        },
+        {
+          "criterion_id": "T2-PROMPT-ERRORS-LIMITATIONS",
+          "source": "task prompt",
+          "requirement": "Report errors and limitations honestly; if upstream findings missing, set status blocked/partial.",
+          "status": "present",
+          "evidence_refs": [
+            "$.limitations",
+            "$.errors",
+            "$.status"
+          ],
+          "details": "Limitations and errors arrays are present; status is completed with no errors reported.",
+          "required_action": ""
+        },
+        {
+          "criterion_id": "T2-DATA-OUTPUTS",
+          "source": "task contract data_outputs",
+          "requirement": "No data_outputs for this task; processed_datasets not required.",
+          "status": "not_applicable",
+          "evidence_refs": [],
+          "details": "Contract data_outputs is empty for T2.",
+          "required_action": ""
+        },
+        {
+          "criterion_id": "T2-IDENTITY",
+          "source": "deterministic_checks_json",
+          "requirement": "No responsibility_id or task_id mismatch.",
+          "status": "present",
+          "evidence_refs": [
+            "$.responsibility_id",
+            "$.task_id"
+          ],
+          "details": "Result reports responsibility_id R9 and task_id T2; deterministic checks report no identity issues.",
+          "required_action": ""
+        }
+      ],
+      "missing_items": [
+        "Robustness classification thresholds not reported in the finding JSON (task prompt requires documenting thresholds in the finding JSON).",
+        "causal_language_audit contents (detected causal terms and confirmation of removal/rephrasing) not reported in the supplied JSON; only a boolean presence flag is present.",
+        "R9_T2_E01 evidence reference missing required metadata fields: format, description, purpose.",
+        "R9_T2_E02 evidence reference missing required metadata fields: format, description, purpose.",
+        "Required evidence artifact R9_T2_E01: incomplete_metadata. Evidence reference is missing required metadata field 'format'.",
+        "Required evidence artifact R9_T2_E01: incomplete_metadata. Evidence reference is missing required metadata field 'description'.",
+        "Required evidence artifact R9_T2_E01: incomplete_metadata. Evidence reference is missing required metadata field 'purpose'.",
+        "Required evidence artifact R9_T2_E02: incomplete_metadata. Evidence reference is missing required metadata field 'format'.",
+        "Required evidence artifact R9_T2_E02: incomplete_metadata. Evidence reference is missing required metadata field 'description'.",
+        "Required evidence artifact R9_T2_E02: incomplete_metadata. Evidence reference is missing required metadata field 'purpose'."
+      ],
+      "deferred_global_requirements": [
+        "Full responsibility run (no --task-id) producing all four task findings and all declared evidence artifacts — deferred until all tasks complete.",
+        "All findings and evidence written beneath output/runs/spotify_plan_01/ with no writes outside that directory or data/processed/ — deferred to global review.",
+        "No task reads or writes data/raw/ files directly — deferred to global review.",
+        "Every task finding JSON references its declared evidence artifacts by artifact_id and path — partially checked here for T2; full cross-task check deferred.",
+        "No unit-test files or test directories created — deferred to global review."
+      ],
+      "repair_instructions": [
+        "Add a 'robustness_thresholds' (or equivalent) section to the R9_T2.json findings object documenting the explicit rules used by classify_association_robustness (effect magnitude thresholds, significance/CI criteria, consistency criteria, sample-size criteria).",
+        "Expand the causal_language_audit section in R9_T2.json to list each detected causal term (or explicitly state none were detected) and confirm for each that it was removed or rephrased; do not rely on a boolean flag alone.",
+        "Update the R9_T2_E01 evidence reference in the result to include 'format': 'csv', a 'description' matching the contract, and a 'purpose' matching the contract.",
+        "Update the R9_T2_E02 evidence reference in the result to include 'format': 'md', a 'description' matching the contract, and a 'purpose' matching the contract.",
+        "Re-run the pipeline with --task-id T2 and re-submit the result so the deterministic evidence validation passes for both required artifacts.",
+        "Resolve this deterministic application check: Required evidence artifact R9_T2_E01: incomplete_metadata. Evidence reference is missing required metadata field 'format'.",
+        "Resolve this deterministic application check: Required evidence artifact R9_T2_E01: incomplete_metadata. Evidence reference is missing required metadata field 'description'.",
+        "Resolve this deterministic application check: Required evidence artifact R9_T2_E01: incomplete_metadata. Evidence reference is missing required metadata field 'purpose'.",
+        "Resolve this deterministic application check: Required evidence artifact R9_T2_E02: incomplete_metadata. Evidence reference is missing required metadata field 'format'.",
+        "Resolve this deterministic application check: Required evidence artifact R9_T2_E02: incomplete_metadata. Evidence reference is missing required metadata field 'description'.",
+        "Resolve this deterministic application check: Required evidence artifact R9_T2_E02: incomplete_metadata. Evidence reference is missing required metadata field 'purpose'."
+      ],
+      "review_errors": [],
+      "independent_code_verification": false,
+      "independent_numeric_verification": false
+    },
+    {
+      "review_type": "requirements_coverage_only",
+      "task_ref": {
+        "run_id": "spotify_plan_01",
+        "responsibility_id": "R9",
+        "task_id": "T2"
+      },
+      "review_status": "needs_changes",
+      "summary": "The submitted result is not a valid T2 result envelope. It is a repair-attempt wrapper (task/requirements/approach/decision/tool_name/status/action_records) that terminated at max_iterations_reached with no final JSON output, and it contains no findings, no evidence_artifacts array, no checks, no execution metadata, and no narrative. The deterministic evidence validation confirms evidence_artifacts is not a JSON array and neither R9_T2_E01 nor R9_T2_E02 is referenced. None of the T2 acceptance criteria can be confirmed from the supplied result. The prior cycle's gaps (robustness thresholds in the finding JSON, causal_language_audit contents, evidence reference metadata) also remain unaddressed in the supplied result.",
+      "expected_deliverables": [
+        {
+          "name": "R9_T2.json findings file",
+          "requirement": "Pipeline with --task-id T2 writes output/runs/spotify_plan_01/findings/R9_T2.json containing the association narrative.",
+          "status": "missing",
+          "evidence_refs": [
+            "$.status",
+            "$.decision",
+            "$.termination_reason"
+          ],
+          "details": "The supplied result is a repair-attempt wrapper with status 'max_iterations_reached' and no findings object; it does not report the findings JSON contents or a completed execution."
+        },
+        {
+          "name": "Association narrative with robustness labels and upstream references",
+          "requirement": "Every stated relationship is phrased as an association with a robustness label in {robust, weak_or_noisy, inconclusive} and a supporting upstream finding reference.",
+          "status": "missing",
+          "evidence_refs": [
+            "$.findings",
+            "$.requirements"
+          ],
+          "details": "No findings object or per-relationship reporting is present in the supplied result."
+        },
+        {
+          "name": "causal_language_audit section",
+          "requirement": "R9_T2.json contains a causal_language_audit section listing any causal terms detected in the draft narrative and confirming they were removed or rephrased.",
+          "status": "missing",
+          "evidence_refs": [
+            "$.approach",
+            "$.findings"
+          ],
+          "details": "The approach text mentions an audit detecting 'causal' at position 226, but no causal_language_audit section with detected terms and removal/rephrasing confirmation is reported in the result."
+        },
+        {
+          "name": "R9_T2_E01 association_narrative_records.csv",
+          "requirement": "CSV with exact columns relationship_id, variables, direction, robustness_label, upstream_finding_reference, narrative_sentence.",
+          "status": "missing",
+          "evidence_refs": [
+            "$.evidence_artifacts",
+            "deterministic_checks_json.evidence_artifact_issues"
+          ],
+          "details": "Deterministic validation reports evidence_artifacts is not a JSON array and R9_T2_E01 is not referenced."
+        },
+        {
+          "name": "R9_T2_E02 association_narrative.md",
+          "requirement": "Markdown narrative organized by feature family and platform indicator family with robustness qualifiers and explicit association phrasing.",
+          "status": "missing",
+          "evidence_refs": [
+            "$.evidence_artifacts",
+            "deterministic_checks_json.evidence_artifact_issues"
+          ],
+          "details": "Deterministic validation reports R9_T2_E02 is not referenced."
+        }
+      ],
+      "criteria": [
+        {
+          "criterion_id": "T2-AC1",
+          "source": "task contract acceptance_criteria.T2",
+          "requirement": "Running pipeline.py with --task-id T2 writes output/runs/spotify_plan_01/findings/R9_T2.json containing a narrative of associations among audio features, platform indicators, and streams/popularity measures.",
+          "status": "missing",
+          "evidence_refs": [
+            "$.status",
+            "$.decision"
+          ],
+          "details": "No findings object or narrative is reported; the result terminated at max_iterations_reached without a final JSON output.",
+          "required_action": "Re-run the pipeline to completion and return a complete result envelope including findings.narrative_summary."
+        },
+        {
+          "criterion_id": "T2-AC2",
+          "source": "task contract acceptance_criteria.T2",
+          "requirement": "Every stated relationship in R9_T2.json is phrased as an association and includes a robustness label drawn from {robust, weak_or_noisy, inconclusive} with the supporting upstream finding reference.",
+          "status": "missing",
+          "evidence_refs": [
+            "$.findings"
+          ],
+          "details": "No findings object is present in the supplied result.",
+          "required_action": "Report the findings object with relationship_count, robustness_labels_used, and per-relationship detail (or reference to E01) plus upstream finding references."
+        },
+        {
+          "criterion_id": "T2-AC3",
+          "source": "task contract acceptance_criteria.T2",
+          "requirement": "R9_T2.json contains a causal_language_audit section listing any causal terms detected in the draft narrative and confirming they were removed or rephrased.",
+          "status": "missing",
+          "evidence_refs": [
+            "$.approach",
+            "$.findings"
+          ],
+          "details": "No causal_language_audit section is reported in the result.",
+          "required_action": "Report the causal_language_audit section contents (detected terms and removal/rephrasing confirmation) in the findings object."
+        },
+        {
+          "criterion_id": "T2-AC4",
+          "source": "task contract acceptance_criteria.T2",
+          "requirement": "Evidence artifact R9_T2_E01 (association_narrative_records.csv) exists with columns relationship_id, variables, direction, robustness_label, upstream_finding_reference, and narrative_sentence.",
+          "status": "missing",
+          "evidence_refs": [
+            "deterministic_checks_json.evidence_artifact_issues",
+            "evidence_validation_json.issues"
+          ],
+          "details": "Deterministic validation reports evidence_artifacts is not a JSON array and R9_T2_E01 is not referenced.",
+          "required_action": "Return evidence_artifacts as a JSON array including an R9_T2_E01 reference with artifact_id, path, format, description, columns, record_count, and purpose."
+        },
+        {
+          "criterion_id": "T2-AC5",
+          "source": "task contract acceptance_criteria.T2",
+          "requirement": "Evidence artifact R9_T2_E02 (association_narrative.md) exists and presents the plain-language narrative organized by feature family and platform indicator family.",
+          "status": "missing",
+          "evidence_refs": [
+            "deterministic_checks_json.evidence_artifact_issues",
+            "evidence_validation_json.issues"
+          ],
+          "details": "Deterministic validation reports R9_T2_E02 is not referenced.",
+          "required_action": "Return evidence_artifacts as a JSON array including an R9_T2_E02 reference with artifact_id, path, format, description, and purpose."
+        },
+        {
+          "criterion_id": "T2-PROMPT-THRESHOLDS",
+          "source": "task prompt",
+          "requirement": "classify_association_robustness must document thresholds in code comments and in the finding JSON.",
+          "status": "missing",
+          "evidence_refs": [
+            "$.findings"
+          ],
+          "details": "No findings object is present, so no robustness thresholds are reported.",
+          "required_action": "Add a robustness_thresholds section to the findings object documenting effect magnitude, significance/CI, consistency, and sample-size rules."
+        },
+        {
+          "criterion_id": "T2-PROMPT-AUDIT-CONTENT",
+          "source": "task prompt",
+          "requirement": "causal_language_audit must record each detected causal term and confirm it was removed or rephrased.",
+          "status": "missing",
+          "evidence_refs": [
+            "$.approach"
+          ],
+          "details": "The approach text references a detected 'causal' term but the result does not report the audit contents.",
+          "required_action": "Report each detected causal term and its removal/rephrasing confirmation in the causal_language_audit section."
+        },
+        {
+          "criterion_id": "T2-PROMPT-EVIDENCE-METADATA",
+          "source": "task prompt + common rules",
+          "requirement": "Each evidence artifact reference must include artifact_id, path, format, description, columns where applicable, record_count where supplied, and purpose.",
+          "status": "missing",
+          "evidence_refs": [
+            "deterministic_checks_json.evidence_artifact_issues"
+          ],
+          "details": "evidence_artifacts is not a JSON array; no references are present.",
+          "required_action": "Provide evidence_artifacts as a JSON array with full metadata for both R9_T2_E01 and R9_T2_E02."
+        },
+        {
+          "criterion_id": "T2-PROMPT-EXECUTION",
+          "source": "task prompt",
+          "requirement": "Run the actual entry point and report exit status, files created/modified, functions added/reused.",
+          "status": "missing",
+          "evidence_refs": [
+            "$.status",
+            "$.termination_reason",
+            "$.action_records"
+          ],
+          "details": "The result terminated at max_iterations_reached with no execution object reporting exit_code, files_created, files_modified, functions_added, or functions_reused.",
+          "required_action": "Re-run the pipeline to completion and report the execution object with exit_code and file/function metadata."
+        },
+        {
+          "criterion_id": "T2-PROMPT-ERRORS-LIMITATIONS",
+          "source": "task prompt",
+          "requirement": "Report errors and limitations honestly; if upstream findings missing, set status blocked/partial.",
+          "status": "missing",
+          "evidence_refs": [
+            "$.status",
+            "$.termination_reason"
+          ],
+          "details": "No limitations or errors arrays are reported; the wrapper status is max_iterations_reached, not one of completed|partial|blocked|failed.",
+          "required_action": "Return a result with status in {completed, partial, blocked, failed} and explicit limitations and errors arrays."
+        },
+        {
+          "criterion_id": "T2-DATA-OUTPUTS",
+          "source": "task contract data_outputs",
+          "requirement": "No data_outputs for this task; processed_datasets not required.",
+          "status": "not_applicable",
+          "evidence_refs": [],
+          "details": "Contract data_outputs is empty for T2.",
+          "required_action": ""
+        },
+        {
+          "criterion_id": "T2-IDENTITY",
+          "source": "deterministic_checks_json",
+          "requirement": "No responsibility_id or task_id mismatch.",
+          "status": "present",
+          "evidence_refs": [
+            "deterministic_checks_json.identity_issues"
+          ],
+          "details": "Deterministic checks report no identity issues.",
+          "required_action": ""
+        }
+      ],
+      "missing_items": [
+        "Complete T2 result envelope: the supplied result is a repair-attempt wrapper with status max_iterations_reached and no final JSON output.",
+        "findings object containing the association narrative, relationship_count, robustness_labels_used, main_conclusions, important_exceptions, validation_outcomes.",
+        "robustness_thresholds section in the finding JSON documenting classify_association_robustness rules.",
+        "causal_language_audit section listing detected causal terms and confirming removal/rephrasing.",
+        "evidence_artifacts as a JSON array referencing R9_T2_E01 and R9_T2_E02 with artifact_id, path, format, description, columns, record_count, and purpose.",
+        "execution object with exit_code, files_created, files_modified, functions_added, functions_reused.",
+        "checks array reporting actual validation outcomes.",
+        "limitations and errors arrays.",
+        "Deterministic evidence validation: evidence_artifacts field is not a JSON array.",
+        "Deterministic evidence validation: R9_T2_E01 not referenced.",
+        "Deterministic evidence validation: R9_T2_E02 not referenced.",
+        "Required evidence artifact <unknown>: invalid_evidence_artifacts_field. Coding result evidence_artifacts must be a JSON array.",
+        "Required evidence artifact R9_T2_E01: missing_reference. The finding does not reference the evidence artifact declared by the responsibility contract.",
+        "Required evidence artifact R9_T2_E02: missing_reference. The finding does not reference the evidence artifact declared by the responsibility contract."
+      ],
+      "deferred_global_requirements": [
+        "Full responsibility run (no --task-id) producing all four task findings and all declared evidence artifacts — deferred until all tasks complete.",
+        "All findings and evidence written beneath output/runs/spotify_plan_01/ with no writes outside that directory or data/processed/ — deferred to global review.",
+        "No task reads or writes data/raw/ files directly — deferred to global review.",
+        "Every task finding JSON references its declared evidence artifacts by artifact_id and path — partially checked here for T2; full cross-task check deferred.",
+        "No unit-test files or test directories created — deferred to global review."
+      ],
+      "repair_instructions": [
+        "Complete the pipeline run to a final result; do not return a repair-attempt wrapper. The result must be a single JSON object matching the original T2 RETURN format with responsibility_id 'R9', task_id 'T2', and status in {completed, partial, blocked, failed}.",
+        "Include a findings object with narrative_summary, relationship_count, robustness_labels_used, main_conclusions, important_exceptions, validation_outcomes, and a robustness_thresholds section documenting the classify_association_robustness rules (effect magnitude, significance/CI, consistency, sample size).",
+        "Include a causal_language_audit section in the findings object that lists each detected causal term (or explicitly states none were detected) and confirms for each that it was removed or rephrased; do not rely on a boolean flag alone.",
+        "Return evidence_artifacts as a JSON array (not a string or object) containing an entry for R9_T2_E01 with artifact_id, path 'output/runs/spotify_plan_01/evidence/R9_T2/association_narrative_records.csv', format 'csv', description, columns [relationship_id, variables, direction, robustness_label, upstream_finding_reference, narrative_sentence], record_count, and purpose.",
+        "Return evidence_artifacts as a JSON array containing an entry for R9_T2_E02 with artifact_id, path 'output/runs/spotify_plan_01/evidence/R9_T2/association_narrative.md', format 'md', description, and purpose.",
+        "Include an execution object with exit_code, files_created, files_modified, functions_added, functions_reused, and a checks array reporting actual validation outcomes.",
+        "Include limitations and errors arrays; if upstream association findings are missing or unreadable, set status to blocked or partial rather than completed.",
+        "Re-run the pipeline with --task-id T2 and re-submit the complete result so the deterministic evidence validation passes for both required artifacts.",
+        "Resolve this deterministic application check: Required evidence artifact <unknown>: invalid_evidence_artifacts_field. Coding result evidence_artifacts must be a JSON array.",
+        "Resolve this deterministic application check: Required evidence artifact R9_T2_E01: missing_reference. The finding does not reference the evidence artifact declared by the responsibility contract.",
+        "Resolve this deterministic application check: Required evidence artifact R9_T2_E02: missing_reference. The finding does not reference the evidence artifact declared by the responsibility contract."
+      ],
+      "review_errors": [],
+      "independent_code_verification": false,
+      "independent_numeric_verification": false
+    },
+    {
+      "review_type": "requirements_coverage_only",
+      "task_ref": {
+        "run_id": "spotify_plan_01",
+        "responsibility_id": "R9",
+        "task_id": "T2"
+      },
+      "review_status": "needs_changes",
+      "summary": "The result reports the required narrative, robustness labels, causal_language_audit, and both evidence artifact references, and the deterministic evidence validation reports both artifacts valid with no issues. However, the result does not report the required per-relationship detail in the primary JSON: it does not include the actual narrative sentences with their association phrasing, robustness labels, and upstream finding references for each stated relationship (only aggregate counts and a summary are present). It also does not report the required 'direction' and 'variables' per relationship in the primary JSON, and the causal_language_audit does not list the draft narrative sentences that were scanned. Additionally, the result reports a stray file 'verify_r9t2.py' in changed_files, which conflicts with the common rule prohibiting test/verification files. These gaps require targeted repair.",
+      "expected_deliverables": [
+        {
+          "name": "R9_T2.json findings JSON",
+          "requirement": "Findings JSON containing the association narrative, per-relationship association phrasing with robustness labels and upstream references, causal_language_audit, evidence artifact references, counts, conclusions, exceptions, validation outcomes, limitations, and errors.",
+          "status": "incomplete",
+          "evidence_refs": [
+            "$.findings.narrative_summary",
+            "$.findings.relationship_count",
+            "$.findings.robustness_counts",
+            "$.findings.causal_language_audit",
+            "$.findings.main_conclusions",
+            "$.findings.important_exceptions",
+            "$.findings.validation_outcomes",
+            "$.evidence_artifacts"
+          ],
+          "details": "Aggregate narrative summary, counts, robustness thresholds, causal audit, conclusions, exceptions, and artifact references are present. However, the primary JSON does not contain the per-relationship association statements (narrative sentences with explicit association phrasing, robustness_label, and upstream_finding_reference) that the acceptance criteria require for 'every stated relationship'. Only aggregate counts and a summary are reported; the per-relationship detail is pushed entirely to E01, which the task prompt permits for exhaustive detail but the acceptance criteria require the primary JSON to contain the stated relationships with labels and references."
+        },
+        {
+          "name": "R9_T2_E01 association_narrative_records.csv",
+          "requirement": "CSV with exact columns relationship_id, variables, direction, robustness_label, upstream_finding_reference, narrative_sentence.",
+          "status": "present",
+          "evidence_refs": [
+            "$.evidence_artifacts[0]"
+          ],
+          "details": "Reference includes artifact_id, path, format, description, purpose, columns matching the contract exactly, and record_count 124. Deterministic evidence validation reports no issues for this artifact."
+        },
+        {
+          "name": "R9_T2_E02 association_narrative.md",
+          "requirement": "Markdown narrative organized by feature family and platform indicator family with robustness qualifiers and explicit association phrasing.",
+          "status": "present",
+          "evidence_refs": [
+            "$.evidence_artifacts[1]"
+          ],
+          "details": "Reference includes artifact_id, path, format, description, and purpose. Deterministic evidence validation reports no issues for this artifact."
+        }
+      ],
+      "criteria": [
+        {
+          "criterion_id": "T2-AC1",
+          "source": "task contract acceptance_criteria.T2",
+          "requirement": "Running pipeline.py with --task-id T2 writes output/runs/spotify_plan_01/findings/R9_T2.json containing a narrative of associations among audio features, platform indicators, and streams/popularity measures.",
+          "status": "present",
+          "evidence_refs": [
+            "$.findings.narrative_summary",
+            "$.execution.exit_code",
+            "$.checks[0]",
+            "$.checks[1]"
+          ],
+          "details": "Result reports exit_code 0, findings JSON written, and a narrative_summary covering audio features, platform indicators, and streams/popularity measures.",
+          "required_action": ""
+        },
+        {
+          "criterion_id": "T2-AC2",
+          "source": "task contract acceptance_criteria.T2",
+          "requirement": "Every stated relationship in R9_T2.json is phrased as an association and includes a robustness label drawn from {robust, weak_or_noisy, inconclusive} with the supporting upstream finding reference.",
+          "status": "incomplete",
+          "evidence_refs": [
+            "$.findings.relationship_count",
+            "$.findings.robustness_counts",
+            "$.findings.main_conclusions",
+            "$.findings.important_exceptions"
+          ],
+          "details": "The result reports 124 relationships and robustness counts, and main_conclusions include some association statements with labels and references. However, the primary JSON does not enumerate the stated relationships with their narrative sentences, robustness labels, and upstream finding references. The acceptance criterion requires every stated relationship in R9_T2.json to be phrased as an association with a label and reference; the result only provides aggregate counts and a handful of example conclusions, not the full set of stated relationships. The per-relationship detail is reported only as being in E01, which does not satisfy the requirement that R9_T2.json itself contain the stated relationships with labels and references.",
+          "required_action": ""
+        },
+        {
+          "criterion_id": "T2-AC3",
+          "source": "task contract acceptance_criteria.T2",
+          "requirement": "R9_T2.json contains a causal_language_audit section listing any causal terms detected in the draft narrative and confirming they were removed or rephrased.",
+          "status": "incomplete",
+          "evidence_refs": [
+            "$.findings.causal_language_audit"
+          ],
+          "details": "The causal_language_audit section is present with terms_scanned, detected (empty), detected_count 0, and all_removed_or_rephrased true. However, it does not list the draft narrative sentences that were scanned or the specific rephrasing applied; it only states that no causal terms were present in the final narrative. The task prompt requires recording each detected term and confirming it was removed or rephrased. Since detected is empty, the audit does not demonstrate that a draft was scanned and rephrased; it only asserts the final narrative was clean. This is a partial fulfillment: the section exists but does not provide the required evidence of the audit process.",
+          "required_action": ""
+        },
+        {
+          "criterion_id": "T2-AC4",
+          "source": "task contract acceptance_criteria.T2",
+          "requirement": "Evidence artifact R9_T2_E01 (association_narrative_records.csv) exists with columns relationship_id, variables, direction, robustness_label, upstream_finding_reference, and narrative_sentence.",
+          "status": "present",
+          "evidence_refs": [
+            "$.evidence_artifacts[0]",
+            "$.checks[4]"
+          ],
+          "details": "Reference reports the exact required columns and record_count 124. Deterministic evidence validation reports no issues for this artifact.",
+          "required_action": ""
+        },
+        {
+          "criterion_id": "T2-AC5",
+          "source": "task contract acceptance_criteria.T2",
+          "requirement": "Evidence artifact R9_T2_E02 (association_narrative.md) exists and presents the plain-language narrative organized by feature family and platform indicator family.",
+          "status": "present",
+          "evidence_refs": [
+            "$.evidence_artifacts[1]",
+            "$.checks[5]"
+          ],
+          "details": "Reference reports the artifact with description and purpose; checks report it is organized by audio-feature and platform-indicator families. Deterministic evidence validation reports no issues for this artifact.",
+          "required_action": ""
+        },
+        {
+          "criterion_id": "T2-PROMPT-1",
+          "source": "task prompt",
+          "requirement": "Every stated relationship must be phrased explicitly as an association, assign a robustness label from {robust, weak_or_noisy, inconclusive}, cite the upstream finding reference, and avoid causal wording.",
+          "status": "incomplete",
+          "evidence_refs": [
+            "$.findings.main_conclusions",
+            "$.findings.important_exceptions",
+            "$.findings.robustness_counts"
+          ],
+          "details": "The result reports aggregate robustness counts and a few example conclusions with labels and references, but does not enumerate every stated relationship with its association phrasing, label, and upstream reference in the primary JSON. The full per-relationship detail is reported only as being in E01.",
+          "required_action": ""
+        },
+        {
+          "criterion_id": "T2-PROMPT-2",
+          "source": "task prompt",
+          "requirement": "Report discrepancies honestly between profile_evidence context and actual upstream findings.",
+          "status": "incomplete",
+          "evidence_refs": [
+            "$.findings.narrative_summary",
+            "$.limitations"
+          ],
+          "details": "The result does not report any comparison between the supplied profile_evidence context (danceability_% mean 66.97/std 14.63, energy_% mean 64.28/std 16.55, acousticness_% mean 27.06/std 26.00; in_spotify_playlists mean 5,200.12/median 2,224) and the actual upstream findings. The task prompt explicitly requires treating profile_evidence as context to verify against actual upstream findings and reporting discrepancies honestly. No such verification or discrepancy report is present.",
+          "required_action": ""
+        },
+        {
+          "criterion_id": "T2-PROMPT-3",
+          "source": "task prompt",
+          "requirement": "Report key counts/percentages, main conclusions, important exceptions, validation/check outcomes, limitations, and errors in the primary JSON.",
+          "status": "present",
+          "evidence_refs": [
+            "$.findings.relationship_count",
+            "$.findings.robustness_counts",
+            "$.findings.main_conclusions",
+            "$.findings.important_exceptions",
+            "$.findings.validation_outcomes",
+            "$.limitations",
+            "$.errors"
+          ],
+          "details": "All required summary fields are present: relationship_count, robustness_counts, main_conclusions, important_exceptions, validation_outcomes, limitations, and errors (empty array).",
+          "required_action": ""
+        },
+        {
+          "criterion_id": "T2-PROMPT-4",
+          "source": "task prompt",
+          "requirement": "References to both evidence artifacts by artifact_id and path.",
+          "status": "present",
+          "evidence_refs": [
+            "$.evidence_artifacts[0].artifact_id",
+            "$.evidence_artifacts[0].path",
+            "$.evidence_artifacts[1].artifact_id",
+            "$.evidence_artifacts[1].path"
+          ],
+          "details": "Both artifact references include artifact_id and path matching the contract declarations.",
+          "required_action": ""
+        },
+        {
+          "criterion_id": "T2-PROMPT-5",
+          "source": "task prompt",
+          "requirement": "Return a strict JSON object with at least responsibility_id, task_id, status, findings, evidence, evidence_artifacts, checks, execution, artifacts, limitations, errors.",
+          "status": "present",
+          "evidence_refs": [
+            "$.responsibility_id",
+            "$.task_id",
+            "$.status",
+            "$.findings",
+            "$.evidence",
+            "$.evidence_artifacts",
+            "$.checks",
+            "$.execution",
+            "$.artifacts",
+            "$.limitations",
+            "$.errors"
+          ],
+          "details": "All required top-level fields are present.",
+          "required_action": ""
+        },
+        {
+          "criterion_id": "T2-COMMON-1",
+          "source": "common_rules",
+          "requirement": "Do not create unit tests or test directories; verify through execution and generated artifacts.",
+          "status": "conflict",
+          "evidence_refs": [
+            "$.changed_files"
+          ],
+          "details": "The result's changed_files array includes 'verify_r9t2.py', which appears to be a verification/test script. This conflicts with the common rule prohibiting test/verification files. The result does not explain what this file is or why it was created.",
+          "required_action": ""
+        },
+        {
+          "criterion_id": "T2-COMMON-2",
+          "source": "common_rules",
+          "requirement": "Reuse src/responsibilities/interpretation_synthesis/data_loader.py for all upstream findings and evidence loading; do not duplicate loading logic in task modules.",
+          "status": "present",
+          "evidence_refs": [
+            "$.execution.functions_reused"
+          ],
+          "details": "The result reports reuse of the data_loader functions (run_dir, findings_dir, evidence_dir, findings_path, ensure_dir, read_json, write_json, list_findings, load_findings_by_task, load_upstream_findings, load_evidence_csv, load_raw_songs_columns).",
+          "required_action": ""
+        },
+        {
+          "criterion_id": "T2-COMMON-3",
+          "source": "common_rules",
+          "requirement": "Do not modify or rewrite upstream responsibility modules; this responsibility only reads their outputs.",
+          "status": "present",
+          "evidence_refs": [
+            "$.execution.files_modified",
+            "$.artifacts"
+          ],
+          "details": "Files modified are limited to pipeline.py; no upstream responsibility modules are reported as modified.",
+          "required_action": ""
+        },
+        {
+          "criterion_id": "T2-COMMON-4",
+          "source": "common_rules",
+          "requirement": "Keep primary finding JSONs compact; push exhaustive per-item detail into declared evidence artifacts.",
+          "status": "present",
+          "evidence_refs": [
+            "$.findings",
+            "$.evidence_artifacts"
+          ],
+          "details": "The primary JSON is compact and references E01 for exhaustive per-relationship detail. This is consistent with the common rule, though it conflicts with the acceptance criterion requiring every stated relationship in R9_T2.json to include a label and reference; the result should reconcile by including at least a compact per-relationship list in the primary JSON.",
+          "required_action": ""
+        },
+        {
+          "criterion_id": "T2-COMMON-5",
+          "source": "common_rules",
+          "requirement": "Do not write to data/raw/; this responsibility produces no processed datasets, so data_outputs is empty for all tasks.",
+          "status": "present",
+          "evidence_refs": [
+            "$.artifacts",
+            "$.execution.files_created"
+          ],
+          "details": "No data/raw/ writes are reported; no processed_datasets are reported, consistent with empty data_outputs.",
+          "required_action": ""
+        },
+        {
+          "criterion_id": "T2-GLOBAL-1",
+          "source": "global_acceptance_criteria",
+          "requirement": "pipeline.py accepts --run-id, --responsibility-id, and --task-id and executes only the requested task, writing output/runs/<run_id>/findings/R9_<task_id>.json.",
+          "status": "present",
+          "evidence_refs": [
+            "$.execution.files_modified",
+            "$.checks[0]",
+            "$.checks[1]"
+          ],
+          "details": "The result reports pipeline.py modified and exit_code 0 with findings JSON written. This is a self-reported check, not independently verified.",
+          "required_action": ""
+        },
+        {
+          "criterion_id": "T2-GLOBAL-2",
+          "source": "global_acceptance_criteria",
+          "requirement": "Every task finding JSON references its declared evidence artifacts by artifact_id and path.",
+          "status": "present",
+          "evidence_refs": [
+            "$.evidence_artifacts"
+          ],
+          "details": "Both declared artifacts are referenced by artifact_id and path.",
+          "required_action": ""
+        },
+        {
+          "criterion_id": "T2-GLOBAL-3",
+          "source": "global_acceptance_criteria",
+          "requirement": "No unit-test files or test directories are created.",
+          "status": "conflict",
+          "evidence_refs": [
+            "$.changed_files"
+          ],
+          "details": "changed_files includes 'verify_r9t2.py', which conflicts with this global criterion. The result should remove this file or explain it is not a test file.",
+          "required_action": ""
+        },
+        {
+          "criterion_id": "T2-DATAOUTPUTS",
+          "source": "task contract data_outputs",
+          "requirement": "If the contract's data_outputs has entries for the current task, require each one to be reported in processed_datasets.",
+          "status": "not_applicable",
+          "evidence_refs": [],
+          "details": "The contract's data_outputs is empty, so no processed_datasets are required.",
+          "required_action": ""
+        }
+      ],
+      "missing_items": [
+        "Per-relationship association statements in R9_T2.json: each stated relationship must be phrased as an association with a robustness_label in {robust, weak_or_noisy, inconclusive} and its supporting upstream_finding_reference. The result only reports aggregate counts and a few example conclusions.",
+        "Causal_language_audit does not list the draft narrative sentences scanned or the specific rephrasing applied; it only asserts the final narrative was clean.",
+        "No report of discrepancies between the supplied profile_evidence context and the actual upstream findings, as required by the task prompt.",
+        "changed_files includes 'verify_r9t2.py', which conflicts with the common rule and global criterion prohibiting test/verification files."
+      ],
+      "deferred_global_requirements": [
+        "A full responsibility run (no --task-id) produces all four task findings R9_T1.json through R9_T4.json and all declared evidence artifacts — deferred until all tasks complete.",
+        "All findings and evidence are written beneath output/runs/spotify_plan_01/ and no source file writes outside that directory or data/processed/ — partially checkable now but fully deferred until all tasks complete.",
+        "No task reads or writes data/raw/ files directly; upstream findings are read from output/runs/<run_id>/findings/ and evidence from output/runs/<run_id>/evidence/ — deferred until all tasks complete."
+      ],
+      "repair_instructions": [
+        "Add to R9_T2.json a per-relationship list (e.g., findings.relationships) containing, for each of the 124 relationships, at minimum: relationship_id, variables, direction, robustness_label (one of robust, weak_or_noisy, inconclusive), upstream_finding_reference, and the narrative_sentence phrased explicitly as an association. This may be compact but must enumerate every stated relationship so the acceptance criterion 'every stated relationship in R9_T2.json is phrased as an association and includes a robustness label ... with the supporting upstream finding reference' is satisfied.",
+        "Expand findings.causal_language_audit to include the draft narrative sentences that were scanned and, for any detected causal term, the specific rephrasing applied. If no causal terms were detected in the draft, state that the draft was scanned and list the draft sentences or a representative sample, and confirm the final narrative retains explicit association phrasing.",
+        "Add a section (e.g., findings.profile_evidence_comparison) reporting how the supplied profile_evidence context (danceability_% mean 66.97/std 14.63, energy_% mean 64.28/std 16.55, acousticness_% mean 27.06/std 26.00; in_spotify_playlists mean 5,200.12/median 2,224) compares with the actual upstream findings, and report any discrepancies honestly.",
+        "Remove 'verify_r9t2.py' from changed_files and artifacts, or explain why it is not a test/verification file; the common rule and global criterion prohibit unit-test files and test directories. If it was a temporary verification script, delete it and do not report it as a changed file.",
+        "Ensure the primary JSON remains compact by keeping exhaustive per-relationship detail in E01 while still enumerating the stated relationships with labels and references in R9_T2.json."
+      ],
+      "review_errors": [],
+      "independent_code_verification": false,
+      "independent_numeric_verification": false
+    },
+    {
+      "review_type": "requirements_coverage_only",
+      "task_ref": {
+        "run_id": "spotify_plan_01",
+        "responsibility_id": "R9",
+        "task_id": "T2"
+      },
+      "review_status": "needs_changes",
+      "summary": "The repair attempt did not produce a usable result. The supplied Coding Agent result is a runtime envelope (status max_iterations_reached) whose final_output was not a JSON object, so the required task result fields are absent. The deterministic pre-checks confirm this: evidence_artifacts is not a JSON array and neither R9_T2_E01 nor R9_T2_E02 is referenced, and the evidence validation report marks required_valid=false. Additionally, the run reports a stray verify_r9t2.py in changed_files, which conflicts with the common rule prohibiting test/verification files. The result must be regenerated as a complete strict JSON object with all required fields, per-relationship detail, expanded causal audit, profile-evidence comparison, and both artifact references.",
+      "expected_deliverables": [
+        {
+          "name": "R9_T2.json findings JSON",
+          "requirement": "Findings JSON containing the association narrative, per-relationship association phrasing with robustness labels and upstream references, causal_language_audit, evidence artifact references, counts, conclusions, exceptions, validation outcomes, limitations, and errors.",
+          "status": "missing",
+          "evidence_refs": [
+            "$._final_output_parse_error",
+            "$.status"
+          ],
+          "details": "No parseable task result was returned; the runtime envelope reports max_iterations_reached and a non-JSON final_output. The required findings JSON content cannot be assessed because it was not supplied."
+        },
+        {
+          "name": "R9_T2_E01 association_narrative_records.csv",
+          "requirement": "CSV with exact columns relationship_id, variables, direction, robustness_label, upstream_finding_reference, narrative_sentence.",
+          "status": "missing",
+          "evidence_refs": [
+            "$.evidence_artifact_issues[1]",
+            "$.evidence_artifact_issues[2]"
+          ],
+          "details": "Deterministic pre-checks report missing_reference for R9_T2_E01 because evidence_artifacts is not a JSON array. The artifact is not referenced in the supplied result."
+        },
+        {
+          "name": "R9_T2_E02 association_narrative.md",
+          "requirement": "Markdown narrative organized by feature family and platform indicator family with robustness qualifiers and explicit association phrasing.",
+          "status": "missing",
+          "evidence_refs": [
+            "$.evidence_artifact_issues[1]",
+            "$.evidence_artifact_issues[2]"
+          ],
+          "details": "Deterministic pre-checks report missing_reference for R9_T2_E02 because evidence_artifacts is not a JSON array. The artifact is not referenced in the supplied result."
+        }
+      ],
+      "criteria": [
+        {
+          "criterion_id": "T2-AC1",
+          "source": "task contract acceptance_criteria.T2",
+          "requirement": "Running pipeline.py with --task-id T2 writes output/runs/spotify_plan_01/findings/R9_T2.json containing a narrative of associations among audio features, platform indicators, and streams/popularity measures.",
+          "status": "missing",
+          "evidence_refs": [
+            "$._final_output_parse_error",
+            "$.status"
+          ],
+          "details": "No parseable result was returned; the runtime envelope reports max_iterations_reached and a non-JSON final_output, so the narrative and execution outcome are not reported.",
+          "required_action": "Return a complete strict JSON result reporting the narrative and the actual pipeline execution outcome."
+        },
+        {
+          "criterion_id": "T2-AC2",
+          "source": "task contract acceptance_criteria.T2",
+          "requirement": "Every stated relationship in R9_T2.json is phrased as an association and includes a robustness label drawn from {robust, weak_or_noisy, inconclusive} with the supporting upstream finding reference.",
+          "status": "missing",
+          "evidence_refs": [
+            "$._final_output_parse_error"
+          ],
+          "details": "No per-relationship statements, labels, or upstream references are reported because no parseable result was returned.",
+          "required_action": "Include findings.relationships enumerating every stated relationship with variables, direction, robustness_label, upstream_finding_reference, and narrative_sentence phrased as an association."
+        },
+        {
+          "criterion_id": "T2-AC3",
+          "source": "task contract acceptance_criteria.T2",
+          "requirement": "R9_T2.json contains a causal_language_audit section listing any causal terms detected in the draft narrative and confirming they were removed or rephrased.",
+          "status": "missing",
+          "evidence_refs": [
+            "$._final_output_parse_error"
+          ],
+          "details": "No causal_language_audit section is reported because no parseable result was returned.",
+          "required_action": "Include findings.causal_language_audit listing scanned draft sentences, any detected causal terms, and the specific rephrasing applied (or an explicit statement that the draft was scanned and no causal terms were found)."
+        },
+        {
+          "criterion_id": "T2-AC4",
+          "source": "task contract acceptance_criteria.T2",
+          "requirement": "Evidence artifact R9_T2_E01 (association_narrative_records.csv) exists with columns relationship_id, variables, direction, robustness_label, upstream_finding_reference, and narrative_sentence.",
+          "status": "missing",
+          "evidence_refs": [
+            "$.evidence_artifact_issues[1]",
+            "$.evidence_artifact_issues[2]"
+          ],
+          "details": "Deterministic pre-checks report missing_reference for R9_T2_E01; the result does not reference the artifact.",
+          "required_action": "Reference R9_T2_E01 in evidence_artifacts with artifact_id, path, format, description, purpose, columns matching the contract exactly, and record_count."
+        },
+        {
+          "criterion_id": "T2-AC5",
+          "source": "task contract acceptance_criteria.T2",
+          "requirement": "Evidence artifact R9_T2_E02 (association_narrative.md) exists and presents the plain-language narrative organized by feature family and platform indicator family.",
+          "status": "missing",
+          "evidence_refs": [
+            "$.evidence_artifact_issues[1]",
+            "$.evidence_artifact_issues[2]"
+          ],
+          "details": "Deterministic pre-checks report missing_reference for R9_T2_E02; the result does not reference the artifact.",
+          "required_action": "Reference R9_T2_E02 in evidence_artifacts with artifact_id, path, format, description, and purpose."
+        },
+        {
+          "criterion_id": "T2-PROMPT-1",
+          "source": "task prompt",
+          "requirement": "Every stated relationship must be phrased explicitly as an association, assign a robustness label from {robust, weak_or_noisy, inconclusive}, cite the upstream finding reference, and avoid causal wording.",
+          "status": "missing",
+          "evidence_refs": [
+            "$._final_output_parse_error"
+          ],
+          "details": "No stated relationships are reported because no parseable result was returned.",
+          "required_action": "Enumerate every stated relationship with explicit association phrasing, a valid robustness label, and an upstream finding reference."
+        },
+        {
+          "criterion_id": "T2-PROMPT-2",
+          "source": "task prompt",
+          "requirement": "Report discrepancies honestly between profile_evidence context and actual upstream findings.",
+          "status": "missing",
+          "evidence_refs": [
+            "$._final_output_parse_error"
+          ],
+          "details": "No profile-evidence comparison is reported because no parseable result was returned.",
+          "required_action": "Add a profile_evidence_comparison section reporting how the supplied profile_evidence context compares with actual upstream findings and any discrepancies."
+        },
+        {
+          "criterion_id": "T2-PROMPT-3",
+          "source": "task prompt",
+          "requirement": "Report key counts/percentages, main conclusions, important exceptions, validation/check outcomes, limitations, and errors in the primary JSON.",
+          "status": "missing",
+          "evidence_refs": [
+            "$._final_output_parse_error"
+          ],
+          "details": "No summary fields are reported because no parseable result was returned.",
+          "required_action": "Include relationship_count, robustness_counts, main_conclusions, important_exceptions, validation_outcomes, limitations, and errors."
+        },
+        {
+          "criterion_id": "T2-PROMPT-4",
+          "source": "task prompt",
+          "requirement": "References to both evidence artifacts by artifact_id and path.",
+          "status": "missing",
+          "evidence_refs": [
+            "$.evidence_artifact_issues[0]",
+            "$.evidence_artifact_issues[1]",
+            "$.evidence_artifact_issues[2]"
+          ],
+          "details": "Deterministic pre-checks report invalid_evidence_artifacts_field (not a JSON array) and missing_reference for both declared artifacts.",
+          "required_action": "Provide evidence_artifacts as a JSON array with entries for R9_T2_E01 and R9_T2_E02, each including artifact_id and path matching the contract."
+        },
+        {
+          "criterion_id": "T2-PROMPT-5",
+          "source": "task prompt",
+          "requirement": "Return a strict JSON object with at least responsibility_id, task_id, status, findings, evidence, evidence_artifacts, checks, execution, artifacts, limitations, errors.",
+          "status": "missing",
+          "evidence_refs": [
+            "$._final_output_parse_error",
+            "$._final_output_excerpt"
+          ],
+          "details": "The final_output was not a JSON object; the runtime envelope reports max_iterations_reached. None of the required top-level fields were supplied.",
+          "required_action": "Return one complete strict JSON object (no markdown fences, not nested as a string) containing all required top-level fields."
+        },
+        {
+          "criterion_id": "T2-COMMON-1",
+          "source": "common_rules",
+          "requirement": "Do not create unit tests or test directories; verify through execution and generated artifacts.",
+          "status": "conflict",
+          "evidence_refs": [
+            "$.changed_files"
+          ],
+          "details": "changed_files includes 'verify_r9t2.py', which conflicts with the common rule prohibiting test/verification files.",
+          "required_action": "Delete verify_r9t2.py and do not report it in changed_files or artifacts."
+        },
+        {
+          "criterion_id": "T2-COMMON-2",
+          "source": "common_rules",
+          "requirement": "Reuse src/responsibilities/interpretation_synthesis/data_loader.py for all upstream findings and evidence loading; do not duplicate loading logic in task modules.",
+          "status": "missing",
+          "evidence_refs": [
+            "$._final_output_parse_error"
+          ],
+          "details": "No execution metadata reporting data_loader reuse was supplied.",
+          "required_action": "Report functions_reused including the data_loader functions used."
+        },
+        {
+          "criterion_id": "T2-COMMON-3",
+          "source": "common_rules",
+          "requirement": "Do not modify or rewrite upstream responsibility modules; this responsibility only reads their outputs.",
+          "status": "missing",
+          "evidence_refs": [
+            "$._final_output_parse_error"
+          ],
+          "details": "No files_modified metadata was supplied.",
+          "required_action": "Report files_modified limited to pipeline.py and the T2 module."
+        },
+        {
+          "criterion_id": "T2-COMMON-4",
+          "source": "common_rules",
+          "requirement": "Keep primary finding JSONs compact; push exhaustive per-item detail into declared evidence artifacts.",
+          "status": "not_applicable",
+          "evidence_refs": [],
+          "details": "Cannot be assessed without a parseable result; not a standalone failure beyond the missing result.",
+          "required_action": ""
+        },
+        {
+          "criterion_id": "T2-COMMON-5",
+          "source": "common_rules",
+          "requirement": "Do not write to data/raw/; this responsibility produces no processed datasets, so data_outputs is empty for all tasks.",
+          "status": "missing",
+          "evidence_refs": [
+            "$._final_output_parse_error"
+          ],
+          "details": "No artifacts or files_created metadata was supplied to confirm no data/raw/ writes.",
+          "required_action": "Report artifacts and files_created with no data/raw/ paths and no processed_datasets."
+        },
+        {
+          "criterion_id": "T2-GLOBAL-1",
+          "source": "global_acceptance_criteria",
+          "requirement": "pipeline.py accepts --run-id, --responsibility-id, and --task-id and executes only the requested task, writing output/runs/<run_id>/findings/R9_<task_id>.json.",
+          "status": "missing",
+          "evidence_refs": [
+            "$._final_output_parse_error"
+          ],
+          "details": "No execution metadata (exit_code, files_created) was supplied.",
+          "required_action": "Report execution.exit_code and files_created for the T2 pipeline run."
+        },
+        {
+          "criterion_id": "T2-GLOBAL-2",
+          "source": "global_acceptance_criteria",
+          "requirement": "Every task finding JSON references its declared evidence artifacts by artifact_id and path.",
+          "status": "missing",
+          "evidence_refs": [
+            "$.evidence_artifact_issues[1]",
+            "$.evidence_artifact_issues[2]"
+          ],
+          "details": "Deterministic pre-checks report missing_reference for both declared artifacts.",
+          "required_action": "Reference both declared artifacts by artifact_id and path in evidence_artifacts."
+        },
+        {
+          "criterion_id": "T2-GLOBAL-3",
+          "source": "global_acceptance_criteria",
+          "requirement": "No unit-test files or test directories are created.",
+          "status": "conflict",
+          "evidence_refs": [
+            "$.changed_files"
+          ],
+          "details": "changed_files includes 'verify_r9t2.py', conflicting with this global criterion.",
+          "required_action": "Delete verify_r9t2.py and do not report it."
+        },
+        {
+          "criterion_id": "T2-DATAOUTPUTS",
+          "source": "task contract data_outputs",
+          "requirement": "If the contract's data_outputs has entries for the current task, require each one to be reported in processed_datasets.",
+          "status": "not_applicable",
+          "evidence_refs": [],
+          "details": "The contract's data_outputs is empty, so no processed_datasets are required.",
+          "required_action": ""
+        }
+      ],
+      "missing_items": [
+        "A complete, parseable strict JSON task result: the supplied result is a runtime envelope with max_iterations_reached and a non-JSON final_output.",
+        "evidence_artifacts as a JSON array referencing R9_T2_E01 and R9_T2_E02 by artifact_id and path (deterministic pre-checks report invalid_evidence_artifacts_field and missing_reference for both).",
+        "findings.relationships enumerating every stated relationship with variables, direction, robustness_label, upstream_finding_reference, and narrative_sentence phrased as an association.",
+        "findings.causal_language_audit listing scanned draft sentences and any detected causal terms with the rephrasing applied.",
+        "findings.profile_evidence_comparison reporting discrepancies between the supplied profile_evidence context and actual upstream findings.",
+        "Execution metadata (exit_code, files_created, files_modified, functions_added, functions_reused) and checks.",
+        "Removal of the stray verify_r9t2.py from changed_files/artifacts.",
+        "Required evidence artifact <unknown>: invalid_evidence_artifacts_field. Coding result evidence_artifacts must be a JSON array.",
+        "Required evidence artifact R9_T2_E01: missing_reference. The finding does not reference the evidence artifact declared by the responsibility contract.",
+        "Required evidence artifact R9_T2_E02: missing_reference. The finding does not reference the evidence artifact declared by the responsibility contract."
+      ],
+      "deferred_global_requirements": [
+        "A full responsibility run (no --task-id) produces all four task findings R9_T1.json through R9_T4.json and all declared evidence artifacts — deferred until all tasks complete.",
+        "All findings and evidence are written beneath output/runs/spotify_plan_01/ and no source file writes outside that directory or data/processed/ — deferred until all tasks complete.",
+        "No task reads or writes data/raw/ files directly; upstream findings are read from output/runs/<run_id>/findings/ and evidence from output/runs/<run_id>/evidence/ — deferred until all tasks complete."
+      ],
+      "repair_instructions": [
+        "Return one complete strict JSON object (no markdown fences, not nested as a string) matching the original task's RETURN format, with responsibility_id 'R9', task_id 'T2', status, findings, evidence, evidence_artifacts, checks, execution, artifacts, limitations, and errors. The previous attempt ended at max_iterations_reached with a non-JSON final_output.",
+        "Provide evidence_artifacts as a JSON array with entries for R9_T2_E01 (path output/runs/spotify_plan_01/evidence/R9_T2/association_narrative_records.csv, format csv, columns relationship_id, variables, direction, robustness_label, upstream_finding_reference, narrative_sentence, record_count) and R9_T2_E02 (path output/runs/spotify_plan_01/evidence/R9_T2/association_narrative.md, format md), each with artifact_id, path, format, description, and purpose.",
+        "Add findings.relationships enumerating every stated relationship with at minimum relationship_id, variables, direction, robustness_label in {robust, weak_or_noisy, inconclusive}, upstream_finding_reference, and narrative_sentence phrased explicitly as an association.",
+        "Expand findings.causal_language_audit to list the draft narrative sentences scanned and, for any detected causal term, the specific rephrasing applied; if none were detected, state that the draft was scanned and confirm the final narrative retains explicit association phrasing.",
+        "Add findings.profile_evidence_comparison reporting how the supplied profile_evidence context (danceability_% mean 66.97/std 14.63, energy_% mean 64.28/std 16.55, acousticness_% mean 27.06/std 26.00; in_spotify_playlists mean 5,200.12/median 2,224) compares with actual upstream findings, reporting discrepancies honestly.",
+        "Delete verify_r9t2.py and do not report it in changed_files or artifacts; the common rule and global criterion prohibit test/verification files.",
+        "Report execution metadata (exit_code, files_created, files_modified, functions_added, functions_reused) and checks reflecting the actual rerun of the T2 pipeline, and confirm both evidence artifacts were regenerated.",
+        "Resolve this deterministic application check: Required evidence artifact <unknown>: invalid_evidence_artifacts_field. Coding result evidence_artifacts must be a JSON array.",
+        "Resolve this deterministic application check: Required evidence artifact R9_T2_E01: missing_reference. The finding does not reference the evidence artifact declared by the responsibility contract.",
+        "Resolve this deterministic application check: Required evidence artifact R9_T2_E02: missing_reference. The finding does not reference the evidence artifact declared by the responsibility contract."
+      ],
+      "review_errors": [],
+      "independent_code_verification": false,
+      "independent_numeric_verification": false
+    },
+    {
+      "review_type": "requirements_coverage_only",
+      "task_ref": {
+        "run_id": "spotify_plan_01",
+        "responsibility_id": "R9",
+        "task_id": "T2"
+      },
+      "review_status": "coverage_complete",
+      "summary": "The T2 result reports all required deliverables for the association narrative task: a narrative of associations among audio features, platform indicators, and streams/popularity measures; per-relationship records with association phrasing, robustness labels from {robust, weak_or_noisy, inconclusive}, and upstream finding references; a causal_language_audit section; references to both required evidence artifacts R9_T2_E01 and R9_T2_E02 with matching paths, formats, and required columns; and execution/validation metadata. Deterministic pre-checks report no identity or evidence-artifact issues, and the evidence validation report marks both declared artifacts valid. No data_outputs are declared for this task, so processed_datasets is not required. This review is coverage-only and does not independently verify code, numbers, or artifact existence.",
+      "expected_deliverables": [
+        {
+          "name": "R9_T2.json findings file with association narrative",
+          "requirement": "Running pipeline.py with --task-id T2 writes output/runs/spotify_plan_01/findings/R9_T2.json containing a narrative of associations among audio features, platform indicators, and streams/popularity measures.",
+          "status": "present",
+          "evidence_refs": [
+            "$.findings.narrative_summary",
+            "$.findings.relationship_count",
+            "$.execution.files_created",
+            "$.checks[1]"
+          ],
+          "details": "Result reports status completed, narrative_summary, relationship_count 124, and claims the findings JSON was written. Deterministic checks report no identity issues."
+        },
+        {
+          "name": "Per-relationship association records with robustness labels and upstream references",
+          "requirement": "Every stated relationship in R9_T2.json is phrased as an association and includes a robustness label from {robust, weak_or_noisy, inconclusive} with the supporting upstream finding reference.",
+          "status": "present",
+          "evidence_refs": [
+            "$.findings.relationships",
+            "$.findings.robustness_labels_used",
+            "$.findings.robustness_counts",
+            "$.findings.robustness_thresholds",
+            "$.checks[2]",
+            "$.checks[3]",
+            "$.checks[4]"
+          ],
+          "details": "Result reports 124 relationships, all labels valid, all sentences containing explicit association phrasing, and each row carrying upstream_finding_reference. Robustness thresholds are documented."
+        },
+        {
+          "name": "causal_language_audit section",
+          "requirement": "R9_T2.json contains a causal_language_audit section listing any causal terms detected in the draft narrative and confirming they were removed or rephrased.",
+          "status": "present",
+          "evidence_refs": [
+            "$.findings.causal_language_audit",
+            "$.checks[5]"
+          ],
+          "details": "causal_language_audit reports terms_scanned, draft_sentences_scanned 124, detected [], rephrasings [], and all_removed_or_rephrased true."
+        },
+        {
+          "name": "R9_T2_E01 association_narrative_records.csv",
+          "requirement": "Evidence artifact R9_T2_E01 exists with columns relationship_id, variables, direction, robustness_label, upstream_finding_reference, and narrative_sentence.",
+          "status": "present",
+          "evidence_refs": [
+            "$.evidence_artifacts[0]",
+            "$.checks[7]"
+          ],
+          "details": "Reference declares artifact_id R9_T2_E01, path output/runs/spotify_plan_01/evidence/R9_T2/association_narrative_records.csv, format csv, required columns exactly as specified, record_count 124, and purpose. Evidence validation report shows no issues for this artifact."
+        },
+        {
+          "name": "R9_T2_E02 association_narrative.md",
+          "requirement": "Evidence artifact R9_T2_E02 exists and presents the plain-language narrative organized by feature family and platform indicator family.",
+          "status": "present",
+          "evidence_refs": [
+            "$.evidence_artifacts[1]",
+            "$.checks[8]"
+          ],
+          "details": "Reference declares artifact_id R9_T2_E02, path output/runs/spotify_plan_01/evidence/R9_T2/association_narrative.md, format md, description and purpose. Evidence validation report shows no issues for this artifact."
+        }
+      ],
+      "criteria": [
+        {
+          "criterion_id": "T2-AC1",
+          "source": "task contract acceptance_criteria.T2",
+          "requirement": "Running pipeline.py with --task-id T2 writes output/runs/spotify_plan_01/findings/R9_T2.json containing a narrative of associations among audio features, platform indicators, and streams/popularity measures.",
+          "status": "present",
+          "evidence_refs": [
+            "$.findings.narrative_summary",
+            "$.execution.exit_code",
+            "$.execution.files_created",
+            "$.checks[0]",
+            "$.checks[1]"
+          ],
+          "details": "Result reports exit_code 0, findings JSON in files_created, and narrative_summary covering audio features, platform indicators, and streams/popularity. Deterministic identity checks show no issues.",
+          "required_action": ""
+        },
+        {
+          "criterion_id": "T2-AC2",
+          "source": "task contract acceptance_criteria.T2",
+          "requirement": "Every stated relationship in R9_T2.json is phrased as an association and includes a robustness label drawn from {robust, weak_or_noisy, inconclusive} with the supporting upstream finding reference.",
+          "status": "present",
+          "evidence_refs": [
+            "$.findings.relationships",
+            "$.findings.robustness_labels_used",
+            "$.findings.robustness_counts",
+            "$.checks[2]",
+            "$.checks[3]",
+            "$.checks[4]"
+          ],
+          "details": "Result reports 124 relationships, valid labels, association phrasing, and upstream references per row. This is a report-level check only.",
+          "required_action": ""
+        },
+        {
+          "criterion_id": "T2-AC3",
+          "source": "task contract acceptance_criteria.T2",
+          "requirement": "R9_T2.json contains a causal_language_audit section listing any causal terms detected in the draft narrative and confirming they were removed or rephrased.",
+          "status": "present",
+          "evidence_refs": [
+            "$.findings.causal_language_audit",
+            "$.checks[5]"
+          ],
+          "details": "Audit section present with terms_scanned, detected list, rephrasings list, and all_removed_or_rephrased flag.",
+          "required_action": ""
+        },
+        {
+          "criterion_id": "T2-AC4",
+          "source": "task contract acceptance_criteria.T2",
+          "requirement": "Evidence artifact R9_T2_E01 (association_narrative_records.csv) exists with columns relationship_id, variables, direction, robustness_label, upstream_finding_reference, and narrative_sentence.",
+          "status": "present",
+          "evidence_refs": [
+            "$.evidence_artifacts[0]",
+            "$.checks[7]"
+          ],
+          "details": "Reference declares exact required columns and matching path/format. Evidence validation report shows no issues.",
+          "required_action": ""
+        },
+        {
+          "criterion_id": "T2-AC5",
+          "source": "task contract acceptance_criteria.T2",
+          "requirement": "Evidence artifact R9_T2_E02 (association_narrative.md) exists and presents the plain-language narrative organized by feature family and platform indicator family.",
+          "status": "present",
+          "evidence_refs": [
+            "$.evidence_artifacts[1]",
+            "$.checks[8]"
+          ],
+          "details": "Reference declares matching path/format and description; check reports organization by audio-feature and platform-indicator families. Evidence validation report shows no issues.",
+          "required_action": ""
+        },
+        {
+          "criterion_id": "T2-PROMPT-FUNCS",
+          "source": "task prompt",
+          "requirement": "Implement owned functions load_upstream_association_findings, extract_association_records, classify_association_robustness, compose_non_causal_narrative, write_association_narrative_evidence, run_association_narrative in association_narrative.py, reusing data_loader.",
+          "status": "present",
+          "evidence_refs": [
+            "$.execution.functions_added",
+            "$.execution.functions_reused",
+            "$.execution.files_created"
+          ],
+          "details": "Result reports all six owned functions added, data_loader functions reused, and association_narrative.py created. Not independently verified.",
+          "required_action": ""
+        },
+        {
+          "criterion_id": "T2-PROMPT-PIPELINE",
+          "source": "task prompt",
+          "requirement": "Update pipeline.py to dispatch --task-id T2 to run_association_narrative and write output/runs/spotify_plan_01/findings/R9_T2.json without breaking T1.",
+          "status": "present",
+          "evidence_refs": [
+            "$.execution.files_modified",
+            "$.execution.exit_code",
+            "$.checks[0]"
+          ],
+          "details": "Result reports pipeline.py modified and exit_code 0 for T2 invocation. T1 preservation is not independently verified.",
+          "required_action": ""
+        },
+        {
+          "criterion_id": "T2-PROMPT-PROFILE-EVIDENCE",
+          "source": "task prompt",
+          "requirement": "Treat profile_evidence as context to verify against actual upstream findings and report discrepancies honestly.",
+          "status": "present",
+          "evidence_refs": [
+            "$.findings.profile_evidence_comparison",
+            "$.checks[6]",
+            "$.limitations[2]"
+          ],
+          "details": "profile_evidence_comparison present with per-variable statuses including a not_verifiable_from_upstream entry for in_spotify_playlists, and a corresponding limitation is reported.",
+          "required_action": ""
+        },
+        {
+          "criterion_id": "T2-PROMPT-EXECUTION",
+          "source": "task prompt",
+          "requirement": "Run the actual entry point, inspect exit status, and report execution metadata (exit_code, files_created, files_modified, functions_added, functions_reused).",
+          "status": "present",
+          "evidence_refs": [
+            "$.execution",
+            "$.checks[0]"
+          ],
+          "details": "Execution object present with exit_code 0 and the required metadata fields.",
+          "required_action": ""
+        },
+        {
+          "criterion_id": "T2-PROMPT-STATUS",
+          "source": "task prompt",
+          "requirement": "Return strict JSON with responsibility_id R9, task_id T2, status, findings, evidence, evidence_artifacts, checks, execution, artifacts, limitations, errors.",
+          "status": "present",
+          "evidence_refs": [
+            "$.responsibility_id",
+            "$.task_id",
+            "$.status",
+            "$.findings",
+            "$.evidence",
+            "$.evidence_artifacts",
+            "$.checks",
+            "$.execution",
+            "$.artifacts",
+            "$.limitations",
+            "$.errors"
+          ],
+          "details": "All required top-level fields are present with correct identity values.",
+          "required_action": ""
+        },
+        {
+          "criterion_id": "T2-COMMON-DATA-OUTPUTS",
+          "source": "common rule / contract data_outputs",
+          "requirement": "No data_outputs for this task; processed_datasets not required.",
+          "status": "not_applicable",
+          "evidence_refs": [],
+          "details": "Contract data_outputs is empty and the task prompt states no data_outputs for this task.",
+          "required_action": ""
+        },
+        {
+          "criterion_id": "T2-COMMON-NO-TESTS",
+          "source": "common rule",
+          "requirement": "Do not create unit tests or test directories.",
+          "status": "present",
+          "evidence_refs": [
+            "$.checks[9]",
+            "$.changed_files"
+          ],
+          "details": "Result reports no test files created; a temporary verification script is reported deleted. Note: changed_files lists verify_r9t2_check.py, which the result says was deleted; this is a report-level observation, not a coverage gap for T2 deliverables.",
+          "required_action": ""
+        },
+        {
+          "criterion_id": "T2-COMMON-PATHS",
+          "source": "common rule",
+          "requirement": "Use workspace-relative paths only; never absolute paths or '..'.",
+          "status": "present",
+          "evidence_refs": [
+            "$.evidence_artifacts[0].path",
+            "$.evidence_artifacts[1].path",
+            "$.artifacts"
+          ],
+          "details": "All reported paths are workspace-relative.",
+          "required_action": ""
+        },
+        {
+          "criterion_id": "T2-COMMON-UPSTREAM-READONLY",
+          "source": "common rule",
+          "requirement": "Do not modify upstream responsibility modules; only read their outputs.",
+          "status": "present",
+          "evidence_refs": [
+            "$.execution.files_modified",
+            "$.evidence"
+          ],
+          "details": "files_modified lists only pipeline.py; evidence sources are upstream findings JSONs read from output/runs. Not independently verified.",
+          "required_action": ""
+        },
+        {
+          "criterion_id": "T2-COMMON-COMPACT-JSON",
+          "source": "common rule",
+          "requirement": "Keep primary finding JSONs compact; push exhaustive per-item detail into declared evidence artifacts.",
+          "status": "present",
+          "evidence_refs": [
+            "$.findings.relationships",
+            "$.evidence_artifacts[0]"
+          ],
+          "details": "Result reports per-relationship detail in R9_T2_E01 and a summary in findings; the result also states the same 124 records are embedded in R9_T2.json under 'relationships'. This is a report-level observation; the compactness rule is a soft guideline and the required detail is present in the declared artifact.",
+          "required_action": ""
+        }
+      ],
+      "missing_items": [],
+      "deferred_global_requirements": [
+        "Full responsibility run (no --task-id) produces all four task findings R9_T1.json through R9_T4.json and all declared evidence artifacts.",
+        "All findings and evidence are written beneath output/runs/spotify_plan_01/ and no source file writes outside that directory or data/processed/.",
+        "No task reads or writes data/raw/ files directly; upstream findings are read from output/runs/<run_id>/findings/ and evidence from output/runs/<run_id>/evidence/.",
+        "Every task finding JSON references its declared evidence artifacts by artifact_id and path (verified for T2; global check across all tasks deferred).",
+        "No unit-test files or test directories are created (global check across all tasks deferred)."
+      ],
+      "repair_instructions": [],
+      "review_errors": [],
+      "independent_code_verification": false,
+      "independent_numeric_verification": false
+    }
+  ],
+  "repair_attempts": 4,
+  "review_generation_error": false,
+  "orchestration_error": "",
+  "evidence_validation": {
+    "responsibility_id": "R9",
+    "task_id": "T2",
+    "run_id": "spotify_plan_01",
+    "evidence_dir": "output/runs/spotify_plan_01/evidence/R9_T2",
+    "declared_artifact_count": 2,
+    "referenced_artifact_count": 2,
+    "issues": [],
+    "required_issues": [],
+    "valid": true,
+    "required_valid": true
+  },
+  "evidence_validation_artifact": "output/runs/spotify_plan_01/reviews/R9_T2_evidence_validation.json",
+  "independent_code_verification": false,
+  "independent_numeric_verification": false,
+  "independent_evidence_verification": false
+}

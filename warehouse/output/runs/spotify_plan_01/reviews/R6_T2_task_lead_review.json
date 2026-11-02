@@ -1,0 +1,1632 @@
+{
+  "task_ref": {
+    "run_id": "spotify_plan_01",
+    "responsibility_id": "R6",
+    "task_id": "T2"
+  },
+  "prompt_source": "cto_generated",
+  "prompt_artifact": ".agent/prompts/spotify_plan_01/R6_T2.txt",
+  "ready_to_proceed": false,
+  "final_review": {
+    "review_type": "requirements_coverage_only",
+    "task_ref": {
+      "run_id": "spotify_plan_01",
+      "responsibility_id": "R6",
+      "task_id": "T2"
+    },
+    "review_status": "needs_changes",
+    "summary": "The result reports the required top-level fields, both evidence artifacts with matching paths/columns, and the required counts and conclusion. However, the task prompt requires the finding JSON to contain the list of flagged artists with catalog size, median and total streams, aggregate platform metrics, and flag types, plus per-flagged-artist driver classifications and the ambiguous/duplicate naming cases. The supplied result replaces these lists with placeholder strings ('[161 entries present inline in output/runs/...]', '[104 entries present inline ...]') rather than reporting the actual entries. Because the reviewer cannot inspect files, these required report contents are missing from the supplied result. Additionally, the result's changed_files field lists helper scripts (verify_t2.py, build_final.py) that are not part of the task deliverables, which is inconsistent with the task's ownership constraints and should be clarified.",
+    "expected_deliverables": [
+      {
+        "name": "Finding JSON output/runs/spotify_plan_01/findings/R6_T2.json",
+        "requirement": "Compact finding JSON with distinct artist string count, multi-artist record count, flagged artist list with metrics and flag types, driver classifications, naming cases, conclusion, evidence references, and limitations.",
+        "status": "incomplete",
+        "evidence_refs": [
+          "$.findings.n_distinct_artist_strings",
+          "$.findings.multi_artist_records",
+          "$.findings.flagged_artists",
+          "$.findings.driver_classifications",
+          "$.findings.ambiguous_naming_cases",
+          "$.findings.conclusion",
+          "$.findings.evidence_artifacts",
+          "$.limitations"
+        ],
+        "details": "Counts, conclusion, evidence references, and limitations are present. The flagged_artists, driver_classifications, and ambiguous_naming_cases fields are placeholder strings rather than the actual required lists."
+      },
+      {
+        "name": "Evidence artifact R6_T2_E01 artist_level_summary.csv",
+        "requirement": "CSV at output/runs/spotify_plan_01/evidence/R6_T2/artist_level_summary.csv with declared columns covering all artist strings.",
+        "status": "present",
+        "evidence_refs": [
+          "$.evidence_artifacts[0]"
+        ],
+        "details": "Reference includes artifact_id, path, format, description, columns matching the contract, record_count, and purpose. Deterministic validation reports no issues."
+      },
+      {
+        "name": "Evidence artifact R6_T2_E02 flagged_artist_drivers.csv",
+        "requirement": "CSV at output/runs/spotify_plan_01/evidence/R6_T2/flagged_artist_drivers.csv with declared columns covering flagged artists per flag type.",
+        "status": "present",
+        "evidence_refs": [
+          "$.evidence_artifacts[1]"
+        ],
+        "details": "Reference includes artifact_id, path, format, description, columns matching the contract, record_count, and purpose. Deterministic validation reports no issues."
+      }
+    ],
+    "criteria": [
+      {
+        "criterion_id": "T2-AC1-counts",
+        "source": "task contract acceptance_criteria.T2[0]",
+        "requirement": "Finding JSON reports the number of distinct artist strings and the number of multi-artist records.",
+        "status": "present",
+        "evidence_refs": [
+          "$.findings.n_distinct_artist_strings",
+          "$.findings.multi_artist_records"
+        ],
+        "details": "Reports 645 distinct artist strings and 366 multi-artist records.",
+        "required_action": ""
+      },
+      {
+        "criterion_id": "T2-AC1-flagged-list",
+        "source": "task contract acceptance_criteria.T2[0]",
+        "requirement": "Finding JSON contains the list of flagged artists with catalog size, median and total streams, aggregate platform metrics, and flag types.",
+        "status": "missing",
+        "evidence_refs": [
+          "$.findings.flagged_artists"
+        ],
+        "details": "The field is a placeholder string describing where entries would be, not the actual list of flagged artists with the required per-artist fields.",
+        "required_action": "Include the actual flagged artist entries (or a compact but complete inline list) with artist_string, song_count, median_streams, total_streams, platform aggregate metrics, and flag_types."
+      },
+      {
+        "criterion_id": "T2-AC1-conclusion",
+        "source": "task contract acceptance_criteria.T2[0]",
+        "requirement": "Finding JSON contains a conclusion on genuine exceptional catalogs versus naming/aggregation artifacts.",
+        "status": "present",
+        "evidence_refs": [
+          "$.findings.conclusion"
+        ],
+        "details": "Conclusion is reported.",
+        "required_action": ""
+      },
+      {
+        "criterion_id": "T2-AC2-driver-classification",
+        "source": "task contract acceptance_criteria.T2[1]",
+        "requirement": "Finding JSON reports, for each flagged artist, whether the anomaly is driven by one or a few songs versus a broad catalog.",
+        "status": "missing",
+        "evidence_refs": [
+          "$.findings.driver_classifications"
+        ],
+        "details": "The field is a placeholder string rather than the actual per-flagged-artist driver classifications.",
+        "required_action": "Include the actual per-flagged-artist driver classification entries with artist_string, flag_types, song_count, driver_classification, and supporting reason."
+      },
+      {
+        "criterion_id": "T2-AC2-naming-cases",
+        "source": "task contract acceptance_criteria.T2[1]",
+        "requirement": "Finding JSON lists ambiguous or duplicate artist naming cases identified.",
+        "status": "missing",
+        "evidence_refs": [
+          "$.findings.ambiguous_naming_cases"
+        ],
+        "details": "The field is a placeholder string rather than the actual list of ambiguous/duplicate naming cases.",
+        "required_action": "Include the actual list of ambiguous/duplicate naming cases (or a compact but complete inline list) with the artist strings and the nature of the ambiguity."
+      },
+      {
+        "criterion_id": "T2-AC3-evidence-artifacts",
+        "source": "task contract acceptance_criteria.T2[2]",
+        "requirement": "Evidence artifacts R6_T2_E01 and R6_T2_E02 are written under output/runs/spotify_plan_01/evidence/R6_T2/ with the declared columns.",
+        "status": "present",
+        "evidence_refs": [
+          "$.evidence_artifacts[0]",
+          "$.evidence_artifacts[1]"
+        ],
+        "details": "Both artifacts are referenced with matching paths, formats, and declared columns. Deterministic evidence validation reports valid=true with no issues. This is a report-level check only; no independent verification of file existence or contents is performed.",
+        "required_action": ""
+      },
+      {
+        "criterion_id": "T2-AC4-evidence-refs-limitations",
+        "source": "task contract acceptance_criteria.T2[3]",
+        "requirement": "Finding JSON references the evidence artifact paths and states limitations of artist-string grouping.",
+        "status": "present",
+        "evidence_refs": [
+          "$.findings.evidence_artifacts",
+          "$.limitations"
+        ],
+        "details": "Both evidence paths are referenced and limitations of artist-string grouping are stated.",
+        "required_action": ""
+      },
+      {
+        "criterion_id": "T2-PROMPT-flag-rule",
+        "source": "task prompt implementation step 2",
+        "requirement": "Document the exact rule used for catalog_size_flag and performance_flag in the finding.",
+        "status": "present",
+        "evidence_refs": [
+          "$.findings.flag_rule"
+        ],
+        "details": "Flag rule is documented.",
+        "required_action": ""
+      },
+      {
+        "criterion_id": "T2-PROMPT-parsing-handling",
+        "source": "common rule: handle missing and non-parseable values explicitly and report treatment",
+        "requirement": "Report how missing and non-parseable values were treated.",
+        "status": "present",
+        "evidence_refs": [
+          "$.findings.parsing_summary"
+        ],
+        "details": "Parsing summary reports missing and parse-failure counts for streams, in_deezer_playlists, and in_shazam_charts.",
+        "required_action": ""
+      },
+      {
+        "criterion_id": "T2-PROMPT-return-envelope",
+        "source": "task prompt RETURN VALUE",
+        "requirement": "Return object includes responsibility_id, task_id, status, findings, evidence, evidence_artifacts, checks, execution, artifacts, limitations, errors.",
+        "status": "present",
+        "evidence_refs": [
+          "$.responsibility_id",
+          "$.task_id",
+          "$.status",
+          "$.findings",
+          "$.evidence",
+          "$.evidence_artifacts",
+          "$.checks",
+          "$.execution",
+          "$.artifacts",
+          "$.limitations",
+          "$.errors"
+        ],
+        "details": "All required top-level fields are present.",
+        "required_action": ""
+      },
+      {
+        "criterion_id": "T2-PROMPT-execution-metadata",
+        "source": "task prompt RETURN VALUE execution object",
+        "requirement": "Execution object reports exit_code, files_created, files_modified, functions_added, functions_reused.",
+        "status": "present",
+        "evidence_refs": [
+          "$.execution"
+        ],
+        "details": "All required execution subfields are present.",
+        "required_action": ""
+      },
+      {
+        "criterion_id": "T2-PROMPT-changed-files-consistency",
+        "source": "task prompt FILES AND OWNERSHIP / common rules",
+        "requirement": "Result should not report creating or modifying files outside the task's owned deliverables (no unit tests, no unrelated helper scripts).",
+        "status": "ambiguous",
+        "evidence_refs": [
+          "$.changed_files",
+          "$.changed_files_note"
+        ],
+        "details": "changed_files lists verify_t2.py and build_final.py, which are not task deliverables; the note claims they were temporary helpers. This is inconsistent with the task's ownership constraints and should be clarified or removed.",
+        "required_action": "Remove the non-deliverable helper scripts from changed_files or explicitly confirm they were deleted and did not persist in the workspace; ensure no unit-test files or test directories were created."
+      },
+      {
+        "criterion_id": "T2-IDENTITY",
+        "source": "deterministic_checks_json",
+        "requirement": "Result identifies the correct responsibility and task.",
+        "status": "present",
+        "evidence_refs": [
+          "$.responsibility_id",
+          "$.task_id"
+        ],
+        "details": "No identity issues reported; result declares R6/T2.",
+        "required_action": ""
+      },
+      {
+        "criterion_id": "T2-DATA-OUTPUTS",
+        "source": "contract data_outputs",
+        "requirement": "If the current task has data_outputs entries, report them in processed_datasets.",
+        "status": "not_applicable",
+        "evidence_refs": [],
+        "details": "Contract data_outputs is empty; no processed_datasets required.",
+        "required_action": ""
+      }
+    ],
+    "missing_items": [
+      "Actual list of flagged artists with catalog size, median and total streams, aggregate platform metrics, and flag types (currently a placeholder string in $.findings.flagged_artists).",
+      "Actual per-flagged-artist driver classifications (one/few songs vs broad catalog) (currently a placeholder string in $.findings.driver_classifications).",
+      "Actual list of ambiguous/duplicate naming cases (currently a placeholder string in $.findings.ambiguous_naming_cases).",
+      "Clarification/removal of non-deliverable helper scripts listed in $.changed_files."
+    ],
+    "deferred_global_requirements": [
+      "All four task findings written when responsibility runs without a task filter; only requested task finding written for task-scoped run.",
+      "No task writes to another task's finding or evidence paths, and no code writes to data/raw/.",
+      "All evidence artifacts match declared format and required columns across tasks.",
+      "Pipeline imports responsibility-local modules and reused src/common utilities, accepts --run-id, --responsibility-id, --task-id.",
+      "Numeric parsing flags for streams, in_deezer_playlists, in_shazam_charts preserved and reused consistently across tasks."
+    ],
+    "repair_instructions": [
+      "Replace the placeholder string in $.findings.flagged_artists with the actual list of flagged artists, each including artist_string, song_count, median_streams, total_streams, spotify_playlists_sum, spotify_charts_sum, apple_playlists_sum, apple_charts_sum, deezer_charts_sum, shazam_charts_sum, and flag_types.",
+      "Replace the placeholder string in $.findings.driver_classifications with the actual per-flagged-artist entries including artist_string, flag_types, song_count, driver_classification (one/few songs vs broad catalog), naming_artifact_note, verdict, and reason.",
+      "Replace the placeholder string in $.findings.ambiguous_naming_cases with the actual list of ambiguous/duplicate naming cases identified.",
+      "Remove verify_t2.py and build_final.py from $.changed_files or confirm they were deleted and did not persist; ensure no unit-test files or test directories were created.",
+      "Do not change the evidence artifact references or paths; they already match the contract and deterministic validation reports no issues."
+    ],
+    "review_errors": [],
+    "independent_code_verification": false,
+    "independent_numeric_verification": false
+  },
+  "review_history": [
+    {
+      "review_type": "requirements_coverage_only",
+      "task_ref": {
+        "run_id": "spotify_plan_01",
+        "responsibility_id": "R6",
+        "task_id": "T2"
+      },
+      "review_status": "needs_changes",
+      "summary": "The result identifies the correct task (R6/T2) and reports the required top-level fields (status, findings, evidence, evidence_artifacts, checks, execution, artifacts, limitations, errors). However, the evidence_artifacts array contains bare strings rather than JSON objects with artifact_id/path/format/description/columns/purpose, so the deterministic validation reports both required artifacts (R6_T2_E01, R6_T2_E02) as missing references. Additionally, the findings object does not actually contain the required per-artist detail (flagged artist list with catalog size, median/total streams, aggregate platform metrics, flag types, driver classifications, ambiguous naming cases, conclusion) — it only contains placeholder strings pointing to the findings JSON. The result also reports a stray file 'verify_t2.py' in changed_files, which conflicts with the no-test-files rule. Coverage is incomplete.",
+      "expected_deliverables": [
+        {
+          "name": "Finding JSON output/runs/spotify_plan_01/findings/R6_T2.json",
+          "requirement": "Compact finding JSON with distinct artist string count, multi-artist record count, flagged artist list with catalog size/median/total streams/aggregate platform metrics/flag types, driver classification per flagged artist, ambiguous/duplicate naming cases, conclusion, evidence artifact references, and limitations.",
+          "status": "incomplete",
+          "evidence_refs": [
+            "$.findings",
+            "$.evidence[4].value",
+            "$.execution.files_created"
+          ],
+          "details": "The result claims the finding JSON exists and lists its keys, but the supplied findings object only contains placeholder strings (e.g., 'recorded in findings JSON', 'in findings JSON') rather than the actual required content. The reviewer cannot confirm the required per-artist detail is present in the supplied result."
+        },
+        {
+          "name": "Evidence artifact R6_T2_E01 artist_level_summary.csv",
+          "requirement": "CSV at output/runs/spotify_plan_01/evidence/R6_T2/artist_level_summary.csv with exact columns artist_string, song_count, median_streams, total_streams, spotify_playlists_sum, spotify_charts_sum, apple_playlists_sum, apple_charts_sum, deezer_charts_sum, shazam_charts_sum, catalog_size_flag, performance_flag.",
+          "status": "incomplete",
+          "evidence_refs": [
+            "$.evidence[0]",
+            "$.evidence[1]",
+            "$.evidence_artifacts[0]"
+          ],
+          "details": "The result claims the header and 645 rows, but the evidence_artifacts entry is a bare string, so the deterministic validation reports missing_reference for R6_T2_E01. The artifact is not properly referenced as a structured object."
+        },
+        {
+          "name": "Evidence artifact R6_T2_E02 flagged_artist_drivers.csv",
+          "requirement": "CSV at output/runs/spotify_plan_01/evidence/R6_T2/flagged_artist_drivers.csv with exact columns artist_string, flag_type, top_song_share_of_total_streams, song_count, naming_artifact_note.",
+          "status": "incomplete",
+          "evidence_refs": [
+            "$.evidence[2]",
+            "$.evidence[3]",
+            "$.evidence_artifacts[1]"
+          ],
+          "details": "The result claims the header and 213 rows, but the evidence_artifacts entry is a bare string, so the deterministic validation reports missing_reference for R6_T2_E02. The artifact is not properly referenced as a structured object."
+        }
+      ],
+      "criteria": [
+        {
+          "criterion_id": "T2-AC1",
+          "source": "task contract acceptance_criteria.T2[0]",
+          "requirement": "Finding JSON contains number of distinct artist strings, number of multi-artist records, list of flagged artists with catalog size, median and total streams, aggregate platform metrics, and a conclusion on genuine exceptional catalogs versus naming/aggregation artifacts.",
+          "status": "incomplete",
+          "evidence_refs": [
+            "$.findings.n_distinct_artist_strings",
+            "$.findings.multi_artist_records",
+            "$.findings.conclusion"
+          ],
+          "details": "n_distinct_artist_strings is present (645). multi_artist_records and conclusion are placeholder strings ('recorded in findings JSON', 'summarized in findings JSON') rather than actual values. The flagged artist list with catalog size, median/total streams, and aggregate platform metrics is not present in the supplied findings object.",
+          "required_action": "Include the actual multi-artist record count, the flagged artist list with catalog size, median_streams, total_streams, and aggregate platform metrics, and the actual conclusion text in the findings object."
+        },
+        {
+          "criterion_id": "T2-AC2",
+          "source": "task contract acceptance_criteria.T2[1]",
+          "requirement": "Finding JSON reports, for each flagged artist, whether the anomaly is driven by one or a few songs versus a broad catalog, and lists ambiguous or duplicate artist naming cases identified.",
+          "status": "incomplete",
+          "evidence_refs": [
+            "$.findings.driver_classifications",
+            "$.findings.ambiguous_naming_cases"
+          ],
+          "details": "Both fields are placeholder strings ('in findings JSON', 'recorded in findings JSON') rather than actual per-artist driver classifications and naming case lists.",
+          "required_action": "Provide the actual per-flagged-artist driver classification (one/few songs vs broad catalog) and the actual list of ambiguous/duplicate naming cases in the findings object."
+        },
+        {
+          "criterion_id": "T2-AC3",
+          "source": "task contract acceptance_criteria.T2[2]",
+          "requirement": "Evidence artifacts R6_T2_E01 and R6_T2_E02 are written under output/runs/spotify_plan_01/evidence/R6_T2/ with the declared columns.",
+          "status": "incomplete",
+          "evidence_refs": [
+            "$.evidence_artifacts",
+            "$.evidence[0]",
+            "$.evidence[2]"
+          ],
+          "details": "The result claims both CSVs with correct headers and row counts, but the evidence_artifacts array contains bare strings instead of structured objects, and the deterministic validation reports missing_reference for both required artifacts.",
+          "required_action": "Replace the bare-string evidence_artifacts entries with structured JSON objects containing artifact_id, path, format, description, columns, record_count, and purpose for R6_T2_E01 and R6_T2_E02."
+        },
+        {
+          "criterion_id": "T2-AC4",
+          "source": "task contract acceptance_criteria.T2[3]",
+          "requirement": "Finding JSON references the evidence artifact paths and states limitations of artist-string grouping.",
+          "status": "incomplete",
+          "evidence_refs": [
+            "$.findings.evidence_artifacts",
+            "$.limitations"
+          ],
+          "details": "The findings object lists the two evidence paths as strings, and limitations are stated. However, the evidence_artifacts array at the top level is malformed (bare strings), so the required structured references are not present.",
+          "required_action": "Provide structured evidence_artifacts objects with artifact_id, path, format, description, columns, record_count, and purpose for both artifacts."
+        },
+        {
+          "criterion_id": "T2-EVIDENCE-STRUCT",
+          "source": "deterministic_checks_json / evidence_validation_json",
+          "requirement": "Each evidence_artifacts entry must be a JSON object referencing the declared artifact with matching path and required columns.",
+          "status": "missing",
+          "evidence_refs": [
+            "$.evidence_artifacts[0]",
+            "$.evidence_artifacts[1]"
+          ],
+          "details": "Deterministic validation reports invalid_reference for both entries (bare strings) and missing_reference for R6_T2_E01 and R6_T2_E02.",
+          "required_action": "Convert evidence_artifacts entries to structured objects with artifact_id, path, format, description, columns, record_count, and purpose matching the contract declarations."
+        },
+        {
+          "criterion_id": "T2-NO-TESTS",
+          "source": "common_rules / task prompt",
+          "requirement": "Do not create unit tests or test directories.",
+          "status": "conflict",
+          "evidence_refs": [
+            "$.changed_files"
+          ],
+          "details": "changed_files lists 'verify_t2.py', which appears to be a test/verification script, conflicting with the no-test-files rule. The result does not explain or remove it.",
+          "required_action": "Remove 'verify_t2.py' from changed_files or explain why it is not a test file; do not create test files."
+        },
+        {
+          "criterion_id": "T2-DATA-OUTPUTS",
+          "source": "contract data_outputs",
+          "requirement": "If data_outputs has entries for the current task, require processed_datasets reporting.",
+          "status": "not_applicable",
+          "evidence_refs": [],
+          "details": "The contract declares data_outputs as an empty object, so no processed_datasets reporting is required.",
+          "required_action": ""
+        },
+        {
+          "criterion_id": "T2-IDENTITY",
+          "source": "deterministic_checks_json",
+          "requirement": "Result must identify the correct responsibility and task.",
+          "status": "present",
+          "evidence_refs": [
+            "$.responsibility_id",
+            "$.task_id"
+          ],
+          "details": "responsibility_id is R6 and task_id is T2; no identity issues reported.",
+          "required_action": ""
+        },
+        {
+          "criterion_id": "T2-EXECUTION-META",
+          "source": "task prompt RETURN VALUE",
+          "requirement": "Return object includes status, findings, evidence, evidence_artifacts, checks, execution, artifacts, limitations, errors.",
+          "status": "present",
+          "evidence_refs": [
+            "$.status",
+            "$.execution",
+            "$.checks",
+            "$.artifacts",
+            "$.limitations",
+            "$.errors"
+          ],
+          "details": "All required top-level fields are present, though evidence_artifacts is malformed and findings content is placeholder.",
+          "required_action": ""
+        }
+      ],
+      "missing_items": [
+        "Structured evidence_artifacts objects for R6_T2_E01 and R6_T2_E02 (currently bare strings; deterministic validation reports missing_reference).",
+        "Actual multi-artist record count in findings (currently placeholder 'recorded in findings JSON').",
+        "Actual flagged artist list with catalog size, median_streams, total_streams, and aggregate platform metrics in findings.",
+        "Actual per-flagged-artist driver classifications (one/few songs vs broad catalog) in findings.",
+        "Actual list of ambiguous/duplicate naming cases in findings.",
+        "Actual conclusion text on genuine exceptional catalogs vs naming/aggregation artifacts in findings.",
+        "Resolution of 'verify_t2.py' in changed_files, which conflicts with the no-test-files rule.",
+        "Required evidence artifact <unknown>: invalid_reference. Each evidence_artifacts entry must be a JSON object.",
+        "Required evidence artifact R6_T2_E01: missing_reference. The finding does not reference the evidence artifact declared by the responsibility contract.",
+        "Required evidence artifact R6_T2_E02: missing_reference. The finding does not reference the evidence artifact declared by the responsibility contract."
+      ],
+      "deferred_global_requirements": [
+        "All four task findings written when responsibility executed without task filter (R6_T1 through R6_T4).",
+        "No task writes to another task's finding or evidence paths, and no code writes to data/raw/.",
+        "All evidence artifacts match declared format and required columns across tasks.",
+        "Pipeline imports responsibility-local modules and accepts --run-id, --responsibility-id, --task-id.",
+        "Numeric parsing flags preserved and reused consistently across tasks via data_loader."
+      ],
+      "repair_instructions": [
+        "Replace the evidence_artifacts array entries with structured JSON objects. For R6_T2_E01 include: artifact_id='R6_T2_E01', path='output/runs/spotify_plan_01/evidence/R6_T2/artist_level_summary.csv', format='csv', description, columns=[artist_string, song_count, median_streams, total_streams, spotify_playlists_sum, spotify_charts_sum, apple_playlists_sum, apple_charts_sum, deezer_charts_sum, shazam_charts_sum, catalog_size_flag, performance_flag], record_count, purpose.",
+        "For R6_T2_E02 include: artifact_id='R6_T2_E02', path='output/runs/spotify_plan_01/evidence/R6_T2/flagged_artist_drivers.csv', format='csv', description, columns=[artist_string, flag_type, top_song_share_of_total_streams, song_count, naming_artifact_note], record_count, purpose.",
+        "In the findings object, replace placeholder strings with actual values: multi_artist_records (integer), flagged_artists (list with catalog size, median_streams, total_streams, aggregate platform metrics, flag types), driver_classifications (per flagged artist one/few songs vs broad catalog), ambiguous_naming_cases (list), and conclusion (text).",
+        "Remove 'verify_t2.py' from changed_files or explain it is not a test file; do not create test files.",
+        "Ensure the finding JSON at output/runs/spotify_plan_01/findings/R6_T2.json contains the same actual content reported in the result.",
+        "Resolve this deterministic application check: Required evidence artifact <unknown>: invalid_reference. Each evidence_artifacts entry must be a JSON object.",
+        "Resolve this deterministic application check: Required evidence artifact R6_T2_E01: missing_reference. The finding does not reference the evidence artifact declared by the responsibility contract.",
+        "Resolve this deterministic application check: Required evidence artifact R6_T2_E02: missing_reference. The finding does not reference the evidence artifact declared by the responsibility contract."
+      ],
+      "review_errors": [],
+      "independent_code_verification": false,
+      "independent_numeric_verification": false
+    },
+    {
+      "review_type": "requirements_coverage_only",
+      "task_ref": {
+        "run_id": "spotify_plan_01",
+        "responsibility_id": "R6",
+        "task_id": "T2"
+      },
+      "review_status": "needs_changes",
+      "summary": "The result reports the required top-level fields, both evidence artifacts with matching paths/columns/record counts, and the deterministic evidence validation reports no issues. However, the task prompt requires the finding JSON to contain the full list of flagged artists with catalog size, median/total streams, aggregate platform metrics, and flag types, plus per-flagged-artist driver classifications and the full ambiguous/duplicate naming cases. The supplied result only includes one flagged artist and one driver classification inline, deferring the remaining 160 flagged artists and 103 naming cases to the findings file via notes. Because the canonical result is the review target and the required lists are not fully reported here, coverage is incomplete.",
+      "expected_deliverables": [
+        {
+          "name": "Finding JSON output/runs/spotify_plan_01/findings/R6_T2.json",
+          "requirement": "Compact finding JSON with distinct artist string count, multi-artist record count, flagged artists with catalog size/median/total streams/aggregate platform metrics/flag types, per-artist driver classification, ambiguous/duplicate naming cases, conclusion, evidence artifact references, and limitations.",
+          "status": "incomplete",
+          "evidence_refs": [
+            "$.findings.n_distinct_artist_strings",
+            "$.findings.multi_artist_records",
+            "$.findings.flagged_artists",
+            "$.findings.flagged_artists_note",
+            "$.findings.driver_classifications",
+            "$.findings.driver_classifications_note",
+            "$.findings.ambiguous_naming_cases",
+            "$.findings.ambiguous_naming_cases_note",
+            "$.findings.conclusion",
+            "$.findings.evidence_artifacts",
+            "$.limitations"
+          ],
+          "details": "Counts, conclusion, evidence references, and limitations are present. The flagged_artists array contains only one entry with a note that the full list of 161 is in the findings file; driver_classifications contains only one entry with a similar note; ambiguous_naming_cases lists 14 of 104 cases with a note. The task prompt requires the finding JSON to contain the list of flagged artists and per-flagged-artist driver classifications and naming cases, so the supplied result does not fully report these required contents."
+        },
+        {
+          "name": "Evidence artifact R6_T2_E01 artist_level_summary.csv",
+          "requirement": "CSV at output/runs/spotify_plan_01/evidence/R6_T2/artist_level_summary.csv with exact columns artist_string, song_count, median_streams, total_streams, spotify_playlists_sum, spotify_charts_sum, apple_playlists_sum, apple_charts_sum, deezer_charts_sum, shazam_charts_sum, catalog_size_flag, performance_flag; one row per distinct artist string.",
+          "status": "present",
+          "evidence_refs": [
+            "$.evidence_artifacts[0]",
+            "$.evidence[0]",
+            "$.evidence[1]"
+          ],
+          "details": "Reference includes artifact_id, path, format, description, columns matching the contract, record_count 645, and purpose. Deterministic evidence validation reports no issues for this artifact."
+        },
+        {
+          "name": "Evidence artifact R6_T2_E02 flagged_artist_drivers.csv",
+          "requirement": "CSV at output/runs/spotify_plan_01/evidence/R6_T2/flagged_artist_drivers.csv with exact columns artist_string, flag_type, top_song_share_of_total_streams, song_count, naming_artifact_note; one row per flagged artist per flag type.",
+          "status": "present",
+          "evidence_refs": [
+            "$.evidence_artifacts[1]",
+            "$.evidence[2]",
+            "$.evidence[3]"
+          ],
+          "details": "Reference includes artifact_id, path, format, description, columns matching the contract, record_count 213, and purpose. Deterministic evidence validation reports no issues for this artifact."
+        }
+      ],
+      "criteria": [
+        {
+          "criterion_id": "T2-AC1-counts",
+          "source": "task contract acceptance_criteria.T2[0]",
+          "requirement": "Finding JSON reports the number of distinct artist strings and the number of multi-artist records.",
+          "status": "present",
+          "evidence_refs": [
+            "$.findings.n_distinct_artist_strings",
+            "$.findings.multi_artist_records"
+          ],
+          "details": "Reports 645 distinct artist strings and 366 multi-artist records.",
+          "required_action": ""
+        },
+        {
+          "criterion_id": "T2-AC1-flagged-list",
+          "source": "task contract acceptance_criteria.T2[0]",
+          "requirement": "Finding JSON contains the list of flagged artists with catalog size, median and total streams, aggregate platform metrics, and flag types.",
+          "status": "incomplete",
+          "evidence_refs": [
+            "$.findings.flagged_artists",
+            "$.findings.flagged_artists_note",
+            "$.findings.n_flagged_artists"
+          ],
+          "details": "Only one flagged artist is included inline; the result states 161 flagged artists and defers the full list to the findings file. The required list is not fully reported in the supplied result.",
+          "required_action": "Include the full flagged_artists array (all 161 entries) with catalog size, median_streams, total_streams, aggregate platform metrics, and flag_types in the result."
+        },
+        {
+          "criterion_id": "T2-AC1-conclusion",
+          "source": "task contract acceptance_criteria.T2[0]",
+          "requirement": "Finding JSON contains a conclusion on genuine exceptional catalogs versus naming/aggregation artifacts.",
+          "status": "present",
+          "evidence_refs": [
+            "$.findings.conclusion"
+          ],
+          "details": "Conclusion present distinguishing plausible exceptional cases from aggregation/naming artifacts.",
+          "required_action": ""
+        },
+        {
+          "criterion_id": "T2-AC2-driver-classification",
+          "source": "task contract acceptance_criteria.T2[1]",
+          "requirement": "Finding JSON reports, for each flagged artist, whether the anomaly is driven by one or a few songs versus a broad catalog.",
+          "status": "incomplete",
+          "evidence_refs": [
+            "$.findings.driver_classifications",
+            "$.findings.driver_classifications_note",
+            "$.findings.n_flagged_artists"
+          ],
+          "details": "Only one driver classification is included inline; the result defers the full per-flagged-artist classifications to the findings file. The required per-artist reporting is not fully present in the supplied result.",
+          "required_action": "Include driver_classifications for all 161 flagged artists (one/few songs vs broad catalog) in the result."
+        },
+        {
+          "criterion_id": "T2-AC2-naming-cases",
+          "source": "task contract acceptance_criteria.T2[1]",
+          "requirement": "Finding JSON lists ambiguous or duplicate artist naming cases identified.",
+          "status": "incomplete",
+          "evidence_refs": [
+            "$.findings.ambiguous_naming_cases",
+            "$.findings.ambiguous_naming_cases_note",
+            "$.evidence[7]"
+          ],
+          "details": "Reports 104 ambiguous/duplicate naming cases but lists only 14 inline, deferring the full mapping to the findings file. The required list is not fully reported in the supplied result.",
+          "required_action": "Include the full ambiguous_naming_cases mapping (all 104 cases) in the result."
+        },
+        {
+          "criterion_id": "T2-AC3-evidence-artifacts",
+          "source": "task contract acceptance_criteria.T2[2]",
+          "requirement": "Evidence artifacts R6_T2_E01 and R6_T2_E02 are written under output/runs/spotify_plan_01/evidence/R6_T2/ with the declared columns.",
+          "status": "present",
+          "evidence_refs": [
+            "$.evidence_artifacts[0]",
+            "$.evidence_artifacts[1]"
+          ],
+          "details": "Both artifacts are referenced with matching paths, formats, columns, record counts, and purposes. Deterministic evidence validation reports valid=true and required_valid=true with no issues.",
+          "required_action": ""
+        },
+        {
+          "criterion_id": "T2-AC4-evidence-refs-limitations",
+          "source": "task contract acceptance_criteria.T2[3]",
+          "requirement": "Finding JSON references the evidence artifact paths and states limitations of artist-string grouping.",
+          "status": "present",
+          "evidence_refs": [
+            "$.findings.evidence_artifacts",
+            "$.limitations"
+          ],
+          "details": "Both evidence paths are referenced and limitations of artist-string grouping are stated.",
+          "required_action": ""
+        },
+        {
+          "criterion_id": "T2-prompt-return-shape",
+          "source": "task prompt RETURN VALUE",
+          "requirement": "Return a single JSON object with responsibility_id, task_id, status, findings, evidence, evidence_artifacts, checks, execution, artifacts, limitations, errors.",
+          "status": "present",
+          "evidence_refs": [
+            "$.responsibility_id",
+            "$.task_id",
+            "$.status",
+            "$.findings",
+            "$.evidence",
+            "$.evidence_artifacts",
+            "$.checks",
+            "$.execution",
+            "$.artifacts",
+            "$.limitations",
+            "$.errors"
+          ],
+          "details": "All required top-level fields are present.",
+          "required_action": ""
+        },
+        {
+          "criterion_id": "T2-prompt-execution-metadata",
+          "source": "task prompt RETURN VALUE / VALIDATION",
+          "requirement": "Report execution exit_code, files_created, files_modified, functions_added, functions_reused, and validation checks.",
+          "status": "present",
+          "evidence_refs": [
+            "$.execution",
+            "$.checks"
+          ],
+          "details": "Execution metadata and checks are reported, including exit_code 0 and pipeline invocation details.",
+          "required_action": ""
+        },
+        {
+          "criterion_id": "T2-common-missing-handling",
+          "source": "common_rules",
+          "requirement": "Each task must handle missing and non-parseable values explicitly and report how they were treated in its finding JSON.",
+          "status": "incomplete",
+          "evidence_refs": [
+            "$.findings",
+            "$.evidence[4]"
+          ],
+          "details": "The result references parsing_summary as a key in the findings JSON but does not report the actual missing/non-parseable handling details in the supplied result. The task prompt requires treating missing/non-parseable as excluded from sums and recording counts; the supplied result does not state those counts or treatment explicitly.",
+          "required_action": "Report in the result how missing/non-parseable streams and platform metrics were treated (excluded from sums, counts recorded) and include the relevant counts."
+        },
+        {
+          "criterion_id": "T2-common-no-raw-writes",
+          "source": "common_rules",
+          "requirement": "Read raw inputs only from data/raw/spotify-songs-2023.csv; never modify raw files.",
+          "status": "present",
+          "evidence_refs": [
+            "$.checks[6]"
+          ],
+          "details": "Result claims no data/raw writes; deterministic checks report no identity or evidence issues.",
+          "required_action": ""
+        },
+        {
+          "criterion_id": "T2-common-no-tests",
+          "source": "common_rules",
+          "requirement": "Do not create unit-test files or test directories.",
+          "status": "ambiguous",
+          "evidence_refs": [
+            "$.checks[5]",
+            "$.changed_files"
+          ],
+          "details": "The result claims verify_t2.py and verify_t2_check.py were deleted, but changed_files lists verify_t2_check.py. This is a self-reported cleanup claim; the supplied result does not clearly establish that no test files remain. This is a minor ambiguity, not a core deliverable gap.",
+          "required_action": "Clarify that no test files or test directories remain and remove the contradictory changed_files entry if it refers to a deleted file."
+        },
+        {
+          "criterion_id": "T2-data-outputs",
+          "source": "contract data_outputs",
+          "requirement": "If the contract's data_outputs has entries for the current task, require each in processed_datasets.",
+          "status": "not_applicable",
+          "evidence_refs": [],
+          "details": "Contract data_outputs is empty; no processed_datasets required.",
+          "required_action": ""
+        }
+      ],
+      "missing_items": [
+        "Full flagged_artists list (all 161 entries) with catalog size, median/total streams, aggregate platform metrics, and flag types in the supplied result.",
+        "Full per-flagged-artist driver_classifications (all 161) in the supplied result.",
+        "Full ambiguous_naming_cases mapping (all 104 cases) in the supplied result.",
+        "Explicit reporting of how missing/non-parseable streams and platform metrics were treated, with counts."
+      ],
+      "deferred_global_requirements": [
+        "All four task findings written when responsibility executed without task filter; only requested task finding written for task-scoped run.",
+        "No task writes to another task's finding or evidence paths, and no code writes to data/raw/.",
+        "All evidence artifacts match declared format and required columns across R6_T1 through R6_T4.",
+        "Pipeline imports responsibility-local modules and reused src/common utilities, accepts --run-id, --responsibility-id, --task-id, and is the reproducible entry point.",
+        "Numeric parsing of streams, in_deezer_playlists, and in_shazam_charts preserves flags for missing and non-parseable entries and is reused consistently across tasks via data_loader."
+      ],
+      "repair_instructions": [
+        "In the returned result, include the complete flagged_artists array for all 161 flagged artists, each with artist_string, song_count, median_streams, total_streams, spotify_playlists_sum, spotify_charts_sum, apple_playlists_sum, apple_charts_sum, deezer_charts_sum, shazam_charts_sum, and flag_types.",
+        "Include the complete driver_classifications array for all 161 flagged artists, each with artist_string, flag_types, song_count, median_streams, total_streams, driver_classification (one/few songs vs broad catalog), naming_artifact_note, verdict, and reason.",
+        "Include the complete ambiguous_naming_cases mapping for all 104 identified cases rather than a 14-entry excerpt.",
+        "Report explicitly how missing and non-parseable values for streams and platform metrics were treated (e.g., excluded from sums) and include the relevant counts in the result.",
+        "Clarify the test-file cleanup status and remove the contradictory changed_files entry if verify_t2_check.py was deleted."
+      ],
+      "review_errors": [],
+      "independent_code_verification": false,
+      "independent_numeric_verification": false
+    },
+    {
+      "review_type": "requirements_coverage_only",
+      "task_ref": {
+        "run_id": "spotify_plan_01",
+        "responsibility_id": "R6",
+        "task_id": "T2"
+      },
+      "review_status": "needs_changes",
+      "summary": "The supplied Coding Agent result is not a valid complete result envelope: the runtime reports the final output failed JSON validation (length limit / unterminated string), and the deterministic pre-checks and evidence validation report that the result's evidence_artifacts field is not a JSON array and that neither required evidence artifact (R6_T2_E01, R6_T2_E02) is referenced. The prior review's gaps (full flagged_artists list, full driver_classifications, full ambiguous_naming_cases, missing/non-parseable handling counts, contradictory changed_files) also remain unaddressed in the supplied result. Coverage is therefore incomplete and the result must be regenerated as one complete, valid JSON object.",
+      "expected_deliverables": [
+        {
+          "name": "Finding JSON output/runs/spotify_plan_01/findings/R6_T2.json",
+          "requirement": "Compact finding JSON with distinct artist string count, multi-artist record count, full flagged artists list with catalog size/median/total streams/aggregate platform metrics/flag types, per-flagged-artist driver classification, ambiguous/duplicate naming cases, conclusion, evidence artifact references, and limitations.",
+          "status": "incomplete",
+          "evidence_refs": [
+            "$.findings.n_distinct_artist_strings",
+            "$.findings.multi_artist_records",
+            "$.findings.flagged_artists",
+            "$.findings.flagged_artists_note",
+            "$.findings.driver_classifications",
+            "$.findings.driver_classifications_note",
+            "$.findings.ambiguous_naming_cases",
+            "$.findings.ambiguous_naming_cases_note",
+            "$.findings.conclusion",
+            "$.limitations"
+          ],
+          "details": "Counts, conclusion, and limitations are reported, but the flagged_artists array contains only one entry (note defers the other 160), driver_classifications contains only one entry, and ambiguous_naming_cases lists only 14 of 104. The task prompt requires the finding JSON to contain the list of flagged artists, per-flagged-artist driver classifications, and naming cases."
+        },
+        {
+          "name": "Evidence artifact R6_T2_E01 artist_level_summary.csv",
+          "requirement": "CSV at output/runs/spotify_plan_01/evidence/R6_T2/artist_level_summary.csv with exact declared columns; one row per distinct artist string.",
+          "status": "missing",
+          "evidence_refs": [
+            "$.evidence_artifacts"
+          ],
+          "details": "Deterministic evidence validation reports invalid_evidence_artifacts_field (evidence_artifacts must be a JSON array) and missing_reference for R6_T2_E01. The result does not validly reference this required artifact."
+        },
+        {
+          "name": "Evidence artifact R6_T2_E02 flagged_artist_drivers.csv",
+          "requirement": "CSV at output/runs/spotify_plan_01/evidence/R6_T2/flagged_artist_drivers.csv with exact declared columns; one row per flagged artist per flag type.",
+          "status": "missing",
+          "evidence_refs": [
+            "$.evidence_artifacts"
+          ],
+          "details": "Deterministic evidence validation reports missing_reference for R6_T2_E02. The result does not validly reference this required artifact."
+        }
+      ],
+      "criteria": [
+        {
+          "criterion_id": "T2-valid-result-envelope",
+          "source": "task prompt RETURN VALUE",
+          "requirement": "Return a single valid JSON object with responsibility_id, task_id, status, findings, evidence, evidence_artifacts (array), checks, execution, artifacts, limitations, errors.",
+          "status": "conflict",
+          "evidence_refs": [
+            "$.evidence_artifacts",
+            "$._final_output_parse_error"
+          ],
+          "details": "The runtime reports the final output failed JSON validation (length limit / unterminated string), and the deterministic pre-check reports evidence_artifacts is not a JSON array. The supplied result is not a valid complete envelope.",
+          "required_action": "Regenerate and return one complete, valid JSON object (not nested as a string) with evidence_artifacts as a JSON array."
+        },
+        {
+          "criterion_id": "T2-AC1-counts",
+          "source": "task contract acceptance_criteria.T2[0]",
+          "requirement": "Finding JSON reports the number of distinct artist strings and the number of multi-artist records.",
+          "status": "present",
+          "evidence_refs": [
+            "$.findings.n_distinct_artist_strings",
+            "$.findings.multi_artist_records"
+          ],
+          "details": "Reports 645 distinct artist strings and 366 multi-artist records.",
+          "required_action": ""
+        },
+        {
+          "criterion_id": "T2-AC1-flagged-list",
+          "source": "task contract acceptance_criteria.T2[0]",
+          "requirement": "Finding JSON contains the list of flagged artists with catalog size, median and total streams, aggregate platform metrics, and flag types.",
+          "status": "incomplete",
+          "evidence_refs": [
+            "$.findings.flagged_artists",
+            "$.findings.flagged_artists_note",
+            "$.findings.n_flagged_artists"
+          ],
+          "details": "Only one flagged artist is included inline; the result states 161 flagged artists and defers the full list to the findings file.",
+          "required_action": "Include the full flagged_artists array (all 161 entries) with artist_string, song_count, median_streams, total_streams, spotify_playlists_sum, spotify_charts_sum, apple_playlists_sum, apple_charts_sum, deezer_charts_sum, shazam_charts_sum, and flag_types."
+        },
+        {
+          "criterion_id": "T2-AC1-conclusion",
+          "source": "task contract acceptance_criteria.T2[0]",
+          "requirement": "Finding JSON contains a conclusion on genuine exceptional catalogs versus naming/aggregation artifacts.",
+          "status": "present",
+          "evidence_refs": [
+            "$.findings.conclusion"
+          ],
+          "details": "Conclusion present distinguishing plausible exceptional cases from aggregation/naming artifacts.",
+          "required_action": ""
+        },
+        {
+          "criterion_id": "T2-AC2-driver-classification",
+          "source": "task contract acceptance_criteria.T2[1]",
+          "requirement": "Finding JSON reports, for each flagged artist, whether the anomaly is driven by one or a few songs versus a broad catalog.",
+          "status": "incomplete",
+          "evidence_refs": [
+            "$.findings.driver_classifications",
+            "$.findings.driver_classifications_note",
+            "$.findings.n_flagged_artists"
+          ],
+          "details": "Only one driver classification is included inline; the full per-flagged-artist classifications are deferred.",
+          "required_action": "Include driver_classifications for all 161 flagged artists (one/few songs vs broad catalog) with artist_string, flag_types, song_count, median_streams, total_streams, driver_classification, naming_artifact_note, verdict, and reason."
+        },
+        {
+          "criterion_id": "T2-AC2-naming-cases",
+          "source": "task contract acceptance_criteria.T2[1]",
+          "requirement": "Finding JSON lists ambiguous or duplicate artist naming cases identified.",
+          "status": "incomplete",
+          "evidence_refs": [
+            "$.findings.ambiguous_naming_cases",
+            "$.findings.ambiguous_naming_cases_note",
+            "$.evidence[7]"
+          ],
+          "details": "Reports 104 ambiguous/duplicate naming cases but lists only 14 inline, deferring the full mapping.",
+          "required_action": "Include the full ambiguous_naming_cases mapping (all 104 cases) in the result."
+        },
+        {
+          "criterion_id": "T2-AC3-evidence-artifacts",
+          "source": "task contract acceptance_criteria.T2[2]",
+          "requirement": "Evidence artifacts R6_T2_E01 and R6_T2_E02 are written under output/runs/spotify_plan_01/evidence/R6_T2/ with the declared columns and referenced by the finding.",
+          "status": "missing",
+          "evidence_refs": [
+            "$.evidence_artifacts"
+          ],
+          "details": "Deterministic evidence validation reports invalid_evidence_artifacts_field and missing_reference for both R6_T2_E01 and R6_T2_E02. The result does not validly reference the required artifacts.",
+          "required_action": "Provide evidence_artifacts as a JSON array with entries for R6_T2_E01 and R6_T2_E02 including artifact_id, path, format, description, columns matching the contract, record_count, and purpose."
+        },
+        {
+          "criterion_id": "T2-AC4-evidence-refs-limitations",
+          "source": "task contract acceptance_criteria.T2[3]",
+          "requirement": "Finding JSON references the evidence artifact paths and states limitations of artist-string grouping.",
+          "status": "incomplete",
+          "evidence_refs": [
+            "$.findings.evidence_artifacts",
+            "$.limitations"
+          ],
+          "details": "Limitations are stated, but the evidence artifact references are not validly present in the result envelope (deterministic validation reports missing_reference for both artifacts).",
+          "required_action": "Reference both evidence artifact paths in the result's evidence_artifacts array and in findings.evidence_artifacts."
+        },
+        {
+          "criterion_id": "T2-prompt-execution-metadata",
+          "source": "task prompt RETURN VALUE / VALIDATION",
+          "requirement": "Report execution exit_code, files_created, files_modified, functions_added, functions_reused, and validation checks.",
+          "status": "present",
+          "evidence_refs": [
+            "$.execution",
+            "$.checks"
+          ],
+          "details": "Execution metadata and checks are reported, including exit_code 0.",
+          "required_action": ""
+        },
+        {
+          "criterion_id": "T2-common-missing-handling",
+          "source": "common_rules",
+          "requirement": "Each task must handle missing and non-parseable values explicitly and report how they were treated in its finding JSON.",
+          "status": "incomplete",
+          "evidence_refs": [
+            "$.findings",
+            "$.evidence[4]"
+          ],
+          "details": "The result references parsing_summary as a key but does not report the actual missing/non-parseable handling details or counts in the supplied result.",
+          "required_action": "Report how missing/non-parseable streams and platform metrics were treated (excluded from sums, counts recorded) and include the relevant counts."
+        },
+        {
+          "criterion_id": "T2-common-no-tests",
+          "source": "common_rules",
+          "requirement": "Do not create unit-test files or test directories.",
+          "status": "ambiguous",
+          "evidence_refs": [
+            "$.checks[5]",
+            "$.changed_files"
+          ],
+          "details": "The result claims verify_t2.py and verify_t2_check.py were deleted, but changed_files lists verify_t2_check.py, and the runtime changed_files lists extract_t2.py and assemble_final.py. The cleanup status is contradictory.",
+          "required_action": "Clarify that no test files or test directories remain and remove contradictory changed_files entries."
+        },
+        {
+          "criterion_id": "T2-data-outputs",
+          "source": "contract data_outputs",
+          "requirement": "If the contract's data_outputs has entries for the current task, require each in processed_datasets.",
+          "status": "not_applicable",
+          "evidence_refs": [],
+          "details": "Contract data_outputs is empty; no processed_datasets required.",
+          "required_action": ""
+        }
+      ],
+      "missing_items": [
+        "Valid result envelope: evidence_artifacts must be a JSON array (deterministic pre-check reports invalid_evidence_artifacts_field).",
+        "Valid references to required evidence artifacts R6_T2_E01 and R6_T2_E02 (deterministic validation reports missing_reference for both).",
+        "Full flagged_artists list (all 161 entries) with catalog size, median/total streams, aggregate platform metrics, and flag types.",
+        "Full per-flagged-artist driver_classifications (all 161).",
+        "Full ambiguous_naming_cases mapping (all 104 cases).",
+        "Explicit reporting of how missing/non-parseable streams and platform metrics were treated, with counts.",
+        "Clarification of test-file cleanup status and removal of contradictory changed_files entries.",
+        "Required evidence artifact <unknown>: invalid_evidence_artifacts_field. Coding result evidence_artifacts must be a JSON array.",
+        "Required evidence artifact R6_T2_E01: missing_reference. The finding does not reference the evidence artifact declared by the responsibility contract.",
+        "Required evidence artifact R6_T2_E02: missing_reference. The finding does not reference the evidence artifact declared by the responsibility contract."
+      ],
+      "deferred_global_requirements": [
+        "All four task findings written when responsibility executed without task filter; only requested task finding written for task-scoped run.",
+        "No task writes to another task's finding or evidence paths, and no code writes to data/raw/.",
+        "All evidence artifacts match declared format and required columns across R6_T1 through R6_T4.",
+        "Pipeline imports responsibility-local modules and reused src/common utilities, accepts --run-id, --responsibility-id, --task-id, and is the reproducible entry point.",
+        "Numeric parsing of streams, in_deezer_playlists, and in_shazam_charts preserves flags for missing and non-parseable entries and is reused consistently across tasks via data_loader."
+      ],
+      "repair_instructions": [
+        "Return one complete, valid JSON object (not nested as a string, not truncated) matching the original RETURN VALUE shape; ensure evidence_artifacts is a JSON array.",
+        "Include evidence_artifacts entries for R6_T2_E01 (output/runs/spotify_plan_01/evidence/R6_T2/artist_level_summary.csv) and R6_T2_E02 (output/runs/spotify_plan_01/evidence/R6_T2/flagged_artist_drivers.csv) with artifact_id, path, format, description, columns matching the contract, record_count, and purpose.",
+        "Include the complete flagged_artists array for all 161 flagged artists with artist_string, song_count, median_streams, total_streams, spotify_playlists_sum, spotify_charts_sum, apple_playlists_sum, apple_charts_sum, deezer_charts_sum, shazam_charts_sum, and flag_types.",
+        "Include the complete driver_classifications array for all 161 flagged artists with artist_string, flag_types, song_count, median_streams, total_streams, driver_classification, naming_artifact_note, verdict, and reason.",
+        "Include the complete ambiguous_naming_cases mapping for all 104 identified cases.",
+        "Report explicitly how missing and non-parseable values for streams and platform metrics were treated (e.g., excluded from sums) and include the relevant counts.",
+        "Clarify test-file cleanup status and remove contradictory changed_files entries (verify_t2_check.py, extract_t2.py, assemble_final.py).",
+        "Regenerate/verify artifacts via actual execution and report real results only; do not fabricate.",
+        "Resolve this deterministic application check: Required evidence artifact <unknown>: invalid_evidence_artifacts_field. Coding result evidence_artifacts must be a JSON array.",
+        "Resolve this deterministic application check: Required evidence artifact R6_T2_E01: missing_reference. The finding does not reference the evidence artifact declared by the responsibility contract.",
+        "Resolve this deterministic application check: Required evidence artifact R6_T2_E02: missing_reference. The finding does not reference the evidence artifact declared by the responsibility contract."
+      ],
+      "review_errors": [],
+      "independent_code_verification": false,
+      "independent_numeric_verification": false
+    },
+    {
+      "review_type": "requirements_coverage_only",
+      "task_ref": {
+        "run_id": "spotify_plan_01",
+        "responsibility_id": "R6",
+        "task_id": "T2"
+      },
+      "review_status": "needs_changes",
+      "summary": "The result reports most required T2 deliverables: distinct artist string count, multi-artist record count, flagged artists (with a note that the full list is in the findings JSON), driver classifications, ambiguous naming cases, a conclusion, both evidence artifact references with matching paths/columns, and limitations. However, the acceptance criteria require the finding JSON to contain the list of flagged artists with catalog size, median and total streams, aggregate platform metrics, and flag types, and per-flagged-artist driver classifications. The supplied result inlines only one representative flagged artist and one driver classification, deferring the full lists to the findings JSON file and evidence CSVs. Because the review is limited to the supplied result, the required full lists are not present in the supplied JSON. Additionally, the result does not report the number of multi-artist records per artist string or max artist_count as required by the implementation step, though the acceptance criteria only require the total multi-artist record count, which is present. The result also does not explicitly report the exact flag rule in a dedicated field beyond a string, which is present. The main gap is the truncated flagged_artists and driver_classifications lists.",
+      "expected_deliverables": [
+        {
+          "name": "Finding JSON R6_T2.json",
+          "requirement": "Writes output/runs/spotify_plan_01/findings/R6_T2.json containing distinct artist strings, multi-artist records, flagged artists with metrics and flag types, driver classifications, naming cases, conclusion, evidence references, and limitations.",
+          "status": "incomplete",
+          "evidence_refs": [
+            "$.findings.n_distinct_artist_strings",
+            "$.findings.multi_artist_records",
+            "$.findings.flagged_artists",
+            "$.findings.flagged_artists_note",
+            "$.findings.driver_classifications",
+            "$.findings.driver_classifications_note",
+            "$.findings.ambiguous_naming_cases",
+            "$.findings.conclusion",
+            "$.findings.evidence_artifacts",
+            "$.limitations"
+          ],
+          "details": "Distinct artist strings (645), multi-artist records (366), conclusion, evidence references, and limitations are present. The flagged_artists list contains only one representative entry with a note that the full 161 are in the findings JSON file; the driver_classifications list contains only one representative entry with a similar note. The acceptance criteria require the finding JSON to contain the list of flagged artists with catalog size, median and total streams, aggregate platform metrics, and flag types, and per-flagged-artist driver classifications. The supplied result does not include these full lists."
+        },
+        {
+          "name": "Evidence artifact R6_T2_E01",
+          "requirement": "artist_level_summary.csv with exact required columns, one row per distinct artist string.",
+          "status": "present",
+          "evidence_refs": [
+            "$.evidence_artifacts[0]"
+          ],
+          "details": "Reference includes artifact_id, path, format, description, columns matching the contract, record_count 645, and purpose. Deterministic validation reports no issues."
+        },
+        {
+          "name": "Evidence artifact R6_T2_E02",
+          "requirement": "flagged_artist_drivers.csv with exact required columns, one row per flagged artist per flag type.",
+          "status": "present",
+          "evidence_refs": [
+            "$.evidence_artifacts[1]"
+          ],
+          "details": "Reference includes artifact_id, path, format, description, columns matching the contract, record_count 213, and purpose. Deterministic validation reports no issues."
+        }
+      ],
+      "criteria": [
+        {
+          "criterion_id": "T2-AC1-distinct-artists",
+          "source": "task contract acceptance_criteria.T2",
+          "requirement": "Finding JSON contains the number of distinct artist strings.",
+          "status": "present",
+          "evidence_refs": [
+            "$.findings.n_distinct_artist_strings"
+          ],
+          "details": "Reported as 645.",
+          "required_action": ""
+        },
+        {
+          "criterion_id": "T2-AC1-multi-artist-records",
+          "source": "task contract acceptance_criteria.T2",
+          "requirement": "Finding JSON contains the number of multi-artist records.",
+          "status": "present",
+          "evidence_refs": [
+            "$.findings.multi_artist_records"
+          ],
+          "details": "Reported as 366.",
+          "required_action": ""
+        },
+        {
+          "criterion_id": "T2-AC1-flagged-artists-list",
+          "source": "task contract acceptance_criteria.T2",
+          "requirement": "Finding JSON contains the list of flagged artists with catalog size, median and total streams, aggregate platform metrics, and flag types.",
+          "status": "incomplete",
+          "evidence_refs": [
+            "$.findings.flagged_artists",
+            "$.findings.flagged_artists_note"
+          ],
+          "details": "Only one representative flagged artist is inlined; the result states the full list of 161 is stored in the findings JSON file and evidence CSVs. The supplied result does not contain the full list required by the acceptance criterion.",
+          "required_action": ""
+        },
+        {
+          "criterion_id": "T2-AC1-conclusion",
+          "source": "task contract acceptance_criteria.T2",
+          "requirement": "Finding JSON contains a conclusion on genuine exceptional catalogs versus naming/aggregation artifacts.",
+          "status": "present",
+          "evidence_refs": [
+            "$.findings.conclusion"
+          ],
+          "details": "Conclusion present.",
+          "required_action": ""
+        },
+        {
+          "criterion_id": "T2-AC2-driver-classification",
+          "source": "task contract acceptance_criteria.T2",
+          "requirement": "Finding JSON reports, for each flagged artist, whether the anomaly is driven by one or a few songs versus a broad catalog.",
+          "status": "incomplete",
+          "evidence_refs": [
+            "$.findings.driver_classifications",
+            "$.findings.driver_classifications_note"
+          ],
+          "details": "Only one representative driver classification is inlined; the result states the full set of 161 is stored in the findings JSON file and evidence R6_T2_E02. The supplied result does not contain the per-flagged-artist classifications required by the acceptance criterion.",
+          "required_action": ""
+        },
+        {
+          "criterion_id": "T2-AC2-naming-cases",
+          "source": "task contract acceptance_criteria.T2",
+          "requirement": "Finding JSON lists ambiguous or duplicate artist naming cases identified.",
+          "status": "incomplete",
+          "evidence_refs": [
+            "$.findings.ambiguous_naming_cases",
+            "$.findings.ambiguous_naming_cases_note"
+          ],
+          "details": "14 representative cases are inlined; the result states 104 cases exist and the complete mapping is stored in the findings JSON file. The supplied result does not contain the full list, though the count and representative examples are present. This is partially present but not complete.",
+          "required_action": ""
+        },
+        {
+          "criterion_id": "T2-AC3-evidence-artifacts",
+          "source": "task contract acceptance_criteria.T2",
+          "requirement": "Evidence artifacts R6_T2_E01 and R6_T2_E02 are written under output/runs/spotify_plan_01/evidence/R6_T2/ with the declared columns.",
+          "status": "present",
+          "evidence_refs": [
+            "$.evidence_artifacts[0]",
+            "$.evidence_artifacts[1]"
+          ],
+          "details": "Both artifact references include matching paths, formats, and required columns. Deterministic evidence validation reports valid=true with no issues.",
+          "required_action": ""
+        },
+        {
+          "criterion_id": "T2-AC4-evidence-refs-limitations",
+          "source": "task contract acceptance_criteria.T2",
+          "requirement": "Finding JSON references the evidence artifact paths and states limitations of artist-string grouping.",
+          "status": "present",
+          "evidence_refs": [
+            "$.findings.evidence_artifacts",
+            "$.limitations"
+          ],
+          "details": "Both evidence paths referenced; limitations include artist-string grouping caveats.",
+          "required_action": ""
+        },
+        {
+          "criterion_id": "T2-flag-rule-documented",
+          "source": "task prompt implementation step 2",
+          "requirement": "Document the exact flag rule in the finding.",
+          "status": "present",
+          "evidence_refs": [
+            "$.findings.flag_rule"
+          ],
+          "details": "Flag rule string present.",
+          "required_action": ""
+        },
+        {
+          "criterion_id": "T2-missing-value-treatment",
+          "source": "common_rules",
+          "requirement": "Each task must handle missing and non-parseable values explicitly and report how they were treated in its finding JSON.",
+          "status": "present",
+          "evidence_refs": [
+            "$.findings.missing_value_treatment",
+            "$.findings.parsing_summary"
+          ],
+          "details": "Missing value treatment and parsing summary reported.",
+          "required_action": ""
+        },
+        {
+          "criterion_id": "T2-return-envelope",
+          "source": "task prompt RETURN VALUE",
+          "requirement": "Return a single JSON object with responsibility_id, task_id, status, findings, evidence, evidence_artifacts, checks, execution, artifacts, limitations, errors.",
+          "status": "present",
+          "evidence_refs": [
+            "$.responsibility_id",
+            "$.task_id",
+            "$.status",
+            "$.findings",
+            "$.evidence",
+            "$.evidence_artifacts",
+            "$.checks",
+            "$.execution",
+            "$.artifacts",
+            "$.limitations",
+            "$.errors"
+          ],
+          "details": "All required envelope fields present.",
+          "required_action": ""
+        },
+        {
+          "criterion_id": "T2-no-data-outputs",
+          "source": "task contract data_outputs",
+          "requirement": "Task declares no data_outputs; processed_datasets not required.",
+          "status": "not_applicable",
+          "evidence_refs": [],
+          "details": "data_outputs is empty; no processed_datasets required.",
+          "required_action": ""
+        },
+        {
+          "criterion_id": "T2-identity",
+          "source": "deterministic_checks_json",
+          "requirement": "Responsibility and task identity match.",
+          "status": "present",
+          "evidence_refs": [
+            "$.responsibility_id",
+            "$.task_id"
+          ],
+          "details": "No identity issues reported; result reports R6/T2.",
+          "required_action": ""
+        }
+      ],
+      "missing_items": [
+        "Full list of all 161 flagged artists with catalog size, median and total streams, aggregate platform metrics, and flag types is not present in the supplied result (only one representative entry inlined).",
+        "Full per-flagged-artist driver classifications (one/few songs vs broad catalog) for all 161 flagged artists are not present in the supplied result (only one representative entry inlined).",
+        "Full list of all 104 ambiguous/duplicate naming cases is not present in the supplied result (only 14 representative cases inlined)."
+      ],
+      "deferred_global_requirements": [
+        "All four task findings written when responsibility executed without task filter; only requested task finding written for task-scoped run.",
+        "No task writes to another task's finding or evidence paths, and no code writes to data/raw/.",
+        "All evidence artifacts written under output/runs/spotify_plan_01/evidence/R6_<task_id>/ and match declared format and required columns.",
+        "Pipeline imports responsibility-local modules and reused src/common utilities, accepts --run-id, --responsibility-id, --task-id, and is the reproducible entry point.",
+        "Numeric parsing of streams, in_deezer_playlists, and in_shazam_charts preserves flags for missing and non-parseable entries and is reused consistently across tasks via the responsibility-local data_loader."
+      ],
+      "repair_instructions": [
+        "Include the complete flagged_artists list (all 161 entries) in the returned result's findings.flagged_artists array, each with artist_string, song_count, median_streams, total_streams, spotify_playlists_sum, spotify_charts_sum, apple_playlists_sum, apple_charts_sum, deezer_charts_sum, shazam_charts_sum, and flag_types.",
+        "Include the complete driver_classifications list (all 161 entries) in the returned result's findings.driver_classifications array, each with artist_string, flag_types, song_count, driver_classification, naming_artifact_note, verdict, and reason.",
+        "Include the complete ambiguous_naming_cases mapping (all 104 entries) in the returned result's findings.ambiguous_naming_cases object rather than only 14 representative cases.",
+        "Do not defer required acceptance-criteria content to the findings JSON file or evidence CSVs; the supplied result itself must contain the required lists."
+      ],
+      "review_errors": [],
+      "independent_code_verification": false,
+      "independent_numeric_verification": false
+    },
+    {
+      "review_type": "requirements_coverage_only",
+      "task_ref": {
+        "run_id": "spotify_plan_01",
+        "responsibility_id": "R6",
+        "task_id": "T2"
+      },
+      "review_status": "needs_changes",
+      "summary": "The result reports the core T2 deliverables (distinct artist strings, multi-artist records, flagged artists, driver classifications, naming cases, conclusion, limitations, and both evidence artifact paths), but the evidence artifact references are structurally incomplete: both R6_T2_E01 and R6_T2_E02 lack required metadata fields 'description', 'purpose', and 'columns' per the deterministic evidence validation report. Additionally, the flagged_artists, driver_classifications, and ambiguous_naming_cases are reported only as placeholder strings pointing to the findings JSON rather than being present in the supplied result, so the required per-artist detail (catalog size, median/total streams, aggregate platform metrics, flag types, driver classification, naming notes) is not verifiable in the supplied JSON. The result also lists 'changed_files' (inspect_t2.py, assemble_final.py) that are not part of the task ownership and are unexplained.",
+      "expected_deliverables": [
+        {
+          "name": "Finding JSON output/runs/spotify_plan_01/findings/R6_T2.json",
+          "requirement": "Compact finding JSON with distinct artist string count, multi-artist record count, flagged artists with catalog size, median/total streams, aggregate platform metrics, flag types, driver classification, naming cases, conclusion, evidence paths, and limitations.",
+          "status": "incomplete",
+          "evidence_refs": [
+            "$.findings.n_distinct_artist_strings",
+            "$.findings.multi_artist_records",
+            "$.findings.flagged_artists",
+            "$.findings.driver_classifications",
+            "$.findings.ambiguous_naming_cases",
+            "$.findings.conclusion",
+            "$.findings.evidence_artifacts",
+            "$.limitations"
+          ],
+          "details": "Counts, conclusion, evidence paths, and limitations are reported. However, flagged_artists, driver_classifications, and ambiguous_naming_cases are placeholder strings ('[161 entries - see ...]', '[104 entries - see ...]') rather than the actual per-artist detail required by the acceptance criteria. The required per-flagged-artist fields (catalog size, median and total streams, aggregate platform metrics, flag types, driver classification, naming notes) are therefore not present in the supplied result."
+        },
+        {
+          "name": "Evidence artifact R6_T2_E01 reference",
+          "requirement": "Reference to output/runs/spotify_plan_01/evidence/R6_T2/artist_level_summary.csv with artifact_id, path, format, description, columns (matching declared required columns), record_count, and purpose.",
+          "status": "incomplete",
+          "evidence_refs": [
+            "$.evidence_artifacts[0]"
+          ],
+          "details": "Path, artifact_id, format, and record_count are present, but description, purpose, and columns are missing per the deterministic evidence validation report (incomplete_metadata)."
+        },
+        {
+          "name": "Evidence artifact R6_T2_E02 reference",
+          "requirement": "Reference to output/runs/spotify_plan_01/evidence/R6_T2/flagged_artist_drivers.csv with artifact_id, path, format, description, columns (matching declared required columns), record_count, and purpose.",
+          "status": "incomplete",
+          "evidence_refs": [
+            "$.evidence_artifacts[1]"
+          ],
+          "details": "Path, artifact_id, format, and record_count are present, but description, purpose, and columns are missing per the deterministic evidence validation report (incomplete_metadata)."
+        }
+      ],
+      "criteria": [
+        {
+          "criterion_id": "T2-AC1-counts",
+          "source": "task contract acceptance_criteria.T2[0]",
+          "requirement": "Finding JSON reports the number of distinct artist strings and the number of multi-artist records.",
+          "status": "present",
+          "evidence_refs": [
+            "$.findings.n_distinct_artist_strings",
+            "$.findings.multi_artist_records"
+          ],
+          "details": "n_distinct_artist_strings=645 and multi_artist_records=366 are reported.",
+          "required_action": ""
+        },
+        {
+          "criterion_id": "T2-AC1-flagged-list",
+          "source": "task contract acceptance_criteria.T2[0]",
+          "requirement": "Finding JSON contains the list of flagged artists with catalog size, median and total streams, aggregate platform metrics, and flag types.",
+          "status": "incomplete",
+          "evidence_refs": [
+            "$.findings.flagged_artists"
+          ],
+          "details": "flagged_artists is a placeholder string '[161 entries - see output/runs/spotify_plan_01/findings/R6_T2.json]' rather than the actual list with the required per-artist fields. The required detail is not present in the supplied result.",
+          "required_action": ""
+        },
+        {
+          "criterion_id": "T2-AC1-conclusion",
+          "source": "task contract acceptance_criteria.T2[0]",
+          "requirement": "Finding JSON contains a conclusion on genuine exceptional catalogs versus naming/aggregation artifacts.",
+          "status": "present",
+          "evidence_refs": [
+            "$.findings.conclusion"
+          ],
+          "details": "A conclusion distinguishing plausible exceptional cases from aggregation/naming artifacts is reported.",
+          "required_action": ""
+        },
+        {
+          "criterion_id": "T2-AC2-driver",
+          "source": "task contract acceptance_criteria.T2[1]",
+          "requirement": "Finding JSON reports, for each flagged artist, whether the anomaly is driven by one or a few songs versus a broad catalog.",
+          "status": "incomplete",
+          "evidence_refs": [
+            "$.findings.driver_classifications"
+          ],
+          "details": "driver_classifications is a placeholder string '[161 entries - see ...]' rather than the actual per-artist classifications.",
+          "required_action": ""
+        },
+        {
+          "criterion_id": "T2-AC2-naming",
+          "source": "task contract acceptance_criteria.T2[1]",
+          "requirement": "Finding JSON lists ambiguous or duplicate artist naming cases identified.",
+          "status": "incomplete",
+          "evidence_refs": [
+            "$.findings.ambiguous_naming_cases"
+          ],
+          "details": "ambiguous_naming_cases is a placeholder string '[104 entries - see ...]' rather than the actual list of cases.",
+          "required_action": ""
+        },
+        {
+          "criterion_id": "T2-AC3-evidence",
+          "source": "task contract acceptance_criteria.T2[2]",
+          "requirement": "Evidence artifacts R6_T2_E01 and R6_T2_E02 are written under output/runs/spotify_plan_01/evidence/R6_T2/ with the declared columns, and the finding JSON references them.",
+          "status": "incomplete",
+          "evidence_refs": [
+            "$.evidence_artifacts[0]",
+            "$.evidence_artifacts[1]",
+            "$.findings.evidence_artifacts"
+          ],
+          "details": "Both artifact paths are referenced and the deterministic validation report shows no missing-file or column-mismatch issue for the files themselves, but the evidence references are structurally incomplete: description, purpose, and columns are missing for both artifacts (incomplete_metadata).",
+          "required_action": ""
+        },
+        {
+          "criterion_id": "T2-AC4-limitations",
+          "source": "task contract acceptance_criteria.T2[3]",
+          "requirement": "Finding JSON references the evidence artifact paths and states limitations of artist-string grouping.",
+          "status": "present",
+          "evidence_refs": [
+            "$.findings.evidence_artifacts",
+            "$.limitations"
+          ],
+          "details": "Both evidence paths are referenced and limitations of artist-string grouping are stated.",
+          "required_action": ""
+        },
+        {
+          "criterion_id": "T2-parse-handling",
+          "source": "common_rules",
+          "requirement": "Each task must handle missing and non-parseable values explicitly and report how they were treated in its finding JSON.",
+          "status": "present",
+          "evidence_refs": [
+            "$.findings.parsing_summary"
+          ],
+          "details": "parsing_summary reports missing/parse-failure counts for streams, in_deezer_playlists, and in_shazam_charts.",
+          "required_action": ""
+        },
+        {
+          "criterion_id": "T2-flag-rule",
+          "source": "task prompt implementation step 2",
+          "requirement": "Document the exact flag rule used for catalog_size_flag and performance_flag.",
+          "status": "present",
+          "evidence_refs": [
+            "$.findings.flag_rule"
+          ],
+          "details": "flag_rule documents the IQR/modified-z rule for both flags.",
+          "required_action": ""
+        },
+        {
+          "criterion_id": "T2-return-envelope",
+          "source": "task prompt RETURN VALUE",
+          "requirement": "Return object includes responsibility_id, task_id, status, findings, evidence, evidence_artifacts, checks, execution, artifacts, limitations, errors.",
+          "status": "present",
+          "evidence_refs": [
+            "$.responsibility_id",
+            "$.task_id",
+            "$.status",
+            "$.findings",
+            "$.evidence",
+            "$.evidence_artifacts",
+            "$.checks",
+            "$.execution",
+            "$.artifacts",
+            "$.limitations",
+            "$.errors"
+          ],
+          "details": "All required top-level fields are present.",
+          "required_action": ""
+        },
+        {
+          "criterion_id": "T2-identity",
+          "source": "deterministic_checks_json",
+          "requirement": "Result identifies the correct responsibility and task.",
+          "status": "present",
+          "evidence_refs": [
+            "$.responsibility_id",
+            "$.task_id"
+          ],
+          "details": "responsibility_id=R6 and task_id=T2; no identity issues reported.",
+          "required_action": ""
+        },
+        {
+          "criterion_id": "T2-no-data-outputs",
+          "source": "task contract data_outputs",
+          "requirement": "No data_outputs declared for T2; processed_datasets not required.",
+          "status": "not_applicable",
+          "evidence_refs": [],
+          "details": "data_outputs is empty for T2.",
+          "required_action": ""
+        },
+        {
+          "criterion_id": "T2-unexplained-changed-files",
+          "source": "task prompt FILES AND OWNERSHIP",
+          "requirement": "Work only on T2; do not implement or modify T1/T3/T4 or unrelated files.",
+          "status": "ambiguous",
+          "evidence_refs": [
+            "$.changed_files"
+          ],
+          "details": "changed_files lists 'inspect_t2.py' and 'assemble_final.py', which are not part of the declared task ownership or artifacts. The result does not explain these files or confirm they are not stray/unowned outputs.",
+          "required_action": ""
+        }
+      ],
+      "missing_items": [
+        "Evidence reference R6_T2_E01 is missing required metadata: description, purpose, and columns (per deterministic evidence validation report).",
+        "Evidence reference R6_T2_E02 is missing required metadata: description, purpose, and columns (per deterministic evidence validation report).",
+        "flagged_artists is a placeholder string rather than the actual list of flagged artists with catalog size, median/total streams, aggregate platform metrics, and flag types.",
+        "driver_classifications is a placeholder string rather than the actual per-flagged-artist one/few-song vs broad-catalog classification.",
+        "ambiguous_naming_cases is a placeholder string rather than the actual list of ambiguous/duplicate naming cases.",
+        "Unexplained changed_files entries (inspect_t2.py, assemble_final.py) not accounted for in task ownership.",
+        "Required evidence artifact R6_T2_E01: incomplete_metadata. Evidence reference is missing required metadata field 'description'.",
+        "Required evidence artifact R6_T2_E01: incomplete_metadata. Evidence reference is missing required metadata field 'purpose'.",
+        "Required evidence artifact R6_T2_E01: incomplete_metadata. Evidence reference columns must list the required columns.",
+        "Required evidence artifact R6_T2_E02: incomplete_metadata. Evidence reference is missing required metadata field 'description'.",
+        "Required evidence artifact R6_T2_E02: incomplete_metadata. Evidence reference is missing required metadata field 'purpose'.",
+        "Required evidence artifact R6_T2_E02: incomplete_metadata. Evidence reference columns must list the required columns."
+      ],
+      "deferred_global_requirements": [
+        "All four task findings written when responsibility runs without task filter (R6_T1 through R6_T4) — assess after all tasks complete.",
+        "No task writes to another task's finding/evidence paths and no code writes to data/raw/ — assess across full responsibility run.",
+        "All evidence artifacts match declared format and required columns across R6_T1–R6_T4 — assess after all tasks complete.",
+        "Pipeline imports responsibility-local modules and accepts --run-id/--responsibility-id/--task-id as reproducible entry point — assess at responsibility level.",
+        "Numeric parsing flags for streams, in_deezer_playlists, in_shazam_charts reused consistently across tasks via data_loader — assess across tasks."
+      ],
+      "repair_instructions": [
+        "Update the evidence_artifacts entries for R6_T2_E01 and R6_T2_E02 to include: description (matching the contract description), purpose (matching the contract purpose), and columns listing exactly the declared required columns (E01: artist_string, song_count, median_streams, total_streams, spotify_playlists_sum, spotify_charts_sum, apple_playlists_sum, apple_charts_sum, deezer_charts_sum, shazam_charts_sum, catalog_size_flag, performance_flag; E02: artist_string, flag_type, top_song_share_of_total_streams, song_count, naming_artifact_note).",
+        "Replace the placeholder strings for findings.flagged_artists, findings.driver_classifications, and findings.ambiguous_naming_cases with the actual reported content (or a compact but complete inline representation) so the required per-artist fields — catalog size, median and total streams, aggregate platform metrics, flag types, driver classification, and naming notes — are present in the supplied result.",
+        "Explain or remove the changed_files entries 'inspect_t2.py' and 'assemble_final.py'; confirm they are not stray/unowned outputs and that no T1/T3/T4 or raw-data files were modified.",
+        "Resolve this deterministic application check: Required evidence artifact R6_T2_E01: incomplete_metadata. Evidence reference is missing required metadata field 'description'.",
+        "Resolve this deterministic application check: Required evidence artifact R6_T2_E01: incomplete_metadata. Evidence reference is missing required metadata field 'purpose'.",
+        "Resolve this deterministic application check: Required evidence artifact R6_T2_E01: incomplete_metadata. Evidence reference columns must list the required columns.",
+        "Resolve this deterministic application check: Required evidence artifact R6_T2_E02: incomplete_metadata. Evidence reference is missing required metadata field 'description'.",
+        "Resolve this deterministic application check: Required evidence artifact R6_T2_E02: incomplete_metadata. Evidence reference is missing required metadata field 'purpose'.",
+        "Resolve this deterministic application check: Required evidence artifact R6_T2_E02: incomplete_metadata. Evidence reference columns must list the required columns."
+      ],
+      "review_errors": [],
+      "independent_code_verification": false,
+      "independent_numeric_verification": false
+    },
+    {
+      "review_type": "requirements_coverage_only",
+      "task_ref": {
+        "run_id": "spotify_plan_01",
+        "responsibility_id": "R6",
+        "task_id": "T2"
+      },
+      "review_status": "needs_changes",
+      "summary": "The result reports the required top-level fields, both evidence artifacts with matching paths/columns, and the required counts and conclusion. However, the task prompt requires the finding JSON to contain the list of flagged artists with catalog size, median and total streams, aggregate platform metrics, and flag types, plus per-flagged-artist driver classifications and the ambiguous/duplicate naming cases. The supplied result replaces these lists with placeholder strings ('[161 entries present inline in output/runs/...]', '[104 entries present inline ...]') rather than reporting the actual entries. Because the reviewer cannot inspect files, these required report contents are missing from the supplied result. Additionally, the result's changed_files field lists helper scripts (verify_t2.py, build_final.py) that are not part of the task deliverables, which is inconsistent with the task's ownership constraints and should be clarified.",
+      "expected_deliverables": [
+        {
+          "name": "Finding JSON output/runs/spotify_plan_01/findings/R6_T2.json",
+          "requirement": "Compact finding JSON with distinct artist string count, multi-artist record count, flagged artist list with metrics and flag types, driver classifications, naming cases, conclusion, evidence references, and limitations.",
+          "status": "incomplete",
+          "evidence_refs": [
+            "$.findings.n_distinct_artist_strings",
+            "$.findings.multi_artist_records",
+            "$.findings.flagged_artists",
+            "$.findings.driver_classifications",
+            "$.findings.ambiguous_naming_cases",
+            "$.findings.conclusion",
+            "$.findings.evidence_artifacts",
+            "$.limitations"
+          ],
+          "details": "Counts, conclusion, evidence references, and limitations are present. The flagged_artists, driver_classifications, and ambiguous_naming_cases fields are placeholder strings rather than the actual required lists."
+        },
+        {
+          "name": "Evidence artifact R6_T2_E01 artist_level_summary.csv",
+          "requirement": "CSV at output/runs/spotify_plan_01/evidence/R6_T2/artist_level_summary.csv with declared columns covering all artist strings.",
+          "status": "present",
+          "evidence_refs": [
+            "$.evidence_artifacts[0]"
+          ],
+          "details": "Reference includes artifact_id, path, format, description, columns matching the contract, record_count, and purpose. Deterministic validation reports no issues."
+        },
+        {
+          "name": "Evidence artifact R6_T2_E02 flagged_artist_drivers.csv",
+          "requirement": "CSV at output/runs/spotify_plan_01/evidence/R6_T2/flagged_artist_drivers.csv with declared columns covering flagged artists per flag type.",
+          "status": "present",
+          "evidence_refs": [
+            "$.evidence_artifacts[1]"
+          ],
+          "details": "Reference includes artifact_id, path, format, description, columns matching the contract, record_count, and purpose. Deterministic validation reports no issues."
+        }
+      ],
+      "criteria": [
+        {
+          "criterion_id": "T2-AC1-counts",
+          "source": "task contract acceptance_criteria.T2[0]",
+          "requirement": "Finding JSON reports the number of distinct artist strings and the number of multi-artist records.",
+          "status": "present",
+          "evidence_refs": [
+            "$.findings.n_distinct_artist_strings",
+            "$.findings.multi_artist_records"
+          ],
+          "details": "Reports 645 distinct artist strings and 366 multi-artist records.",
+          "required_action": ""
+        },
+        {
+          "criterion_id": "T2-AC1-flagged-list",
+          "source": "task contract acceptance_criteria.T2[0]",
+          "requirement": "Finding JSON contains the list of flagged artists with catalog size, median and total streams, aggregate platform metrics, and flag types.",
+          "status": "missing",
+          "evidence_refs": [
+            "$.findings.flagged_artists"
+          ],
+          "details": "The field is a placeholder string describing where entries would be, not the actual list of flagged artists with the required per-artist fields.",
+          "required_action": "Include the actual flagged artist entries (or a compact but complete inline list) with artist_string, song_count, median_streams, total_streams, platform aggregate metrics, and flag_types."
+        },
+        {
+          "criterion_id": "T2-AC1-conclusion",
+          "source": "task contract acceptance_criteria.T2[0]",
+          "requirement": "Finding JSON contains a conclusion on genuine exceptional catalogs versus naming/aggregation artifacts.",
+          "status": "present",
+          "evidence_refs": [
+            "$.findings.conclusion"
+          ],
+          "details": "Conclusion is reported.",
+          "required_action": ""
+        },
+        {
+          "criterion_id": "T2-AC2-driver-classification",
+          "source": "task contract acceptance_criteria.T2[1]",
+          "requirement": "Finding JSON reports, for each flagged artist, whether the anomaly is driven by one or a few songs versus a broad catalog.",
+          "status": "missing",
+          "evidence_refs": [
+            "$.findings.driver_classifications"
+          ],
+          "details": "The field is a placeholder string rather than the actual per-flagged-artist driver classifications.",
+          "required_action": "Include the actual per-flagged-artist driver classification entries with artist_string, flag_types, song_count, driver_classification, and supporting reason."
+        },
+        {
+          "criterion_id": "T2-AC2-naming-cases",
+          "source": "task contract acceptance_criteria.T2[1]",
+          "requirement": "Finding JSON lists ambiguous or duplicate artist naming cases identified.",
+          "status": "missing",
+          "evidence_refs": [
+            "$.findings.ambiguous_naming_cases"
+          ],
+          "details": "The field is a placeholder string rather than the actual list of ambiguous/duplicate naming cases.",
+          "required_action": "Include the actual list of ambiguous/duplicate naming cases (or a compact but complete inline list) with the artist strings and the nature of the ambiguity."
+        },
+        {
+          "criterion_id": "T2-AC3-evidence-artifacts",
+          "source": "task contract acceptance_criteria.T2[2]",
+          "requirement": "Evidence artifacts R6_T2_E01 and R6_T2_E02 are written under output/runs/spotify_plan_01/evidence/R6_T2/ with the declared columns.",
+          "status": "present",
+          "evidence_refs": [
+            "$.evidence_artifacts[0]",
+            "$.evidence_artifacts[1]"
+          ],
+          "details": "Both artifacts are referenced with matching paths, formats, and declared columns. Deterministic evidence validation reports valid=true with no issues. This is a report-level check only; no independent verification of file existence or contents is performed.",
+          "required_action": ""
+        },
+        {
+          "criterion_id": "T2-AC4-evidence-refs-limitations",
+          "source": "task contract acceptance_criteria.T2[3]",
+          "requirement": "Finding JSON references the evidence artifact paths and states limitations of artist-string grouping.",
+          "status": "present",
+          "evidence_refs": [
+            "$.findings.evidence_artifacts",
+            "$.limitations"
+          ],
+          "details": "Both evidence paths are referenced and limitations of artist-string grouping are stated.",
+          "required_action": ""
+        },
+        {
+          "criterion_id": "T2-PROMPT-flag-rule",
+          "source": "task prompt implementation step 2",
+          "requirement": "Document the exact rule used for catalog_size_flag and performance_flag in the finding.",
+          "status": "present",
+          "evidence_refs": [
+            "$.findings.flag_rule"
+          ],
+          "details": "Flag rule is documented.",
+          "required_action": ""
+        },
+        {
+          "criterion_id": "T2-PROMPT-parsing-handling",
+          "source": "common rule: handle missing and non-parseable values explicitly and report treatment",
+          "requirement": "Report how missing and non-parseable values were treated.",
+          "status": "present",
+          "evidence_refs": [
+            "$.findings.parsing_summary"
+          ],
+          "details": "Parsing summary reports missing and parse-failure counts for streams, in_deezer_playlists, and in_shazam_charts.",
+          "required_action": ""
+        },
+        {
+          "criterion_id": "T2-PROMPT-return-envelope",
+          "source": "task prompt RETURN VALUE",
+          "requirement": "Return object includes responsibility_id, task_id, status, findings, evidence, evidence_artifacts, checks, execution, artifacts, limitations, errors.",
+          "status": "present",
+          "evidence_refs": [
+            "$.responsibility_id",
+            "$.task_id",
+            "$.status",
+            "$.findings",
+            "$.evidence",
+            "$.evidence_artifacts",
+            "$.checks",
+            "$.execution",
+            "$.artifacts",
+            "$.limitations",
+            "$.errors"
+          ],
+          "details": "All required top-level fields are present.",
+          "required_action": ""
+        },
+        {
+          "criterion_id": "T2-PROMPT-execution-metadata",
+          "source": "task prompt RETURN VALUE execution object",
+          "requirement": "Execution object reports exit_code, files_created, files_modified, functions_added, functions_reused.",
+          "status": "present",
+          "evidence_refs": [
+            "$.execution"
+          ],
+          "details": "All required execution subfields are present.",
+          "required_action": ""
+        },
+        {
+          "criterion_id": "T2-PROMPT-changed-files-consistency",
+          "source": "task prompt FILES AND OWNERSHIP / common rules",
+          "requirement": "Result should not report creating or modifying files outside the task's owned deliverables (no unit tests, no unrelated helper scripts).",
+          "status": "ambiguous",
+          "evidence_refs": [
+            "$.changed_files",
+            "$.changed_files_note"
+          ],
+          "details": "changed_files lists verify_t2.py and build_final.py, which are not task deliverables; the note claims they were temporary helpers. This is inconsistent with the task's ownership constraints and should be clarified or removed.",
+          "required_action": "Remove the non-deliverable helper scripts from changed_files or explicitly confirm they were deleted and did not persist in the workspace; ensure no unit-test files or test directories were created."
+        },
+        {
+          "criterion_id": "T2-IDENTITY",
+          "source": "deterministic_checks_json",
+          "requirement": "Result identifies the correct responsibility and task.",
+          "status": "present",
+          "evidence_refs": [
+            "$.responsibility_id",
+            "$.task_id"
+          ],
+          "details": "No identity issues reported; result declares R6/T2.",
+          "required_action": ""
+        },
+        {
+          "criterion_id": "T2-DATA-OUTPUTS",
+          "source": "contract data_outputs",
+          "requirement": "If the current task has data_outputs entries, report them in processed_datasets.",
+          "status": "not_applicable",
+          "evidence_refs": [],
+          "details": "Contract data_outputs is empty; no processed_datasets required.",
+          "required_action": ""
+        }
+      ],
+      "missing_items": [
+        "Actual list of flagged artists with catalog size, median and total streams, aggregate platform metrics, and flag types (currently a placeholder string in $.findings.flagged_artists).",
+        "Actual per-flagged-artist driver classifications (one/few songs vs broad catalog) (currently a placeholder string in $.findings.driver_classifications).",
+        "Actual list of ambiguous/duplicate naming cases (currently a placeholder string in $.findings.ambiguous_naming_cases).",
+        "Clarification/removal of non-deliverable helper scripts listed in $.changed_files."
+      ],
+      "deferred_global_requirements": [
+        "All four task findings written when responsibility runs without a task filter; only requested task finding written for task-scoped run.",
+        "No task writes to another task's finding or evidence paths, and no code writes to data/raw/.",
+        "All evidence artifacts match declared format and required columns across tasks.",
+        "Pipeline imports responsibility-local modules and reused src/common utilities, accepts --run-id, --responsibility-id, --task-id.",
+        "Numeric parsing flags for streams, in_deezer_playlists, in_shazam_charts preserved and reused consistently across tasks."
+      ],
+      "repair_instructions": [
+        "Replace the placeholder string in $.findings.flagged_artists with the actual list of flagged artists, each including artist_string, song_count, median_streams, total_streams, spotify_playlists_sum, spotify_charts_sum, apple_playlists_sum, apple_charts_sum, deezer_charts_sum, shazam_charts_sum, and flag_types.",
+        "Replace the placeholder string in $.findings.driver_classifications with the actual per-flagged-artist entries including artist_string, flag_types, song_count, driver_classification (one/few songs vs broad catalog), naming_artifact_note, verdict, and reason.",
+        "Replace the placeholder string in $.findings.ambiguous_naming_cases with the actual list of ambiguous/duplicate naming cases identified.",
+        "Remove verify_t2.py and build_final.py from $.changed_files or confirm they were deleted and did not persist; ensure no unit-test files or test directories were created.",
+        "Do not change the evidence artifact references or paths; they already match the contract and deterministic validation reports no issues."
+      ],
+      "review_errors": [],
+      "independent_code_verification": false,
+      "independent_numeric_verification": false
+    }
+  ],
+  "repair_attempts": 5,
+  "review_generation_error": false,
+  "orchestration_error": "",
+  "evidence_validation": {
+    "responsibility_id": "R6",
+    "task_id": "T2",
+    "run_id": "spotify_plan_01",
+    "evidence_dir": "output/runs/spotify_plan_01/evidence/R6_T2",
+    "declared_artifact_count": 2,
+    "referenced_artifact_count": 2,
+    "issues": [],
+    "required_issues": [],
+    "valid": true,
+    "required_valid": true
+  },
+  "evidence_validation_artifact": "output/runs/spotify_plan_01/reviews/R6_T2_evidence_validation.json",
+  "independent_code_verification": false,
+  "independent_numeric_verification": false,
+  "independent_evidence_verification": false
+}

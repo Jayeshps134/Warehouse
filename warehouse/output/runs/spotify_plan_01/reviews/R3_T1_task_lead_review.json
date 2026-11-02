@@ -1,0 +1,994 @@
+{
+  "task_ref": {
+    "run_id": "spotify_plan_01",
+    "responsibility_id": "R3",
+    "task_id": "T1"
+  },
+  "prompt_source": "cto_generated",
+  "prompt_artifact": ".agent/prompts/spotify_plan_01/R3_T1.txt",
+  "ready_to_proceed": true,
+  "final_review": {
+    "review_type": "requirements_coverage_only",
+    "task_ref": {
+      "run_id": "spotify_plan_01",
+      "responsibility_id": "R3",
+      "task_id": "T1"
+    },
+    "review_status": "coverage_complete",
+    "summary": "The T1 result reports all required deliverables: 80 audio-feature × outcome association rows (10 features × 8 outcomes) with method, effect_size, ci_low, ci_high, n, and multiple_comparison_flag; explicit missingness counts and percentages for key (95, 9.97%) and in_shazam_charts (50, 5.25%) with effect-on-estimates statements; stated consistency thresholds and a consistent-vs-weak classification; numeric conversion reporting for the required string-coded fields; observational limitations and no causal language; and both declared evidence artifacts (R3_T1_E01 CSV with required columns, R3_T1_E02 PNG) with matching paths/formats. Deterministic pre-checks and evidence validation report no identity or artifact issues. No missing, incomplete, ambiguous, or conflicting items were found for T1 scope.",
+    "expected_deliverables": [
+      {
+        "name": "T1 findings JSON (output/runs/spotify_plan_01/findings/R3_T1.json)",
+        "requirement": "Findings JSON containing association results for every audio feature against streams and each platform outcome with effect size, uncertainty interval, sample size, and multiple-comparison flag per pair; missingness counts/percentages and effects; consistency threshold and classification; conversion counts; observational limitations.",
+        "status": "present",
+        "evidence_refs": [
+          "$.findings.association_results",
+          "$.findings.association_results_count",
+          "$.findings.missingness",
+          "$.findings.consistency_summary",
+          "$.findings.numeric_conversion",
+          "$.limitations",
+          "$.artifacts"
+        ],
+        "details": "80 rows reported covering 10 features × 8 outcomes; each row includes method, effect_size, ci_low, ci_high, n, multiple_comparison_flag. Missingness, consistency thresholds, conversion reports, and limitations are present."
+      },
+      {
+        "name": "R3_T1_E01 evidence CSV",
+        "requirement": "output/runs/spotify_plan_01/evidence/R3_T1/audio_feature_outcome_associations.csv with required columns feature, outcome, method, effect_size, ci_low, ci_high, n, multiple_comparison_flag and full coverage.",
+        "status": "present",
+        "evidence_refs": [
+          "$.evidence_artifacts[0]",
+          "$.evidence[1]"
+        ],
+        "details": "Reference declares artifact_id R3_T1_E01, matching path and format, required columns, and record_count 80. Deterministic evidence validation reports no issues."
+      },
+      {
+        "name": "R3_T1_E02 evidence heatmap PNG",
+        "requirement": "output/runs/spotify_plan_01/evidence/R3_T1/audio_feature_association_heatmap.png (format png) visualizing consistency across outcomes.",
+        "status": "present",
+        "evidence_refs": [
+          "$.evidence_artifacts[1]",
+          "$.artifacts"
+        ],
+        "details": "Reference declares artifact_id R3_T1_E02, matching path and format, with description and purpose. Deterministic evidence validation reports no issues."
+      }
+    ],
+    "criteria": [
+      {
+        "criterion_id": "T1-AC1",
+        "source": "task contract acceptance_criteria.T1",
+        "requirement": "Running pipeline.py with --task-id T1 writes findings JSON containing association results for every audio feature listed against streams and each platform outcome, with effect size, uncertainty interval, sample size, and multiple-comparison flag per pair.",
+        "status": "present",
+        "evidence_refs": [
+          "$.findings.association_results",
+          "$.findings.association_results_count",
+          "$.findings.audio_features",
+          "$.findings.outcomes",
+          "$.checks[0]",
+          "$.checks[1]"
+        ],
+        "details": "80 rows reported (10 features × 8 outcomes); each row includes method, effect_size, ci_low, ci_high, n, multiple_comparison_flag. Feature and outcome lists match the task prompt.",
+        "required_action": ""
+      },
+      {
+        "criterion_id": "T1-AC2",
+        "source": "task contract acceptance_criteria.T1",
+        "requirement": "The T1 finding explicitly reports the count and percentage of missing key and in_shazam_charts values used in the analysis and notes their effect on association estimates.",
+        "status": "present",
+        "evidence_refs": [
+          "$.findings.missingness.key",
+          "$.findings.missingness.in_shazam_charts"
+        ],
+        "details": "key: missing_count 95, missing_share 0.099685, effect_on_estimates statement; in_shazam_charts: missing_count 50, missing_share 0.052466, effect_on_estimates statement.",
+        "required_action": ""
+      },
+      {
+        "criterion_id": "T1-AC3",
+        "source": "task contract acceptance_criteria.T1",
+        "requirement": "The T1 finding distinguishes non-trivial consistent associations from weak or noise-like ones using a stated threshold and cross-outcome consistency check.",
+        "status": "present",
+        "evidence_refs": [
+          "$.findings.consistency_summary.thresholds",
+          "$.findings.consistency_summary.consistent_nontrivial_features",
+          "$.findings.consistency_summary.weak_or_noise_like_features"
+        ],
+        "details": "Thresholds stated (nontrivial_abs_effect 0.1, consistency_min_outcomes 3, consistency_same_sign_share 0.75, fdr_alpha 0.05); consistent_nontrivial_features and weak_or_noise_like_features lists provided.",
+        "required_action": ""
+      },
+      {
+        "criterion_id": "T1-AC4",
+        "source": "task contract acceptance_criteria.T1",
+        "requirement": "The T1 evidence CSV lists every audio-feature × outcome association row with columns feature, outcome, method, effect_size, ci_low, ci_high, n, multiple_comparison_flag.",
+        "status": "present",
+        "evidence_refs": [
+          "$.evidence_artifacts[0].columns",
+          "$.evidence_artifacts[0].record_count",
+          "$.checks[3]"
+        ],
+        "details": "Reference declares all required columns and record_count 80; deterministic evidence validation reports no issues.",
+        "required_action": ""
+      },
+      {
+        "criterion_id": "T1-AC5",
+        "source": "task contract acceptance_criteria.T1",
+        "requirement": "Numeric-coded string fields (streams, in_deezer_playlists, in_shazam_charts) are converted to numeric before association analysis, and conversion counts are reported in the finding.",
+        "status": "present",
+        "evidence_refs": [
+          "$.findings.numeric_conversion.coerced_fields",
+          "$.findings.numeric_conversion.total_failures",
+          "$.findings.numeric_conversion.conversion_reports_count",
+          "$.checks[7]"
+        ],
+        "details": "coerced_fields includes streams, in_deezer_playlists, in_shazam_charts plus other platform indicators; total_failures and conversion_reports_count (8) reported. Per-column conversion reports are claimed via checks; the finding reports aggregate conversion metadata.",
+        "required_action": ""
+      },
+      {
+        "criterion_id": "T1-AC6",
+        "source": "task contract acceptance_criteria.T1",
+        "requirement": "Findings avoid causal language and explicitly note observational limitations.",
+        "status": "present",
+        "evidence_refs": [
+          "$.findings.note",
+          "$.limitations"
+        ],
+        "details": "findings.note states 'Observational associations only; no causal claims.' Limitations list observational nature and pairwise-complete deletion bias.",
+        "required_action": ""
+      },
+      {
+        "criterion_id": "T1-EV1",
+        "source": "task contract evidence_artifacts.T1",
+        "requirement": "R3_T1_E01 CSV declared at output/runs/spotify_plan_01/evidence/R3_T1/audio_feature_outcome_associations.csv with required columns.",
+        "status": "present",
+        "evidence_refs": [
+          "$.evidence_artifacts[0]"
+        ],
+        "details": "Path, format, columns, and record_count match contract declaration; deterministic evidence validation reports no issues.",
+        "required_action": ""
+      },
+      {
+        "criterion_id": "T1-EV2",
+        "source": "task contract evidence_artifacts.T1",
+        "requirement": "R3_T1_E02 PNG declared at output/runs/spotify_plan_01/evidence/R3_T1/audio_feature_association_heatmap.png.",
+        "status": "present",
+        "evidence_refs": [
+          "$.evidence_artifacts[1]"
+        ],
+        "details": "Path and format match contract declaration; deterministic evidence validation reports no issues.",
+        "required_action": ""
+      },
+      {
+        "criterion_id": "T1-OWN",
+        "source": "task contract task_ownership.T1",
+        "requirement": "T1 implements screen_audio_features_vs_popularity, summarize_audio_feature_association_consistency, run_audio_feature_associations in audio_feature_associations.py and does not implement T2/T3/T4 logic.",
+        "status": "present",
+        "evidence_refs": [
+          "$.execution.functions_added",
+          "$.execution.files_created"
+        ],
+        "details": "functions_added lists the three T1 functions; files_created lists the responsibility scaffolding and T1 module. No T2/T3/T4 module creation is claimed.",
+        "required_action": ""
+      },
+      {
+        "criterion_id": "T1-PIPE",
+        "source": "task prompt / contract code_structure.pipeline",
+        "requirement": "pipeline.py accepts --run-id, --responsibility-id, --task-id and dispatches to T1, writing findings and evidence under output/runs/spotify_plan_01/.",
+        "status": "present",
+        "evidence_refs": [
+          "$.execution.files_created",
+          "$.checks[0]",
+          "$.artifacts"
+        ],
+        "details": "pipeline.py created; check reports exit 0 for --task-id T1; artifacts list findings and evidence paths under output/runs/spotify_plan_01/.",
+        "required_action": ""
+      },
+      {
+        "criterion_id": "T1-RET",
+        "source": "task prompt RETURN FORMAT",
+        "requirement": "Return strict JSON with responsibility_id, task_id, status, findings, evidence, evidence_artifacts, checks, execution, artifacts, limitations, errors.",
+        "status": "present",
+        "evidence_refs": [
+          "$.responsibility_id",
+          "$.task_id",
+          "$.status",
+          "$.findings",
+          "$.evidence",
+          "$.evidence_artifacts",
+          "$.checks",
+          "$.execution",
+          "$.artifacts",
+          "$.limitations",
+          "$.errors"
+        ],
+        "details": "All required top-level fields are present.",
+        "required_action": ""
+      },
+      {
+        "criterion_id": "T1-DATAOUT",
+        "source": "task contract data_outputs",
+        "requirement": "If data_outputs has entries for T1, require processed_datasets reporting.",
+        "status": "not_applicable",
+        "evidence_refs": [],
+        "details": "Contract data_outputs is empty; no processed_datasets requirement applies.",
+        "required_action": ""
+      },
+      {
+        "criterion_id": "T1-IDENT",
+        "source": "deterministic_checks_json",
+        "requirement": "No responsibility_id or task_id mismatch.",
+        "status": "present",
+        "evidence_refs": [
+          "$.responsibility_id",
+          "$.task_id"
+        ],
+        "details": "Result reports R3/T1; deterministic identity_issues is empty.",
+        "required_action": ""
+      }
+    ],
+    "missing_items": [],
+    "deferred_global_requirements": [
+      "All four task findings (R3_T1 through R3_T4) written when pipeline.py is run for each task, and a full responsibility run produces all four.",
+      "No task writes to another task's finding or evidence path, and no code modifies files under data/raw/.",
+      "Numeric-coded string fields converted to numeric before association analysis and conversion counts reported in each relevant task finding (T1 portion reported; T2-T4 portions deferred).",
+      "Every declared evidence artifact exists at its declared path with declared format and required columns after the corresponding task run (T1 portion validated by deterministic report; T2-T4 deferred).",
+      "Findings avoid causal language and explicitly note observational limitations (T1 portion present; T2-T4 deferred)."
+    ],
+    "repair_instructions": [],
+    "review_errors": [],
+    "independent_code_verification": false,
+    "independent_numeric_verification": false
+  },
+  "review_history": [
+    {
+      "review_type": "requirements_coverage_only",
+      "task_ref": {
+        "run_id": "spotify_plan_01",
+        "responsibility_id": "R3",
+        "task_id": "T1"
+      },
+      "review_status": "needs_changes",
+      "summary": "The result reports the required high-level counts (80 pairs, missingness for key and in_shazam_charts, conversion failures, consistency classification) and claims both evidence artifacts were created. However, the evidence_artifacts array contains bare strings rather than structured references, so the deterministic validator reports both required artifacts (R3_T1_E01, R3_T1_E02) as missing_reference. The findings JSON also does not contain per-pair association results (effect size, CI, n, flag) inline, and the missingness section does not explicitly state the effect on association estimates. These are report-completeness gaps requiring targeted repair.",
+      "expected_deliverables": [
+        {
+          "name": "Findings JSON at output/runs/spotify_plan_01/findings/R3_T1.json",
+          "requirement": "Compact findings JSON with per-pair association results, missingness counts/percentages and their effect, consistency classification with stated threshold, conversion counts, and evidence artifact references.",
+          "status": "incomplete",
+          "evidence_refs": [
+            "$.findings",
+            "$.evidence[0].path"
+          ],
+          "details": "Reported as created and referenced via $.evidence[0].path, but the supplied result does not include per-pair association rows (effect_size, ci_low, ci_high, n, multiple_comparison_flag) inline, and the missingness section lacks an explicit statement of effect on association estimates."
+        },
+        {
+          "name": "Evidence artifact R3_T1_E01 (audio_feature_outcome_associations.csv)",
+          "requirement": "CSV with columns feature, outcome, method, effect_size, ci_low, ci_high, n, multiple_comparison_flag covering all audio features × outcomes.",
+          "status": "incomplete",
+          "evidence_refs": [
+            "$.evidence_artifacts[0]",
+            "$.evidence[1].path",
+            "$.artifacts[1]"
+          ],
+          "details": "Path is mentioned in $.evidence and $.artifacts, but $.evidence_artifacts entries are bare strings, so the deterministic validator reports missing_reference for R3_T1_E01. No structured reference with artifact_id, path, format, columns, record_count, and purpose is present."
+        },
+        {
+          "name": "Evidence artifact R3_T1_E02 (audio_feature_association_heatmap.png)",
+          "requirement": "PNG heatmap of audio-feature × outcome effect sizes.",
+          "status": "incomplete",
+          "evidence_refs": [
+            "$.evidence_artifacts[1]",
+            "$.artifacts[2]"
+          ],
+          "details": "Path is mentioned in $.evidence_artifacts and $.artifacts, but as a bare string, so the deterministic validator reports missing_reference for R3_T1_E02. No structured reference with artifact_id, path, format, description, and purpose is present."
+        }
+      ],
+      "criteria": [
+        {
+          "criterion_id": "T1-AC1",
+          "source": "task contract acceptance_criteria.T1",
+          "requirement": "Findings JSON contains association results for every audio feature against streams and each platform outcome, with effect size, uncertainty interval, sample size, and multiple-comparison flag per pair.",
+          "status": "incomplete",
+          "evidence_refs": [
+            "$.findings.association_pairs_total",
+            "$.findings.audio_features",
+            "$.findings.outcomes",
+            "$.checks[1]"
+          ],
+          "details": "The result reports 80 pairs and lists features/outcomes, and a self-check claims per-pair fields are present, but the supplied findings object does not include the per-pair rows (effect_size, ci_low, ci_high, n, multiple_comparison_flag). The per-pair detail is only claimed to be in the evidence CSV.",
+          "required_action": "Include per-pair association results in the findings JSON (or a clearly referenced compact table within findings) with effect_size, ci_low, ci_high, n, and multiple_comparison_flag for each of the 80 feature×outcome pairs."
+        },
+        {
+          "criterion_id": "T1-AC2",
+          "source": "task contract acceptance_criteria.T1",
+          "requirement": "The T1 finding explicitly reports count and percentage of missing key and in_shazam_charts values used in the analysis and notes their effect on association estimates.",
+          "status": "incomplete",
+          "evidence_refs": [
+            "$.findings.missingness.key",
+            "$.findings.missingness.in_shazam_charts",
+            "$.limitations[1]"
+          ],
+          "details": "Counts and percentages are reported (key 95 / 0.099685; in_shazam_charts 50 / 0.052466). The effect on association estimates is only mentioned generically in limitations ('may bias estimates if missingness is non-random'); the findings section does not explicitly state the effect on association estimates as required.",
+          "required_action": "Add an explicit statement in findings.missingness (or an adjacent field) describing how missing key and in_shazam_charts values affect the association estimates (e.g., pairwise-complete deletion, reduced n, potential bias)."
+        },
+        {
+          "criterion_id": "T1-AC3",
+          "source": "task contract acceptance_criteria.T1",
+          "requirement": "The T1 finding distinguishes non-trivial consistent associations from weak/noise-like ones using a stated threshold and cross-outcome consistency check.",
+          "status": "incomplete",
+          "evidence_refs": [
+            "$.findings.consistency_summary"
+          ],
+          "details": "Consistency classification is reported (consistent_nontrivial_features, weak_or_noise_like_features), but the stated threshold and the cross-outcome consistency check definition are not present in the supplied findings.",
+          "required_action": "Add the numeric non-trivial threshold and a description of the cross-outcome consistency check used to classify features."
+        },
+        {
+          "criterion_id": "T1-AC4",
+          "source": "task contract acceptance_criteria.T1",
+          "requirement": "The T1 evidence CSV lists every audio-feature × outcome association row with columns feature, outcome, method, effect_size, ci_low, ci_high, n, multiple_comparison_flag.",
+          "status": "incomplete",
+          "evidence_refs": [
+            "$.evidence[1].path",
+            "$.checks[3]",
+            "$.evidence_artifacts[0]"
+          ],
+          "details": "The result claims the CSV has 80 rows and all required columns, but the evidence_artifacts entry is a bare string and the deterministic validator reports missing_reference for R3_T1_E01. No structured reference with artifact_id, path, format, columns, record_count, and purpose is present.",
+          "required_action": "Provide a structured evidence_artifacts entry for R3_T1_E01 with artifact_id, path, format, description, columns (including the eight required columns), record_count, and purpose."
+        },
+        {
+          "criterion_id": "T1-AC5",
+          "source": "task contract acceptance_criteria.T1",
+          "requirement": "Numeric-coded string fields (streams, in_deezer_playlists, in_shazam_charts) are converted to numeric before association analysis, and conversion counts are reported in the finding.",
+          "status": "incomplete",
+          "evidence_refs": [
+            "$.findings.numeric_conversion.total_failures",
+            "$.checks[6]"
+          ],
+          "details": "Only total_failures=1 is reported. Per-column converted_count and conversion-failure counts for streams, in_deezer_playlists, and in_shazam_charts are not present in the supplied findings.",
+          "required_action": "Report per-column conversion counts (converted_count and failure count) for streams, in_deezer_playlists, in_shazam_charts, and other platform indicators in findings.numeric_conversion."
+        },
+        {
+          "criterion_id": "T1-AC6",
+          "source": "task contract acceptance_criteria.T1",
+          "requirement": "Findings avoid causal language and explicitly note observational limitations.",
+          "status": "present",
+          "evidence_refs": [
+            "$.findings.note",
+            "$.limitations[0]"
+          ],
+          "details": "Findings note states 'Observational associations only; no causal claims' and limitations[0] states associations are observational.",
+          "required_action": ""
+        },
+        {
+          "criterion_id": "T1-EV01",
+          "source": "task contract evidence_artifacts.T1",
+          "requirement": "R3_T1_E01 CSV artifact is referenced with artifact_id, path, format, description, columns, record_count, and purpose matching the contract declaration.",
+          "status": "missing",
+          "evidence_refs": [
+            "$.evidence_artifacts[0]",
+            "$.evidence[1].path"
+          ],
+          "details": "Deterministic validator reports missing_reference for R3_T1_E01 because $.evidence_artifacts entries are bare strings, not JSON objects.",
+          "required_action": "Replace the bare string with a structured object: {artifact_id: 'R3_T1_E01', path: 'output/runs/spotify_plan_01/evidence/R3_T1/audio_feature_outcome_associations.csv', format: 'csv', description: ..., columns: ['feature','outcome','method','effect_size','ci_low','ci_high','n','multiple_comparison_flag'], record_count: 80, purpose: ...}."
+        },
+        {
+          "criterion_id": "T1-EV02",
+          "source": "task contract evidence_artifacts.T1",
+          "requirement": "R3_T1_E02 PNG artifact is referenced with artifact_id, path, format, description, and purpose matching the contract declaration.",
+          "status": "missing",
+          "evidence_refs": [
+            "$.evidence_artifacts[1]",
+            "$.artifacts[2]"
+          ],
+          "details": "Deterministic validator reports missing_reference for R3_T1_E02 because $.evidence_artifacts entries are bare strings, not JSON objects.",
+          "required_action": "Replace the bare string with a structured object: {artifact_id: 'R3_T1_E02', path: 'output/runs/spotify_plan_01/evidence/R3_T1/audio_feature_association_heatmap.png', format: 'png', description: ..., purpose: ...}."
+        },
+        {
+          "criterion_id": "T1-OWN",
+          "source": "task contract task_ownership.T1",
+          "requirement": "T1 implements screen_audio_features_vs_popularity, summarize_audio_feature_association_consistency, and run_audio_feature_associations in audio_feature_associations.py, plus required scaffolding (__init__.py, data_loader.py, association_metrics.py, pipeline.py).",
+          "status": "present",
+          "evidence_refs": [
+            "$.execution.functions_added",
+            "$.execution.files_created"
+          ],
+          "details": "Functions and scaffolding files are reported as created/added. This is a report claim, not independent verification.",
+          "required_action": ""
+        },
+        {
+          "criterion_id": "T1-PIPE",
+          "source": "task prompt / contract pipeline requirement",
+          "requirement": "pipeline.py accepts --run-id, --responsibility-id, --task-id and dispatches T1 to write findings and evidence at declared paths.",
+          "status": "present",
+          "evidence_refs": [
+            "$.checks[0]",
+            "$.execution.exit_code"
+          ],
+          "details": "Reported exit_code 0 and a self-check claiming pipeline dispatch succeeded. This is a self-reported check, not independent verification.",
+          "required_action": ""
+        },
+        {
+          "criterion_id": "T1-RAW",
+          "source": "common_rules / global_acceptance_criteria",
+          "requirement": "No modification of files under data/raw/.",
+          "status": "present",
+          "evidence_refs": [
+            "$.execution.files_modified",
+            "$.changed_files"
+          ],
+          "details": "No data/raw/ paths appear in files_modified or changed_files. Note: changed_files includes verify_t1.py, which is a test-like file; the task prompt prohibits creating unit-test files. This is a scope concern but not a raw-data modification.",
+          "required_action": ""
+        },
+        {
+          "criterion_id": "T1-NOTEST",
+          "source": "task prompt / common_rules",
+          "requirement": "Do not create unit-test files or test directories; do not invoke test frameworks.",
+          "status": "conflict",
+          "evidence_refs": [
+            "$.changed_files"
+          ],
+          "details": "changed_files includes 'verify_t1.py', which appears to be a test/verification script. The task prompt explicitly prohibits creating unit-test files. This is a reported contradiction with the constraint.",
+          "required_action": "Remove verify_t1.py from the workspace and from changed_files, or clarify that it is not a test file and justify its presence; the task prompt prohibits test files."
+        },
+        {
+          "criterion_id": "T1-DATAOUT",
+          "source": "contract data_outputs",
+          "requirement": "If data_outputs has entries for T1, require processed_datasets reporting.",
+          "status": "not_applicable",
+          "evidence_refs": [],
+          "details": "Contract data_outputs is empty; no processed_datasets requirement applies.",
+          "required_action": ""
+        }
+      ],
+      "missing_items": [
+        "Structured evidence_artifacts entries (JSON objects) for R3_T1_E01 and R3_T1_E02; current entries are bare strings and the deterministic validator reports missing_reference for both.",
+        "Per-pair association results (effect_size, ci_low, ci_high, n, multiple_comparison_flag) inline in the findings JSON for all 80 feature×outcome pairs.",
+        "Explicit statement in findings of how missing key and in_shazam_charts values affect association estimates.",
+        "Stated non-trivial threshold and cross-outcome consistency check definition in findings.consistency_summary.",
+        "Per-column numeric conversion counts (converted_count and failures) for streams, in_deezer_playlists, in_shazam_charts, and other platform indicators.",
+        "Resolution of verify_t1.py appearing in changed_files despite the prohibition on test files.",
+        "Required evidence artifact <unknown>: invalid_reference. Each evidence_artifacts entry must be a JSON object.",
+        "Required evidence artifact R3_T1_E01: missing_reference. The finding does not reference the evidence artifact declared by the responsibility contract.",
+        "Required evidence artifact R3_T1_E02: missing_reference. The finding does not reference the evidence artifact declared by the responsibility contract."
+      ],
+      "deferred_global_requirements": [
+        "All four task findings (R3_T1 through R3_T4) written when pipeline.py is run for each task — deferred until all tasks complete.",
+        "No task writes to another task's finding or evidence path — deferred to full responsibility run.",
+        "Every declared evidence artifact exists at its declared path with declared format and required columns after the corresponding task run — deferred to full responsibility run; current T1 deterministic validation already flags missing references."
+      ],
+      "repair_instructions": [
+        "Replace $.evidence_artifacts with structured JSON objects. For R3_T1_E01 include artifact_id, path 'output/runs/spotify_plan_01/evidence/R3_T1/audio_feature_outcome_associations.csv', format 'csv', description, columns ['feature','outcome','method','effect_size','ci_low','ci_high','n','multiple_comparison_flag'], record_count 80, and purpose. For R3_T1_E02 include artifact_id, path 'output/runs/spotify_plan_01/evidence/R3_T1/audio_feature_association_heatmap.png', format 'png', description, and purpose.",
+        "Add per-pair association results to the findings JSON (or a compact embedded table) covering all 80 feature×outcome pairs with effect_size, ci_low, ci_high, n, and multiple_comparison_flag.",
+        "In findings.missingness, add an explicit statement of how missing key (95, 9.97%) and in_shazam_charts (50, 5.25%) values affect association estimates (pairwise-complete deletion, reduced n, potential bias).",
+        "In findings.consistency_summary, state the numeric non-trivial threshold and describe the cross-outcome consistency check used.",
+        "Expand findings.numeric_conversion to report per-column converted_count and failure counts for streams, in_deezer_playlists, in_shazam_charts, and other platform indicators, not just total_failures.",
+        "Remove verify_t1.py from the workspace and from changed_files, or justify that it is not a test file; the task prompt prohibits creating unit-test files.",
+        "Resolve this deterministic application check: Required evidence artifact <unknown>: invalid_reference. Each evidence_artifacts entry must be a JSON object.",
+        "Resolve this deterministic application check: Required evidence artifact R3_T1_E01: missing_reference. The finding does not reference the evidence artifact declared by the responsibility contract.",
+        "Resolve this deterministic application check: Required evidence artifact R3_T1_E02: missing_reference. The finding does not reference the evidence artifact declared by the responsibility contract."
+      ],
+      "review_errors": [],
+      "independent_code_verification": false,
+      "independent_numeric_verification": false
+    },
+    {
+      "review_type": "requirements_coverage_only",
+      "task_ref": {
+        "run_id": "spotify_plan_01",
+        "responsibility_id": "R3",
+        "task_id": "T1"
+      },
+      "review_status": "needs_changes",
+      "summary": "The result reports most T1 deliverables: 80 feature×outcome association pairs, missingness counts/percentages for key and in_shazam_charts with effect statements, stated consistency thresholds, conversion counts, both declared evidence artifacts with required columns, and observational limitations. However, the result does not actually include the per-pair association rows in the supplied JSON; it only points to $.association_results inside the findings file, which is not present in the supplied result. The acceptance criterion requires the findings JSON to contain association results for every pair with effect size, CI, n, and multiple-comparison flag. Because the supplied result lacks those rows, the coverage is incomplete and needs a targeted repair to include the association_results array (or equivalent) in the returned findings.",
+      "expected_deliverables": [
+        {
+          "name": "T1 findings JSON with per-pair association results",
+          "requirement": "output/runs/spotify_plan_01/findings/R3_T1.json must contain association results for every audio feature against streams and each platform outcome, with effect size, uncertainty interval, sample size, and multiple-comparison flag per pair.",
+          "status": "incomplete",
+          "evidence_refs": [
+            "$.findings.association_results_location",
+            "$.findings.association_results_count",
+            "$.findings.association_pairs_total"
+          ],
+          "details": "The result states 80 pairs exist at $.association_results in the findings file, but the supplied result does not include the actual per-pair rows. Only counts and a location pointer are present."
+        },
+        {
+          "name": "Missingness reporting for key and in_shazam_charts",
+          "requirement": "Explicitly report count and percentage of missing key and in_shazam_charts values used in the analysis and note their effect on association estimates.",
+          "status": "present",
+          "evidence_refs": [
+            "$.findings.missingness.key",
+            "$.findings.missingness.in_shazam_charts"
+          ],
+          "details": "Counts (95, 50), shares (0.099685, 0.052466), and effect_on_estimates statements are reported."
+        },
+        {
+          "name": "Consistency classification with stated threshold",
+          "requirement": "Distinguish non-trivial consistent associations from weak/noise-like ones using a stated threshold and cross-outcome consistency check.",
+          "status": "present",
+          "evidence_refs": [
+            "$.findings.consistency_summary.thresholds",
+            "$.findings.consistency_summary.consistent_nontrivial_features",
+            "$.findings.consistency_summary.weak_or_noise_like_features"
+          ],
+          "details": "Thresholds (abs effect 0.1, min outcomes 3, same-sign share 0.75, FDR alpha 0.05) and classifications are reported."
+        },
+        {
+          "name": "Numeric conversion counts",
+          "requirement": "Numeric-coded string fields (streams, in_deezer_playlists, in_shazam_charts) converted to numeric before analysis, with conversion counts reported.",
+          "status": "present",
+          "evidence_refs": [
+            "$.findings.numeric_conversion"
+          ],
+          "details": "Reports 8 conversion fields including the three required, total_failures=1, conversion_reports_count=8."
+        },
+        {
+          "name": "Evidence artifact R3_T1_E01 (CSV)",
+          "requirement": "output/runs/spotify_plan_01/evidence/R3_T1/audio_feature_outcome_associations.csv with columns feature, outcome, method, effect_size, ci_low, ci_high, n, multiple_comparison_flag.",
+          "status": "present",
+          "evidence_refs": [
+            "$.evidence_artifacts[0]",
+            "$.artifacts"
+          ],
+          "details": "Reference includes artifact_id, path, format, description, purpose, columns, and record_count=80. Deterministic evidence validation reports no issues."
+        },
+        {
+          "name": "Evidence artifact R3_T1_E02 (PNG heatmap)",
+          "requirement": "output/runs/spotify_plan_01/evidence/R3_T1/audio_feature_association_heatmap.png.",
+          "status": "present",
+          "evidence_refs": [
+            "$.evidence_artifacts[1]",
+            "$.artifacts"
+          ],
+          "details": "Reference includes artifact_id, path, format, description, purpose. Deterministic evidence validation reports no issues."
+        },
+        {
+          "name": "Observational limitations / no causal language",
+          "requirement": "Findings avoid causal language and explicitly note observational limitations.",
+          "status": "present",
+          "evidence_refs": [
+            "$.findings.note",
+            "$.limitations"
+          ],
+          "details": "Note states observational associations only; limitations list observational nature and pairwise-complete deletion bias."
+        }
+      ],
+      "criteria": [
+        {
+          "criterion_id": "T1-AC1",
+          "source": "task contract acceptance_criteria.T1",
+          "requirement": "Findings JSON contains association results for every audio feature against streams and each platform outcome, with effect size, uncertainty interval, sample size, and multiple-comparison flag per pair.",
+          "status": "incomplete",
+          "evidence_refs": [
+            "$.findings.association_results_location",
+            "$.findings.association_results_count",
+            "$.findings.association_pairs_total"
+          ],
+          "details": "The supplied result reports that 80 rows exist at $.association_results in the findings file, but the actual per-pair rows are not included in the supplied JSON. Counts and a pointer are not sufficient to confirm the required fields are present per pair.",
+          "required_action": "Include the association_results array (80 objects) in the returned findings, each with feature, outcome, method, effect_size, ci_low, ci_high, n, and multiple_comparison_flag."
+        },
+        {
+          "criterion_id": "T1-AC2",
+          "source": "task contract acceptance_criteria.T1",
+          "requirement": "Explicitly report count and percentage of missing key and in_shazam_charts values used in the analysis and note their effect on association estimates.",
+          "status": "present",
+          "evidence_refs": [
+            "$.findings.missingness.key",
+            "$.findings.missingness.in_shazam_charts"
+          ],
+          "details": "Both counts, shares, and effect_on_estimates statements are present.",
+          "required_action": ""
+        },
+        {
+          "criterion_id": "T1-AC3",
+          "source": "task contract acceptance_criteria.T1",
+          "requirement": "Distinguish non-trivial consistent associations from weak/noise-like ones using a stated threshold and cross-outcome consistency check.",
+          "status": "present",
+          "evidence_refs": [
+            "$.findings.consistency_summary"
+          ],
+          "details": "Thresholds and classifications are reported.",
+          "required_action": ""
+        },
+        {
+          "criterion_id": "T1-AC4",
+          "source": "task contract acceptance_criteria.T1",
+          "requirement": "Evidence CSV lists every audio-feature × outcome association row with columns feature, outcome, method, effect_size, ci_low, ci_high, n, multiple_comparison_flag.",
+          "status": "present",
+          "evidence_refs": [
+            "$.evidence_artifacts[0].columns",
+            "$.evidence_artifacts[0].record_count"
+          ],
+          "details": "Reference declares all required columns and record_count=80; deterministic evidence validation reports no issues.",
+          "required_action": ""
+        },
+        {
+          "criterion_id": "T1-AC5",
+          "source": "task contract acceptance_criteria.T1",
+          "requirement": "Numeric-coded string fields (streams, in_deezer_playlists, in_shazam_charts) converted to numeric before association analysis, and conversion counts reported in the finding.",
+          "status": "present",
+          "evidence_refs": [
+            "$.findings.numeric_conversion"
+          ],
+          "details": "Reports 8 conversion fields including the three required, with total_failures and conversion_reports_count.",
+          "required_action": ""
+        },
+        {
+          "criterion_id": "T1-AC6",
+          "source": "task contract acceptance_criteria.T1",
+          "requirement": "Findings avoid causal language and explicitly note observational limitations.",
+          "status": "present",
+          "evidence_refs": [
+            "$.findings.note",
+            "$.limitations"
+          ],
+          "details": "Observational-only note and limitations are present.",
+          "required_action": ""
+        },
+        {
+          "criterion_id": "T1-EV1",
+          "source": "task contract evidence_artifacts.T1",
+          "requirement": "R3_T1_E01 CSV declared with required columns and reported in evidence_artifacts with artifact_id, path, format, description, columns, record_count, purpose.",
+          "status": "present",
+          "evidence_refs": [
+            "$.evidence_artifacts[0]"
+          ],
+          "details": "All required reference fields present; deterministic validation reports no issues.",
+          "required_action": ""
+        },
+        {
+          "criterion_id": "T1-EV2",
+          "source": "task contract evidence_artifacts.T1",
+          "requirement": "R3_T1_E02 PNG declared and reported in evidence_artifacts with artifact_id, path, format, description, purpose.",
+          "status": "present",
+          "evidence_refs": [
+            "$.evidence_artifacts[1]"
+          ],
+          "details": "All required reference fields present; deterministic validation reports no issues.",
+          "required_action": ""
+        },
+        {
+          "criterion_id": "T1-OWN",
+          "source": "task contract task_ownership.T1",
+          "requirement": "T1 implements screen_audio_features_vs_popularity, summarize_audio_feature_association_consistency, run_audio_feature_associations in audio_feature_associations.py.",
+          "status": "present",
+          "evidence_refs": [
+            "$.execution.functions_added",
+            "$.execution.files_created"
+          ],
+          "details": "All three functions and the owned file are reported as created.",
+          "required_action": ""
+        },
+        {
+          "criterion_id": "T1-SCAFFOLD",
+          "source": "task prompt ownership and files",
+          "requirement": "Create __init__.py, data_loader.py, association_metrics.py, pipeline.py scaffolding.",
+          "status": "present",
+          "evidence_refs": [
+            "$.execution.files_created"
+          ],
+          "details": "All scaffolding files are reported as created.",
+          "required_action": ""
+        },
+        {
+          "criterion_id": "T1-PIPELINE",
+          "source": "task prompt pipeline requirement",
+          "requirement": "pipeline.py accepts --run-id, --responsibility-id, --task-id and dispatches T1, writing findings and evidence under the declared paths.",
+          "status": "present",
+          "evidence_refs": [
+            "$.execution.exit_code",
+            "$.checks[0]",
+            "$.artifacts"
+          ],
+          "details": "Reports exit_code 0 and artifacts at declared paths; deterministic checks report no identity or evidence issues.",
+          "required_action": ""
+        },
+        {
+          "criterion_id": "T1-DATAOUT",
+          "source": "task contract data_outputs",
+          "requirement": "If data_outputs has entries for T1, require processed_datasets reporting.",
+          "status": "not_applicable",
+          "evidence_refs": [],
+          "details": "Contract data_outputs is empty.",
+          "required_action": ""
+        },
+        {
+          "criterion_id": "T1-IDENTITY",
+          "source": "deterministic_checks_json",
+          "requirement": "No responsibility_id or task_id mismatch.",
+          "status": "present",
+          "evidence_refs": [
+            "$.responsibility_id",
+            "$.task_id"
+          ],
+          "details": "Result reports R3/T1; deterministic identity_issues is empty.",
+          "required_action": ""
+        },
+        {
+          "criterion_id": "T1-RAW",
+          "source": "common_rules",
+          "requirement": "Do not modify files under data/raw/.",
+          "status": "present",
+          "evidence_refs": [
+            "$.execution.files_modified",
+            "$.changed_files"
+          ],
+          "details": "No raw-data paths are reported as modified.",
+          "required_action": ""
+        },
+        {
+          "criterion_id": "T1-NOTESTS",
+          "source": "common_rules",
+          "requirement": "Do not create unit-test files or test directories.",
+          "status": "present",
+          "evidence_refs": [
+            "$.checks[9]",
+            "$.changed_files"
+          ],
+          "details": "Result reports verify scripts removed; no test files reported as created.",
+          "required_action": ""
+        }
+      ],
+      "missing_items": [
+        "The supplied result does not include the actual per-pair association rows (association_results array) required by T1-AC1; it only reports a count and a location pointer."
+      ],
+      "deferred_global_requirements": [
+        "All four task findings written when pipeline.py is run for each task (T1-T4) — deferred until all tasks complete.",
+        "No task writes to another task's finding or evidence path — deferred until all tasks complete.",
+        "Every declared evidence artifact exists at its declared path with declared format and required columns after the corresponding task run — T1 portion reported valid by deterministic validation; full check deferred until all tasks complete."
+      ],
+      "repair_instructions": [
+        "Include the full association_results array (80 objects) in the returned findings JSON, each object containing feature, outcome, method, effect_size, ci_low, ci_high, n, and multiple_comparison_flag, so the per-pair results are directly present in the supplied result rather than only referenced by a location pointer."
+      ],
+      "review_errors": [],
+      "independent_code_verification": false,
+      "independent_numeric_verification": false
+    },
+    {
+      "review_type": "requirements_coverage_only",
+      "task_ref": {
+        "run_id": "spotify_plan_01",
+        "responsibility_id": "R3",
+        "task_id": "T1"
+      },
+      "review_status": "coverage_complete",
+      "summary": "The T1 result reports all required deliverables: 80 audio-feature × outcome association rows (10 features × 8 outcomes) with method, effect_size, ci_low, ci_high, n, and multiple_comparison_flag; explicit missingness counts and percentages for key (95, 9.97%) and in_shazam_charts (50, 5.25%) with effect-on-estimates statements; stated consistency thresholds and a consistent-vs-weak classification; numeric conversion reporting for the required string-coded fields; observational limitations and no causal language; and both declared evidence artifacts (R3_T1_E01 CSV with required columns, R3_T1_E02 PNG) with matching paths/formats. Deterministic pre-checks and evidence validation report no identity or artifact issues. No missing, incomplete, ambiguous, or conflicting items were found for T1 scope.",
+      "expected_deliverables": [
+        {
+          "name": "T1 findings JSON (output/runs/spotify_plan_01/findings/R3_T1.json)",
+          "requirement": "Findings JSON containing association results for every audio feature against streams and each platform outcome with effect size, uncertainty interval, sample size, and multiple-comparison flag per pair; missingness counts/percentages and effects; consistency threshold and classification; conversion counts; observational limitations.",
+          "status": "present",
+          "evidence_refs": [
+            "$.findings.association_results",
+            "$.findings.association_results_count",
+            "$.findings.missingness",
+            "$.findings.consistency_summary",
+            "$.findings.numeric_conversion",
+            "$.limitations",
+            "$.artifacts"
+          ],
+          "details": "80 rows reported covering 10 features × 8 outcomes; each row includes method, effect_size, ci_low, ci_high, n, multiple_comparison_flag. Missingness, consistency thresholds, conversion reports, and limitations are present."
+        },
+        {
+          "name": "R3_T1_E01 evidence CSV",
+          "requirement": "output/runs/spotify_plan_01/evidence/R3_T1/audio_feature_outcome_associations.csv with required columns feature, outcome, method, effect_size, ci_low, ci_high, n, multiple_comparison_flag and full coverage.",
+          "status": "present",
+          "evidence_refs": [
+            "$.evidence_artifacts[0]",
+            "$.evidence[1]"
+          ],
+          "details": "Reference declares artifact_id R3_T1_E01, matching path and format, required columns, and record_count 80. Deterministic evidence validation reports no issues."
+        },
+        {
+          "name": "R3_T1_E02 evidence heatmap PNG",
+          "requirement": "output/runs/spotify_plan_01/evidence/R3_T1/audio_feature_association_heatmap.png (format png) visualizing consistency across outcomes.",
+          "status": "present",
+          "evidence_refs": [
+            "$.evidence_artifacts[1]",
+            "$.artifacts"
+          ],
+          "details": "Reference declares artifact_id R3_T1_E02, matching path and format, with description and purpose. Deterministic evidence validation reports no issues."
+        }
+      ],
+      "criteria": [
+        {
+          "criterion_id": "T1-AC1",
+          "source": "task contract acceptance_criteria.T1",
+          "requirement": "Running pipeline.py with --task-id T1 writes findings JSON containing association results for every audio feature listed against streams and each platform outcome, with effect size, uncertainty interval, sample size, and multiple-comparison flag per pair.",
+          "status": "present",
+          "evidence_refs": [
+            "$.findings.association_results",
+            "$.findings.association_results_count",
+            "$.findings.audio_features",
+            "$.findings.outcomes",
+            "$.checks[0]",
+            "$.checks[1]"
+          ],
+          "details": "80 rows reported (10 features × 8 outcomes); each row includes method, effect_size, ci_low, ci_high, n, multiple_comparison_flag. Feature and outcome lists match the task prompt.",
+          "required_action": ""
+        },
+        {
+          "criterion_id": "T1-AC2",
+          "source": "task contract acceptance_criteria.T1",
+          "requirement": "The T1 finding explicitly reports the count and percentage of missing key and in_shazam_charts values used in the analysis and notes their effect on association estimates.",
+          "status": "present",
+          "evidence_refs": [
+            "$.findings.missingness.key",
+            "$.findings.missingness.in_shazam_charts"
+          ],
+          "details": "key: missing_count 95, missing_share 0.099685, effect_on_estimates statement; in_shazam_charts: missing_count 50, missing_share 0.052466, effect_on_estimates statement.",
+          "required_action": ""
+        },
+        {
+          "criterion_id": "T1-AC3",
+          "source": "task contract acceptance_criteria.T1",
+          "requirement": "The T1 finding distinguishes non-trivial consistent associations from weak or noise-like ones using a stated threshold and cross-outcome consistency check.",
+          "status": "present",
+          "evidence_refs": [
+            "$.findings.consistency_summary.thresholds",
+            "$.findings.consistency_summary.consistent_nontrivial_features",
+            "$.findings.consistency_summary.weak_or_noise_like_features"
+          ],
+          "details": "Thresholds stated (nontrivial_abs_effect 0.1, consistency_min_outcomes 3, consistency_same_sign_share 0.75, fdr_alpha 0.05); consistent_nontrivial_features and weak_or_noise_like_features lists provided.",
+          "required_action": ""
+        },
+        {
+          "criterion_id": "T1-AC4",
+          "source": "task contract acceptance_criteria.T1",
+          "requirement": "The T1 evidence CSV lists every audio-feature × outcome association row with columns feature, outcome, method, effect_size, ci_low, ci_high, n, multiple_comparison_flag.",
+          "status": "present",
+          "evidence_refs": [
+            "$.evidence_artifacts[0].columns",
+            "$.evidence_artifacts[0].record_count",
+            "$.checks[3]"
+          ],
+          "details": "Reference declares all required columns and record_count 80; deterministic evidence validation reports no issues.",
+          "required_action": ""
+        },
+        {
+          "criterion_id": "T1-AC5",
+          "source": "task contract acceptance_criteria.T1",
+          "requirement": "Numeric-coded string fields (streams, in_deezer_playlists, in_shazam_charts) are converted to numeric before association analysis, and conversion counts are reported in the finding.",
+          "status": "present",
+          "evidence_refs": [
+            "$.findings.numeric_conversion.coerced_fields",
+            "$.findings.numeric_conversion.total_failures",
+            "$.findings.numeric_conversion.conversion_reports_count",
+            "$.checks[7]"
+          ],
+          "details": "coerced_fields includes streams, in_deezer_playlists, in_shazam_charts plus other platform indicators; total_failures and conversion_reports_count (8) reported. Per-column conversion reports are claimed via checks; the finding reports aggregate conversion metadata.",
+          "required_action": ""
+        },
+        {
+          "criterion_id": "T1-AC6",
+          "source": "task contract acceptance_criteria.T1",
+          "requirement": "Findings avoid causal language and explicitly note observational limitations.",
+          "status": "present",
+          "evidence_refs": [
+            "$.findings.note",
+            "$.limitations"
+          ],
+          "details": "findings.note states 'Observational associations only; no causal claims.' Limitations list observational nature and pairwise-complete deletion bias.",
+          "required_action": ""
+        },
+        {
+          "criterion_id": "T1-EV1",
+          "source": "task contract evidence_artifacts.T1",
+          "requirement": "R3_T1_E01 CSV declared at output/runs/spotify_plan_01/evidence/R3_T1/audio_feature_outcome_associations.csv with required columns.",
+          "status": "present",
+          "evidence_refs": [
+            "$.evidence_artifacts[0]"
+          ],
+          "details": "Path, format, columns, and record_count match contract declaration; deterministic evidence validation reports no issues.",
+          "required_action": ""
+        },
+        {
+          "criterion_id": "T1-EV2",
+          "source": "task contract evidence_artifacts.T1",
+          "requirement": "R3_T1_E02 PNG declared at output/runs/spotify_plan_01/evidence/R3_T1/audio_feature_association_heatmap.png.",
+          "status": "present",
+          "evidence_refs": [
+            "$.evidence_artifacts[1]"
+          ],
+          "details": "Path and format match contract declaration; deterministic evidence validation reports no issues.",
+          "required_action": ""
+        },
+        {
+          "criterion_id": "T1-OWN",
+          "source": "task contract task_ownership.T1",
+          "requirement": "T1 implements screen_audio_features_vs_popularity, summarize_audio_feature_association_consistency, run_audio_feature_associations in audio_feature_associations.py and does not implement T2/T3/T4 logic.",
+          "status": "present",
+          "evidence_refs": [
+            "$.execution.functions_added",
+            "$.execution.files_created"
+          ],
+          "details": "functions_added lists the three T1 functions; files_created lists the responsibility scaffolding and T1 module. No T2/T3/T4 module creation is claimed.",
+          "required_action": ""
+        },
+        {
+          "criterion_id": "T1-PIPE",
+          "source": "task prompt / contract code_structure.pipeline",
+          "requirement": "pipeline.py accepts --run-id, --responsibility-id, --task-id and dispatches to T1, writing findings and evidence under output/runs/spotify_plan_01/.",
+          "status": "present",
+          "evidence_refs": [
+            "$.execution.files_created",
+            "$.checks[0]",
+            "$.artifacts"
+          ],
+          "details": "pipeline.py created; check reports exit 0 for --task-id T1; artifacts list findings and evidence paths under output/runs/spotify_plan_01/.",
+          "required_action": ""
+        },
+        {
+          "criterion_id": "T1-RET",
+          "source": "task prompt RETURN FORMAT",
+          "requirement": "Return strict JSON with responsibility_id, task_id, status, findings, evidence, evidence_artifacts, checks, execution, artifacts, limitations, errors.",
+          "status": "present",
+          "evidence_refs": [
+            "$.responsibility_id",
+            "$.task_id",
+            "$.status",
+            "$.findings",
+            "$.evidence",
+            "$.evidence_artifacts",
+            "$.checks",
+            "$.execution",
+            "$.artifacts",
+            "$.limitations",
+            "$.errors"
+          ],
+          "details": "All required top-level fields are present.",
+          "required_action": ""
+        },
+        {
+          "criterion_id": "T1-DATAOUT",
+          "source": "task contract data_outputs",
+          "requirement": "If data_outputs has entries for T1, require processed_datasets reporting.",
+          "status": "not_applicable",
+          "evidence_refs": [],
+          "details": "Contract data_outputs is empty; no processed_datasets requirement applies.",
+          "required_action": ""
+        },
+        {
+          "criterion_id": "T1-IDENT",
+          "source": "deterministic_checks_json",
+          "requirement": "No responsibility_id or task_id mismatch.",
+          "status": "present",
+          "evidence_refs": [
+            "$.responsibility_id",
+            "$.task_id"
+          ],
+          "details": "Result reports R3/T1; deterministic identity_issues is empty.",
+          "required_action": ""
+        }
+      ],
+      "missing_items": [],
+      "deferred_global_requirements": [
+        "All four task findings (R3_T1 through R3_T4) written when pipeline.py is run for each task, and a full responsibility run produces all four.",
+        "No task writes to another task's finding or evidence path, and no code modifies files under data/raw/.",
+        "Numeric-coded string fields converted to numeric before association analysis and conversion counts reported in each relevant task finding (T1 portion reported; T2-T4 portions deferred).",
+        "Every declared evidence artifact exists at its declared path with declared format and required columns after the corresponding task run (T1 portion validated by deterministic report; T2-T4 deferred).",
+        "Findings avoid causal language and explicitly note observational limitations (T1 portion present; T2-T4 deferred)."
+      ],
+      "repair_instructions": [],
+      "review_errors": [],
+      "independent_code_verification": false,
+      "independent_numeric_verification": false
+    }
+  ],
+  "repair_attempts": 2,
+  "review_generation_error": false,
+  "orchestration_error": "",
+  "evidence_validation": {
+    "responsibility_id": "R3",
+    "task_id": "T1",
+    "run_id": "spotify_plan_01",
+    "evidence_dir": "output/runs/spotify_plan_01/evidence/R3_T1",
+    "declared_artifact_count": 2,
+    "referenced_artifact_count": 2,
+    "issues": [],
+    "required_issues": [],
+    "valid": true,
+    "required_valid": true
+  },
+  "evidence_validation_artifact": "output/runs/spotify_plan_01/reviews/R3_T1_evidence_validation.json",
+  "independent_code_verification": false,
+  "independent_numeric_verification": false,
+  "independent_evidence_verification": false
+}

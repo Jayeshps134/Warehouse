@@ -1,0 +1,995 @@
+{
+  "task_ref": {
+    "run_id": "spotify_plan_01",
+    "responsibility_id": "R9",
+    "task_id": "T4"
+  },
+  "prompt_source": "cto_generated",
+  "prompt_artifact": ".agent/prompts/spotify_plan_01/R9_T4.txt",
+  "ready_to_proceed": true,
+  "final_review": {
+    "review_type": "requirements_coverage_only",
+    "task_ref": {
+      "run_id": "spotify_plan_01",
+      "responsibility_id": "R9",
+      "task_id": "T4"
+    },
+    "review_status": "coverage_complete",
+    "summary": "The Coding Agent's result reports all deliverables required by task T4: a model-scope summary, a prioritized actionable-insight list with supporting_evidence_reference and qualifying_limitation_reference, and a withheld-claims list covering all three required categories. All three declared evidence artifacts (R9_T4_E01, R9_T4_E02, R9_T4_E03) are referenced with artifact_id, path, format, description, columns, and purpose, and the deterministic evidence validation report shows no issues. Identity pre-checks show no mismatches. The limitation-reference resolution check is reported as passed. No missing, incomplete, ambiguous, or conflicting items were found for this task. This review is coverage-only and does not independently verify code, numbers, or artifact existence.",
+    "expected_deliverables": [
+      {
+        "name": "Primary finding JSON R9_T4.json",
+        "requirement": "Pipeline run with --task-id T4 writes output/runs/spotify_plan_01/findings/R9_T4.json containing a model-scope summary, a prioritized actionable-insight list, and a withheld-claims list.",
+        "status": "present",
+        "evidence_refs": [
+          "$.findings.model_scope_summary",
+          "$.findings.prioritized_actionable_insights",
+          "$.findings.withheld_claims",
+          "$.artifacts"
+        ],
+        "details": "Result reports status completed and includes all three required sections plus artifact paths."
+      },
+      {
+        "name": "R9_T4_E01 actionable_insights.csv",
+        "requirement": "Evidence artifact with exact columns insight_id, priority_rank, insight_text, supporting_evidence_reference, qualifying_limitation_reference.",
+        "status": "present",
+        "evidence_refs": [
+          "$.evidence_artifacts[0]"
+        ],
+        "details": "Referenced with artifact_id, path, format csv, description, exact required columns, and purpose. Deterministic validation reports no issues."
+      },
+      {
+        "name": "R9_T4_E02 withheld_claims.csv",
+        "requirement": "Evidence artifact with exact columns claim_id, withheld_claim, reason_unsupported, related_limitation_id.",
+        "status": "present",
+        "evidence_refs": [
+          "$.evidence_artifacts[1]"
+        ],
+        "details": "Referenced with artifact_id, path, format csv, description, exact required columns, and purpose. Deterministic validation reports no issues."
+      },
+      {
+        "name": "R9_T4_E03 predictive_insight_synthesis.md",
+        "requirement": "Human-readable synthesis presenting model-scope summary, prioritized insights, and withheld-claims list.",
+        "status": "present",
+        "evidence_refs": [
+          "$.evidence_artifacts[2]"
+        ],
+        "details": "Referenced with artifact_id, path, format md, description, and purpose. Deterministic validation reports no issues."
+      }
+    ],
+    "criteria": [
+      {
+        "criterion_id": "T4-AC1",
+        "source": "task contract acceptance_criteria.T4",
+        "requirement": "R9_T4.json contains a model-scope summary, a prioritized actionable-insight list, and a withheld-claims list.",
+        "status": "present",
+        "evidence_refs": [
+          "$.findings.model_scope_summary",
+          "$.findings.prioritized_actionable_insights",
+          "$.findings.withheld_claims"
+        ],
+        "details": "All three sections are reported.",
+        "required_action": ""
+      },
+      {
+        "criterion_id": "T4-AC2",
+        "source": "task contract acceptance_criteria.T4",
+        "requirement": "Each actionable insight includes supporting_evidence_reference and qualifying_limitation_reference, and every qualifying_limitation_reference resolves to a limitation_id present in R9_T1.json (validated programmatically and reported).",
+        "status": "present",
+        "evidence_refs": [
+          "$.findings.prioritized_actionable_insights",
+          "$.findings.validation_outcome.limitation_reference_check",
+          "$.checks[0]"
+        ],
+        "details": "All four insights report both fields; validation_outcome and checks report the resolution check passed against L01-L07.",
+        "required_action": ""
+      },
+      {
+        "criterion_id": "T4-AC3",
+        "source": "task contract acceptance_criteria.T4",
+        "requirement": "Withheld-claims list contains at least one entry for each of: causal claims about audio features driving streams, causal claims about platform presence driving popularity, and overconfident predictive claims given target_column = None and documented missingness; each states the reason it is unsupported.",
+        "status": "present",
+        "evidence_refs": [
+          "$.findings.withheld_claims",
+          "$.findings.validation_outcome.withheld_claim_categories_covered"
+        ],
+        "details": "W01 (audio features causal), W02 (platform presence causal), W03 (overconfident predictive) each include reason_unsupported and related_limitation_id; W04 additionally covers missingness generalization.",
+        "required_action": ""
+      },
+      {
+        "criterion_id": "T4-AC4",
+        "source": "task contract acceptance_criteria.T4",
+        "requirement": "R9_T4_E01 exists with exact required columns.",
+        "status": "present",
+        "evidence_refs": [
+          "$.evidence_artifacts[0].columns",
+          "$.checks[2]"
+        ],
+        "details": "Columns reported exactly as required; deterministic validation reports no issues.",
+        "required_action": ""
+      },
+      {
+        "criterion_id": "T4-AC5",
+        "source": "task contract acceptance_criteria.T4",
+        "requirement": "R9_T4_E02 exists with exact required columns.",
+        "status": "present",
+        "evidence_refs": [
+          "$.evidence_artifacts[1].columns",
+          "$.checks[3]"
+        ],
+        "details": "Columns reported exactly as required; deterministic validation reports no issues.",
+        "required_action": ""
+      },
+      {
+        "criterion_id": "T4-AC6",
+        "source": "task contract acceptance_criteria.T4",
+        "requirement": "R9_T4_E03 exists and presents model-scope summary, prioritized insights, and withheld-claims list.",
+        "status": "present",
+        "evidence_refs": [
+          "$.evidence_artifacts[2]",
+          "$.checks[4]"
+        ],
+        "details": "Artifact referenced with description and purpose; check reports the three sections present. Deterministic validation reports no issues.",
+        "required_action": ""
+      },
+      {
+        "criterion_id": "T4-PROMPT-SCOPE",
+        "source": "task prompt",
+        "requirement": "Model-scope summary reports performance and robustness only as characterized by upstream evaluation, notes target_column = None, and states which outcome(s) upstream findings used.",
+        "status": "present",
+        "evidence_refs": [
+          "$.findings.model_scope_summary.outcomes_used",
+          "$.findings.model_scope_summary.target_column_note",
+          "$.findings.model_scope_summary.performance_as_characterized_upstream",
+          "$.findings.model_scope_summary.what_models_do_not_establish"
+        ],
+        "details": "Outcomes, target_column note, upstream performance strings, and non-establishment statements are reported.",
+        "required_action": ""
+      },
+      {
+        "criterion_id": "T4-PROMPT-PRIORITY",
+        "source": "task prompt",
+        "requirement": "Prioritized actionable insights assigned deterministic priority_rank.",
+        "status": "present",
+        "evidence_refs": [
+          "$.findings.prioritized_actionable_insights[*].priority_rank"
+        ],
+        "details": "Insights I01-I04 carry priority_rank 1-4.",
+        "required_action": ""
+      },
+      {
+        "criterion_id": "T4-PROMPT-DEPS",
+        "source": "task prompt",
+        "requirement": "T4 depends on T1; limitation_ids resolved against R9_T1.json; if R9_T1.json missing, report blocked.",
+        "status": "present",
+        "evidence_refs": [
+          "$.evidence[0]",
+          "$.findings.validation_outcome.limitation_reference_check"
+        ],
+        "details": "Result reports R9_T1.json as source and resolution check passed; status completed, not blocked.",
+        "required_action": ""
+      },
+      {
+        "criterion_id": "T4-PROMPT-OPTIONAL",
+        "source": "task prompt",
+        "requirement": "Optionally cross-reference R9_T2/R9_T3 if present; if absent, note it.",
+        "status": "present",
+        "evidence_refs": [
+          "$.limitations"
+        ],
+        "details": "Result notes R9_T3 not present and segment cross-reference omitted.",
+        "required_action": ""
+      },
+      {
+        "criterion_id": "T4-PROMPT-EXEC",
+        "source": "task prompt",
+        "requirement": "Report execution metadata: exit_code, files_created, files_modified, functions_added, functions_reused.",
+        "status": "present",
+        "evidence_refs": [
+          "$.execution"
+        ],
+        "details": "All execution fields reported, including exit_code 0 and the seven owned functions.",
+        "required_action": ""
+      },
+      {
+        "criterion_id": "T4-PROMPT-RETURN",
+        "source": "task prompt",
+        "requirement": "Return JSON with responsibility_id, task_id, status, findings, evidence, evidence_artifacts, checks, execution, artifacts, limitations, errors.",
+        "status": "present",
+        "evidence_refs": [
+          "$.responsibility_id",
+          "$.task_id",
+          "$.status",
+          "$.findings",
+          "$.evidence",
+          "$.evidence_artifacts",
+          "$.checks",
+          "$.execution",
+          "$.artifacts",
+          "$.limitations",
+          "$.errors"
+        ],
+        "details": "All required top-level fields present.",
+        "required_action": ""
+      },
+      {
+        "criterion_id": "T4-COMMON-PATHS",
+        "source": "common rule",
+        "requirement": "Workspace-relative paths only; no absolute paths or '..'.",
+        "status": "present",
+        "evidence_refs": [
+          "$.artifacts",
+          "$.evidence_artifacts[*].path"
+        ],
+        "details": "All reported paths are workspace-relative under output/runs/spotify_plan_01/.",
+        "required_action": ""
+      },
+      {
+        "criterion_id": "T4-COMMON-NODATAOUT",
+        "source": "common rule / contract data_outputs",
+        "requirement": "data_outputs is empty for T4; no processed_datasets required.",
+        "status": "not_applicable",
+        "evidence_refs": [],
+        "details": "Contract declares empty data_outputs for T4; no processed_datasets obligation.",
+        "required_action": ""
+      },
+      {
+        "criterion_id": "T4-COMMON-NOTESTS",
+        "source": "common rule",
+        "requirement": "No unit-test files or test directories created.",
+        "status": "present",
+        "evidence_refs": [
+          "$.execution.files_created",
+          "$.execution.files_modified"
+        ],
+        "details": "Reported created/modified files contain no test files or test directories.",
+        "required_action": ""
+      },
+      {
+        "criterion_id": "T4-COMMON-ARTIFACT-REFS",
+        "source": "global acceptance criterion",
+        "requirement": "Every task finding JSON references its declared evidence artifacts by artifact_id and path.",
+        "status": "present",
+        "evidence_refs": [
+          "$.evidence_artifacts"
+        ],
+        "details": "All three artifacts referenced with artifact_id and path.",
+        "required_action": ""
+      },
+      {
+        "criterion_id": "T4-IDENTITY",
+        "source": "deterministic pre-check",
+        "requirement": "No responsibility_id or task_id mismatch.",
+        "status": "present",
+        "evidence_refs": [
+          "$.responsibility_id",
+          "$.task_id"
+        ],
+        "details": "Result reports R9/T4; deterministic identity_issues is empty.",
+        "required_action": ""
+      }
+    ],
+    "missing_items": [],
+    "deferred_global_requirements": [
+      "Full responsibility run (no --task-id) produces all four task findings R9_T1.json through R9_T4.json and all declared evidence artifacts — assessable only after all tasks complete.",
+      "All findings and evidence written beneath output/runs/spotify_plan_01/ with no source writes outside that directory or data/processed/ — global check across tasks.",
+      "No task reads or writes data/raw/ files directly — global check across tasks."
+    ],
+    "repair_instructions": [],
+    "review_errors": [],
+    "independent_code_verification": false,
+    "independent_numeric_verification": false
+  },
+  "review_history": [
+    {
+      "review_type": "requirements_coverage_only",
+      "task_ref": {
+        "run_id": "spotify_plan_01",
+        "responsibility_id": "R9",
+        "task_id": "T4"
+      },
+      "review_status": "needs_changes",
+      "summary": "The Coding Agent's result is not a valid task result envelope: it is a runtime/agent-state object with empty findings, evidence, evidence_artifacts, checks, execution, and artifacts, and an explicit error that the iteration limit was reached and the final output was not a JSON object. None of the T4 required report content (model-scope summary, prioritized actionable insights with evidence and limitation references, withheld-claims list, limitation-resolution check outcome, evidence artifact references) is present. Deterministic pre-checks and the evidence validation report both flag all three required evidence artifacts (R9_T4_E01, R9_T4_E02, R9_T4_E03) as unreferenced. This is a report-completeness failure, not a judgment on whether the underlying code or artifacts exist.",
+      "expected_deliverables": [
+        {
+          "name": "R9_T4.json primary finding",
+          "requirement": "Finding JSON containing a model-scope summary, prioritized actionable-insight list (each with supporting_evidence_reference and qualifying_limitation_reference), and withheld-claims list, referencing all three evidence artifacts by artifact_id and path.",
+          "status": "missing",
+          "evidence_refs": [
+            "$.findings",
+            "$.status",
+            "$.errors"
+          ],
+          "details": "The supplied result has empty findings and no model-scope summary, insight list, or withheld-claims list. Status is 'partial' with an error that the final output was not a JSON object."
+        },
+        {
+          "name": "R9_T4_E01 actionable_insights.csv reference",
+          "requirement": "Reference R9_T4_E01 at output/runs/spotify_plan_01/evidence/R9_T4/actionable_insights.csv with required columns insight_id, priority_rank, insight_text, supporting_evidence_reference, qualifying_limitation_reference.",
+          "status": "missing",
+          "evidence_refs": [
+            "$.evidence_artifacts",
+            "$.artifacts"
+          ],
+          "details": "evidence_artifacts and artifacts are empty; deterministic pre-check and evidence validation report both flag missing_reference for R9_T4_E01."
+        },
+        {
+          "name": "R9_T4_E02 withheld_claims.csv reference",
+          "requirement": "Reference R9_T4_E02 at output/runs/spotify_plan_01/evidence/R9_T4/withheld_claims.csv with required columns claim_id, withheld_claim, reason_unsupported, related_limitation_id.",
+          "status": "missing",
+          "evidence_refs": [
+            "$.evidence_artifacts",
+            "$.artifacts"
+          ],
+          "details": "evidence_artifacts and artifacts are empty; deterministic pre-check and evidence validation report both flag missing_reference for R9_T4_E02."
+        },
+        {
+          "name": "R9_T4_E03 predictive_insight_synthesis.md reference",
+          "requirement": "Reference R9_T4_E03 at output/runs/spotify_plan_01/evidence/R9_T4/predictive_insight_synthesis.md presenting model-scope summary, prioritized insights, and withheld-claims list.",
+          "status": "missing",
+          "evidence_refs": [
+            "$.evidence_artifacts",
+            "$.artifacts"
+          ],
+          "details": "evidence_artifacts and artifacts are empty; deterministic pre-check and evidence validation report both flag missing_reference for R9_T4_E03."
+        }
+      ],
+      "criteria": [
+        {
+          "criterion_id": "T4-AC1",
+          "source": "task contract acceptance_criteria.T4",
+          "requirement": "Running pipeline with --task-id T4 writes R9_T4.json containing a model-scope summary, a prioritized actionable-insight list, and a withheld-claims list.",
+          "status": "missing",
+          "evidence_refs": [
+            "$.findings",
+            "$.status"
+          ],
+          "details": "findings is empty; no model-scope summary, insight list, or withheld-claims list is reported.",
+          "required_action": "Report the R9_T4.json content in the result findings, including model_scope_summary, prioritized actionable insights, and withheld_claims."
+        },
+        {
+          "criterion_id": "T4-AC2",
+          "source": "task contract acceptance_criteria.T4",
+          "requirement": "Each actionable insight includes supporting_evidence_reference and qualifying_limitation_reference, and every qualifying_limitation_reference resolves to a limitation_id in R9_T1.json; report the validation check result.",
+          "status": "missing",
+          "evidence_refs": [
+            "$.findings",
+            "$.checks"
+          ],
+          "details": "No insights and no checks are reported; the limitation-resolution check outcome is absent.",
+          "required_action": "Report each insight with both reference fields and include a checks entry for the limitation-reference resolution with passed and details."
+        },
+        {
+          "criterion_id": "T4-AC3",
+          "source": "task contract acceptance_criteria.T4",
+          "requirement": "withheld_claims list contains at least one entry for each of: causal claims about audio features driving streams, causal claims about platform presence driving popularity, and overconfident predictive claims given target_column = None and documented missingness; each states reason_unsupported.",
+          "status": "missing",
+          "evidence_refs": [
+            "$.findings"
+          ],
+          "details": "No withheld_claims list is reported.",
+          "required_action": "Report withheld_claims covering all three required categories with reason_unsupported and related_limitation_id."
+        },
+        {
+          "criterion_id": "T4-AC4",
+          "source": "task contract acceptance_criteria.T4",
+          "requirement": "R9_T4_E01 exists with exact required columns; R9_T4_E02 exists with exact required columns; R9_T4_E03 exists and presents model-scope summary, prioritized insights, and withheld-claims list.",
+          "status": "missing",
+          "evidence_refs": [
+            "$.evidence_artifacts",
+            "$.artifacts"
+          ],
+          "details": "No evidence artifact references are reported; deterministic pre-check and evidence validation report flag all three as missing_reference.",
+          "required_action": "Reference all three artifacts by artifact_id and path in the result, and report their required columns and purpose."
+        },
+        {
+          "criterion_id": "T4-AC5",
+          "source": "task prompt acceptance criteria",
+          "requirement": "All outputs written beneath output/runs/spotify_plan_01/; no writes to data/raw/; no unit-test files or test directories created.",
+          "status": "incomplete",
+          "evidence_refs": [
+            "$.execution",
+            "$.artifacts"
+          ],
+          "details": "execution and artifacts are empty, so the reported output paths and absence of test files cannot be confirmed from the result.",
+          "required_action": "Report execution.files_created and artifacts with workspace-relative paths under output/runs/spotify_plan_01/, and confirm no data/raw/ writes or test files."
+        },
+        {
+          "criterion_id": "T4-EXEC",
+          "source": "task prompt EXECUTION AND VALIDATION",
+          "requirement": "Report actual exit status, confirmation that the finding JSON and all three evidence artifacts were written, and that the limitation-reference resolution check ran and passed.",
+          "status": "missing",
+          "evidence_refs": [
+            "$.execution",
+            "$.checks",
+            "$.errors"
+          ],
+          "details": "execution and checks are empty; errors state the iteration limit was reached and the final output was not a JSON object.",
+          "required_action": "Re-run the pipeline to completion and report execution.exit_code, files_created, and the checks array with the limitation-resolution check result."
+        },
+        {
+          "criterion_id": "T4-RETURN",
+          "source": "task prompt RETURN VALUE",
+          "requirement": "Return a JSON object with responsibility_id, task_id, status, findings, evidence, evidence_artifacts, checks, execution, artifacts, limitations, errors.",
+          "status": "incomplete",
+          "evidence_refs": [
+            "$.responsibility_id",
+            "$.task_id",
+            "$.status",
+            "$.findings",
+            "$.evidence",
+            "$.evidence_artifacts",
+            "$.checks",
+            "$.execution",
+            "$.artifacts",
+            "$.limitations",
+            "$.errors"
+          ],
+          "details": "responsibility_id and task_id are present, but findings, evidence, evidence_artifacts, checks, execution, artifacts, and limitations are empty; status is 'partial' with a parse error.",
+          "required_action": "Return a complete result envelope with populated findings, evidence, evidence_artifacts, checks, execution, artifacts, limitations, and errors."
+        },
+        {
+          "criterion_id": "T4-DATA-OUTPUTS",
+          "source": "task contract data_outputs",
+          "requirement": "data_outputs is empty for T4; processed_datasets is not required.",
+          "status": "not_applicable",
+          "evidence_refs": [],
+          "details": "Contract declares no data_outputs for T4.",
+          "required_action": ""
+        }
+      ],
+      "missing_items": [
+        "Model-scope summary in findings (what models do and do not establish, outcome(s) used, target_column = None note).",
+        "Prioritized actionable-insight list with supporting_evidence_reference and qualifying_limitation_reference per insight.",
+        "Withheld-claims list covering the three required categories with reason_unsupported and related_limitation_id.",
+        "Limitation-reference resolution check result (checks entry with passed/details).",
+        "Evidence artifact references for R9_T4_E01, R9_T4_E02, R9_T4_E03 by artifact_id and path.",
+        "Execution metadata: exit_code, files_created, files_modified, functions_added, functions_reused.",
+        "Artifacts array with workspace-relative output paths.",
+        "Limitations array and populated errors array reflecting actual execution outcome.",
+        "Required evidence artifact R9_T4_E01: missing_reference. The finding does not reference the evidence artifact declared by the responsibility contract.",
+        "Required evidence artifact R9_T4_E02: missing_reference. The finding does not reference the evidence artifact declared by the responsibility contract.",
+        "Required evidence artifact R9_T4_E03: missing_reference. The finding does not reference the evidence artifact declared by the responsibility contract."
+      ],
+      "deferred_global_requirements": [
+        "Full responsibility run (no --task-id) produces R9_T1 through R9_T4 and all declared evidence artifacts.",
+        "All findings and evidence written beneath output/runs/spotify_plan_01/ with no writes outside that directory or data/processed/.",
+        "No task reads or writes data/raw/ files directly.",
+        "Every task finding JSON references its declared evidence artifacts by artifact_id and path.",
+        "No unit-test files or test directories created."
+      ],
+      "repair_instructions": [
+        "Re-run the T4 pipeline to completion (python -m src.responsibilities.interpretation_synthesis.pipeline --run-id spotify_plan_01 --responsibility-id R9 --task-id T4) and capture the real exit code.",
+        "Return a complete result envelope with populated findings, evidence, evidence_artifacts, checks, execution, artifacts, limitations, and errors; do not return an agent-state object.",
+        "In findings, include model_scope_summary (domain-terms statement of what models do and do not establish, the outcome(s) actually used upstream, and the target_column = None note), prioritized actionable insights each with supporting_evidence_reference and qualifying_limitation_reference, and withheld_claims covering the three required categories with reason_unsupported and related_limitation_id.",
+        "Add a checks entry reporting the limitation-reference resolution check with name, passed, and details, based on actual execution.",
+        "Reference R9_T4_E01, R9_T4_E02, and R9_T4_E03 by artifact_id and path in evidence_artifacts, and report their required columns and purpose.",
+        "Populate execution with exit_code, files_created, files_modified, functions_added, functions_reused, and artifacts with workspace-relative paths under output/runs/spotify_plan_01/.",
+        "Report limitations and errors honestly, including any discrepancy from profile evidence (target_column = None, missingness, text-typed numeric fields, uniqueness).",
+        "Resolve this deterministic application check: Required evidence artifact R9_T4_E01: missing_reference. The finding does not reference the evidence artifact declared by the responsibility contract.",
+        "Resolve this deterministic application check: Required evidence artifact R9_T4_E02: missing_reference. The finding does not reference the evidence artifact declared by the responsibility contract.",
+        "Resolve this deterministic application check: Required evidence artifact R9_T4_E03: missing_reference. The finding does not reference the evidence artifact declared by the responsibility contract."
+      ],
+      "review_errors": [],
+      "independent_code_verification": false,
+      "independent_numeric_verification": false
+    },
+    {
+      "review_type": "requirements_coverage_only",
+      "task_ref": {
+        "run_id": "spotify_plan_01",
+        "responsibility_id": "R9",
+        "task_id": "T4"
+      },
+      "review_status": "needs_changes",
+      "summary": "The result reports the required primary finding JSON content (model-scope summary, prioritized actionable insights with evidence and limitation references, and a withheld-claims list covering all three mandated categories) and reports all three evidence artifacts with matching paths and formats. However, the deterministic evidence validation reports incomplete metadata on all three evidence references: missing 'description' on E01/E02/E03 and missing required 'columns' listing on E01/E02. These are required report fields per the contract and must be repaired. Additionally, the model_scope_summary reports empty outcomes_used and model_families arrays while the performance strings reference streams and in_spotify_playlists, which is an internal inconsistency in the reported summary. No independent verification of code, files, or numbers was performed.",
+      "expected_deliverables": [
+        {
+          "name": "Primary finding JSON R9_T4.json",
+          "requirement": "Contains model-scope summary, prioritized actionable-insight list, and withheld-claims list.",
+          "status": "present",
+          "evidence_refs": [
+            "$.findings.model_scope_summary",
+            "$.findings.prioritized_actionable_insights",
+            "$.findings.withheld_claims"
+          ],
+          "details": "All three sections are reported in the result findings."
+        },
+        {
+          "name": "R9_T4_E01 actionable_insights.csv reference",
+          "requirement": "Evidence reference with artifact_id, path, format, description, required columns, purpose.",
+          "status": "incomplete",
+          "evidence_refs": [
+            "$.evidence_artifacts[0]"
+          ],
+          "details": "Path and format match the contract, but the deterministic validation reports missing 'description' and missing required 'columns' listing."
+        },
+        {
+          "name": "R9_T4_E02 withheld_claims.csv reference",
+          "requirement": "Evidence reference with artifact_id, path, format, description, required columns, purpose.",
+          "status": "incomplete",
+          "evidence_refs": [
+            "$.evidence_artifacts[1]"
+          ],
+          "details": "Path and format match the contract, but the deterministic validation reports missing 'description' and missing required 'columns' listing."
+        },
+        {
+          "name": "R9_T4_E03 predictive_insight_synthesis.md reference",
+          "requirement": "Evidence reference with artifact_id, path, format, description, purpose.",
+          "status": "incomplete",
+          "evidence_refs": [
+            "$.evidence_artifacts[2]"
+          ],
+          "details": "Path and format match the contract, but the deterministic validation reports missing 'description'."
+        }
+      ],
+      "criteria": [
+        {
+          "criterion_id": "T4-AC1",
+          "source": "task contract acceptance_criteria.T4",
+          "requirement": "R9_T4.json contains a model-scope summary, a prioritized actionable-insight list, and a withheld-claims list.",
+          "status": "present",
+          "evidence_refs": [
+            "$.findings.model_scope_summary",
+            "$.findings.prioritized_actionable_insights",
+            "$.findings.withheld_claims"
+          ],
+          "details": "All three sections are reported.",
+          "required_action": ""
+        },
+        {
+          "criterion_id": "T4-AC2",
+          "source": "task contract acceptance_criteria.T4",
+          "requirement": "Each actionable insight includes supporting_evidence_reference and qualifying_limitation_reference, and every qualifying_limitation_reference resolves to a limitation_id in R9_T1.json (validation reported).",
+          "status": "present",
+          "evidence_refs": [
+            "$.findings.prioritized_actionable_insights",
+            "$.findings.validation_outcome.limitation_reference_check",
+            "$.checks[0]"
+          ],
+          "details": "Each of the four insights reports both fields; the result reports a limitation-reference resolution check as passed. This is a self-reported check, not independently verified.",
+          "required_action": ""
+        },
+        {
+          "criterion_id": "T4-AC3",
+          "source": "task contract acceptance_criteria.T4",
+          "requirement": "Withheld-claims list contains at least one entry for each of: causal audio-features-driving-streams, causal platform-presence-driving-popularity, and overconfident predictive claims given target_column=None and documented missingness; each states reason_unsupported.",
+          "status": "present",
+          "evidence_refs": [
+            "$.findings.withheld_claims",
+            "$.findings.validation_outcome.withheld_claim_categories_covered"
+          ],
+          "details": "W01, W02, W03 cover the three mandated categories and each includes reason_unsupported; W04 is an additional entry.",
+          "required_action": ""
+        },
+        {
+          "criterion_id": "T4-AC4",
+          "source": "task contract acceptance_criteria.T4",
+          "requirement": "R9_T4_E01 exists with exact required columns insight_id, priority_rank, insight_text, supporting_evidence_reference, qualifying_limitation_reference.",
+          "status": "incomplete",
+          "evidence_refs": [
+            "$.evidence_artifacts[0]",
+            "$.checks[2]"
+          ],
+          "details": "The result reports the required columns and a self-reported column check, but the deterministic evidence validation reports the reference is missing required 'columns' listing and 'description'. The reference metadata is incomplete per the deterministic report.",
+          "required_action": ""
+        },
+        {
+          "criterion_id": "T4-AC5",
+          "source": "task contract acceptance_criteria.T4",
+          "requirement": "R9_T4_E02 exists with exact required columns claim_id, withheld_claim, reason_unsupported, related_limitation_id.",
+          "status": "incomplete",
+          "evidence_refs": [
+            "$.evidence_artifacts[1]",
+            "$.checks[3]"
+          ],
+          "details": "The result reports the required columns and a self-reported column check, but the deterministic evidence validation reports the reference is missing required 'columns' listing and 'description'.",
+          "required_action": ""
+        },
+        {
+          "criterion_id": "T4-AC6",
+          "source": "task contract acceptance_criteria.T4",
+          "requirement": "R9_T4_E03 exists and presents model-scope summary, prioritized insights, and withheld-claims list.",
+          "status": "incomplete",
+          "evidence_refs": [
+            "$.evidence_artifacts[2]",
+            "$.checks[4]"
+          ],
+          "details": "The result reports the artifact and a self-reported section check, but the deterministic evidence validation reports the reference is missing required 'description'.",
+          "required_action": ""
+        },
+        {
+          "criterion_id": "T4-PROMPT-SCOPE",
+          "source": "task prompt",
+          "requirement": "Model-scope summary states which outcome(s) the upstream findings actually used and notes target_column=None.",
+          "status": "incomplete",
+          "evidence_refs": [
+            "$.findings.model_scope_summary.outcomes_used",
+            "$.findings.model_scope_summary.model_families",
+            "$.findings.model_scope_summary.performance_as_characterized_upstream",
+            "$.limitations[1]"
+          ],
+          "details": "target_column_note is present, but outcomes_used and model_families are reported as empty arrays while performance strings reference streams and in_spotify_playlists. The result itself flags this as a limitation. The summary is internally inconsistent about which outcomes were used.",
+          "required_action": ""
+        },
+        {
+          "criterion_id": "T4-PROMPT-ARTIFACT-REFS",
+          "source": "task prompt / global acceptance criteria",
+          "requirement": "Primary finding JSON references all three evidence artifacts by artifact_id and path.",
+          "status": "present",
+          "evidence_refs": [
+            "$.evidence_artifacts"
+          ],
+          "details": "All three artifact_ids and paths are reported.",
+          "required_action": ""
+        },
+        {
+          "criterion_id": "T4-PROMPT-EXEC",
+          "source": "task prompt",
+          "requirement": "Report execution metadata (exit_code, files_created, files_modified, functions_added, functions_reused) and checks.",
+          "status": "present",
+          "evidence_refs": [
+            "$.execution",
+            "$.checks"
+          ],
+          "details": "Execution metadata and checks are reported. These are self-reported and not independently verified.",
+          "required_action": ""
+        },
+        {
+          "criterion_id": "T4-PROMPT-DISCREPANCY",
+          "source": "task prompt",
+          "requirement": "Report discrepancies from profile evidence honestly in findings/limitations.",
+          "status": "present",
+          "evidence_refs": [
+            "$.limitations"
+          ],
+          "details": "The result reports limitations including absence of R9_T3 and the empty outcomes_used/model_families inconsistency.",
+          "required_action": ""
+        },
+        {
+          "criterion_id": "T4-DATA-OUTPUTS",
+          "source": "task contract data_outputs",
+          "requirement": "If the current task has data_outputs entries, report them in processed_datasets.",
+          "status": "not_applicable",
+          "evidence_refs": [],
+          "details": "Contract data_outputs is empty for T4.",
+          "required_action": ""
+        },
+        {
+          "criterion_id": "T4-IDENTITY",
+          "source": "deterministic_checks_json",
+          "requirement": "No responsibility_id or task_id mismatch.",
+          "status": "present",
+          "evidence_refs": [
+            "$.responsibility_id",
+            "$.task_id"
+          ],
+          "details": "Deterministic checks report no identity issues; result reports R9/T4.",
+          "required_action": ""
+        }
+      ],
+      "missing_items": [
+        "Evidence reference R9_T4_E01 is missing required metadata field 'description' and does not list required columns (per deterministic evidence validation).",
+        "Evidence reference R9_T4_E02 is missing required metadata field 'description' and does not list required columns (per deterministic evidence validation).",
+        "Evidence reference R9_T4_E03 is missing required metadata field 'description' (per deterministic evidence validation).",
+        "Model-scope summary reports empty outcomes_used and model_families arrays while performance strings reference streams and in_spotify_playlists; the summary does not clearly state the outcomes used in the structured fields.",
+        "Required evidence artifact R9_T4_E01: incomplete_metadata. Evidence reference is missing required metadata field 'description'.",
+        "Required evidence artifact R9_T4_E01: incomplete_metadata. Evidence reference columns must list the required columns.",
+        "Required evidence artifact R9_T4_E02: incomplete_metadata. Evidence reference is missing required metadata field 'description'.",
+        "Required evidence artifact R9_T4_E02: incomplete_metadata. Evidence reference columns must list the required columns.",
+        "Required evidence artifact R9_T4_E03: incomplete_metadata. Evidence reference is missing required metadata field 'description'."
+      ],
+      "deferred_global_requirements": [
+        "Full responsibility run (no --task-id) produces all four task findings R9_T1.json through R9_T4.json and all declared evidence artifacts.",
+        "All findings and evidence written beneath output/runs/spotify_plan_01/ with no source writes outside that directory or data/processed/.",
+        "No task reads or writes data/raw/ files directly.",
+        "No unit-test files or test directories created."
+      ],
+      "repair_instructions": [
+        "In $.evidence_artifacts, add a 'description' field to each of R9_T4_E01, R9_T4_E02, and R9_T4_E03 matching the contract descriptions.",
+        "In $.evidence_artifacts for R9_T4_E01 and R9_T4_E02, add a 'columns' field listing the exact required columns from the contract (E01: insight_id, priority_rank, insight_text, supporting_evidence_reference, qualifying_limitation_reference; E02: claim_id, withheld_claim, reason_unsupported, related_limitation_id).",
+        "In $.findings.model_scope_summary, populate outcomes_used and model_families with the outcomes and model families actually referenced in the performance strings (streams, in_spotify_playlists; ridge, random_forest, poisson baselines/alternatives), or otherwise reconcile the empty arrays with the reported performance entries so the summary is internally consistent.",
+        "Re-run the pipeline and re-report the deterministic evidence validation outcome after the metadata fields are added.",
+        "Resolve this deterministic application check: Required evidence artifact R9_T4_E01: incomplete_metadata. Evidence reference is missing required metadata field 'description'.",
+        "Resolve this deterministic application check: Required evidence artifact R9_T4_E01: incomplete_metadata. Evidence reference columns must list the required columns.",
+        "Resolve this deterministic application check: Required evidence artifact R9_T4_E02: incomplete_metadata. Evidence reference is missing required metadata field 'description'.",
+        "Resolve this deterministic application check: Required evidence artifact R9_T4_E02: incomplete_metadata. Evidence reference columns must list the required columns.",
+        "Resolve this deterministic application check: Required evidence artifact R9_T4_E03: incomplete_metadata. Evidence reference is missing required metadata field 'description'."
+      ],
+      "review_errors": [],
+      "independent_code_verification": false,
+      "independent_numeric_verification": false
+    },
+    {
+      "review_type": "requirements_coverage_only",
+      "task_ref": {
+        "run_id": "spotify_plan_01",
+        "responsibility_id": "R9",
+        "task_id": "T4"
+      },
+      "review_status": "coverage_complete",
+      "summary": "The Coding Agent's result reports all deliverables required by task T4: a model-scope summary, a prioritized actionable-insight list with supporting_evidence_reference and qualifying_limitation_reference, and a withheld-claims list covering all three required categories. All three declared evidence artifacts (R9_T4_E01, R9_T4_E02, R9_T4_E03) are referenced with artifact_id, path, format, description, columns, and purpose, and the deterministic evidence validation report shows no issues. Identity pre-checks show no mismatches. The limitation-reference resolution check is reported as passed. No missing, incomplete, ambiguous, or conflicting items were found for this task. This review is coverage-only and does not independently verify code, numbers, or artifact existence.",
+      "expected_deliverables": [
+        {
+          "name": "Primary finding JSON R9_T4.json",
+          "requirement": "Pipeline run with --task-id T4 writes output/runs/spotify_plan_01/findings/R9_T4.json containing a model-scope summary, a prioritized actionable-insight list, and a withheld-claims list.",
+          "status": "present",
+          "evidence_refs": [
+            "$.findings.model_scope_summary",
+            "$.findings.prioritized_actionable_insights",
+            "$.findings.withheld_claims",
+            "$.artifacts"
+          ],
+          "details": "Result reports status completed and includes all three required sections plus artifact paths."
+        },
+        {
+          "name": "R9_T4_E01 actionable_insights.csv",
+          "requirement": "Evidence artifact with exact columns insight_id, priority_rank, insight_text, supporting_evidence_reference, qualifying_limitation_reference.",
+          "status": "present",
+          "evidence_refs": [
+            "$.evidence_artifacts[0]"
+          ],
+          "details": "Referenced with artifact_id, path, format csv, description, exact required columns, and purpose. Deterministic validation reports no issues."
+        },
+        {
+          "name": "R9_T4_E02 withheld_claims.csv",
+          "requirement": "Evidence artifact with exact columns claim_id, withheld_claim, reason_unsupported, related_limitation_id.",
+          "status": "present",
+          "evidence_refs": [
+            "$.evidence_artifacts[1]"
+          ],
+          "details": "Referenced with artifact_id, path, format csv, description, exact required columns, and purpose. Deterministic validation reports no issues."
+        },
+        {
+          "name": "R9_T4_E03 predictive_insight_synthesis.md",
+          "requirement": "Human-readable synthesis presenting model-scope summary, prioritized insights, and withheld-claims list.",
+          "status": "present",
+          "evidence_refs": [
+            "$.evidence_artifacts[2]"
+          ],
+          "details": "Referenced with artifact_id, path, format md, description, and purpose. Deterministic validation reports no issues."
+        }
+      ],
+      "criteria": [
+        {
+          "criterion_id": "T4-AC1",
+          "source": "task contract acceptance_criteria.T4",
+          "requirement": "R9_T4.json contains a model-scope summary, a prioritized actionable-insight list, and a withheld-claims list.",
+          "status": "present",
+          "evidence_refs": [
+            "$.findings.model_scope_summary",
+            "$.findings.prioritized_actionable_insights",
+            "$.findings.withheld_claims"
+          ],
+          "details": "All three sections are reported.",
+          "required_action": ""
+        },
+        {
+          "criterion_id": "T4-AC2",
+          "source": "task contract acceptance_criteria.T4",
+          "requirement": "Each actionable insight includes supporting_evidence_reference and qualifying_limitation_reference, and every qualifying_limitation_reference resolves to a limitation_id present in R9_T1.json (validated programmatically and reported).",
+          "status": "present",
+          "evidence_refs": [
+            "$.findings.prioritized_actionable_insights",
+            "$.findings.validation_outcome.limitation_reference_check",
+            "$.checks[0]"
+          ],
+          "details": "All four insights report both fields; validation_outcome and checks report the resolution check passed against L01-L07.",
+          "required_action": ""
+        },
+        {
+          "criterion_id": "T4-AC3",
+          "source": "task contract acceptance_criteria.T4",
+          "requirement": "Withheld-claims list contains at least one entry for each of: causal claims about audio features driving streams, causal claims about platform presence driving popularity, and overconfident predictive claims given target_column = None and documented missingness; each states the reason it is unsupported.",
+          "status": "present",
+          "evidence_refs": [
+            "$.findings.withheld_claims",
+            "$.findings.validation_outcome.withheld_claim_categories_covered"
+          ],
+          "details": "W01 (audio features causal), W02 (platform presence causal), W03 (overconfident predictive) each include reason_unsupported and related_limitation_id; W04 additionally covers missingness generalization.",
+          "required_action": ""
+        },
+        {
+          "criterion_id": "T4-AC4",
+          "source": "task contract acceptance_criteria.T4",
+          "requirement": "R9_T4_E01 exists with exact required columns.",
+          "status": "present",
+          "evidence_refs": [
+            "$.evidence_artifacts[0].columns",
+            "$.checks[2]"
+          ],
+          "details": "Columns reported exactly as required; deterministic validation reports no issues.",
+          "required_action": ""
+        },
+        {
+          "criterion_id": "T4-AC5",
+          "source": "task contract acceptance_criteria.T4",
+          "requirement": "R9_T4_E02 exists with exact required columns.",
+          "status": "present",
+          "evidence_refs": [
+            "$.evidence_artifacts[1].columns",
+            "$.checks[3]"
+          ],
+          "details": "Columns reported exactly as required; deterministic validation reports no issues.",
+          "required_action": ""
+        },
+        {
+          "criterion_id": "T4-AC6",
+          "source": "task contract acceptance_criteria.T4",
+          "requirement": "R9_T4_E03 exists and presents model-scope summary, prioritized insights, and withheld-claims list.",
+          "status": "present",
+          "evidence_refs": [
+            "$.evidence_artifacts[2]",
+            "$.checks[4]"
+          ],
+          "details": "Artifact referenced with description and purpose; check reports the three sections present. Deterministic validation reports no issues.",
+          "required_action": ""
+        },
+        {
+          "criterion_id": "T4-PROMPT-SCOPE",
+          "source": "task prompt",
+          "requirement": "Model-scope summary reports performance and robustness only as characterized by upstream evaluation, notes target_column = None, and states which outcome(s) upstream findings used.",
+          "status": "present",
+          "evidence_refs": [
+            "$.findings.model_scope_summary.outcomes_used",
+            "$.findings.model_scope_summary.target_column_note",
+            "$.findings.model_scope_summary.performance_as_characterized_upstream",
+            "$.findings.model_scope_summary.what_models_do_not_establish"
+          ],
+          "details": "Outcomes, target_column note, upstream performance strings, and non-establishment statements are reported.",
+          "required_action": ""
+        },
+        {
+          "criterion_id": "T4-PROMPT-PRIORITY",
+          "source": "task prompt",
+          "requirement": "Prioritized actionable insights assigned deterministic priority_rank.",
+          "status": "present",
+          "evidence_refs": [
+            "$.findings.prioritized_actionable_insights[*].priority_rank"
+          ],
+          "details": "Insights I01-I04 carry priority_rank 1-4.",
+          "required_action": ""
+        },
+        {
+          "criterion_id": "T4-PROMPT-DEPS",
+          "source": "task prompt",
+          "requirement": "T4 depends on T1; limitation_ids resolved against R9_T1.json; if R9_T1.json missing, report blocked.",
+          "status": "present",
+          "evidence_refs": [
+            "$.evidence[0]",
+            "$.findings.validation_outcome.limitation_reference_check"
+          ],
+          "details": "Result reports R9_T1.json as source and resolution check passed; status completed, not blocked.",
+          "required_action": ""
+        },
+        {
+          "criterion_id": "T4-PROMPT-OPTIONAL",
+          "source": "task prompt",
+          "requirement": "Optionally cross-reference R9_T2/R9_T3 if present; if absent, note it.",
+          "status": "present",
+          "evidence_refs": [
+            "$.limitations"
+          ],
+          "details": "Result notes R9_T3 not present and segment cross-reference omitted.",
+          "required_action": ""
+        },
+        {
+          "criterion_id": "T4-PROMPT-EXEC",
+          "source": "task prompt",
+          "requirement": "Report execution metadata: exit_code, files_created, files_modified, functions_added, functions_reused.",
+          "status": "present",
+          "evidence_refs": [
+            "$.execution"
+          ],
+          "details": "All execution fields reported, including exit_code 0 and the seven owned functions.",
+          "required_action": ""
+        },
+        {
+          "criterion_id": "T4-PROMPT-RETURN",
+          "source": "task prompt",
+          "requirement": "Return JSON with responsibility_id, task_id, status, findings, evidence, evidence_artifacts, checks, execution, artifacts, limitations, errors.",
+          "status": "present",
+          "evidence_refs": [
+            "$.responsibility_id",
+            "$.task_id",
+            "$.status",
+            "$.findings",
+            "$.evidence",
+            "$.evidence_artifacts",
+            "$.checks",
+            "$.execution",
+            "$.artifacts",
+            "$.limitations",
+            "$.errors"
+          ],
+          "details": "All required top-level fields present.",
+          "required_action": ""
+        },
+        {
+          "criterion_id": "T4-COMMON-PATHS",
+          "source": "common rule",
+          "requirement": "Workspace-relative paths only; no absolute paths or '..'.",
+          "status": "present",
+          "evidence_refs": [
+            "$.artifacts",
+            "$.evidence_artifacts[*].path"
+          ],
+          "details": "All reported paths are workspace-relative under output/runs/spotify_plan_01/.",
+          "required_action": ""
+        },
+        {
+          "criterion_id": "T4-COMMON-NODATAOUT",
+          "source": "common rule / contract data_outputs",
+          "requirement": "data_outputs is empty for T4; no processed_datasets required.",
+          "status": "not_applicable",
+          "evidence_refs": [],
+          "details": "Contract declares empty data_outputs for T4; no processed_datasets obligation.",
+          "required_action": ""
+        },
+        {
+          "criterion_id": "T4-COMMON-NOTESTS",
+          "source": "common rule",
+          "requirement": "No unit-test files or test directories created.",
+          "status": "present",
+          "evidence_refs": [
+            "$.execution.files_created",
+            "$.execution.files_modified"
+          ],
+          "details": "Reported created/modified files contain no test files or test directories.",
+          "required_action": ""
+        },
+        {
+          "criterion_id": "T4-COMMON-ARTIFACT-REFS",
+          "source": "global acceptance criterion",
+          "requirement": "Every task finding JSON references its declared evidence artifacts by artifact_id and path.",
+          "status": "present",
+          "evidence_refs": [
+            "$.evidence_artifacts"
+          ],
+          "details": "All three artifacts referenced with artifact_id and path.",
+          "required_action": ""
+        },
+        {
+          "criterion_id": "T4-IDENTITY",
+          "source": "deterministic pre-check",
+          "requirement": "No responsibility_id or task_id mismatch.",
+          "status": "present",
+          "evidence_refs": [
+            "$.responsibility_id",
+            "$.task_id"
+          ],
+          "details": "Result reports R9/T4; deterministic identity_issues is empty.",
+          "required_action": ""
+        }
+      ],
+      "missing_items": [],
+      "deferred_global_requirements": [
+        "Full responsibility run (no --task-id) produces all four task findings R9_T1.json through R9_T4.json and all declared evidence artifacts — assessable only after all tasks complete.",
+        "All findings and evidence written beneath output/runs/spotify_plan_01/ with no source writes outside that directory or data/processed/ — global check across tasks.",
+        "No task reads or writes data/raw/ files directly — global check across tasks."
+      ],
+      "repair_instructions": [],
+      "review_errors": [],
+      "independent_code_verification": false,
+      "independent_numeric_verification": false
+    }
+  ],
+  "repair_attempts": 2,
+  "review_generation_error": false,
+  "orchestration_error": "",
+  "evidence_validation": {
+    "responsibility_id": "R9",
+    "task_id": "T4",
+    "run_id": "spotify_plan_01",
+    "evidence_dir": "output/runs/spotify_plan_01/evidence/R9_T4",
+    "declared_artifact_count": 3,
+    "referenced_artifact_count": 3,
+    "issues": [],
+    "required_issues": [],
+    "valid": true,
+    "required_valid": true
+  },
+  "evidence_validation_artifact": "output/runs/spotify_plan_01/reviews/R9_T4_evidence_validation.json",
+  "independent_code_verification": false,
+  "independent_numeric_verification": false,
+  "independent_evidence_verification": false
+}

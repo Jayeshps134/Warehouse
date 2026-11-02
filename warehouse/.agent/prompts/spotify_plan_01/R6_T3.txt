@@ -1,0 +1,60 @@
+You are implementing task T3 of responsibility R6 in the warehouse workspace. Do not implement or answer any other task (T1, T2, T4). Work only on T3.
+
+TASK ID: T3
+RESPONSIBILITY ID: R6
+RUN ID: spotify_plan_01
+
+ANALYTICAL OBJECTIVE
+Using the audio-feature fields (`bpm`, `danceability_%`, `valence_%`, `energy_%`, `acousticness_%`, `instrumentalness_%`, `liveness_%`, `speechiness_%`, and optionally `key`/`mode` with missing handled), apply robust multivariate outlier detection (e.g., Mahalanobis distance or isolation forest) to identify songs with unusual audio profiles. List the most atypical songs, describe their distinguishing audio characteristics, and compare their platform playlist/chart and stream metrics (after parsing numeric strings as needed) with the rest of the dataset. Check whether flagged songs show missing or implausible audio values and summarize whether each anomaly indicates a distinct musical profile or a data-quality issue.
+
+Coverage this task must satisfy:
+- Detection of atypical audio-feature profiles.
+- Characterization of anomalous songs as distinct musical profiles versus data-quality issues.
+
+Profile evidence to verify (treat as expectations to check against actual data, not values to force):
+- Audio-feature fields present: `bpm`, `danceability_%`, `valence_%`, `energy_%`, `acousticness_%`, `instrumentalness_%`, `liveness_%`, `speechiness_%`.
+- Skewed ranges: `instrumentalness_%` mean ~1.58, median 0, max 91; `speechiness_%` 2–64; `acousticness_%` 0–97; `liveness_%` 3–97; `danceability_%` 23–96; `valence_%` 4–97; `energy_%` 9–97; `bpm` 65–206.
+- `key` has ~95 missing values (~9.97%); `mode` has two categories. Any audio-profile anomaly method must handle missing/categorical audio fields appropriately.
+
+FILES AND OWNERSHIP
+- Owned file (create if it does not exist; the snapshot does not list it): `src/responsibilities/anomaly_outlier_analysis/audio_profile_anomalies.py`.
+- Owned functions to implement in that file: `prepare_audio_feature_matrix`, `detect_multivariate_audio_anomalies`, `characterize_atypical_audio_songs`, `compare_anomalous_songs_to_rest`, `check_audio_anomaly_data_quality`, `summarize_audio_anomaly_interpretation`, `run_audio_profile_anomalies`.
+- Reusable existing modules (read them before use; do not duplicate their logic):
+  - `src/responsibilities/anomaly_outlier_analysis/data_loader.py` — exposes `load_parsed_songs` and `parsing_summary`; use it for numeric parsing of `streams`, `in_deezer_playlists`, `in_shazam_charts` with missing/parse flags.
+  - `src/responsibilities/anomaly_outlier_analysis/robust_outlier_detection.py` — exposes `compute_univariate_outlier_flags` and `compute_multivariate_anomaly_scores`; reuse `compute_multivariate_anomaly_scores` for the multivariate audio anomaly scoring rather than reimplementing Mahalanobis logic.
+- Orchestration: `src/responsibilities/anomaly_outlier_analysis/pipeline.py` already exists and dispatches by `--task-id`. Read it to confirm the T3 dispatch path. If T3 is not yet wired, add a minimal T3 branch that imports and calls `run_audio_profile_anomalies` from `audio_profile_anomalies.py`, preserving existing T1/T2/T4 behavior. Do not modify other task modules.
+- Raw input: `data/raw/spotify-songs-2023.csv` (read-only; never modify, rename, or delete).
+
+IMPLEMENTATION STEPS
+1. Read `data_loader.py`, `robust_outlier_detection.py`, and `pipeline.py` to understand existing signatures, column normalization, and dispatch conventions before writing new code.
+2. In `audio_profile_anomalies.py`, implement `prepare_audio_feature_matrix`: select the eight numeric audio features, coerce to numeric, record per-row missingness for `key` and `mode`, and produce a matrix of usable audio features plus a mask/flag of rows with usable audio features. Handle missing `key`/`mode` explicitly (e.g., exclude from the numeric matrix but record `key_missing`/`mode_missing` flags). Do not impute silently; document the handling.
+3. Implement `detect_multivariate_audio_anomalies`: call `compute_multivariate_anomaly_scores` from `robust_outlier_detection.py` on the prepared matrix; produce per-song `anomaly_score` and `anomaly_flag` (flag threshold documented, e.g., robust distance cutoff). Return the scored frame.
+4. Implement `characterize_atypical_audio_songs`: for flagged songs, describe distinguishing audio characteristics (which features deviate most from the rest, direction, magnitude).
+5. Implement `compare_anomalous_songs_to_rest`: compare flagged songs' parsed `streams` and platform playlist/chart metrics (`in_spotify_playlists`, `in_apple_playlists`, `in_deezer_charts`, `in_shazam_charts`, and other available platform fields) against the rest of the dataset (medians/IQRs). Use `load_parsed_songs` for parsing.
+6. Implement `check_audio_anomaly_data_quality`: check whether flagged songs coincide with missing/implausible audio values (e.g., out-of-range percentages, missing key/mode) and report counts.
+7. Implement `summarize_audio_anomaly_interpretation`: for each flagged song, conclude whether it reflects a distinct musical profile or a data-quality issue, based on the characterization and data-quality checks.
+8. Implement `run_audio_profile_anomalies` as the task entry point: load data, run the pipeline above, write the finding JSON and both evidence CSVs, and return a structured result dict.
+
+OUTPUTS (run-specific paths)
+- Finding JSON (compact, essential conclusions only): `output/runs/spotify_plan_01/findings/R6_T3.json`. Must contain: number of songs flagged as multivariate audio anomalies; list of most atypical songs with distinguishing audio characteristics; per-flagged-song conclusion (distinct musical profile vs data-quality issue); how missing `key`/`mode` and implausible audio values were handled and whether flagged songs coincide with them; comparison of flagged songs' platform/stream metrics vs the rest; references to both evidence artifact paths; limitations of the multivariate method used.
+- Evidence artifact R6_T3_E01 (mandatory): `output/runs/spotify_plan_01/evidence/R6_T3/audio_anomaly_scores.csv`, format CSV, complete per-song anomaly score and flag table covering all songs with usable audio features, including missing key/mode handling notes. Required columns: `track_name`, `artist`, `anomaly_score`, `anomaly_flag`, `key_missing`, `mode_missing`, `audio_features_used`. Do not truncate; include every song in scope; deterministic ordering.
+- Evidence artifact R6_T3_E02 (mandatory): `output/runs/spotify_plan_01/evidence/R6_T3/flagged_song_audio_platform_comparison.csv`, format CSV, comparison of flagged atypical songs against the rest of the dataset on audio features, parsed streams, and platform playlist/chart metrics. Required columns: `track_name`, `artist`, `audio_feature`, `flagged_value`, `rest_median`, `rest_iqr`, `streams`, `spotify_playlists`, `apple_playlists`, `deezer_charts`, `shazam_charts`. Do not truncate; deterministic ordering.
+- Do not write to `data/raw/`. Do not write transformed datasets to `output/`; if a derived dataset is needed downstream, write it to `data/processed/` with a descriptive filename and declare it in `data_outputs` (currently empty for T3, so prefer not to create one).
+- Do not overwrite other tasks' findings or evidence paths.
+
+CONSTRAINTS
+- Use workspace-relative paths only; no absolute paths or `..`.
+- Reuse `data_loader.py` and `robust_outlier_detection.py`; do not duplicate parsing or multivariate scoring logic.
+- Do not add third-party dependencies unless genuinely required and permitted by existing policy; prefer standard library and already-available packages.
+- Do not create unit-test files or test directories; verify via execution and generated artifacts.
+- Keep changes minimal; preserve existing T1/T2/T4 behavior in `pipeline.py`.
+- Report discrepancies from profile_evidence rather than manipulating results to match it.
+
+VALIDATION
+- Execute the task via `python -m src.responsibilities.anomaly_outlier_analysis.pipeline --run-id spotify_plan_01 --responsibility-id R6 --task-id T3` (or the equivalent invocation the existing pipeline supports). Inspect the actual exit status.
+- Confirm `output/runs/spotify_plan_01/findings/R6_T3.json` and both evidence CSVs exist and contain the required columns and full coverage (no truncation).
+- Confirm the finding JSON references both evidence artifact paths and states limitations.
+- Do not claim a check passed unless it actually ran and passed. If any step fails, report it honestly in `errors` and `limitations` and set `status` accordingly.
+
+RETURN VALUE
+Return a JSON object with at least: `responsibility_id` ("R6"), `task_id` ("T3"), `status` (completed/partial/blocked/failed), `findings` (actual calculated/observed results), `evidence` (source columns, counts, calculations, output references), `evidence_artifacts` (references to the two evidence files), `checks` (array of {name, passed, details}), `execution` ({exit_code, files_created, files_modified, functions_added, functions_reused}), `artifacts` (warehouse-relative paths), `limitations`, `errors`.

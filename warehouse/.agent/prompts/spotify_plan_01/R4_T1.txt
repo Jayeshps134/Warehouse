@@ -1,0 +1,64 @@
+You are implementing task T1 of responsibility R4 in the warehouse workspace. Task ID: T1. Responsibility ID: R4. Run ID: spotify_plan_01. Implement ONLY T1; do not implement T2, T3, or T4.
+
+ANALYTICAL OBJECTIVE
+Answer: Which numeric popularity and engagement measures can be derived from the platform fields, and how comparable are their scales and missing/zero patterns? Concretely: convert streams, in_deezer_playlists, and in_shazam_charts from string to numeric while preserving missing values (do NOT coerce missing to zero) and documenting every conversion failure; retain all platform-specific playlist and chart fields as separate engagement measures (do not collapse them into a composite); and produce a candidate outcome/engagement variable table covering streams, in_spotify_playlists, in_spotify_charts, in_apple_playlists, in_apple_charts, in_deezer_playlists, in_deezer_charts, and in_shazam_charts, with unit, observed min/max, zero count, missing count, and a comparability note per variable. The comparability note must explicitly reference the observed scale differences across platforms (e.g., in_spotify_playlists max vs in_apple_playlists max vs in_deezer_charts max).
+
+Treat the profile evidence as claims to verify against the actual data, not values to reproduce blindly: streams is reported as dtype str with 949 unique values; in_deezer_playlists as dtype str with 348 unique values; in_shazam_charts as dtype str with 50 missing values (~5.25%); and platform engagement fields have very different observed scales (in_spotify_playlists up to ~52,898; in_apple_playlists up to ~672; in_deezer_charts up to ~58). Report any discrepancies you actually observe rather than forcing agreement.
+
+INPUT DATA
+Read data/raw/spotify-songs-2023.csv as read-only input. Never modify, overwrite, rename, or delete raw files. Do not write to data/raw/. If you need the exact column names/header, read only the header (or a small sample) rather than the whole file.
+
+FILES TO CREATE (these do not yet exist in the snapshot; create them directly with write_file, which creates parent directories — do not repeatedly list parent directories):
+- src/responsibilities/feature_engineering_modeling_readiness/__init__.py (package marker)
+- src/responsibilities/feature_engineering_modeling_readiness/data_loader.py (responsibility-local shared loader; single load function reused by all four tasks; reads data/raw/spotify-songs-2023.csv and any prior data/processed/ inputs; applies consistent column normalization)
+- src/responsibilities/feature_engineering_modeling_readiness/platform_engagement_conversion.py (this task's implementation)
+- src/responsibilities/feature_engineering_modeling_readiness/pipeline.py (responsibility-level entry point accepting --run-id, --responsibility-id, --task-id; dispatches to the requested task module; for a task-scoped run executes only the requested task and writes that task's finding to output/runs/<run_id>/findings/R4_<task_id>.json; writes evidence under output/runs/<run_id>/evidence/R4_<task_id>/)
+
+OWNED FUNCTIONS (implement in platform_engagement_conversion.py; do not overlap with other tasks):
+- convert_platform_engagement_fields
+- document_conversion_failures
+- build_candidate_engagement_variable_table
+- assess_platform_scale_comparability
+- run_platform_engagement_conversion
+
+REUSE / CONVENTIONS
+- Put the shared loader logic only in data_loader.py; do not duplicate loading logic in the task module.
+- Reuse existing suitable utilities from src/common/ if present; do not duplicate them. Do not place responsibility-specific helpers in src/common/.
+- Follow existing code style in the repository (see existing src/responsibilities/* modules for conventions). Use clear function boundaries and type hints where consistent.
+- Do not add third-party dependencies unless genuinely required and permitted by existing policy; prefer the standard library and already-available packages. If a plotting library is unavailable, skip the optional PNG and note it in limitations rather than failing.
+- Use workspace-relative paths only; no absolute paths or paths containing '..'.
+
+IMPLEMENTATION STEPS
+1. In data_loader.py, implement a single load function that reads data/raw/spotify-songs-2023.csv read-only and normalizes column names consistently. Keep it reusable by T2/T3/T4.
+2. In platform_engagement_conversion.py, implement convert_platform_engagement_fields: parse streams, in_deezer_playlists, and in_shazam_charts to numeric, preserving missing values as missing (not zero). Record every raw value that fails parsing per column.
+3. Implement document_conversion_failures: produce the complete conversion-failure record (column, raw_value, occurrence_count) for the three converted columns.
+4. Implement build_candidate_engagement_variable_table: for all eight platform fields (streams, in_spotify_playlists, in_spotify_charts, in_apple_playlists, in_apple_charts, in_deezer_playlists, in_deezer_charts, in_shazam_charts) compute unit, observed_min, observed_max, zero_count, missing_count, and a comparability_note. Keep fields separate; do not build a composite.
+5. Implement assess_platform_scale_comparability: derive the comparability conclusion, explicitly citing observed scale differences across platforms (Spotify vs Apple vs Deezer vs Shazam).
+6. Implement run_platform_engagement_conversion: orchestrate the above, write the processed dataset and evidence artifacts, and return the structured finding.
+7. Write the processed dataset with the numeric-converted engagement fields to data/processed/ using a transformation-descriptive filename (e.g., spotify_songs_platform_engagement_numeric.csv) — do NOT reuse the raw filename and do NOT write datasets to output/ or src/.
+8. Implement pipeline.py to accept --run-id, --responsibility-id, --task-id; for a task-scoped run execute only T1 and write output/runs/spotify_plan_01/findings/R4_T1.json. A task-scoped run must not fail because T2/T3/T4 findings are absent.
+
+EVIDENCE ARTIFACTS (generate from actual execution results; do not fabricate records, metadata, coverage, or counts; do not truncate; use deterministic ordering; preserve column names and dtypes):
+- R4_T1_E01 (required, csv): output/runs/spotify_plan_01/evidence/R4_T1/conversion_failures.csv — complete list of every value that failed numeric conversion for streams, in_deezer_playlists, and in_shazam_charts. Required columns: column, raw_value, occurrence_count. Supports the conversion-failure documentation in the finding.
+- R4_T1_E02 (required, csv): output/runs/spotify_plan_01/evidence/R4_T1/candidate_engagement_variable_table.csv — full candidate outcome/engagement variable table covering all eight platform fields. Required columns: variable, unit, observed_min, observed_max, zero_count, missing_count, comparability_note. Supports the comparability assessment and variable table in the finding.
+- R4_T1_E03 (optional, png): output/runs/spotify_plan_01/evidence/R4_T1/platform_scale_comparison.png — visual comparison of observed ranges across the eight platform engagement fields. Create only if a plotting library is available; otherwise note in limitations. Supports the comparability note.
+If a required artifact cannot be generated, report the failure in errors and limitations, do not claim the file exists, and reflect the failure in status.
+
+FINDINGS
+Write a compact primary finding JSON to output/runs/spotify_plan_01/findings/R4_T1.json. Keep key analytical results, important counts and percentages, main conclusions, important exceptions, missing-value totals, important sparse/absent combinations, validation/check outcomes, limitations, and evidence artifact references. Move exhaustive tables and full conversion-failure lists to the declared evidence artifacts. Do not overwrite another task's findings or a prior run.
+
+ACCEPTANCE CRITERIA (verify each against actual results)
+- streams, in_deezer_playlists, and in_shazam_charts are converted to numeric dtype with missing values preserved (not coerced to zero); a conversion-failure record lists every value that failed parsing with its source column and count.
+- A candidate engagement variable table covers all eight platform fields with unit, observed min/max, zero count, missing count, and a comparability note.
+- Platform-specific playlist and chart fields are retained as separate measures (no composite) and the comparability note explicitly references observed scale differences (e.g., in_spotify_playlists max vs in_apple_playlists max vs in_deezer_charts max).
+- A processed dataset with the numeric-converted engagement fields is written to data/processed/ with a transformation-descriptive filename (not the raw filename).
+- The task finding JSON at output/runs/spotify_plan_01/findings/R4_T1.json is compact and references the detailed evidence artifacts.
+
+VALIDATION
+Run the actual task entry point (e.g., python -m src.responsibilities.feature_engineering_modeling_readiness.pipeline --run-id spotify_plan_01 --responsibility-id R4 --task-id T1) and inspect its exit status and the expected artifacts. Confirm the finding JSON and required evidence files were actually written and that the processed dataset exists. Do not create unit-test files, write unit tests, or invoke unit-test/regression-test frameworks. Do not claim a check passed unless it actually ran and passed. If implementation, execution, or validation fails, report honestly rather than claiming completion.
+
+RETURN VALUE
+Return a JSON object with at least: responsibility_id, task_id, status (completed|partial|blocked|failed), findings (object with actual calculated/observed results), evidence (array of source columns, counts, calculations, or output references), evidence_artifacts (array of references to detailed evidence files), checks (array of {name, passed, details}), execution (object with exit_code, files_created, files_modified, functions_added, functions_reused), artifacts (array of warehouse-relative paths), limitations (array), errors (array).
+
+SCOPE LIMITS
+Limit all implementation and analysis to task T1. Do not implement or answer T2, T3, or T4. Keep changes minimal; preserve existing behavior; do not refactor unrelated modules. Keep all created and modified paths inside warehouse/. Do not put secrets or credentials in source files or findings.

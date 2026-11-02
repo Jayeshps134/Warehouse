@@ -1,0 +1,1819 @@
+{
+  "task_ref": {
+    "run_id": "spotify_plan_01",
+    "responsibility_id": "R3",
+    "task_id": "T2"
+  },
+  "prompt_source": "cto_generated",
+  "prompt_artifact": ".agent/prompts/spotify_plan_01/R3_T2.txt",
+  "ready_to_proceed": true,
+  "final_review": {
+    "review_type": "requirements_coverage_only",
+    "task_ref": {
+      "run_id": "spotify_plan_01",
+      "responsibility_id": "R3",
+      "task_id": "T2"
+    },
+    "review_status": "coverage_complete",
+    "summary": "The T2 result reports all required deliverables and information: release-year cohort definitions with observed distribution and per-cohort/month/day/artist-count sample sizes; continuous Spearman associations for released_year and artist_count against streams and all platform outcomes with effect sizes, CIs, n, p-values, and BH-FDR flags; group-comparison summary with multiple-comparison handling; explicit relationship-character statement (monotonic/weak-to-moderate); limitations from uneven group sizes and sparse release-date combinations; observational caveats; and both required evidence artifacts (R3_T2_E01 CSV with required columns and R3_T2_E02 PNG) with matching paths/formats. Deterministic pre-checks report no identity or evidence-artifact issues. No missing, incomplete, ambiguous, or conflicting items were found for the current task.",
+    "expected_deliverables": [
+      {
+        "name": "Primary finding JSON output/runs/spotify_plan_01/findings/R3_T2.json",
+        "requirement": "Pipeline run for T2 writes the primary finding JSON with release-timing and artist-count association results, effect sizes, and uncertainty where applicable.",
+        "status": "present",
+        "evidence_refs": [
+          "$.execution.files_created",
+          "$.artifacts",
+          "$.checks[1]",
+          "$.findings.release_year_continuous_associations",
+          "$.findings.artist_count_continuous_associations"
+        ],
+        "details": "Result reports the finding JSON path in files_created/artifacts and includes continuous association arrays with effect_size, ci_low, ci_high, n, p_value, and bh_fdr_significant."
+      },
+      {
+        "name": "R3_T2_E01 release_artist_group_comparisons.csv",
+        "requirement": "Mandatory CSV at output/runs/spotify_plan_01/evidence/R3_T2/release_artist_group_comparisons.csv with required columns grouping_variable, group, outcome, n, effect_size, p_value.",
+        "status": "present",
+        "evidence_refs": [
+          "$.evidence_artifacts[0]",
+          "$.checks[2]",
+          "$.checks[3]",
+          "$.checks[4]"
+        ],
+        "details": "Artifact reference declares artifact_id R3_T2_E01, matching path and csv format, required columns present (plus extras), record_count 504, purpose stated. Deterministic evidence validation reports no issues."
+      },
+      {
+        "name": "R3_T2_E02 release_year_cohort_distribution.png",
+        "requirement": "Mandatory PNG at output/runs/spotify_plan_01/evidence/R3_T2/release_year_cohort_distribution.png documenting cohort definitions and sample sizes.",
+        "status": "present",
+        "evidence_refs": [
+          "$.evidence_artifacts[1]",
+          "$.checks[5]"
+        ],
+        "details": "Artifact reference declares artifact_id R3_T2_E02, matching path and png format, description and purpose stated. Deterministic evidence validation reports no issues."
+      }
+    ],
+    "criteria": [
+      {
+        "criterion_id": "T2-AC1",
+        "source": "task contract acceptance_criteria.T2",
+        "requirement": "Running pipeline.py with --task-id T2 writes output/runs/spotify_plan_01/findings/R3_T2.json containing release-timing and artist-count association results with effect sizes and uncertainty where applicable.",
+        "status": "present",
+        "evidence_refs": [
+          "$.execution.exit_code",
+          "$.execution.files_created",
+          "$.findings.release_year_continuous_associations",
+          "$.findings.artist_count_continuous_associations"
+        ],
+        "details": "Exit code 0 reported; finding JSON path reported; continuous associations include effect_size, ci_low, ci_high, n, p_value, bh_fdr_significant for both released_year and artist_count across all outcomes.",
+        "required_action": ""
+      },
+      {
+        "criterion_id": "T2-AC2",
+        "source": "task contract acceptance_criteria.T2",
+        "requirement": "The T2 finding reports the release-year cohort definitions used, the observed distribution of released_year, and sample sizes per cohort, month, day, and artist-count group.",
+        "status": "present",
+        "evidence_refs": [
+          "$.findings.release_year_cohorts",
+          "$.findings.released_year_distribution",
+          "$.findings.sample_sizes.cohort",
+          "$.findings.sample_sizes.month",
+          "$.findings.sample_sizes.day",
+          "$.findings.sample_sizes.artist_count"
+        ],
+        "details": "Cohort scheme (decade-based with 2020+ split) and boundaries/labels/n reported; distribution min/max/median/mean/n reported; sample sizes reported for cohort, month, day, and artist_count.",
+        "required_action": ""
+      },
+      {
+        "criterion_id": "T2-AC3",
+        "source": "task contract acceptance_criteria.T2",
+        "requirement": "The T2 finding explicitly states whether relationships are monotonic, group-specific, or weak, and reports limitations from uneven group sizes or sparse release-date combinations.",
+        "status": "present",
+        "evidence_refs": [
+          "$.findings.relationship_character",
+          "$.limitations"
+        ],
+        "details": "relationship_character states released_year monotonic and artist_count weak-to-moderate with max abs effects; limitations list heavy concentration in recent years, sparse release days, sparse artist-count levels, and observational caveat.",
+        "required_action": ""
+      },
+      {
+        "criterion_id": "T2-AC4",
+        "source": "task contract acceptance_criteria.T2",
+        "requirement": "The T2 evidence CSV lists every release-timing and artist-count group comparison row with columns for grouping_variable, group, outcome, n, effect_size, and p_value.",
+        "status": "present",
+        "evidence_refs": [
+          "$.evidence_artifacts[0].columns",
+          "$.checks[2]",
+          "$.checks[3]"
+        ],
+        "details": "Artifact reference declares required columns present; checks report 504 rows covering artist_count, artist_count_solo_multi, released_day, released_month, released_year_cohort. Deterministic evidence validation reports no issues.",
+        "required_action": ""
+      },
+      {
+        "criterion_id": "T2-PROMPT-COHORT",
+        "source": "task prompt implementation step 1",
+        "requirement": "define_release_year_cohorts derives defensible cohorts from observed distribution, returning labels/boundaries and per-cohort sample sizes, with documented scheme.",
+        "status": "present",
+        "evidence_refs": [
+          "$.findings.release_year_cohorts",
+          "$.execution.functions_added"
+        ],
+        "details": "Scheme documented, labels/lower/upper/n reported, cohort_sizes reported; function listed in functions_added.",
+        "required_action": ""
+      },
+      {
+        "criterion_id": "T2-PROMPT-TIMING",
+        "source": "task prompt implementation step 2",
+        "requirement": "screen_release_timing_vs_outcomes computes continuous Spearman associations of released_year with each outcome (CI and n) and group comparisons across release-year cohorts, months, days with effect size and p-value, flagging sparse groups.",
+        "status": "present",
+        "evidence_refs": [
+          "$.findings.release_year_continuous_associations",
+          "$.findings.group_comparison_summary",
+          "$.limitations",
+          "$.execution.functions_added"
+        ],
+        "details": "Continuous associations reported with CI and n; group comparison summary reports grouping variables including released_year_cohort, released_month, released_day; sparse groups flagged in limitations.",
+        "required_action": ""
+      },
+      {
+        "criterion_id": "T2-PROMPT-ARTIST",
+        "source": "task prompt implementation step 3",
+        "requirement": "screen_artist_count_vs_outcomes computes associations of artist_count with each outcome and group comparisons across artist-count groups with effect sizes and p-values, noting uneven group sizes.",
+        "status": "present",
+        "evidence_refs": [
+          "$.findings.artist_count_continuous_associations",
+          "$.findings.group_comparison_summary",
+          "$.limitations",
+          "$.execution.functions_added"
+        ],
+        "details": "Continuous associations reported; group comparison summary includes artist_count and artist_count_solo_multi; uneven group sizes noted in limitations.",
+        "required_action": ""
+      },
+      {
+        "criterion_id": "T2-PROMPT-ORCH",
+        "source": "task prompt implementation step 4",
+        "requirement": "run_release_artist_associations orchestrates, assembles compact findings dict, writes primary finding JSON and both required evidence artifacts.",
+        "status": "present",
+        "evidence_refs": [
+          "$.execution.functions_added",
+          "$.execution.files_created",
+          "$.evidence_artifacts"
+        ],
+        "details": "Function listed; finding JSON and both evidence artifacts reported as created with matching paths.",
+        "required_action": ""
+      },
+      {
+        "criterion_id": "T2-PROMPT-FDR",
+        "source": "task prompt implementation step 5",
+        "requirement": "Apply multiple-comparison awareness (e.g., bh_fdr_flags) and report it.",
+        "status": "present",
+        "evidence_refs": [
+          "$.findings.multiple_comparison_handling",
+          "$.findings.group_comparison_summary.n_significant_bh_fdr",
+          "$.findings.release_year_continuous_associations[0].bh_fdr_significant"
+        ],
+        "details": "BH-FDR method, alpha, and comparison counts reported; per-row bh_fdr_significant flags reported.",
+        "required_action": ""
+      },
+      {
+        "criterion_id": "T2-PROMPT-EVIDENCE-REFS",
+        "source": "task prompt primary finding JSON requirements",
+        "requirement": "Primary finding JSON retains evidence artifact references and observational (non-causal) caveats.",
+        "status": "present",
+        "evidence_refs": [
+          "$.evidence_artifacts",
+          "$.findings.caveats",
+          "$.limitations"
+        ],
+        "details": "Both artifact references present with id/path/format/description/purpose/columns/record_count; caveats state observational associations and no causal claims.",
+        "required_action": ""
+      },
+      {
+        "criterion_id": "T2-PROMPT-VALIDATION",
+        "source": "task prompt VALIDATION",
+        "requirement": "Run the actual pipeline for T2, inspect exit status, and confirm finding JSON and both evidence artifacts written at declared paths with required columns; report real result.",
+        "status": "present",
+        "evidence_refs": [
+          "$.checks",
+          "$.execution.exit_code"
+        ],
+        "details": "Checks array reports pipeline_exit_0, findings_json_exists, E01_csv_columns, E01_per_group_rows, E01_record_count_matches, E02_png_exists, group_comparison_bh_fdr_flags, no_test_files. These are self-reported checks; deterministic evidence validation independently reports no issues.",
+        "required_action": ""
+      },
+      {
+        "criterion_id": "T2-CONTRACT-FILES",
+        "source": "task contract task_ownership.T2",
+        "requirement": "T2 implementation file src/responsibilities/association_analysis/release_artist_associations.py defines define_release_year_cohorts, screen_release_timing_vs_outcomes, screen_artist_count_vs_outcomes, run_release_artist_associations.",
+        "status": "present",
+        "evidence_refs": [
+          "$.execution.files_created",
+          "$.execution.functions_added"
+        ],
+        "details": "File and all four owned functions reported as created/added.",
+        "required_action": ""
+      },
+      {
+        "criterion_id": "T2-CONTRACT-PIPELINE",
+        "source": "task prompt FILES AND OWNERSHIP",
+        "requirement": "pipeline.py dispatches to T2 (extended minimally if needed) while preserving T1 behavior.",
+        "status": "present",
+        "evidence_refs": [
+          "$.execution.files_modified",
+          "$.checks[0]"
+        ],
+        "details": "pipeline.py reported modified; pipeline_exit_0 check reports T2 dispatch completed. Preservation of T1 behavior is not independently verifiable here and is not required to be re-demonstrated for T2 coverage.",
+        "required_action": ""
+      },
+      {
+        "criterion_id": "T2-CONTRACT-SHARED",
+        "source": "task contract common_rules / shared_files",
+        "requirement": "Reuse data_loader.py and association_metrics.py helpers rather than duplicating.",
+        "status": "present",
+        "evidence_refs": [
+          "$.execution.functions_reused"
+        ],
+        "details": "functions_reused lists load_prepared_songs, spearman_with_ci, group_comparison, cliffs_delta, bh_fdr_flags.",
+        "required_action": ""
+      },
+      {
+        "criterion_id": "T2-CONTRACT-CONVERSION",
+        "source": "task contract global_acceptance_criteria (conversion counts reported in relevant task finding)",
+        "requirement": "Numeric-coded string fields converted to numeric before analysis and conversion counts reported in the task finding.",
+        "status": "present",
+        "evidence_refs": [
+          "$.findings.conversion_metadata",
+          "$.evidence[0]"
+        ],
+        "details": "conversion_metadata reports row_count, total_failures, and per-field converted/failure/missing counts for streams, in_deezer_playlists, in_shazam_charts, and platform indicators.",
+        "required_action": ""
+      },
+      {
+        "criterion_id": "T2-CONTRACT-NO-RAW-MOD",
+        "source": "task contract common_rules / global_acceptance_criteria",
+        "requirement": "No modification of data/raw/ and no writes to other tasks' finding/evidence paths.",
+        "status": "present",
+        "evidence_refs": [
+          "$.execution.files_created",
+          "$.execution.files_modified",
+          "$.artifacts"
+        ],
+        "details": "Reported created/modified files are limited to T2 implementation, pipeline.py, and T2 finding/evidence paths; no data/raw/ or other-task paths reported.",
+        "required_action": ""
+      },
+      {
+        "criterion_id": "T2-CONTRACT-NO-TESTS",
+        "source": "task contract common_rules",
+        "requirement": "Do not create unit-test files or test directories.",
+        "status": "present",
+        "evidence_refs": [
+          "$.checks[7]"
+        ],
+        "details": "no_test_files check reports no unit-test files created. Note: changed_files lists verify_t2.py, which is a temporary verification script reported as removed; this is not a unit-test file.",
+        "required_action": ""
+      },
+      {
+        "criterion_id": "T2-DATA-OUTPUTS",
+        "source": "task contract data_outputs",
+        "requirement": "If data_outputs has entries for the current task, require processed_datasets reporting.",
+        "status": "not_applicable",
+        "evidence_refs": [],
+        "details": "Contract data_outputs is empty; no processed_datasets requirement applies.",
+        "required_action": ""
+      },
+      {
+        "criterion_id": "T2-IDENTITY",
+        "source": "deterministic_checks_json",
+        "requirement": "Result identifies the correct responsibility_id and task_id.",
+        "status": "present",
+        "evidence_refs": [
+          "$.responsibility_id",
+          "$.task_id"
+        ],
+        "details": "Result reports R3/T2; deterministic identity_issues is empty.",
+        "required_action": ""
+      }
+    ],
+    "missing_items": [],
+    "deferred_global_requirements": [
+      "All four task findings R3_T1.json through R3_T4.json present after full responsibility run (depends on T1, T3, T4).",
+      "Full responsibility run produces all four tasks' findings and evidence artifacts (depends on T1, T3, T4).",
+      "Cross-task confirmation that no task writes to another task's finding/evidence path (depends on T1, T3, T4)."
+    ],
+    "repair_instructions": [],
+    "review_errors": [],
+    "independent_code_verification": false,
+    "independent_numeric_verification": false
+  },
+  "review_history": [
+    {
+      "review_type": "requirements_coverage_only",
+      "task_ref": {
+        "run_id": "spotify_plan_01",
+        "responsibility_id": "R3",
+        "task_id": "T2"
+      },
+      "review_status": "needs_changes",
+      "summary": "The T2 result reports most required analytical content (cohort definitions, released_year distribution, sample sizes, continuous associations, relationship character, multiple-comparison handling, limitations, observational caveats, execution metadata, and checks). However, the evidence_artifacts array is a list of bare path strings rather than structured reference objects, so the deterministic validation reports both required artifacts (R3_T2_E01, R3_T2_E02) as missing_reference and invalid_reference. Required artifact reference fields (artifact_id, path, format, description, columns, record_count, purpose) are therefore absent. Additionally, the release-day sample sizes are not reported in findings.sample_sizes (only month and artist_count are present), which is required by the task prompt and T2 acceptance criterion 2. These gaps require targeted repair.",
+      "expected_deliverables": [
+        {
+          "name": "Primary finding JSON output/runs/spotify_plan_01/findings/R3_T2.json",
+          "requirement": "Compact findings JSON with cohort definitions, released_year distribution, sample sizes per cohort/month/day/artist-count group, association results, relationship character, limitations, multiple-comparison handling, evidence artifact references, and observational caveats.",
+          "status": "incomplete",
+          "evidence_refs": [
+            "$.findings",
+            "$.artifacts"
+          ],
+          "details": "Findings content is largely present, but release-day sample sizes are not reported in $.findings.sample_sizes (only month and artist_count appear), and evidence artifact references are not structured."
+        },
+        {
+          "name": "Evidence artifact R3_T2_E01 (CSV)",
+          "requirement": "output/runs/spotify_plan_01/evidence/R3_T2/release_artist_group_comparisons.csv with columns grouping_variable, group, outcome, n, effect_size, p_value.",
+          "status": "incomplete",
+          "evidence_refs": [
+            "$.evidence_artifacts",
+            "$.checks[2]"
+          ],
+          "details": "The result lists the path as a bare string in $.evidence_artifacts and claims columns in $.checks[2], but the deterministic validation reports missing_reference/invalid_reference because the reference is not a structured object with artifact_id, path, format, description, columns, record_count, and purpose."
+        },
+        {
+          "name": "Evidence artifact R3_T2_E02 (PNG)",
+          "requirement": "output/runs/spotify_plan_01/evidence/R3_T2/release_year_cohort_distribution.png distribution plot with cohort boundaries overlaid.",
+          "status": "incomplete",
+          "evidence_refs": [
+            "$.evidence_artifacts",
+            "$.checks[3]"
+          ],
+          "details": "The result lists the path as a bare string in $.evidence_artifacts and claims existence in $.checks[3], but the deterministic validation reports missing_reference/invalid_reference because the reference is not a structured object."
+        }
+      ],
+      "criteria": [
+        {
+          "criterion_id": "T2-AC1",
+          "source": "task contract acceptance_criteria.T2[0]",
+          "requirement": "Running pipeline.py with --task-id T2 writes output/runs/spotify_plan_01/findings/R3_T2.json containing release-timing and artist-count association results with effect sizes and uncertainty where applicable.",
+          "status": "present",
+          "evidence_refs": [
+            "$.findings.release_year_continuous_associations",
+            "$.findings.artist_count_continuous_associations",
+            "$.execution.exit_code",
+            "$.checks[0]",
+            "$.checks[1]"
+          ],
+          "details": "Continuous Spearman associations with CIs (for streams) and n are reported for released_year and artist_count against outcomes; execution exit_code 0 and findings_json_exists check are reported.",
+          "required_action": ""
+        },
+        {
+          "criterion_id": "T2-AC2",
+          "source": "task contract acceptance_criteria.T2[1]",
+          "requirement": "The T2 finding reports the release-year cohort definitions used, the observed distribution of released_year, and sample sizes per cohort, month, day, and artist-count group.",
+          "status": "incomplete",
+          "evidence_refs": [
+            "$.findings.release_year_cohorts",
+            "$.findings.released_year_distribution",
+            "$.findings.sample_sizes"
+          ],
+          "details": "Cohort scheme and sizes, released_year distribution, month sample sizes, and artist_count sample sizes are present. Release-day sample sizes are not reported in $.findings.sample_sizes (only month and artist_count keys appear), so the 'day' sample-size requirement is missing.",
+          "required_action": ""
+        },
+        {
+          "criterion_id": "T2-AC3",
+          "source": "task contract acceptance_criteria.T2[2]",
+          "requirement": "The T2 finding explicitly states whether relationships are monotonic, group-specific, or weak, and reports limitations from uneven group sizes or sparse release-date combinations.",
+          "status": "present",
+          "evidence_refs": [
+            "$.findings.relationship_character",
+            "$.limitations"
+          ],
+          "details": "relationship_character states released_year is monotonic (strong negative) and artist_count is weak-to-moderate; limitations list uneven cohort sizes, sparse release days, sparse artist-count levels, and observational caveat.",
+          "required_action": ""
+        },
+        {
+          "criterion_id": "T2-AC4",
+          "source": "task contract acceptance_criteria.T2[3]",
+          "requirement": "The T2 evidence CSV lists every release-timing and artist-count group comparison row with columns for grouping_variable, group, outcome, n, effect_size, and p_value.",
+          "status": "incomplete",
+          "evidence_refs": [
+            "$.evidence_artifacts",
+            "$.checks[2]"
+          ],
+          "details": "The result claims the CSV columns and 40 data rows in $.checks[2], but the evidence_artifacts entry is a bare string, so the deterministic validation reports missing_reference/invalid_reference for R3_T2_E01. The required structured reference (artifact_id, path, format, description, columns, record_count, purpose) is absent.",
+          "required_action": ""
+        },
+        {
+          "criterion_id": "T2-EVID-REFS",
+          "source": "task prompt REQUIRED EVIDENCE ARTIFACTS + evidence_artifacts contract",
+          "requirement": "The result must reference each required evidence artifact (R3_T2_E01, R3_T2_E02) with artifact_id, path, format, description, columns where applicable, record_count where supplied, and purpose, matching the contract declaration.",
+          "status": "missing",
+          "evidence_refs": [
+            "$.evidence_artifacts"
+          ],
+          "details": "evidence_artifacts is an array of bare path strings, not structured objects. Deterministic validation reports invalid_reference for both entries and missing_reference for R3_T2_E01 and R3_T2_E02.",
+          "required_action": ""
+        },
+        {
+          "criterion_id": "T2-EXEC",
+          "source": "task prompt RETURN + VALIDATION",
+          "requirement": "Return a JSON object with responsibility_id, task_id, status, findings, evidence, evidence_artifacts, checks, execution, artifacts, limitations, errors.",
+          "status": "present",
+          "evidence_refs": [
+            "$.responsibility_id",
+            "$.task_id",
+            "$.status",
+            "$.findings",
+            "$.evidence",
+            "$.evidence_artifacts",
+            "$.checks",
+            "$.execution",
+            "$.artifacts",
+            "$.limitations",
+            "$.errors"
+          ],
+          "details": "All top-level fields are present. responsibility_id R3 and task_id T2 match the task reference.",
+          "required_action": ""
+        },
+        {
+          "criterion_id": "T2-IDENTITY",
+          "source": "deterministic_checks_json identity",
+          "requirement": "Result must identify the correct responsibility and task.",
+          "status": "present",
+          "evidence_refs": [
+            "$.responsibility_id",
+            "$.task_id"
+          ],
+          "details": "No identity issues reported; responsibility_id R3 and task_id T2 match.",
+          "required_action": ""
+        },
+        {
+          "criterion_id": "T2-DATA-OUTPUTS",
+          "source": "contract data_outputs",
+          "requirement": "If the contract declares data_outputs for T2, report them in processed_datasets.",
+          "status": "not_applicable",
+          "evidence_refs": [],
+          "details": "Contract data_outputs is empty; no processed_datasets requirement applies.",
+          "required_action": ""
+        },
+        {
+          "criterion_id": "T2-CONVERSION",
+          "source": "global_acceptance_criteria + common_rules",
+          "requirement": "Numeric-coded string fields are converted to numeric before association analysis, and conversion counts are reported in the task finding.",
+          "status": "incomplete",
+          "evidence_refs": [
+            "$.evidence[0]"
+          ],
+          "details": "A single aggregate conversion_failures count (1) is reported in $.evidence[0], but per-field conversion counts for streams, in_deezer_playlists, and in_shazam_charts are not reported in findings. The global criterion is partly deferred, but the current-task obligation to report conversion counts is only partially met.",
+          "required_action": ""
+        },
+        {
+          "criterion_id": "T2-NO-CAUSAL",
+          "source": "global_acceptance_criteria + task prompt",
+          "requirement": "Findings avoid causal language and explicitly note observational limitations.",
+          "status": "present",
+          "evidence_refs": [
+            "$.findings.caveats",
+            "$.limitations"
+          ],
+          "details": "caveats states observational associations only, no causal inference; limitations repeat the observational caveat.",
+          "required_action": ""
+        },
+        {
+          "criterion_id": "T2-PATHS",
+          "source": "common_rules",
+          "requirement": "Use workspace-relative paths only; write outputs under output/runs/spotify_plan_01/; do not modify data/raw/.",
+          "status": "present",
+          "evidence_refs": [
+            "$.artifacts",
+            "$.execution.files_created",
+            "$.execution.files_modified"
+          ],
+          "details": "Reported paths are workspace-relative and under output/runs/spotify_plan_01/; no data/raw/ modifications reported.",
+          "required_action": ""
+        }
+      ],
+      "missing_items": [
+        "Structured evidence_artifacts references for R3_T2_E01 and R3_T2_E02 (currently bare path strings; deterministic validation reports invalid_reference and missing_reference).",
+        "Release-day sample sizes in findings.sample_sizes (only month and artist_count are reported).",
+        "Per-field numeric conversion counts for streams, in_deezer_playlists, and in_shazam_charts in the T2 finding (only an aggregate conversion_failures count is reported).",
+        "Required evidence artifact <unknown>: invalid_reference. Each evidence_artifacts entry must be a JSON object.",
+        "Required evidence artifact R3_T2_E01: missing_reference. The finding does not reference the evidence artifact declared by the responsibility contract.",
+        "Required evidence artifact R3_T2_E02: missing_reference. The finding does not reference the evidence artifact declared by the responsibility contract."
+      ],
+      "deferred_global_requirements": [
+        "All four task findings R3_T1.json through R3_T4.json exist after a full responsibility run (depends on T1, T3, T4).",
+        "No task writes to another task's finding or evidence path (cross-task check).",
+        "Every declared evidence artifact exists at its declared path with declared format and required columns after the corresponding task run (deterministic validation currently fails for T2 references)."
+      ],
+      "repair_instructions": [
+        "Replace the bare-string entries in $.evidence_artifacts with structured objects for R3_T2_E01 and R3_T2_E02, each including artifact_id, path, format, description, columns (for the CSV), record_count (for the CSV), and purpose, matching the contract declarations exactly.",
+        "Add release-day sample sizes to $.findings.sample_sizes (e.g., a 'day' mapping of day 1-31 to counts) so the required per-day sample-size reporting is present.",
+        "Report per-field numeric conversion counts for streams, in_deezer_playlists, and in_shazam_charts in the T2 finding (e.g., under findings or evidence), in addition to the aggregate conversion_failures count.",
+        "Re-run the T2 pipeline and re-submit the result so the deterministic evidence validation can confirm the structured references for R3_T2_E01 and R3_T2_E02.",
+        "Resolve this deterministic application check: Required evidence artifact <unknown>: invalid_reference. Each evidence_artifacts entry must be a JSON object.",
+        "Resolve this deterministic application check: Required evidence artifact R3_T2_E01: missing_reference. The finding does not reference the evidence artifact declared by the responsibility contract.",
+        "Resolve this deterministic application check: Required evidence artifact R3_T2_E02: missing_reference. The finding does not reference the evidence artifact declared by the responsibility contract."
+      ],
+      "review_errors": [],
+      "independent_code_verification": false,
+      "independent_numeric_verification": false
+    },
+    {
+      "review_type": "requirements_coverage_only",
+      "task_ref": {
+        "run_id": "spotify_plan_01",
+        "responsibility_id": "R3",
+        "task_id": "T2"
+      },
+      "review_status": "needs_changes",
+      "summary": "The T2 result reports the required findings JSON content, both mandatory evidence artifacts (R3_T2_E01 CSV and R3_T2_E02 PNG) with matching paths/columns, cohort definitions, distribution, sample sizes, continuous associations with CIs and n, relationship character, multiple-comparison handling, limitations, and observational caveats. However, the result does not report the required group-comparison results (effect sizes and p-values) for release-year cohorts, release months, release days, and artist-count groups in the primary findings JSON, and it does not report the required per-group-comparison multiple-comparison flags. It also reports a created file 'verify_t2.py' which conflicts with the common rule prohibiting test files. These gaps require targeted repair.",
+      "expected_deliverables": [
+        {
+          "name": "Primary finding JSON output/runs/spotify_plan_01/findings/R3_T2.json",
+          "requirement": "Compact findings JSON with cohort definitions, distribution, sample sizes, association results, relationship character, limitations, multiple-comparison handling, evidence refs, and observational caveats.",
+          "status": "incomplete",
+          "evidence_refs": [
+            "$.findings",
+            "$.execution.files_created",
+            "$.artifacts"
+          ],
+          "details": "Most required content is reported, but group-comparison results (effect sizes and p-values) across release-year cohorts, months, days, and artist-count groups are not reported in the primary findings JSON; only continuous associations are present."
+        },
+        {
+          "name": "Evidence artifact R3_T2_E01 CSV",
+          "requirement": "output/runs/spotify_plan_01/evidence/R3_T2/release_artist_group_comparisons.csv with columns grouping_variable, group, outcome, n, effect_size, p_value.",
+          "status": "present",
+          "evidence_refs": [
+            "$.evidence_artifacts[0]",
+            "$.checks[5]"
+          ],
+          "details": "Reported with matching path, format, required columns, record_count 40, and purpose. Deterministic evidence validation reports no issues."
+        },
+        {
+          "name": "Evidence artifact R3_T2_E02 PNG",
+          "requirement": "output/runs/spotify_plan_01/evidence/R3_T2/release_year_cohort_distribution.png distribution plot with cohort boundaries.",
+          "status": "present",
+          "evidence_refs": [
+            "$.evidence_artifacts[1]",
+            "$.checks[6]"
+          ],
+          "details": "Reported with matching path, format, description, and purpose. Deterministic evidence validation reports no issues."
+        }
+      ],
+      "criteria": [
+        {
+          "criterion_id": "T2-AC1",
+          "source": "task contract acceptance_criteria.T2",
+          "requirement": "Running pipeline.py with --task-id T2 writes output/runs/spotify_plan_01/findings/R3_T2.json containing release-timing and artist-count association results with effect sizes and uncertainty where applicable.",
+          "status": "incomplete",
+          "evidence_refs": [
+            "$.findings.release_year_continuous_associations",
+            "$.findings.artist_count_continuous_associations",
+            "$.execution.exit_code"
+          ],
+          "details": "Continuous Spearman associations with effect sizes, CIs, n, and p-values are reported for released_year and artist_count vs all outcomes. However, group-comparison association results (effect sizes and p-values) across release-year cohorts, release months, release days, and artist-count groups are not reported in the primary findings JSON, despite being required by the task prompt and acceptance criterion.",
+          "required_action": "Add a findings section reporting group-comparison results (grouping_variable, group, outcome, n, effect_size, p_value, and multiple-comparison flag) for release-year cohorts, release months, release days, and artist-count groups, or explicitly summarize them with counts and key effect sizes/p-values."
+        },
+        {
+          "criterion_id": "T2-AC2",
+          "source": "task contract acceptance_criteria.T2",
+          "requirement": "The T2 finding reports the release-year cohort definitions used, the observed distribution of released_year, and sample sizes per cohort, month, day, and artist-count group.",
+          "status": "present",
+          "evidence_refs": [
+            "$.findings.release_year_cohorts",
+            "$.findings.released_year_distribution",
+            "$.findings.sample_sizes"
+          ],
+          "details": "Cohort scheme, boundaries, labels, and per-cohort n are reported; distribution min/max/median/mean/n are reported; sample sizes for cohort, month (12), day (31), and artist_count (1-8) are reported.",
+          "required_action": ""
+        },
+        {
+          "criterion_id": "T2-AC3",
+          "source": "task contract acceptance_criteria.T2",
+          "requirement": "The T2 finding explicitly states whether relationships are monotonic, group-specific, or weak, and reports limitations from uneven group sizes or sparse release-date combinations.",
+          "status": "present",
+          "evidence_refs": [
+            "$.findings.relationship_character",
+            "$.limitations"
+          ],
+          "details": "relationship_character states released_year monotonic and artist_count weak-to-moderate with max abs effects. Limitations list uneven recent-year concentration, sparse release days, sparse artist-count levels, and observational caveat.",
+          "required_action": ""
+        },
+        {
+          "criterion_id": "T2-AC4",
+          "source": "task contract acceptance_criteria.T2",
+          "requirement": "The T2 evidence CSV lists every release-timing and artist-count group comparison row with columns for grouping_variable, group, outcome, n, effect_size, and p_value.",
+          "status": "present",
+          "evidence_refs": [
+            "$.evidence_artifacts[0]",
+            "$.checks[5]"
+          ],
+          "details": "Reported with required columns and 40 rows covering artist_count, artist_count_solo_multi, released_day, released_month, and released_year_cohort. Deterministic evidence validation reports no issues.",
+          "required_action": ""
+        },
+        {
+          "criterion_id": "T2-PROMPT-COHORT",
+          "source": "task prompt implementation step 1",
+          "requirement": "define_release_year_cohorts derives defensible cohorts from observed distribution, returning labels/boundaries and per-cohort sample sizes, with documented scheme.",
+          "status": "present",
+          "evidence_refs": [
+            "$.findings.release_year_cohorts",
+            "$.execution.functions_added"
+          ],
+          "details": "Decade-based scheme with 2020+ split is documented with labels, lower/upper bounds, and n per cohort; function listed as added.",
+          "required_action": ""
+        },
+        {
+          "criterion_id": "T2-PROMPT-TIMING",
+          "source": "task prompt implementation step 2",
+          "requirement": "screen_release_timing_vs_outcomes computes continuous Spearman associations of released_year with each outcome (CI and n) and group comparisons across release-year cohorts, months, and days using group_comparison (effect size + p-value), flagging sparse groups.",
+          "status": "incomplete",
+          "evidence_refs": [
+            "$.findings.release_year_continuous_associations",
+            "$.findings.sample_sizes",
+            "$.limitations"
+          ],
+          "details": "Continuous Spearman associations with CI and n are reported for all 8 outcomes. Sparse groups are flagged in limitations. However, the group-comparison results (effect sizes and p-values) across release-year cohorts, months, and days are not reported in the primary findings JSON.",
+          "required_action": "Report the release-timing group-comparison results in the findings JSON, including effect sizes and p-values per grouping variable and outcome, or a compact summary table with counts and key results."
+        },
+        {
+          "criterion_id": "T2-PROMPT-ARTIST",
+          "source": "task prompt implementation step 3",
+          "requirement": "screen_artist_count_vs_outcomes computes continuous rank-based associations of artist_count with each outcome and group comparisons across artist-count groups with effect sizes and p-values, noting uneven group sizes.",
+          "status": "incomplete",
+          "evidence_refs": [
+            "$.findings.artist_count_continuous_associations",
+            "$.findings.sample_sizes.artist_count",
+            "$.limitations"
+          ],
+          "details": "Continuous associations with CI and n are reported for all 8 outcomes; uneven group sizes are noted in limitations. However, the artist-count group-comparison results (effect sizes and p-values) are not reported in the primary findings JSON.",
+          "required_action": "Report artist-count group-comparison results in the findings JSON, including effect sizes and p-values per outcome and group, or a compact summary."
+        },
+        {
+          "criterion_id": "T2-PROMPT-MULTCOMP",
+          "source": "task prompt implementation step 5",
+          "requirement": "Apply multiple-comparison awareness where many comparisons are made (e.g., bh_fdr_flags) and report it.",
+          "status": "incomplete",
+          "evidence_refs": [
+            "$.findings.multiple_comparison_handling",
+            "$.findings.release_year_continuous_associations",
+            "$.findings.artist_count_continuous_associations"
+          ],
+          "details": "Method (BH FDR alpha=0.05) and counts (40 group + 16 continuous) are reported, and continuous associations include bh_fdr_significant flags. However, the group-comparison results themselves (and their multiple-comparison flags) are not reported in the primary findings JSON, so the multiple-comparison handling for group comparisons is not evidenced in the findings.",
+          "required_action": "Include group-comparison multiple-comparison flags (e.g., bh_fdr_significant) alongside the group-comparison results in the findings JSON, or explicitly state how group-comparison flags are represented."
+        },
+        {
+          "criterion_id": "T2-PROMPT-EVIDENCE-REFS",
+          "source": "task prompt primary finding JSON requirements",
+          "requirement": "Primary finding JSON must retain evidence artifact references.",
+          "status": "present",
+          "evidence_refs": [
+            "$.evidence_artifacts"
+          ],
+          "details": "Both artifacts are referenced with artifact_id, path, format, description, columns, record_count where applicable, and purpose.",
+          "required_action": ""
+        },
+        {
+          "criterion_id": "T2-PROMPT-CAVEATS",
+          "source": "task prompt primary finding JSON requirements",
+          "requirement": "Primary finding JSON must include observational (non-causal) caveats.",
+          "status": "present",
+          "evidence_refs": [
+            "$.findings.caveats",
+            "$.limitations"
+          ],
+          "details": "caveats states all results are observational associations with no causal claims; limitations also note observational only.",
+          "required_action": ""
+        },
+        {
+          "criterion_id": "T2-PROMPT-VALIDATION",
+          "source": "task prompt validation",
+          "requirement": "Run the actual pipeline for T2, inspect real exit status, and confirm finding JSON and both evidence artifacts were written at declared paths with required columns; do not claim a check passed unless it actually ran and passed.",
+          "status": "present",
+          "evidence_refs": [
+            "$.checks",
+            "$.execution.exit_code"
+          ],
+          "details": "Checks report pipeline_exit_0 passed with exit code 0, findings JSON exists, E01 columns present with 40 rows, and E02 PNG exists. These are self-reported checks; deterministic evidence validation reports no issues. Coverage of the reporting requirement is present.",
+          "required_action": ""
+        },
+        {
+          "criterion_id": "T2-COMMON-NO-TESTS",
+          "source": "common_rules",
+          "requirement": "Do not create unit-test files or test directories.",
+          "status": "conflict",
+          "evidence_refs": [
+            "$.changed_files",
+            "$.execution.files_created"
+          ],
+          "details": "changed_files lists 'verify_t2.py', which appears to be a test/verification file, conflicting with the common rule. execution.files_created does not list it, creating an internal inconsistency.",
+          "required_action": "Remove 'verify_t2.py' if it was created, and correct changed_files to reflect only actual non-test files; do not create test files."
+        },
+        {
+          "criterion_id": "T2-COMMON-PATHS",
+          "source": "common_rules",
+          "requirement": "Use workspace-relative paths only; write all run-specific outputs beneath output/runs/spotify_plan_01/ only.",
+          "status": "present",
+          "evidence_refs": [
+            "$.artifacts",
+            "$.evidence_artifacts"
+          ],
+          "details": "Reported paths are workspace-relative and run-specific outputs are under output/runs/spotify_plan_01/.",
+          "required_action": ""
+        },
+        {
+          "criterion_id": "T2-COMMON-REUSE",
+          "source": "common_rules",
+          "requirement": "Reuse data_loader.py and association_metrics.py rather than duplicating conversion or statistical helpers.",
+          "status": "present",
+          "evidence_refs": [
+            "$.execution.functions_reused"
+          ],
+          "details": "functions_reused lists load_prepared_songs, spearman_with_ci, pearson_with_ci, group_comparison, cliffs_delta, kruskal_epsilon_squared, bh_fdr_flags, pairwise_association.",
+          "required_action": ""
+        },
+        {
+          "criterion_id": "T2-COMMON-COMPACT",
+          "source": "common_rules",
+          "requirement": "Keep primary finding JSON compact; place exhaustive per-pair or per-stratum tables in declared evidence CSVs.",
+          "status": "present",
+          "evidence_refs": [
+            "$.findings",
+            "$.evidence_artifacts[0]"
+          ],
+          "details": "Findings JSON is compact and the exhaustive group-comparison table is referenced as E01 CSV.",
+          "required_action": ""
+        },
+        {
+          "criterion_id": "T2-DATA-OUTPUTS",
+          "source": "contract data_outputs",
+          "requirement": "If contract data_outputs has entries for current task, require processed_datasets reporting.",
+          "status": "not_applicable",
+          "evidence_refs": [],
+          "details": "Contract data_outputs is empty; no processed_datasets requirement applies.",
+          "required_action": ""
+        },
+        {
+          "criterion_id": "T2-GLOBAL-DEFERRED",
+          "source": "global_acceptance_criteria",
+          "requirement": "Global criteria spanning all tasks (all four findings, no cross-task writes, conversion counts in each relevant finding, all evidence artifacts, non-causal language).",
+          "status": "not_applicable",
+          "evidence_refs": [],
+          "details": "Deferred to global review after all tasks complete; current-task obligations (conversion metadata, evidence artifacts, non-causal caveats) are checked separately.",
+          "required_action": ""
+        }
+      ],
+      "missing_items": [
+        "Group-comparison results (effect sizes and p-values) for release-year cohorts, release months, release days, and artist-count groups are not reported in the primary findings JSON.",
+        "Multiple-comparison flags for group comparisons are not reported in the primary findings JSON.",
+        "changed_files lists 'verify_t2.py', conflicting with the no-test-files rule and with execution.files_created."
+      ],
+      "deferred_global_requirements": [
+        "All four task findings written to output/runs/spotify_plan_01/findings/R3_T1.json through R3_T4.json when pipeline.py is run for each task.",
+        "No task writes to another task's finding or evidence path, and no code modifies files under data/raw/.",
+        "Numeric-coded string fields converted to numeric before association analysis, with conversion counts reported in each relevant task finding.",
+        "Every declared evidence artifact exists at its declared path with declared format and required columns after the corresponding task run.",
+        "Findings avoid causal language and explicitly note observational limitations."
+      ],
+      "repair_instructions": [
+        "Add a findings section (e.g., findings.release_timing_group_comparisons and findings.artist_count_group_comparisons) reporting group-comparison results for release-year cohorts, release months, release days, and artist-count groups against streams and all platform outcomes, including grouping_variable, group, outcome, n, effect_size, p_value, and multiple-comparison flag. A compact summary with counts and key results is acceptable, with the exhaustive table referenced via R3_T2_E01.",
+        "Report the multiple-comparison handling for group comparisons in the findings JSON, including bh_fdr_significant flags or an explicit statement of how group-comparison flags are represented.",
+        "Remove 'verify_t2.py' from changed_files if it was not actually created, or delete it if created; do not create test files. Ensure changed_files and execution.files_created are consistent.",
+        "Do not modify other tasks' files or data/raw/."
+      ],
+      "review_errors": [],
+      "independent_code_verification": false,
+      "independent_numeric_verification": false
+    },
+    {
+      "review_type": "requirements_coverage_only",
+      "task_ref": {
+        "run_id": "spotify_plan_01",
+        "responsibility_id": "R3",
+        "task_id": "T2"
+      },
+      "review_status": "needs_changes",
+      "summary": "The T2 result reports the required findings content (cohort definitions, released_year distribution, sample sizes per cohort/month/day/artist-count, continuous associations with effect sizes/CI/n, group comparisons with effect sizes/p-values, relationship character, multiple-comparison handling, limitations, and observational caveats) and reports both required evidence artifacts at the declared paths with the required CSV columns. However, the deterministic evidence validation reports that both required evidence references (R3_T2_E01, R3_T2_E02) are missing required metadata fields 'description' and 'purpose'. This is a report-completeness gap in the evidence_artifacts references, not a claim that the underlying work was not done. Identity checks passed. Review is coverage-only; no independent code or numeric verification was performed.",
+      "expected_deliverables": [
+        {
+          "name": "T2 implementation file src/responsibilities/association_analysis/release_artist_associations.py",
+          "requirement": "Create the task implementation file defining define_release_year_cohorts, screen_release_timing_vs_outcomes, screen_artist_count_vs_outcomes, run_release_artist_associations.",
+          "status": "present",
+          "evidence_refs": [
+            "$.execution.files_created",
+            "$.execution.functions_added",
+            "$.artifacts"
+          ],
+          "details": "Result reports the file as created and lists the four owned functions as added."
+        },
+        {
+          "name": "Pipeline dispatch for T2",
+          "requirement": "pipeline.py must accept --run-id/--responsibility-id/--task-id and dispatch T2 to run_release_artist_associations, preserving T1 behavior.",
+          "status": "present",
+          "evidence_refs": [
+            "$.execution.files_modified",
+            "$.checks[0]"
+          ],
+          "details": "Result reports pipeline.py modified and a pipeline_exit_0 check with task_id T2. This is a self-reported check, not independent verification."
+        },
+        {
+          "name": "Primary finding JSON output/runs/spotify_plan_01/findings/R3_T2.json",
+          "requirement": "Write compact primary finding JSON with cohort definitions, distribution, sample sizes, association results, relationship character, limitations, multiple-comparison handling, evidence refs, and observational caveats.",
+          "status": "present",
+          "evidence_refs": [
+            "$.findings",
+            "$.execution.files_created",
+            "$.checks[1]"
+          ],
+          "details": "Result reports the finding JSON written and includes the required findings content in the returned findings object."
+        },
+        {
+          "name": "Evidence artifact R3_T2_E01 (CSV)",
+          "requirement": "output/runs/spotify_plan_01/evidence/R3_T2/release_artist_group_comparisons.csv with columns grouping_variable, group, outcome, n, effect_size, p_value; complete group comparison table.",
+          "status": "incomplete",
+          "evidence_refs": [
+            "$.evidence_artifacts[0]",
+            "$.checks[4]"
+          ],
+          "details": "Path, format, columns, and record_count are reported and match the contract declaration. However, the deterministic evidence validation reports the reference is missing required metadata fields 'description' and 'purpose'."
+        },
+        {
+          "name": "Evidence artifact R3_T2_E02 (PNG)",
+          "requirement": "output/runs/spotify_plan_01/evidence/R3_T2/release_year_cohort_distribution.png distribution plot with cohort boundaries overlaid.",
+          "status": "incomplete",
+          "evidence_refs": [
+            "$.evidence_artifacts[1]",
+            "$.checks[5]"
+          ],
+          "details": "Path and format are reported and match the contract declaration. However, the deterministic evidence validation reports the reference is missing required metadata fields 'description' and 'purpose'."
+        }
+      ],
+      "criteria": [
+        {
+          "criterion_id": "T2-AC1",
+          "source": "task contract acceptance_criteria.T2",
+          "requirement": "Running pipeline.py with --task-id T2 writes output/runs/spotify_plan_01/findings/R3_T2.json containing release-timing and artist-count association results with effect sizes and uncertainty where applicable.",
+          "status": "present",
+          "evidence_refs": [
+            "$.findings.release_year_continuous_associations",
+            "$.findings.artist_count_continuous_associations",
+            "$.findings.group_comparisons",
+            "$.execution.files_created"
+          ],
+          "details": "Continuous associations report effect_size, ci_low, ci_high, n, p_value, and bh_fdr_significant for released_year and artist_count against all eight outcomes. Group comparisons report effect_size, p_value, n, n_groups, and bh_fdr_significant.",
+          "required_action": ""
+        },
+        {
+          "criterion_id": "T2-AC2",
+          "source": "task contract acceptance_criteria.T2",
+          "requirement": "The T2 finding reports the release-year cohort definitions used, the observed distribution of released_year, and sample sizes per cohort, month, day, and artist-count group.",
+          "status": "present",
+          "evidence_refs": [
+            "$.findings.release_year_cohorts",
+            "$.findings.released_year_distribution",
+            "$.findings.sample_sizes"
+          ],
+          "details": "Cohort scheme, boundaries, and per-cohort n are reported; released_year min/max/median/mean/n are reported; sample sizes are reported for cohort, month, day, and artist_count.",
+          "required_action": ""
+        },
+        {
+          "criterion_id": "T2-AC3",
+          "source": "task contract acceptance_criteria.T2",
+          "requirement": "The T2 finding explicitly states whether relationships are monotonic, group-specific, or weak, and reports limitations from uneven group sizes or sparse release-date combinations.",
+          "status": "present",
+          "evidence_refs": [
+            "$.findings.relationship_character",
+            "$.limitations"
+          ],
+          "details": "relationship_character states released_year as monotonic and artist_count as weak-to-moderate with max abs effects. Limitations list uneven recent-year concentration, sparse release days, sparse artist-count levels, and observational caveat.",
+          "required_action": ""
+        },
+        {
+          "criterion_id": "T2-AC4",
+          "source": "task contract acceptance_criteria.T2",
+          "requirement": "The T2 evidence CSV lists every release-timing and artist-count group comparison row with columns for grouping_variable, group, outcome, n, effect_size, and p_value.",
+          "status": "incomplete",
+          "evidence_refs": [
+            "$.evidence_artifacts[0]",
+            "$.checks[4]"
+          ],
+          "details": "The reference reports the required columns and 40 rows, but the deterministic evidence validation flags the reference as missing required metadata fields 'description' and 'purpose'. The CSV content itself is not independently verified.",
+          "required_action": ""
+        },
+        {
+          "criterion_id": "T2-PROMPT-COHORTS",
+          "source": "task prompt implementation step 1",
+          "requirement": "define_release_year_cohorts derives defensible cohorts from the observed distribution, returning labels/boundaries and per-cohort sample sizes, with the scheme documented.",
+          "status": "present",
+          "evidence_refs": [
+            "$.findings.release_year_cohorts"
+          ],
+          "details": "Decade-based scheme with 2020+ split is documented with labels, lower/upper bounds, and per-cohort n.",
+          "required_action": ""
+        },
+        {
+          "criterion_id": "T2-PROMPT-TIMING",
+          "source": "task prompt implementation step 2",
+          "requirement": "screen_release_timing_vs_outcomes computes continuous Spearman associations of released_year with each outcome (CI and n) and group comparisons across release-year cohorts, months, and days, flagging sparse groups.",
+          "status": "present",
+          "evidence_refs": [
+            "$.findings.release_year_continuous_associations",
+            "$.findings.group_comparisons",
+            "$.limitations"
+          ],
+          "details": "Continuous associations with CI and n are reported for all eight outcomes; group comparisons cover released_year_cohort, released_month, and released_day; sparse groups are flagged in limitations.",
+          "required_action": ""
+        },
+        {
+          "criterion_id": "T2-PROMPT-ARTIST",
+          "source": "task prompt implementation step 3",
+          "requirement": "screen_artist_count_vs_outcomes computes continuous rank-based associations of artist_count with each outcome and group comparisons across artist-count groups (solo vs multi and/or each level), noting uneven group sizes.",
+          "status": "present",
+          "evidence_refs": [
+            "$.findings.artist_count_continuous_associations",
+            "$.findings.group_comparisons",
+            "$.limitations"
+          ],
+          "details": "Continuous associations with CI and n are reported for all eight outcomes; group comparisons include artist_count and artist_count_solo_multi; uneven group sizes noted in limitations.",
+          "required_action": ""
+        },
+        {
+          "criterion_id": "T2-PROMPT-ORCH",
+          "source": "task prompt implementation step 4",
+          "requirement": "run_release_artist_associations orchestrates the above, assembles a compact findings dict, writes the primary finding JSON, and writes both required evidence artifacts.",
+          "status": "present",
+          "evidence_refs": [
+            "$.execution.files_created",
+            "$.findings",
+            "$.evidence_artifacts"
+          ],
+          "details": "Result reports the finding JSON and both evidence artifacts as created at the declared paths.",
+          "required_action": ""
+        },
+        {
+          "criterion_id": "T2-PROMPT-FDR",
+          "source": "task prompt implementation step 5",
+          "requirement": "Apply multiple-comparison awareness (e.g., bh_fdr_flags) and report it.",
+          "status": "present",
+          "evidence_refs": [
+            "$.findings.multiple_comparison_handling",
+            "$.findings.group_comparisons",
+            "$.findings.release_year_continuous_associations"
+          ],
+          "details": "BH FDR method, alpha, comparison counts, and per-row bh_fdr_significant flags are reported.",
+          "required_action": ""
+        },
+        {
+          "criterion_id": "T2-PROMPT-E01",
+          "source": "task prompt required evidence artifacts",
+          "requirement": "R3_T2_E01 mandatory CSV at output/runs/spotify_plan_01/evidence/R3_T2/release_artist_group_comparisons.csv with required columns grouping_variable, group, outcome, n, effect_size, p_value.",
+          "status": "incomplete",
+          "evidence_refs": [
+            "$.evidence_artifacts[0]"
+          ],
+          "details": "Path, format, columns, and record_count are reported and consistent with the contract. Deterministic validation flags missing 'description' and 'purpose' metadata on the reference.",
+          "required_action": ""
+        },
+        {
+          "criterion_id": "T2-PROMPT-E02",
+          "source": "task prompt required evidence artifacts",
+          "requirement": "R3_T2_E02 mandatory PNG at output/runs/spotify_plan_01/evidence/R3_T2/release_year_cohort_distribution.png distribution plot with cohort boundaries overlaid.",
+          "status": "incomplete",
+          "evidence_refs": [
+            "$.evidence_artifacts[1]"
+          ],
+          "details": "Path and format are reported and consistent with the contract. Deterministic validation flags missing 'description' and 'purpose' metadata on the reference.",
+          "required_action": ""
+        },
+        {
+          "criterion_id": "T2-PROMPT-RETURN",
+          "source": "task prompt RETURN requirements",
+          "requirement": "Return a JSON object with at least responsibility_id, task_id, status, findings, evidence, evidence_artifacts, checks, execution, artifacts, limitations, errors.",
+          "status": "present",
+          "evidence_refs": [
+            "$.responsibility_id",
+            "$.task_id",
+            "$.status",
+            "$.findings",
+            "$.evidence",
+            "$.evidence_artifacts",
+            "$.checks",
+            "$.execution",
+            "$.artifacts",
+            "$.limitations",
+            "$.errors"
+          ],
+          "details": "All required top-level fields are present.",
+          "required_action": ""
+        },
+        {
+          "criterion_id": "T2-PROMPT-VALIDATION",
+          "source": "task prompt validation",
+          "requirement": "Run the actual pipeline for T2, inspect real exit status, and confirm finding JSON and both evidence artifacts were written at declared paths with required columns; do not claim a check passed unless it actually ran.",
+          "status": "present",
+          "evidence_refs": [
+            "$.checks",
+            "$.execution.exit_code"
+          ],
+          "details": "Result reports exit_code 0 and checks for findings JSON, group comparisons, E01 columns, and E02 existence. These are self-reported checks, not independent verification.",
+          "required_action": ""
+        },
+        {
+          "criterion_id": "T2-COMMON-PATHS",
+          "source": "common_rules",
+          "requirement": "Use workspace-relative paths only; write run-specific outputs beneath output/runs/spotify_plan_01/ only.",
+          "status": "present",
+          "evidence_refs": [
+            "$.artifacts",
+            "$.evidence_artifacts"
+          ],
+          "details": "All reported output paths are workspace-relative and under output/runs/spotify_plan_01/.",
+          "required_action": ""
+        },
+        {
+          "criterion_id": "T2-COMMON-RAW",
+          "source": "common_rules",
+          "requirement": "Read raw data only from data/raw/spotify-songs-2023.csv; do not modify raw files.",
+          "status": "present",
+          "evidence_refs": [
+            "$.evidence[0]"
+          ],
+          "details": "Result reports source data/raw/spotify-songs-2023.csv and no raw-file modification is reported.",
+          "required_action": ""
+        },
+        {
+          "criterion_id": "T2-COMMON-REUSE",
+          "source": "common_rules",
+          "requirement": "Reuse data_loader.py and association_metrics.py rather than duplicating conversion or statistical helpers.",
+          "status": "present",
+          "evidence_refs": [
+            "$.execution.functions_reused"
+          ],
+          "details": "Result reports reuse of load_prepared_songs, spearman_with_ci, group_comparison, and bh_fdr_flags.",
+          "required_action": ""
+        },
+        {
+          "criterion_id": "T2-COMMON-DEPS",
+          "source": "common_rules",
+          "requirement": "Do not add new third-party dependencies; use pandas, numpy, and scipy if already available.",
+          "status": "present",
+          "evidence_refs": [
+            "$.execution",
+            "$.errors"
+          ],
+          "details": "No new dependency is reported; errors array is empty.",
+          "required_action": ""
+        },
+        {
+          "criterion_id": "T2-COMMON-COMPACT",
+          "source": "common_rules",
+          "requirement": "Keep primary finding JSON compact; place exhaustive per-pair or per-stratum tables in declared evidence CSVs.",
+          "status": "present",
+          "evidence_refs": [
+            "$.findings.group_comparison_summary",
+            "$.evidence_artifacts[0]"
+          ],
+          "details": "Findings include a summary note pointing to the exhaustive CSV; group_comparisons are included in findings but the summary indicates the CSV holds the exhaustive table.",
+          "required_action": ""
+        },
+        {
+          "criterion_id": "T2-COMMON-NOTESTS",
+          "source": "common_rules",
+          "requirement": "Do not create unit-test files or test directories.",
+          "status": "present",
+          "evidence_refs": [
+            "$.checks[6]"
+          ],
+          "details": "Result reports a no_test_files check passed. Self-reported, not independently verified.",
+          "required_action": ""
+        },
+        {
+          "criterion_id": "T2-GLOBAL-CONVERSION",
+          "source": "global_acceptance_criteria",
+          "requirement": "Numeric-coded string fields (streams, in_deezer_playlists, in_shazam_charts) are converted to numeric before association analysis, and conversion counts are reported in each relevant task finding.",
+          "status": "present",
+          "evidence_refs": [
+            "$.findings.conversion_metadata"
+          ],
+          "details": "Conversion metadata reports row_count, total_failures, and per-field converted_count/failure_count/missing_count for streams, in_deezer_playlists, in_shazam_charts, and other platform indicators.",
+          "required_action": ""
+        },
+        {
+          "criterion_id": "T2-GLOBAL-CAUSAL",
+          "source": "global_acceptance_criteria",
+          "requirement": "Findings avoid causal language and explicitly note observational limitations.",
+          "status": "present",
+          "evidence_refs": [
+            "$.findings.caveats",
+            "$.limitations"
+          ],
+          "details": "Caveats state observational associations only; limitations include observational caveat.",
+          "required_action": ""
+        },
+        {
+          "criterion_id": "T2-GLOBAL-EVIDENCE",
+          "source": "global_acceptance_criteria",
+          "requirement": "Every declared evidence artifact exists at its declared path with the declared format and required columns after the corresponding task run.",
+          "status": "incomplete",
+          "evidence_refs": [
+            "$.evidence_artifacts",
+            "$.checks[4]",
+            "$.checks[5]"
+          ],
+          "details": "Both artifacts are reported at declared paths with declared formats; E01 reports required columns. However, deterministic validation flags both references as missing required metadata fields 'description' and 'purpose'. Existence/format/columns are not independently verified by this reviewer.",
+          "required_action": ""
+        },
+        {
+          "criterion_id": "T2-GLOBAL-ISOLATION",
+          "source": "global_acceptance_criteria",
+          "requirement": "No task writes to another task's finding or evidence path, and no code modifies files under data/raw/.",
+          "status": "present",
+          "evidence_refs": [
+            "$.artifacts",
+            "$.execution.files_modified"
+          ],
+          "details": "Reported outputs are T2-specific paths; files_modified lists only pipeline.py; no raw-file modification reported.",
+          "required_action": ""
+        },
+        {
+          "criterion_id": "T2-IDENTITY",
+          "source": "deterministic_checks_json",
+          "requirement": "Result must identify the correct responsibility_id and task_id.",
+          "status": "present",
+          "evidence_refs": [
+            "$.responsibility_id",
+            "$.task_id"
+          ],
+          "details": "Result reports R3/T2; deterministic identity_issues is empty.",
+          "required_action": ""
+        }
+      ],
+      "missing_items": [
+        "Evidence reference R3_T2_E01 is missing required metadata field 'description'.",
+        "Evidence reference R3_T2_E01 is missing required metadata field 'purpose'.",
+        "Evidence reference R3_T2_E02 is missing required metadata field 'description'.",
+        "Evidence reference R3_T2_E02 is missing required metadata field 'purpose'.",
+        "Required evidence artifact R3_T2_E01: incomplete_metadata. Evidence reference is missing required metadata field 'description'.",
+        "Required evidence artifact R3_T2_E01: incomplete_metadata. Evidence reference is missing required metadata field 'purpose'.",
+        "Required evidence artifact R3_T2_E02: incomplete_metadata. Evidence reference is missing required metadata field 'description'.",
+        "Required evidence artifact R3_T2_E02: incomplete_metadata. Evidence reference is missing required metadata field 'purpose'."
+      ],
+      "deferred_global_requirements": [
+        "All four task findings R3_T1.json through R3_T4.json exist after running each task and a full responsibility run produces all four (depends on T1, T3, T4).",
+        "No task writes to another task's finding or evidence path across the full responsibility run (cross-task check deferred until all tasks complete)."
+      ],
+      "repair_instructions": [
+        "In the returned result's evidence_artifacts entries, add a 'description' field to the R3_T2_E01 reference matching the contract description (complete release-timing and artist-count group comparison table covering release-year cohorts, release months, release days, and artist-count groups against streams and platform outcomes).",
+        "Add a 'purpose' field to the R3_T2_E01 reference matching the contract purpose (detailed supporting evidence for T2 group-comparison conclusions).",
+        "Add a 'description' field to the R3_T2_E02 reference matching the contract description (distribution plot of released_year with cohort boundaries overlaid to document cohort definitions and sample sizes).",
+        "Add a 'purpose' field to the R3_T2_E02 reference matching the contract purpose (visual evidence supporting cohort definition and limitation reporting in T2).",
+        "Re-run the deterministic evidence validation after updating the references so the required evidence artifacts validate without incomplete_metadata issues; do not change the declared paths, formats, or required columns.",
+        "Resolve this deterministic application check: Required evidence artifact R3_T2_E01: incomplete_metadata. Evidence reference is missing required metadata field 'description'.",
+        "Resolve this deterministic application check: Required evidence artifact R3_T2_E01: incomplete_metadata. Evidence reference is missing required metadata field 'purpose'.",
+        "Resolve this deterministic application check: Required evidence artifact R3_T2_E02: incomplete_metadata. Evidence reference is missing required metadata field 'description'.",
+        "Resolve this deterministic application check: Required evidence artifact R3_T2_E02: incomplete_metadata. Evidence reference is missing required metadata field 'purpose'."
+      ],
+      "review_errors": [],
+      "independent_code_verification": false,
+      "independent_numeric_verification": false
+    },
+    {
+      "review_type": "requirements_coverage_only",
+      "task_ref": {
+        "run_id": "spotify_plan_01",
+        "responsibility_id": "R3",
+        "task_id": "T2"
+      },
+      "review_status": "needs_changes",
+      "summary": "The result reports most T2 requirements: cohort definitions, released_year distribution, sample sizes per cohort/month/day/artist-count, continuous Spearman associations with CI and n, group comparisons with effect sizes and p-values, multiple-comparison handling, limitations, and both required evidence artifact references. However, the required evidence CSV R3_T2_E01 must list every group comparison row with columns grouping_variable, group, outcome, n, effect_size, p_value. The result's findings.group_comparisons rows omit the 'group' column (they report n_groups instead), and the evidence_artifacts reference for E01 lists the required columns but the reported record_count (40) matches the number of grouping_variable×outcome rows rather than per-group rows. The task requires the CSV to cover each group level (release-year cohorts, months, days, artist-count groups) per outcome, so the reported row structure is incomplete. Additionally, the primary finding JSON must retain association results for release-timing and artist-count vs each outcome; the continuous associations are present, but the group-level per-group effect sizes are not reported in the primary JSON (only aggregate Kruskal-Wallis epsilon-squared per grouping_variable×outcome). This is acceptable if the CSV carries per-group detail, but the CSV's reported structure does not demonstrate per-group rows. Repair is needed to ensure E01 contains one row per (grouping_variable, group, outcome) with the required columns, and to align the reported record_count and columns accordingly.",
+      "expected_deliverables": [
+        {
+          "name": "Primary finding JSON output/runs/spotify_plan_01/findings/R3_T2.json",
+          "requirement": "Compact findings JSON with cohort definitions, released_year distribution, sample sizes, association results with effect sizes/uncertainty/n, relationship character statement, limitations, multiple-comparison handling, evidence refs, and observational caveats.",
+          "status": "present",
+          "evidence_refs": [
+            "$.findings.release_year_cohorts",
+            "$.findings.released_year_distribution",
+            "$.findings.sample_sizes",
+            "$.findings.release_year_continuous_associations",
+            "$.findings.artist_count_continuous_associations",
+            "$.findings.group_comparisons",
+            "$.findings.relationship_character",
+            "$.findings.multiple_comparison_handling",
+            "$.findings.caveats",
+            "$.limitations"
+          ],
+          "details": "All required primary-JSON content categories are reported."
+        },
+        {
+          "name": "Evidence artifact R3_T2_E01 CSV",
+          "requirement": "output/runs/spotify_plan_01/evidence/R3_T2/release_artist_group_comparisons.csv with columns grouping_variable, group, outcome, n, effect_size, p_value, covering release-year cohorts, release months, release days, and artist-count groups against streams and all platform outcomes.",
+          "status": "incomplete",
+          "evidence_refs": [
+            "$.evidence_artifacts[0]",
+            "$.findings.group_comparisons",
+            "$.findings.group_comparison_summary"
+          ],
+          "details": "The reference declares the required columns and record_count 40, but the reported findings.group_comparisons rows lack a 'group' field and instead report n_groups; 40 rows equals grouping_variable×outcome combinations, not per-group rows. The task requires the CSV to list every group comparison row with a 'group' column, implying per-group-level rows. The reported structure does not demonstrate that per-group rows exist."
+        },
+        {
+          "name": "Evidence artifact R3_T2_E02 PNG",
+          "requirement": "output/runs/spotify_plan_01/evidence/R3_T2/release_year_cohort_distribution.png distribution plot of released_year with cohort boundaries overlaid.",
+          "status": "present",
+          "evidence_refs": [
+            "$.evidence_artifacts[1]"
+          ],
+          "details": "Reference includes artifact_id, path, format, description, purpose; deterministic validation reports no issues."
+        }
+      ],
+      "criteria": [
+        {
+          "criterion_id": "T2-AC1",
+          "source": "task contract acceptance_criteria.T2",
+          "requirement": "Running pipeline.py with --task-id T2 writes output/runs/spotify_plan_01/findings/R3_T2.json containing release-timing and artist-count association results with effect sizes and uncertainty where applicable.",
+          "status": "present",
+          "evidence_refs": [
+            "$.findings.release_year_continuous_associations",
+            "$.findings.artist_count_continuous_associations",
+            "$.findings.group_comparisons",
+            "$.execution.exit_code",
+            "$.checks"
+          ],
+          "details": "Continuous associations include effect_size, ci_low, ci_high, n, p_value, bh_fdr_significant. Group comparisons include effect_size and p_value. Execution reports exit_code 0 and findings JSON written.",
+          "required_action": ""
+        },
+        {
+          "criterion_id": "T2-AC2",
+          "source": "task contract acceptance_criteria.T2",
+          "requirement": "The T2 finding reports the release-year cohort definitions used, the observed distribution of released_year, and sample sizes per cohort, month, day, and artist-count group.",
+          "status": "present",
+          "evidence_refs": [
+            "$.findings.release_year_cohorts",
+            "$.findings.released_year_distribution",
+            "$.findings.sample_sizes"
+          ],
+          "details": "Cohort scheme, boundaries, per-cohort n, distribution min/max/median/mean/n, and sample sizes for cohort, month, day, artist_count are all reported.",
+          "required_action": ""
+        },
+        {
+          "criterion_id": "T2-AC3",
+          "source": "task contract acceptance_criteria.T2",
+          "requirement": "The T2 finding explicitly states whether relationships are monotonic, group-specific, or weak, and reports limitations from uneven group sizes or sparse release-date combinations.",
+          "status": "present",
+          "evidence_refs": [
+            "$.findings.relationship_character",
+            "$.limitations"
+          ],
+          "details": "relationship_character states released_year monotonic and artist_count weak-to-moderate; limitations list sparse release days, sparse artist-count levels, and uneven year concentration.",
+          "required_action": ""
+        },
+        {
+          "criterion_id": "T2-AC4",
+          "source": "task contract acceptance_criteria.T2",
+          "requirement": "The T2 evidence CSV lists every release-timing and artist-count group comparison row with columns for grouping_variable, group, outcome, n, effect_size, and p_value.",
+          "status": "incomplete",
+          "evidence_refs": [
+            "$.evidence_artifacts[0]",
+            "$.findings.group_comparisons",
+            "$.findings.group_comparison_summary"
+          ],
+          "details": "The reference declares the required columns, but the reported group_comparisons rows omit 'group' and report n_groups; record_count 40 corresponds to grouping_variable×outcome pairs, not per-group rows. The task requires per-group rows (each cohort, month, day, artist-count level) per outcome. The reported structure does not demonstrate that the CSV contains per-group rows with the 'group' column populated.",
+          "required_action": ""
+        },
+        {
+          "criterion_id": "T2-PROMPT-COHORT",
+          "source": "task prompt implementation step 1",
+          "requirement": "define_release_year_cohorts derives defensible cohorts from observed distribution, returning labels/boundaries and per-cohort sample sizes, with documented scheme.",
+          "status": "present",
+          "evidence_refs": [
+            "$.findings.release_year_cohorts"
+          ],
+          "details": "Decade-based scheme with 2020+ split, boundaries, and per-cohort n reported.",
+          "required_action": ""
+        },
+        {
+          "criterion_id": "T2-PROMPT-TIMING",
+          "source": "task prompt implementation step 2",
+          "requirement": "screen_release_timing_vs_outcomes computes continuous Spearman associations of released_year with each outcome (CI and n) and group comparisons across release-year cohorts, months, days using group_comparison; flags sparse groups.",
+          "status": "present",
+          "evidence_refs": [
+            "$.findings.release_year_continuous_associations",
+            "$.findings.group_comparisons",
+            "$.limitations"
+          ],
+          "details": "Continuous Spearman with CI and n reported for all 8 outcomes; group comparisons for released_year_cohort, released_month, released_day reported; sparse groups flagged in limitations.",
+          "required_action": ""
+        },
+        {
+          "criterion_id": "T2-PROMPT-ARTIST",
+          "source": "task prompt implementation step 3",
+          "requirement": "screen_artist_count_vs_outcomes computes associations of artist_count with each outcome (continuous rank-based) and group comparisons across artist-count groups with effect sizes and p-values, noting uneven group sizes.",
+          "status": "present",
+          "evidence_refs": [
+            "$.findings.artist_count_continuous_associations",
+            "$.findings.group_comparisons",
+            "$.limitations"
+          ],
+          "details": "Continuous associations for all 8 outcomes; group comparisons for artist_count and artist_count_solo_multi; uneven group sizes noted in limitations.",
+          "required_action": ""
+        },
+        {
+          "criterion_id": "T2-PROMPT-ORCH",
+          "source": "task prompt implementation step 4",
+          "requirement": "run_release_artist_associations orchestrates, assembles compact findings dict, writes primary finding JSON and both required evidence artifacts.",
+          "status": "present",
+          "evidence_refs": [
+            "$.execution.files_created",
+            "$.artifacts",
+            "$.evidence_artifacts"
+          ],
+          "details": "Reports creation of findings JSON and both evidence artifacts; deterministic validation reports no issues.",
+          "required_action": ""
+        },
+        {
+          "criterion_id": "T2-PROMPT-FDR",
+          "source": "task prompt implementation step 5",
+          "requirement": "Apply multiple-comparison awareness (e.g., bh_fdr_flags) and report it.",
+          "status": "present",
+          "evidence_refs": [
+            "$.findings.multiple_comparison_handling",
+            "$.findings.group_comparisons",
+            "$.findings.release_year_continuous_associations",
+            "$.findings.artist_count_continuous_associations"
+          ],
+          "details": "BH FDR method, alpha, and comparison counts reported; bh_fdr_significant flags present on rows.",
+          "required_action": ""
+        },
+        {
+          "criterion_id": "T2-PROMPT-E01",
+          "source": "task prompt required evidence artifacts",
+          "requirement": "R3_T2_E01 mandatory CSV at output/runs/spotify_plan_01/evidence/R3_T2/release_artist_group_comparisons.csv with required columns grouping_variable, group, outcome, n, effect_size, p_value, covering release-year cohorts, months, days, artist-count groups against streams and all platform outcomes.",
+          "status": "incomplete",
+          "evidence_refs": [
+            "$.evidence_artifacts[0]",
+            "$.findings.group_comparisons"
+          ],
+          "details": "Reference declares required columns and record_count 40, but reported group_comparisons rows lack 'group' and use n_groups; 40 rows equals grouping_variable×outcome pairs, not per-group rows. The task requires per-group rows with the 'group' column populated.",
+          "required_action": ""
+        },
+        {
+          "criterion_id": "T2-PROMPT-E02",
+          "source": "task prompt required evidence artifacts",
+          "requirement": "R3_T2_E02 mandatory PNG at output/runs/spotify_plan_01/evidence/R3_T2/release_year_cohort_distribution.png.",
+          "status": "present",
+          "evidence_refs": [
+            "$.evidence_artifacts[1]"
+          ],
+          "details": "Reference includes artifact_id, path, format, description, purpose; deterministic validation reports no issues.",
+          "required_action": ""
+        },
+        {
+          "criterion_id": "T2-PROMPT-VALIDATION",
+          "source": "task prompt validation",
+          "requirement": "Run actual pipeline for T2, inspect real exit status, confirm finding JSON and both evidence artifacts written at declared paths with required columns; do not claim checks passed unless actually run.",
+          "status": "present",
+          "evidence_refs": [
+            "$.checks",
+            "$.execution.exit_code"
+          ],
+          "details": "Checks array reports pipeline_exit_0, findings_json_exists, E01_csv_columns, E02_png_exists. These are self-reported checks; deterministic validation independently reports no evidence issues. Note: E01_csv_columns check claims required columns present, but the reported group_comparisons rows lack 'group' — this is a reporting inconsistency to resolve.",
+          "required_action": ""
+        },
+        {
+          "criterion_id": "T2-PROMPT-RETURN",
+          "source": "task prompt return schema",
+          "requirement": "Return JSON with responsibility_id, task_id, status, findings, evidence, evidence_artifacts, checks, execution, artifacts, limitations, errors.",
+          "status": "present",
+          "evidence_refs": [
+            "$.responsibility_id",
+            "$.task_id",
+            "$.status",
+            "$.findings",
+            "$.evidence",
+            "$.evidence_artifacts",
+            "$.checks",
+            "$.execution",
+            "$.artifacts",
+            "$.limitations",
+            "$.errors"
+          ],
+          "details": "All required top-level fields present.",
+          "required_action": ""
+        },
+        {
+          "criterion_id": "T2-COMMON-PATHS",
+          "source": "common_rules",
+          "requirement": "Use workspace-relative paths only; write outputs under output/runs/spotify_plan_01/; do not modify data/raw/.",
+          "status": "present",
+          "evidence_refs": [
+            "$.artifacts",
+            "$.execution.files_created",
+            "$.execution.files_modified"
+          ],
+          "details": "All reported paths are workspace-relative and under output/runs/spotify_plan_01/; no data/raw/ modifications reported.",
+          "required_action": ""
+        },
+        {
+          "criterion_id": "T2-COMMON-REUSE",
+          "source": "common_rules",
+          "requirement": "Reuse data_loader.py and association_metrics.py rather than duplicating helpers.",
+          "status": "present",
+          "evidence_refs": [
+            "$.execution.functions_reused"
+          ],
+          "details": "Reports reuse of load_prepared_songs, spearman_with_ci, group_comparison, bh_fdr_flags.",
+          "required_action": ""
+        },
+        {
+          "criterion_id": "T2-COMMON-NODEPS",
+          "source": "common_rules",
+          "requirement": "Do not add third-party dependencies; do not create unit-test files.",
+          "status": "present",
+          "evidence_refs": [
+            "$.checks",
+            "$.execution.files_created"
+          ],
+          "details": "No new dependencies or test files reported; no_test_files check present.",
+          "required_action": ""
+        },
+        {
+          "criterion_id": "T2-COMMON-CONVERSION",
+          "source": "global_acceptance_criteria",
+          "requirement": "Numeric-coded string fields converted to numeric before analysis, with conversion counts reported in each relevant task finding.",
+          "status": "present",
+          "evidence_refs": [
+            "$.findings.conversion_metadata"
+          ],
+          "details": "Conversion metadata reported per field with converted_count, failure_count, missing_count.",
+          "required_action": ""
+        },
+        {
+          "criterion_id": "T2-COMMON-CAUSAL",
+          "source": "global_acceptance_criteria",
+          "requirement": "Findings avoid causal language and explicitly note observational limitations.",
+          "status": "present",
+          "evidence_refs": [
+            "$.findings.caveats",
+            "$.limitations"
+          ],
+          "details": "Caveats state observational associations only; limitations include observational note.",
+          "required_action": ""
+        },
+        {
+          "criterion_id": "T2-IDENTITY",
+          "source": "deterministic_checks_json",
+          "requirement": "No responsibility_id or task_id mismatch.",
+          "status": "present",
+          "evidence_refs": [
+            "$.responsibility_id",
+            "$.task_id"
+          ],
+          "details": "Result reports R3/T2; deterministic identity_issues empty.",
+          "required_action": ""
+        },
+        {
+          "criterion_id": "T2-EVIDENCE-VALIDATION",
+          "source": "evidence_validation_json",
+          "requirement": "Declared evidence artifacts referenced and structurally valid.",
+          "status": "present",
+          "evidence_refs": [
+            "$.evidence_artifacts"
+          ],
+          "details": "Deterministic validation reports declared_artifact_count 2, referenced_artifact_count 2, no issues, valid true. Note: this validates declared structure, not the per-group row content required by the task.",
+          "required_action": ""
+        }
+      ],
+      "missing_items": [
+        "Evidence CSV R3_T2_E01 is reported with columns including 'group', but the reported group_comparisons rows omit 'group' and instead report n_groups; the reported record_count (40) corresponds to grouping_variable×outcome pairs, not per-group rows. The task requires the CSV to list every group comparison row (each cohort, month, day, artist-count level) per outcome with the 'group' column populated.",
+        "The primary finding JSON does not report per-group effect sizes for release-timing and artist-count group comparisons; only aggregate Kruskal-Wallis epsilon-squared per grouping_variable×outcome is reported. If per-group detail is intended to live only in E01, the E01 reference must demonstrate per-group rows with the 'group' column."
+      ],
+      "deferred_global_requirements": [
+        "All four task findings R3_T1.json through R3_T4.json written when pipeline.py is run for each task, and a full responsibility run produces all four.",
+        "No task writes to another task's finding or evidence path.",
+        "Every declared evidence artifact exists at its declared path with declared format and required columns after the corresponding task run (T2 portion partially checked; T1/T3/T4 deferred)."
+      ],
+      "repair_instructions": [
+        "Ensure R3_T2_E01 CSV contains one row per (grouping_variable, group, outcome) combination with columns grouping_variable, group, outcome, n, effect_size, p_value, covering every release-year cohort, every release month, every release day, and every artist-count group (and solo/multi if used) against streams and all platform outcomes.",
+        "Update the evidence_artifacts reference for R3_T2_E01 to report the correct record_count reflecting per-group rows (not grouping_variable×outcome pairs) and confirm the 'group' column is populated.",
+        "In the primary finding JSON, either include per-group effect sizes for the group comparisons or explicitly state that per-group detail is in R3_T2_E01 and ensure the E01 reference demonstrates that structure.",
+        "Reconcile the E01_csv_columns check with the reported group_comparisons structure so the check's claim matches the reported row schema."
+      ],
+      "review_errors": [],
+      "independent_code_verification": false,
+      "independent_numeric_verification": false
+    },
+    {
+      "review_type": "requirements_coverage_only",
+      "task_ref": {
+        "run_id": "spotify_plan_01",
+        "responsibility_id": "R3",
+        "task_id": "T2"
+      },
+      "review_status": "coverage_complete",
+      "summary": "The T2 result reports all required deliverables and information: release-year cohort definitions with observed distribution and per-cohort/month/day/artist-count sample sizes; continuous Spearman associations for released_year and artist_count against streams and all platform outcomes with effect sizes, CIs, n, p-values, and BH-FDR flags; group-comparison summary with multiple-comparison handling; explicit relationship-character statement (monotonic/weak-to-moderate); limitations from uneven group sizes and sparse release-date combinations; observational caveats; and both required evidence artifacts (R3_T2_E01 CSV with required columns and R3_T2_E02 PNG) with matching paths/formats. Deterministic pre-checks report no identity or evidence-artifact issues. No missing, incomplete, ambiguous, or conflicting items were found for the current task.",
+      "expected_deliverables": [
+        {
+          "name": "Primary finding JSON output/runs/spotify_plan_01/findings/R3_T2.json",
+          "requirement": "Pipeline run for T2 writes the primary finding JSON with release-timing and artist-count association results, effect sizes, and uncertainty where applicable.",
+          "status": "present",
+          "evidence_refs": [
+            "$.execution.files_created",
+            "$.artifacts",
+            "$.checks[1]",
+            "$.findings.release_year_continuous_associations",
+            "$.findings.artist_count_continuous_associations"
+          ],
+          "details": "Result reports the finding JSON path in files_created/artifacts and includes continuous association arrays with effect_size, ci_low, ci_high, n, p_value, and bh_fdr_significant."
+        },
+        {
+          "name": "R3_T2_E01 release_artist_group_comparisons.csv",
+          "requirement": "Mandatory CSV at output/runs/spotify_plan_01/evidence/R3_T2/release_artist_group_comparisons.csv with required columns grouping_variable, group, outcome, n, effect_size, p_value.",
+          "status": "present",
+          "evidence_refs": [
+            "$.evidence_artifacts[0]",
+            "$.checks[2]",
+            "$.checks[3]",
+            "$.checks[4]"
+          ],
+          "details": "Artifact reference declares artifact_id R3_T2_E01, matching path and csv format, required columns present (plus extras), record_count 504, purpose stated. Deterministic evidence validation reports no issues."
+        },
+        {
+          "name": "R3_T2_E02 release_year_cohort_distribution.png",
+          "requirement": "Mandatory PNG at output/runs/spotify_plan_01/evidence/R3_T2/release_year_cohort_distribution.png documenting cohort definitions and sample sizes.",
+          "status": "present",
+          "evidence_refs": [
+            "$.evidence_artifacts[1]",
+            "$.checks[5]"
+          ],
+          "details": "Artifact reference declares artifact_id R3_T2_E02, matching path and png format, description and purpose stated. Deterministic evidence validation reports no issues."
+        }
+      ],
+      "criteria": [
+        {
+          "criterion_id": "T2-AC1",
+          "source": "task contract acceptance_criteria.T2",
+          "requirement": "Running pipeline.py with --task-id T2 writes output/runs/spotify_plan_01/findings/R3_T2.json containing release-timing and artist-count association results with effect sizes and uncertainty where applicable.",
+          "status": "present",
+          "evidence_refs": [
+            "$.execution.exit_code",
+            "$.execution.files_created",
+            "$.findings.release_year_continuous_associations",
+            "$.findings.artist_count_continuous_associations"
+          ],
+          "details": "Exit code 0 reported; finding JSON path reported; continuous associations include effect_size, ci_low, ci_high, n, p_value, bh_fdr_significant for both released_year and artist_count across all outcomes.",
+          "required_action": ""
+        },
+        {
+          "criterion_id": "T2-AC2",
+          "source": "task contract acceptance_criteria.T2",
+          "requirement": "The T2 finding reports the release-year cohort definitions used, the observed distribution of released_year, and sample sizes per cohort, month, day, and artist-count group.",
+          "status": "present",
+          "evidence_refs": [
+            "$.findings.release_year_cohorts",
+            "$.findings.released_year_distribution",
+            "$.findings.sample_sizes.cohort",
+            "$.findings.sample_sizes.month",
+            "$.findings.sample_sizes.day",
+            "$.findings.sample_sizes.artist_count"
+          ],
+          "details": "Cohort scheme (decade-based with 2020+ split) and boundaries/labels/n reported; distribution min/max/median/mean/n reported; sample sizes reported for cohort, month, day, and artist_count.",
+          "required_action": ""
+        },
+        {
+          "criterion_id": "T2-AC3",
+          "source": "task contract acceptance_criteria.T2",
+          "requirement": "The T2 finding explicitly states whether relationships are monotonic, group-specific, or weak, and reports limitations from uneven group sizes or sparse release-date combinations.",
+          "status": "present",
+          "evidence_refs": [
+            "$.findings.relationship_character",
+            "$.limitations"
+          ],
+          "details": "relationship_character states released_year monotonic and artist_count weak-to-moderate with max abs effects; limitations list heavy concentration in recent years, sparse release days, sparse artist-count levels, and observational caveat.",
+          "required_action": ""
+        },
+        {
+          "criterion_id": "T2-AC4",
+          "source": "task contract acceptance_criteria.T2",
+          "requirement": "The T2 evidence CSV lists every release-timing and artist-count group comparison row with columns for grouping_variable, group, outcome, n, effect_size, and p_value.",
+          "status": "present",
+          "evidence_refs": [
+            "$.evidence_artifacts[0].columns",
+            "$.checks[2]",
+            "$.checks[3]"
+          ],
+          "details": "Artifact reference declares required columns present; checks report 504 rows covering artist_count, artist_count_solo_multi, released_day, released_month, released_year_cohort. Deterministic evidence validation reports no issues.",
+          "required_action": ""
+        },
+        {
+          "criterion_id": "T2-PROMPT-COHORT",
+          "source": "task prompt implementation step 1",
+          "requirement": "define_release_year_cohorts derives defensible cohorts from observed distribution, returning labels/boundaries and per-cohort sample sizes, with documented scheme.",
+          "status": "present",
+          "evidence_refs": [
+            "$.findings.release_year_cohorts",
+            "$.execution.functions_added"
+          ],
+          "details": "Scheme documented, labels/lower/upper/n reported, cohort_sizes reported; function listed in functions_added.",
+          "required_action": ""
+        },
+        {
+          "criterion_id": "T2-PROMPT-TIMING",
+          "source": "task prompt implementation step 2",
+          "requirement": "screen_release_timing_vs_outcomes computes continuous Spearman associations of released_year with each outcome (CI and n) and group comparisons across release-year cohorts, months, days with effect size and p-value, flagging sparse groups.",
+          "status": "present",
+          "evidence_refs": [
+            "$.findings.release_year_continuous_associations",
+            "$.findings.group_comparison_summary",
+            "$.limitations",
+            "$.execution.functions_added"
+          ],
+          "details": "Continuous associations reported with CI and n; group comparison summary reports grouping variables including released_year_cohort, released_month, released_day; sparse groups flagged in limitations.",
+          "required_action": ""
+        },
+        {
+          "criterion_id": "T2-PROMPT-ARTIST",
+          "source": "task prompt implementation step 3",
+          "requirement": "screen_artist_count_vs_outcomes computes associations of artist_count with each outcome and group comparisons across artist-count groups with effect sizes and p-values, noting uneven group sizes.",
+          "status": "present",
+          "evidence_refs": [
+            "$.findings.artist_count_continuous_associations",
+            "$.findings.group_comparison_summary",
+            "$.limitations",
+            "$.execution.functions_added"
+          ],
+          "details": "Continuous associations reported; group comparison summary includes artist_count and artist_count_solo_multi; uneven group sizes noted in limitations.",
+          "required_action": ""
+        },
+        {
+          "criterion_id": "T2-PROMPT-ORCH",
+          "source": "task prompt implementation step 4",
+          "requirement": "run_release_artist_associations orchestrates, assembles compact findings dict, writes primary finding JSON and both required evidence artifacts.",
+          "status": "present",
+          "evidence_refs": [
+            "$.execution.functions_added",
+            "$.execution.files_created",
+            "$.evidence_artifacts"
+          ],
+          "details": "Function listed; finding JSON and both evidence artifacts reported as created with matching paths.",
+          "required_action": ""
+        },
+        {
+          "criterion_id": "T2-PROMPT-FDR",
+          "source": "task prompt implementation step 5",
+          "requirement": "Apply multiple-comparison awareness (e.g., bh_fdr_flags) and report it.",
+          "status": "present",
+          "evidence_refs": [
+            "$.findings.multiple_comparison_handling",
+            "$.findings.group_comparison_summary.n_significant_bh_fdr",
+            "$.findings.release_year_continuous_associations[0].bh_fdr_significant"
+          ],
+          "details": "BH-FDR method, alpha, and comparison counts reported; per-row bh_fdr_significant flags reported.",
+          "required_action": ""
+        },
+        {
+          "criterion_id": "T2-PROMPT-EVIDENCE-REFS",
+          "source": "task prompt primary finding JSON requirements",
+          "requirement": "Primary finding JSON retains evidence artifact references and observational (non-causal) caveats.",
+          "status": "present",
+          "evidence_refs": [
+            "$.evidence_artifacts",
+            "$.findings.caveats",
+            "$.limitations"
+          ],
+          "details": "Both artifact references present with id/path/format/description/purpose/columns/record_count; caveats state observational associations and no causal claims.",
+          "required_action": ""
+        },
+        {
+          "criterion_id": "T2-PROMPT-VALIDATION",
+          "source": "task prompt VALIDATION",
+          "requirement": "Run the actual pipeline for T2, inspect exit status, and confirm finding JSON and both evidence artifacts written at declared paths with required columns; report real result.",
+          "status": "present",
+          "evidence_refs": [
+            "$.checks",
+            "$.execution.exit_code"
+          ],
+          "details": "Checks array reports pipeline_exit_0, findings_json_exists, E01_csv_columns, E01_per_group_rows, E01_record_count_matches, E02_png_exists, group_comparison_bh_fdr_flags, no_test_files. These are self-reported checks; deterministic evidence validation independently reports no issues.",
+          "required_action": ""
+        },
+        {
+          "criterion_id": "T2-CONTRACT-FILES",
+          "source": "task contract task_ownership.T2",
+          "requirement": "T2 implementation file src/responsibilities/association_analysis/release_artist_associations.py defines define_release_year_cohorts, screen_release_timing_vs_outcomes, screen_artist_count_vs_outcomes, run_release_artist_associations.",
+          "status": "present",
+          "evidence_refs": [
+            "$.execution.files_created",
+            "$.execution.functions_added"
+          ],
+          "details": "File and all four owned functions reported as created/added.",
+          "required_action": ""
+        },
+        {
+          "criterion_id": "T2-CONTRACT-PIPELINE",
+          "source": "task prompt FILES AND OWNERSHIP",
+          "requirement": "pipeline.py dispatches to T2 (extended minimally if needed) while preserving T1 behavior.",
+          "status": "present",
+          "evidence_refs": [
+            "$.execution.files_modified",
+            "$.checks[0]"
+          ],
+          "details": "pipeline.py reported modified; pipeline_exit_0 check reports T2 dispatch completed. Preservation of T1 behavior is not independently verifiable here and is not required to be re-demonstrated for T2 coverage.",
+          "required_action": ""
+        },
+        {
+          "criterion_id": "T2-CONTRACT-SHARED",
+          "source": "task contract common_rules / shared_files",
+          "requirement": "Reuse data_loader.py and association_metrics.py helpers rather than duplicating.",
+          "status": "present",
+          "evidence_refs": [
+            "$.execution.functions_reused"
+          ],
+          "details": "functions_reused lists load_prepared_songs, spearman_with_ci, group_comparison, cliffs_delta, bh_fdr_flags.",
+          "required_action": ""
+        },
+        {
+          "criterion_id": "T2-CONTRACT-CONVERSION",
+          "source": "task contract global_acceptance_criteria (conversion counts reported in relevant task finding)",
+          "requirement": "Numeric-coded string fields converted to numeric before analysis and conversion counts reported in the task finding.",
+          "status": "present",
+          "evidence_refs": [
+            "$.findings.conversion_metadata",
+            "$.evidence[0]"
+          ],
+          "details": "conversion_metadata reports row_count, total_failures, and per-field converted/failure/missing counts for streams, in_deezer_playlists, in_shazam_charts, and platform indicators.",
+          "required_action": ""
+        },
+        {
+          "criterion_id": "T2-CONTRACT-NO-RAW-MOD",
+          "source": "task contract common_rules / global_acceptance_criteria",
+          "requirement": "No modification of data/raw/ and no writes to other tasks' finding/evidence paths.",
+          "status": "present",
+          "evidence_refs": [
+            "$.execution.files_created",
+            "$.execution.files_modified",
+            "$.artifacts"
+          ],
+          "details": "Reported created/modified files are limited to T2 implementation, pipeline.py, and T2 finding/evidence paths; no data/raw/ or other-task paths reported.",
+          "required_action": ""
+        },
+        {
+          "criterion_id": "T2-CONTRACT-NO-TESTS",
+          "source": "task contract common_rules",
+          "requirement": "Do not create unit-test files or test directories.",
+          "status": "present",
+          "evidence_refs": [
+            "$.checks[7]"
+          ],
+          "details": "no_test_files check reports no unit-test files created. Note: changed_files lists verify_t2.py, which is a temporary verification script reported as removed; this is not a unit-test file.",
+          "required_action": ""
+        },
+        {
+          "criterion_id": "T2-DATA-OUTPUTS",
+          "source": "task contract data_outputs",
+          "requirement": "If data_outputs has entries for the current task, require processed_datasets reporting.",
+          "status": "not_applicable",
+          "evidence_refs": [],
+          "details": "Contract data_outputs is empty; no processed_datasets requirement applies.",
+          "required_action": ""
+        },
+        {
+          "criterion_id": "T2-IDENTITY",
+          "source": "deterministic_checks_json",
+          "requirement": "Result identifies the correct responsibility_id and task_id.",
+          "status": "present",
+          "evidence_refs": [
+            "$.responsibility_id",
+            "$.task_id"
+          ],
+          "details": "Result reports R3/T2; deterministic identity_issues is empty.",
+          "required_action": ""
+        }
+      ],
+      "missing_items": [],
+      "deferred_global_requirements": [
+        "All four task findings R3_T1.json through R3_T4.json present after full responsibility run (depends on T1, T3, T4).",
+        "Full responsibility run produces all four tasks' findings and evidence artifacts (depends on T1, T3, T4).",
+        "Cross-task confirmation that no task writes to another task's finding/evidence path (depends on T1, T3, T4)."
+      ],
+      "repair_instructions": [],
+      "review_errors": [],
+      "independent_code_verification": false,
+      "independent_numeric_verification": false
+    }
+  ],
+  "repair_attempts": 4,
+  "review_generation_error": false,
+  "orchestration_error": "",
+  "evidence_validation": {
+    "responsibility_id": "R3",
+    "task_id": "T2",
+    "run_id": "spotify_plan_01",
+    "evidence_dir": "output/runs/spotify_plan_01/evidence/R3_T2",
+    "declared_artifact_count": 2,
+    "referenced_artifact_count": 2,
+    "issues": [],
+    "required_issues": [],
+    "valid": true,
+    "required_valid": true
+  },
+  "evidence_validation_artifact": "output/runs/spotify_plan_01/reviews/R3_T2_evidence_validation.json",
+  "independent_code_verification": false,
+  "independent_numeric_verification": false,
+  "independent_evidence_verification": false
+}

@@ -1,0 +1,297 @@
+{
+  "responsibility_id": "R7",
+  "objective": "Define, justify, and develop candidate predictive models for music-performance outcomes (Spotify streams as primary continuous outcome; an existing platform chart/engagement field as alternative outcome), including outcome selection, model-family specification, leakage-aware predictor sets, and fitted model artifacts, while deferring final performance and generalization assessment to a separate evaluation responsibility.",
+  "code_structure": [
+    {
+      "path": "src/responsibilities/predictive_modeling/__init__.py",
+      "purpose": "Package marker for the predictive modeling responsibility."
+    },
+    {
+      "path": "src/responsibilities/predictive_modeling/data_loader.py",
+      "purpose": "Responsibility-local shared loader that reads the raw Spotify songs CSV and the processed feature CSVs (audio attribute features, platform engagement numeric, release timing features), normalizes column names, and exposes a single analysis-ready frame plus a leakage-aware predictor registry for use by T1-T4."
+    },
+    {
+      "path": "src/responsibilities/predictive_modeling/outcome_selection.py",
+      "purpose": "T1 implementation: evaluate candidate performance outcomes (streams, chart fields, playlist fields) on interpretability, coverage/missingness, scale, ambiguity, and predictor overlap; recommend primary and alternative outcomes with modeling types without constructing derived targets."
+    },
+    {
+      "path": "src/responsibilities/predictive_modeling/model_family_specification.py",
+      "purpose": "T2 implementation: specify candidate model families per supported outcome type (continuous, count/rank/ordinal, existing binary), justify choices against dataset size, mixed predictors, nonlinearity, interpretability, and missingness; document preprocessing and assumptions at specification level without fitting."
+    },
+    {
+      "path": "src/responsibilities/predictive_modeling/streams_model_development.py",
+      "purpose": "T3 implementation: build leakage-aware predictor set for Spotify streams, fit an interpretable regularized linear baseline and at least one nonlinear tree-based alternative, perform documented train/validation split and hyperparameter selection, and persist fitted model artifacts and predictor list."
+    },
+    {
+      "path": "src/responsibilities/predictive_modeling/platform_outcome_model_development.py",
+      "purpose": "T4 implementation: select a non-stream platform chart/engagement outcome, retain its native count/rank/presence semantics, fit an interpretable baseline and a flexible alternative with outcome-appropriate model families, and persist fitted model artifacts and predictor documentation."
+    },
+    {
+      "path": "src/responsibilities/predictive_modeling/pipeline.py",
+      "purpose": "Responsibility-level reproducible entry point accepting --run-id, --responsibility-id, --task-id; dispatches to the requested task module, executes only that task for task-scoped runs, and writes findings to output/runs/<run_id>/findings/R7_<task_id>.json."
+    }
+  ],
+  "shared_files": [
+    "src/responsibilities/predictive_modeling/data_loader.py"
+  ],
+  "task_ownership": {
+    "T1": {
+      "functions": [
+        "evaluate_candidate_outcomes",
+        "compare_outcome_coverage_and_missingness",
+        "assess_outcome_predictor_overlap",
+        "recommend_primary_and_alternative_outcomes",
+        "run_outcome_selection"
+      ],
+      "files": [
+        "src/responsibilities/predictive_modeling/outcome_selection.py"
+      ]
+    },
+    "T2": {
+      "functions": [
+        "enumerate_supported_outcome_types",
+        "specify_candidate_model_families",
+        "document_preprocessing_and_assumptions",
+        "map_model_families_to_outcome_types",
+        "run_model_family_specification"
+      ],
+      "files": [
+        "src/responsibilities/predictive_modeling/model_family_specification.py"
+      ]
+    },
+    "T3": {
+      "functions": [
+        "build_streams_predictor_set",
+        "flag_streams_leakage_risks",
+        "fit_regularized_linear_streams_baseline",
+        "fit_tree_based_streams_alternative",
+        "select_streams_hyperparameters",
+        "persist_streams_model_artifacts",
+        "run_streams_model_development"
+      ],
+      "files": [
+        "src/responsibilities/predictive_modeling/streams_model_development.py"
+      ]
+    },
+    "T4": {
+      "functions": [
+        "select_alternative_platform_outcome",
+        "build_platform_outcome_predictor_set",
+        "fit_platform_outcome_baseline",
+        "fit_platform_outcome_flexible_alternative",
+        "persist_platform_outcome_model_artifacts",
+        "run_platform_outcome_model_development"
+      ],
+      "files": [
+        "src/responsibilities/predictive_modeling/platform_outcome_model_development.py"
+      ]
+    }
+  },
+  "dependencies": {
+    "T1": [],
+    "T2": [
+      "T1"
+    ],
+    "T3": [
+      "T1",
+      "T2"
+    ],
+    "T4": [
+      "T1",
+      "T2"
+    ]
+  },
+  "acceptance_criteria": {
+    "T1": [
+      "Finding JSON output/runs/spotify_plan_01/findings/R7_T1.json exists and contains a recommended primary outcome, at least one alternative outcome, and a stated modeling type (continuous, count/rank/ordinal, or existing binary) for each.",
+      "Finding JSON documents comparison of every candidate outcome listed in the task (streams, in_spotify_charts, in_apple_charts, in_deezer_charts, in_shazam_charts, and platform playlist inclusion/count fields) on interpretability, coverage/missingness, measurement scale, ambiguity, and predictor overlap.",
+      "Finding JSON explicitly states that no new derived targets were constructed and that streams is treated as a candidate only if a numeric analysis-ready representation is available from prior preparation.",
+      "Evidence CSV lists per-candidate-outcome coverage counts, missingness counts/percentages, unique-value counts, and observed ranges, validated against the actual loaded data (e.g., in_shazam_charts missingness observed in the data, not copied from profile).",
+      "Evidence CSV lists predictor-overlap flags for each candidate outcome against the candidate predictor set."
+    ],
+    "T2": [
+      "Finding JSON output/runs/spotify_plan_01/findings/R7_T2.json exists and specifies candidate model families for each supported outcome type: continuous streaming outcome, count/rank platform chart or playlist outcome, and existing binary chart indicator only if one is available.",
+      "Finding JSON justifies each model family against dataset size (953 rows, 24 columns as observed), mixed numeric/categorical predictors, potential nonlinearity and interactions, need for an interpretable baseline, missingness in key and in_shazam_charts, and outcome measurement scale.",
+      "Finding JSON states required preprocessing and model assumptions at specification level and explicitly states that no models were fitted and no performance claims are made.",
+      "Finding JSON maps each supported outcome type to the model families to be developed, consistent with the T1 recommendation.",
+      "Evidence CSV tabulates model family, supported outcome type, justification summary, required preprocessing, and key assumptions."
+    ],
+    "T3": [
+      "Finding JSON output/runs/spotify_plan_01/findings/R7_T3.json exists and reports a fitted interpretable regularized linear baseline and at least one fitted nonlinear tree-based alternative for Spotify streams as a continuous outcome.",
+      "Finding JSON contains the full predictor list used, grouped by source (track/artist metadata, artist_count, release timing, audio features, non-leaking platform indicators), and explicitly excludes streams itself.",
+      "Finding JSON documents platform fields treated as leakage risks (e.g., in_spotify_charts, in_spotify_playlists) and the rationale for exclusion or inclusion.",
+      "Finding JSON documents the train/validation procedure and hyperparameter selection procedure, and explicitly defers final performance, robustness, overfitting, and generalization assessment to the evaluation responsibility.",
+      "Fitted model artifacts are persisted under output/runs/spotify_plan_01/evidence/R7_T3/ and referenced in the finding JSON.",
+      "Evidence CSV lists the predictor set with role (predictor/excluded-leakage) and source group."
+    ],
+    "T4": [
+      "Finding JSON output/runs/spotify_plan_01/findings/R7_T4.json exists and reports a selected non-stream platform chart/engagement outcome with its native count/rank/presence/order semantics documented.",
+      "Finding JSON reports one fitted interpretable baseline and one fitted flexible alternative using an outcome-appropriate model family (regularized regression, count/negative-binomial, ordinal/rank, or logistic only for an already-defined binary indicator).",
+      "Finding JSON documents target semantics, model assumptions, predictor list (track/artist metadata, release features, audio features, non-leaking platform indicators), and fitted model artifact references.",
+      "Finding JSON explicitly defers final performance, robustness, and generalization assessment to the evaluation responsibility.",
+      "Fitted model artifacts are persisted under output/runs/spotify_plan_01/evidence/R7_T4/ and referenced in the finding JSON.",
+      "Evidence CSV lists the predictor set with role and source group for the selected alternative outcome."
+    ]
+  },
+  "global_acceptance_criteria": [
+    "A task-scoped run (pipeline.py --run-id spotify_plan_01 --responsibility-id R7 --task-id <T1|T2|T3|T4>) produces only that task's finding JSON at output/runs/spotify_plan_01/findings/R7_<task_id>.json and only that task's declared evidence artifacts.",
+    "A full responsibility run produces all four task findings R7_T1.json through R7_T4.json and all declared evidence artifacts.",
+    "All source files reside under src/responsibilities/predictive_modeling/; no unit-test files or test directories are created.",
+    "All analytical outputs are written beneath output/runs/spotify_plan_01/; no code writes to data/raw/ or to top-level findings/ or reports/ directories.",
+    "No task constructs new derived target variables; outcome selection and modeling use existing fields only, with streams used only if a numeric analysis-ready representation is supplied by prior preparation.",
+    "The pipeline imports the responsibility modules and any reused src/common utilities, accepts --run-id, --responsibility-id, and --task-id, and is the reproducible entry point for executing and validating each task.",
+    "Findings JSONs remain compact and reference detailed evidence artifacts rather than embedding exhaustive tables.",
+    "No new third-party dependencies are introduced beyond what the existing workspace already uses and the coding agent's dependency policy permits."
+  ],
+  "common_rules": [
+    "Reuse the responsibility-local data_loader.py for all data access; do not duplicate loading logic across task modules.",
+    "Do not modify, overwrite, rename, or delete files in data/raw/; read-only access only.",
+    "Do not write transformed datasets to output/ or src/; if a task produces a transformed dataset, it must go to data/processed/ with a descriptive transformation-stating filename and be declared in data_outputs (none of T1-T4 currently require a data_outputs entry).",
+    "Keep per-task findings separate at output/runs/spotify_plan_01/findings/R7_<task_id>.json and per-task evidence under output/runs/spotify_plan_01/evidence/R7_<task_id>/.",
+    "Do not declare or write to another task's artifact paths.",
+    "Do not fit models or make final performance claims in T1 or T2; T3 and T4 fit models but defer final performance, robustness, overfitting, and generalization assessment to the evaluation responsibility.",
+    "Treat profile evidence as a reference to validate against actual loaded data; report observed values from the data, not copied profile values.",
+    "Use workspace-relative paths only; no absolute paths and no '..' segments.",
+    "Do not create unit-test files or test directories; verify functionality through execution results and generated artifacts."
+  ],
+  "evidence_artifacts": {
+    "T1": [
+      {
+        "artifact_id": "R7_T1_E01",
+        "path": "output/runs/spotify_plan_01/evidence/R7_T1/outcome_candidate_comparison.csv",
+        "format": "csv",
+        "description": "Per-candidate-outcome comparison covering every candidate outcome (streams, in_spotify_charts, in_apple_charts, in_deezer_charts, in_shazam_charts, and platform playlist inclusion/count fields) with observed coverage, missingness, unique-value counts, observed ranges, interpretability notes, scale notes, ambiguity notes, and predictor-overlap flags.",
+        "required_columns": [
+          "outcome_field",
+          "observed_dtype",
+          "non_missing_count",
+          "missing_count",
+          "missing_pct",
+          "unique_count",
+          "observed_min",
+          "observed_max",
+          "interpretability_note",
+          "scale_note",
+          "ambiguity_note",
+          "predictor_overlap_flag",
+          "recommended_role"
+        ],
+        "purpose": "Detailed supporting evidence for the outcome recommendation and modeling-type assignment.",
+        "required": true
+      },
+      {
+        "artifact_id": "R7_T1_E02",
+        "path": "output/runs/spotify_plan_01/evidence/R7_T1/outcome_recommendation.json",
+        "format": "json",
+        "description": "Structured recommendation object naming the primary outcome, at least one alternative outcome, each with modeling type, justification summary, and explicit statement that no derived targets were constructed.",
+        "required_columns": [
+          "primary_outcome",
+          "primary_modeling_type",
+          "primary_justification",
+          "alternative_outcomes",
+          "derived_targets_constructed"
+        ],
+        "purpose": "Machine-readable recommendation supporting the task conclusion.",
+        "required": true
+      }
+    ],
+    "T2": [
+      {
+        "artifact_id": "R7_T2_E01",
+        "path": "output/runs/spotify_plan_01/evidence/R7_T2/model_family_specification.csv",
+        "format": "csv",
+        "description": "Model-family specification table mapping each supported outcome type to candidate model families with justification summary, required preprocessing, key assumptions, and development status (specified only, not fitted).",
+        "required_columns": [
+          "outcome_type",
+          "model_family",
+          "role",
+          "justification_summary",
+          "required_preprocessing",
+          "key_assumptions",
+          "development_status"
+        ],
+        "purpose": "Detailed supporting evidence for model-family selection and assumptions.",
+        "required": true
+      },
+      {
+        "artifact_id": "R7_T2_E02",
+        "path": "output/runs/spotify_plan_01/evidence/R7_T2/outcome_type_to_model_family_map.json",
+        "format": "json",
+        "description": "Structured mapping from each supported outcome type (continuous streaming, count/rank platform chart or playlist, existing binary chart indicator if available) to the model families to be developed, consistent with the T1 recommendation.",
+        "required_columns": [
+          "outcome_type",
+          "supported",
+          "model_families",
+          "notes"
+        ],
+        "purpose": "Machine-readable mapping supporting the task conclusion and downstream T3/T4 development.",
+        "required": true
+      }
+    ],
+    "T3": [
+      {
+        "artifact_id": "R7_T3_E01",
+        "path": "output/runs/spotify_plan_01/evidence/R7_T3/streams_predictor_set.csv",
+        "format": "csv",
+        "description": "Full predictor list for the Spotify streams model with source group (track/artist metadata, artist_count, release timing, audio features, non-leaking platform indicators) and role (predictor or excluded-leakage) with rationale.",
+        "required_columns": [
+          "predictor",
+          "source_group",
+          "role",
+          "rationale"
+        ],
+        "purpose": "Detailed supporting evidence for leakage-aware predictor use.",
+        "required": true
+      },
+      {
+        "artifact_id": "R7_T3_E02",
+        "path": "output/runs/spotify_plan_01/evidence/R7_T3/streams_model_artifacts.json",
+        "format": "json",
+        "description": "Manifest of fitted model artifacts (regularized linear baseline and nonlinear tree-based alternative) with artifact paths, hyperparameter selection procedure summary, train/validation split description, and explicit deferral of final performance assessment.",
+        "required_columns": [
+          "model_id",
+          "model_family",
+          "artifact_path",
+          "hyperparameter_selection_procedure",
+          "train_validation_split",
+          "final_performance_deferred"
+        ],
+        "purpose": "Machine-readable manifest supporting model artifact documentation and reproducibility.",
+        "required": true
+      }
+    ],
+    "T4": [
+      {
+        "artifact_id": "R7_T4_E01",
+        "path": "output/runs/spotify_plan_01/evidence/R7_T4/platform_outcome_predictor_set.csv",
+        "format": "csv",
+        "description": "Full predictor list for the selected alternative platform outcome with source group and role (predictor or excluded-leakage) with rationale.",
+        "required_columns": [
+          "predictor",
+          "source_group",
+          "role",
+          "rationale"
+        ],
+        "purpose": "Detailed supporting evidence for predictor documentation for the alternative outcome model.",
+        "required": true
+      },
+      {
+        "artifact_id": "R7_T4_E02",
+        "path": "output/runs/spotify_plan_01/evidence/R7_T4/platform_outcome_model_artifacts.json",
+        "format": "json",
+        "description": "Manifest of fitted model artifacts (interpretable baseline and flexible alternative) for the selected alternative platform outcome, including target semantics, chosen model family, artifact paths, and explicit deferral of final performance assessment.",
+        "required_columns": [
+          "selected_outcome",
+          "target_semantics",
+          "model_id",
+          "model_family",
+          "artifact_path",
+          "final_performance_deferred"
+        ],
+        "purpose": "Machine-readable manifest supporting model artifact documentation and reproducibility for the alternative outcome.",
+        "required": true
+      }
+    ]
+  },
+  "data_outputs": {}
+}

@@ -1,0 +1,8 @@
+indicator,min,max,unique_count,converted_count,missing_count
+in_spotify_playlists,31.0,52898.0,879,953,0
+in_spotify_charts,0.0,147.0,82,953,0
+in_apple_playlists,0.0,672.0,234,953,0
+in_apple_charts,0.0,275.0,172,953,0
+in_deezer_playlists,0.0,12367.0,348,953,0
+in_deezer_charts,0.0,58.0,34,953,0
+in_shazam_charts,0.0,1451.0,198,903,50

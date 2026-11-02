@@ -1,0 +1,51 @@
+You are implementing task T4 within responsibility R1 (dataset quality profiling) for the Spotify songs dataset. Work only on T4. Do not implement, answer, or modify anything belonging to T1, T2, or T3.
+
+OBJECTIVE (T4)
+Determine whether platform popularity/chart metrics and audio-feature variables are on comparable and reliable scales, or whether skew, floor effects, or unusual ranges require normalization or special handling. Specifically:
+- Summarize scale, central tendency, dispersion, zero frequency, and extreme values for each platform playlist/chart/streaming metric and each audio-feature variable.
+- Compare units and ranges to judge whether direct comparison, aggregation, or modeling across platforms and features is appropriate.
+- Flag severe skew, floor/ceiling effects, or values inconsistent with documented variable definitions as data-reliability concerns.
+- Document whether normalization or robust handling may be needed.
+- Do NOT conduct substantive relationship analysis: no correlations, regressions, or hypothesis tests between variables.
+
+PROFILE EVIDENCE TO VERIFY (treat as claims to check against actual data, not values to force):
+- in_spotify_playlists: mean 5200.12, median 2224, std 7897.61, max 52898 (wide range, mean >> median).
+- Platform chart metrics have many low values: in_spotify_charts median 3, max 147; in_apple_charts median 38, min 0, max 275; in_deezer_charts median 0, max 58.
+- Audio-feature percentage fields differ in range/center: danceability_% mean 66.97, median 69, min 23, max 96; acousticness_% mean 27.06, median 18, min 0, max 97; instrumentalness_% mean 1.58, median 0, max 91.
+- bpm ranges 65-206, mean 122.54, median 121.
+Report any discrepancies honestly rather than adjusting results to match.
+
+FILES AND OWNERSHIP
+- Create the new file src/responsibilities/dataset_quality_profiling/scale_reliability.py (it does not yet exist in the workspace snapshot; create it directly with write_file, which creates parent directories).
+- Implement these owned functions in that file: summarize_platform_metrics, summarize_audio_features, diagnose_skew_and_floor_effects, assess_cross_platform_comparability, run_scale_reliability.
+- Reuse the existing loader src/responsibilities/dataset_quality_profiling/data_loader.py (function load_spotify_songs) to read data/raw/spotify-songs-2023.csv. Do not read the raw CSV by any other path.
+- The responsibility-level entry point src/responsibilities/dataset_quality_profiling/pipeline.py already exists and dispatches by --run-id, --responsibility-id, --task-id. Before wiring T4 into it, read pipeline.py to understand its current dispatch structure, then add a T4 branch that calls run_scale_reliability, preserving existing T1/T2/T3 behavior. Do not refactor the whole module.
+- Do not modify data/raw/ files. Do not write processed datasets. Do not create unit tests or test directories.
+- Use only pandas and the standard library (plus matplotlib for the PNG if already available in the environment; if matplotlib is unavailable, report the failure in errors/limitations and set status accordingly rather than fabricating the PNG).
+- Use workspace-relative paths only; no absolute paths or '..'.
+
+IMPLEMENTATION STEPS
+1. Read src/responsibilities/dataset_quality_profiling/data_loader.py and pipeline.py to confirm the loader signature and dispatch pattern.
+2. Create scale_reliability.py with the five owned functions:
+   - summarize_platform_metrics(df): compute per-variable count, mean, median, std, min, max, zero_count, skew for platform playlist/chart/streaming metrics (e.g., in_spotify_playlists, in_spotify_charts, in_apple_playlists, in_apple_charts, in_deezer_playlists, in_deezer_charts, in_shazam_charts, streams). Coerce text-typed numeric fields to numeric for these summaries and record how many values failed to parse.
+   - summarize_audio_features(df): same distribution summary for audio-feature variables (danceability_%, valence_%, energy_%, acousticness_%, instrumentalness_%, liveness_%, speechiness_%, bpm, and any other audio-feature columns present).
+   - diagnose_skew_and_floor_effects(summaries): flag severe skew (e.g., |skew| above a stated threshold), floor effects (high zero_count / low median relative to max), ceiling effects, and values inconsistent with documented definitions (e.g., percentage fields outside 0-100, bpm outside plausible range).
+   - assess_cross_platform_comparability(platform_summaries, audio_summaries): state whether direct comparison/aggregation/modeling across platforms and features is appropriate and whether normalization or robust handling is needed, based on observed units and ranges.
+   - run_scale_reliability(run_id, responsibility_id, task_id): orchestrate the above, write the finding JSON and both evidence artifacts, and return the structured result dict.
+3. Wire T4 into pipeline.py dispatch without altering other tasks' behavior.
+
+OUTPUTS (run_id = spotify_plan_01)
+- Finding JSON: output/runs/spotify_plan_01/findings/R1_T4.json. Keep it compact but retain all essential conclusions: per-metric scale/central tendency/dispersion/zero frequency/extremes (at least the key metrics and any flagged ones), explicit comparison to profile evidence, skew/floor/ceiling flags, comparability conclusion, normalization recommendation, discrepancies, limitations, and evidence artifact references. Do not include correlations, regressions, or hypothesis tests.
+- Evidence artifact R1_T4_E01 (mandatory, CSV): output/runs/spotify_plan_01/evidence/R1_T4/variable_distribution_summary.csv. Complete per-variable distribution summary for all platform metrics and audio-feature variables. Required columns exactly: variable, count, mean, median, std, min, max, zero_count, skew. Deterministic ordering (e.g., by variable name or a fixed metric order). No truncation.
+- Evidence artifact R1_T4_E02 (mandatory, PNG): output/runs/spotify_plan_01/evidence/R1_T4/distribution_plots.png. Distribution plots (histograms or boxplots) covering platform playlist/chart/streaming metrics and audio-feature variables. Must be generated from actual data.
+- All evidence must come from actual execution. If an artifact cannot be generated, record it in errors and limitations, do not claim the file exists, and set status accordingly.
+
+VALIDATION
+- Run the actual task via the pipeline, e.g.: python -m src.responsibilities.dataset_quality_profiling.pipeline --run-id spotify_plan_01 --responsibility-id R1 --task-id T4 (adjust invocation to match the existing pipeline's interface as read from pipeline.py).
+- Inspect the real exit status and confirm output/runs/spotify_plan_01/findings/R1_T4.json and both evidence artifacts were written.
+- Verify the CSV has exactly the required columns and covers all platform and audio-feature variables without truncation.
+- Verify the finding JSON contains no correlation/regression/hypothesis-test content.
+- Do not create or run unit tests. Report actual results only.
+
+RETURN VALUE
+Return a JSON object with at least: responsibility_id, task_id, status (completed|partial|blocked|failed), findings (actual calculated/observed results), evidence (source columns, counts, calculations, output references), evidence_artifacts (references to the two evidence files), checks (array of {name, passed, details}), execution ({exit_code, files_created, files_modified, functions_added, functions_reused}), artifacts (warehouse-relative paths), limitations, errors. Report honestly if anything fails.

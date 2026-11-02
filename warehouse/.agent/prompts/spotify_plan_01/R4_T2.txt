@@ -1,0 +1,45 @@
+You are implementing task T2 of responsibility R4 (feature-engineering and modeling-readiness) in the warehouse workspace. Work only on T2. Do not implement, answer, or modify anything belonging to T1, T3, or T4.
+
+TASK OBJECTIVE
+From the Spotify songs dataset, derive release-timing features from the separate released_year, released_month, and released_day integer fields so that later modeling can use calendar and recency information without arbitrary date artifacts. Specifically: derive release_year, release_month, release_day, quarter, season, release_age (relative to the maximum observed release year, expected to be 2023), and cyclical month encodings (sin/cos). Validate internal consistency of the derived calendar features and produce a documented release-timing feature specification plus a processed dataset.
+
+Analytical question to support: "What release-timing features can be derived from released_year, released_month, and released_day to support later modeling without arbitrary date artifacts?"
+
+Profile evidence to verify (do not assume; report actual observed values): released_year is int64 with 50 unique values ranging 1930-2023 (mean ~2018.24, median 2022); released_month is int64 with 12 values 1-12; released_day is int64 with 31 values 1-31; there is no dedicated datetime column, so all timing features must be derived from the three separate fields.
+
+FILES AND OWNERSHIP
+- Create the task module at src/responsibilities/feature_engineering_modeling_readiness/release_timing_features.py. This file does not yet exist in the workspace snapshot; create it directly with write_file (write_file creates missing parent directories). Do not repeatedly list the parent directory.
+- Reuse the existing responsibility-local loader src/responsibilities/feature_engineering_modeling_readiness/data_loader.py (functions normalize_column_names, load_songs, load_processed). Read that file first to confirm its exact signatures and behavior before importing it. Do not duplicate loading logic and do not place responsibility-specific helpers in src/common/.
+- The responsibility pipeline src/responsibilities/feature_engineering_modeling_readiness/pipeline.py already exists. Read it first, then extend it minimally so that a task-scoped run with --task-id T2 dispatches to run_release_timing_features and writes only this task's finding. Preserve existing behavior for other task IDs and do not break T1 (already implemented in platform_engagement_conversion.py).
+- Do not modify data/raw/spotify-songs-2023.csv or any raw file. Do not write to data/raw/. Do not create unit-test files or test directories. Do not add third-party dependencies unless already available and genuinely required; prefer the standard library and already-available packages (pandas/numpy/matplotlib are evidently in use elsewhere in the repo).
+
+FUNCTIONS TO IMPLEMENT (owned by T2; do not overlap with other tasks)
+- derive_release_calendar_features: from released_year, released_month, released_day produce release_year, release_month, release_day, quarter, season.
+- derive_release_age_and_cyclical_month: produce release_age = max_observed_release_year - released_year (max observed expected 2023; compute from data, do not hardcode blindly, but document if it differs) and cyclical month encodings month_sin = sin(2*pi*month/12), month_cos = cos(2*pi*month/12).
+- validate_release_timing_consistency: verify quarter matches month, season matches month, and release_age equals max_year minus released_year for every row; return per-check rows_checked, rows_failing, and example failing rows.
+- build_release_timing_feature_specification: return a table with columns feature, definition, dtype, intended_use for every derived feature.
+- run_release_timing_features: orchestrate load -> derive -> validate -> write processed dataset -> write evidence artifacts -> write finding JSON, returning the structured result.
+
+SEASON AND QUARTER DEFINITIONS
+Use explicit, documented mappings. Quarter: Q1 = months 1-3, Q2 = 4-6, Q3 = 7-9, Q4 = 10-12. Season: use a documented meteorological mapping (Winter = Dec,Jan,Feb; Spring = Mar,Apr,May; Summer = Jun,Jul,Aug; Autumn = Sep,Oct,Nov) and state it in the specification. If you choose a different convention, document it explicitly and keep validation consistent with it.
+
+MISSINGNESS AND EDGE CASES
+Preserve missing values rather than coercing to zero. If released_year/month/day contain missing or out-of-range values, do not silently drop rows; document counts and how derived features behave for those rows (e.g., NaN propagation) in the finding and specification. Report any observed values outside the expected ranges (year 1930-2023, month 1-12, day 1-31) as discrepancies rather than adjusting them.
+
+OUTPUTS
+1. Processed dataset: write to data/processed/ with a transformation-descriptive filename that does not reuse the raw filename, e.g. data/processed/spotify_songs_release_timing_features.csv. Include the original identifying columns plus all derived release-timing features. Do not overwrite the existing data/processed/spotify_songs_platform_engagement_numeric.csv.
+2. Evidence artifact R4_T2_E01 (required, csv): output/runs/spotify_plan_01/evidence/R4_T2/release_timing_feature_specification.csv with required columns feature, definition, dtype, intended_use. Must cover every derived feature (release_year, release_month, release_day, quarter, season, release_age, month_sin, month_cos). Generate from actual results; do not truncate.
+3. Evidence artifact R4_T2_E02 (required, csv): output/runs/spotify_plan_01/evidence/R4_T2/consistency_validation.csv with required columns check_name, rows_checked, rows_failing, example_failing_rows. Must include at least the three checks: quarter matches month, season matches month, release_age equals max_year minus released_year. Generate from actual execution; do not fabricate rows.
+4. Finding JSON: output/runs/spotify_plan_01/findings/R4_T2.json. Keep it compact but retain essential conclusions: derived feature list, observed max release year used for release_age, per-check rows_checked and rows_failing, any discrepancies vs profile evidence, missingness counts for the source fields, processed dataset path, and references to the two evidence artifacts. Do not overwrite other tasks' findings or prior runs.
+
+PIPELINE BEHAVIOR
+pipeline.py must accept --run-id, --responsibility-id, --task-id. For --task-id T2 it must execute only run_release_timing_features and write output/runs/spotify_plan_01/findings/R4_T2.json. A T2-scoped run must not fail because T1/T3/T4 findings are absent. Preserve existing T1 dispatch behavior.
+
+EXECUTION AND VALIDATION
+- After implementing, actually run the task, e.g. python -m src.responsibilities.feature_engineering_modeling_readiness.pipeline --run-id spotify_plan_01 --responsibility-id R4 --task-id T2 (adjust module invocation to match the repo's existing convention as seen in pipeline.py).
+- Inspect the real exit status and confirm the finding JSON, both evidence CSVs, and the processed dataset were written at the exact paths above.
+- Verify the processed dataset contains all derived columns and that consistency checks report zero failing rows (or report actual failures honestly).
+- Do not claim any check passed unless it actually ran and passed. If a required artifact cannot be generated, record it in errors and limitations and set status accordingly (partial/blocked/failed).
+
+RETURN VALUE
+Return STRICT JSON only (no markdown fences) with at least: responsibility_id ("R4"), task_id ("T2"), status (completed|partial|blocked|failed), findings (object with actual observed results), evidence (array of source columns, counts, calculations, output references), evidence_artifacts (array of the two evidence file paths), checks (array of {name, passed, details}), execution (object with exit_code, files_created, files_modified, functions_added, functions_reused), artifacts (array of warehouse-relative paths), limitations (array), errors (array). Report real results only; do not invent measurements or execution outcomes.

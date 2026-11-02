@@ -1,0 +1,62 @@
+{
+  "objective": {
+    "title": "Understanding and Predicting Music Popularity and Streaming Performance Across Digital Platforms",
+    "description": "Conduct a comprehensive data science investigation of the Spotify Songs 2023 dataset to understand music popularity and streaming performance across digital music platforms. The analysis should assess data quality, coverage, and reliability; uncover meaningful patterns across songs, artists, release characteristics, platform engagement indicators, and audio features; identify factors, segments, and anomalies associated with successful songs; and apply appropriate statistical and machine learning techniques to explain and predict music performance where supported by the data. The final outcome should deliver evidence-backed insights, actionable intelligence, and reliable conclusions, while clearly documenting analytical limitations and avoiding unsupported causal claims."
+  },
+  "responsibilities": [
+    {
+      "responsibility_id": "R1",
+      "name": "Data Understanding and Quality Assessment",
+      "description": "Assess the dataset's structure, coverage, consistency, and reliability before substantive analysis. Evaluate the suitability and comparability of song and artist identifiers, release-date fields, platform popularity and chart metrics, and audio-feature variables, and identify data quality or coverage issues that could affect downstream interpretation.",
+      "reason": "The objective explicitly requires examining data quality, coverage, and reliability. The dataset combines heterogeneous platform metrics and musical attributes whose scales, semantics, and completeness need to be validated before drawing conclusions."
+    },
+    {
+      "responsibility_id": "R2",
+      "name": "Exploratory Data Analysis",
+      "description": "Explore distributions and patterns in streaming, playlist inclusion, chart presence, release characteristics, artist participation, and audio features. Examine cross-platform popularity patterns and preliminary relationships to inform later statistical, segmentation, and modeling work.",
+      "reason": "The objective calls for uncovering meaningful patterns across songs, artists, release characteristics, and audio features. Exploratory analysis is needed to characterize the data and identify promising analytical directions without presupposing specific findings."
+    },
+    {
+      "responsibility_id": "R3",
+      "name": "Statistical Analysis of Popularity and Streaming Drivers",
+      "description": "Quantify and evaluate relationships between candidate explanatory variables—such as audio features, release timing, artist count, and platform playlist or chart presence—and popularity or streaming outcomes. Compare performance across groups and platforms, distinguish robust associations from noise, and interpret findings without asserting causality.",
+      "reason": "The objective asks to investigate characteristics and factors associated with successful songs and identify significant relationships. Statistical analysis is appropriate for assessing the strength and consistency of associations in the available observational data."
+    },
+    {
+      "responsibility_id": "R4",
+      "name": "Feature Engineering and Analytical Dataset Preparation",
+      "description": "Create an analysis-ready representation of the data by deriving or selecting relevant popularity and engagement measures, release-timing features, audio-feature representations, and categorical encodings as needed. Address comparability and potential leakage risks before segmentation or predictive modeling.",
+      "reason": "The objective includes applying statistical and machine learning techniques and considering multiple platform performance measures. Careful feature preparation is needed to support valid modeling and interpretation, especially when outcomes and explanatory variables may overlap conceptually."
+    },
+    {
+      "responsibility_id": "R5",
+      "name": "Segmentation and Pattern Discovery",
+      "description": "Identify meaningful song, artist, or audio-profile segments and success archetypes. Characterize how these segments differ in popularity, platform presence, release characteristics, and musical attributes.",
+      "reason": "The objective explicitly asks to identify segments and opportunities. The dataset's combination of platform engagement indicators and audio features supports grouping songs or artists into analytically meaningful profiles."
+    },
+    {
+      "responsibility_id": "R6",
+      "name": "Anomaly Detection and Outlier Investigation",
+      "description": "Detect and investigate unusual songs, artists, or platform patterns. Determine whether anomalies reflect data-quality issues, exceptional performance, or distinct musical and engagement profiles.",
+      "reason": "The objective explicitly includes anomalies. Investigating unusual records or patterns helps avoid misleading conclusions and can reveal exceptional cases or data issues requiring interpretation."
+    },
+    {
+      "responsibility_id": "R7",
+      "name": "Predictive Modeling",
+      "description": "Develop predictive models for an appropriate music-performance outcome where supported by the data, using available metadata, platform indicators, and audio features. Select and justify candidate outcomes and model families at a level appropriate to the analytical objective.",
+      "reason": "The objective states that appropriate statistical and machine learning techniques should be applied to explain and predict music performance where supported. Predictive modeling can test how well available song, artist, release, platform, and audio information explains or forecasts performance."
+    },
+    {
+      "responsibility_id": "R8",
+      "name": "Model Evaluation and Validation",
+      "description": "Assess predictive performance, robustness, overfitting, leakage risk, and generalization of any models. Compare models against appropriate baselines and account for limitations introduced by observational platform metrics and data coverage.",
+      "reason": "Reliable conclusions require evidence that models perform credibly and are not driven by inappropriate target leakage or unstable patterns. Evaluation is especially important because the objective emphasizes reliable conclusions and identified limitations."
+    },
+    {
+      "responsibility_id": "R9",
+      "name": "Interpretability, Insight Synthesis, and Reporting",
+      "description": "Interpret statistical and model findings in domain terms, synthesize evidence-backed insights and actionable intelligence, document analytical limitations, and avoid unsupported causal claims. Present a coherent narrative connecting data quality, patterns, relationships, segments, anomalies, and predictive findings.",
+      "reason": "The objective explicitly requires evidence-backed insights, actionable intelligence, reliable conclusions, identified limitations, and avoidance of unsupported causal claims. This responsibility ensures that analytical results are translated into transparent and defensible conclusions."
+    }
+  ]
+}

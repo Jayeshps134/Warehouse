@@ -1,0 +1,578 @@
+{
+  "responsibility_id": "R3",
+  "task_id": "T3",
+  "run_id": "spotify_plan_01",
+  "status": "completed",
+  "row_count": 953,
+  "cross_platform_associations": [
+    {
+      "indicator_a": "in_spotify_playlists",
+      "indicator_b": "in_spotify_charts",
+      "method": "spearman",
+      "effect_size": 0.127531,
+      "ci_low": 0.06455,
+      "ci_high": 0.189501,
+      "n": 953,
+      "missing_note": "pairwise-complete; dropped 0 of 953 rows with missing values in either field; in_spotify_playlists: 0 missing; in_spotify_charts: 0 missing; in_spotify_playlists converted from string: 953 values, 0 unparseable; in_spotify_charts converted from string: 953 values, 0 unparseable",
+      "p_value": 7.9e-05
+    },
+    {
+      "indicator_a": "in_spotify_playlists",
+      "indicator_b": "in_apple_playlists",
+      "method": "spearman",
+      "effect_size": 0.78128,
+      "ci_low": 0.755247,
+      "ci_high": 0.804852,
+      "n": 953,
+      "missing_note": "pairwise-complete; dropped 0 of 953 rows with missing values in either field; in_spotify_playlists: 0 missing; in_apple_playlists: 0 missing; in_spotify_playlists converted from string: 953 values, 0 unparseable; in_apple_playlists converted from string: 953 values, 0 unparseable",
+      "p_value": 0.0
+    },
+    {
+      "indicator_a": "in_spotify_playlists",
+      "indicator_b": "in_apple_charts",
+      "method": "spearman",
+      "effect_size": 0.261803,
+      "ci_low": 0.201652,
+      "ci_high": 0.319987,
+      "n": 953,
+      "missing_note": "pairwise-complete; dropped 0 of 953 rows with missing values in either field; in_spotify_playlists: 0 missing; in_apple_charts: 0 missing; in_spotify_playlists converted from string: 953 values, 0 unparseable; in_apple_charts converted from string: 953 values, 0 unparseable",
+      "p_value": 0.0
+    },
+    {
+      "indicator_a": "in_spotify_playlists",
+      "indicator_b": "in_deezer_playlists",
+      "method": "spearman",
+      "effect_size": 0.847784,
+      "ci_low": 0.828906,
+      "ci_high": 0.864733,
+      "n": 953,
+      "missing_note": "pairwise-complete; dropped 0 of 953 rows with missing values in either field; in_spotify_playlists: 0 missing; in_deezer_playlists: 0 missing; in_spotify_playlists converted from string: 953 values, 0 unparseable; in_deezer_playlists converted from string: 953 values, 0 unparseable",
+      "p_value": 0.0
+    },
+    {
+      "indicator_a": "in_spotify_playlists",
+      "indicator_b": "in_deezer_charts",
+      "method": "spearman",
+      "effect_size": 0.210327,
+      "ci_low": 0.14881,
+      "ci_high": 0.270221,
+      "n": 953,
+      "missing_note": "pairwise-complete; dropped 0 of 953 rows with missing values in either field; in_spotify_playlists: 0 missing; in_deezer_charts: 0 missing; in_spotify_playlists converted from string: 953 values, 0 unparseable; in_deezer_charts converted from string: 953 values, 0 unparseable",
+      "p_value": 0.0
+    },
+    {
+      "indicator_a": "in_spotify_playlists",
+      "indicator_b": "in_shazam_charts",
+      "method": "spearman",
+      "effect_size": 0.175765,
+      "ci_low": 0.111808,
+      "ci_high": 0.238272,
+      "n": 903,
+      "missing_note": "pairwise-complete; dropped 50 of 953 rows with missing values in either field; in_spotify_playlists: 0 missing; in_shazam_charts: 50 missing; in_spotify_playlists converted from string: 953 values, 0 unparseable; in_shazam_charts converted from string: 903 values, 0 unparseable",
+      "p_value": 0.0
+    },
+    {
+      "indicator_a": "in_spotify_charts",
+      "indicator_b": "in_apple_playlists",
+      "method": "spearman",
+      "effect_size": 0.205359,
+      "ci_low": 0.14373,
+      "ci_high": 0.265402,
+      "n": 953,
+      "missing_note": "pairwise-complete; dropped 0 of 953 rows with missing values in either field; in_spotify_charts: 0 missing; in_apple_playlists: 0 missing; in_spotify_charts converted from string: 953 values, 0 unparseable; in_apple_playlists converted from string: 953 values, 0 unparseable",
+      "p_value": 0.0
+    },
+    {
+      "indicator_a": "in_spotify_charts",
+      "indicator_b": "in_apple_charts",
+      "method": "spearman",
+      "effect_size": 0.52119,
+      "ci_low": 0.473353,
+      "ci_high": 0.565962,
+      "n": 953,
+      "missing_note": "pairwise-complete; dropped 0 of 953 rows with missing values in either field; in_spotify_charts: 0 missing; in_apple_charts: 0 missing; in_spotify_charts converted from string: 953 values, 0 unparseable; in_apple_charts converted from string: 953 values, 0 unparseable",
+      "p_value": 0.0
+    },
+    {
+      "indicator_a": "in_spotify_charts",
+      "indicator_b": "in_deezer_playlists",
+      "method": "spearman",
+      "effect_size": 0.205768,
+      "ci_low": 0.144147,
+      "ci_high": 0.265798,
+      "n": 953,
+      "missing_note": "pairwise-complete; dropped 0 of 953 rows with missing values in either field; in_spotify_charts: 0 missing; in_deezer_playlists: 0 missing; in_spotify_charts converted from string: 953 values, 0 unparseable; in_deezer_playlists converted from string: 953 values, 0 unparseable",
+      "p_value": 0.0
+    },
+    {
+      "indicator_a": "in_spotify_charts",
+      "indicator_b": "in_deezer_charts",
+      "method": "spearman",
+      "effect_size": 0.588921,
+      "ci_low": 0.545831,
+      "ci_high": 0.628905,
+      "n": 953,
+      "missing_note": "pairwise-complete; dropped 0 of 953 rows with missing values in either field; in_spotify_charts: 0 missing; in_deezer_charts: 0 missing; in_spotify_charts converted from string: 953 values, 0 unparseable; in_deezer_charts converted from string: 953 values, 0 unparseable",
+      "p_value": 0.0
+    },
+    {
+      "indicator_a": "in_spotify_charts",
+      "indicator_b": "in_shazam_charts",
+      "method": "spearman",
+      "effect_size": 0.572814,
+      "ci_low": 0.527279,
+      "ci_high": 0.615068,
+      "n": 903,
+      "missing_note": "pairwise-complete; dropped 50 of 953 rows with missing values in either field; in_spotify_charts: 0 missing; in_shazam_charts: 50 missing; in_spotify_charts converted from string: 953 values, 0 unparseable; in_shazam_charts converted from string: 903 values, 0 unparseable",
+      "p_value": 0.0
+    },
+    {
+      "indicator_a": "in_apple_playlists",
+      "indicator_b": "in_apple_charts",
+      "method": "spearman",
+      "effect_size": 0.446512,
+      "ci_low": 0.394185,
+      "ci_high": 0.495953,
+      "n": 953,
+      "missing_note": "pairwise-complete; dropped 0 of 953 rows with missing values in either field; in_apple_playlists: 0 missing; in_apple_charts: 0 missing; in_apple_playlists converted from string: 953 values, 0 unparseable; in_apple_charts converted from string: 953 values, 0 unparseable",
+      "p_value": 0.0
+    },
+    {
+      "indicator_a": "in_apple_playlists",
+      "indicator_b": "in_deezer_playlists",
+      "method": "spearman",
+      "effect_size": 0.804144,
+      "ci_low": 0.780497,
+      "ci_high": 0.825493,
+      "n": 953,
+      "missing_note": "pairwise-complete; dropped 0 of 953 rows with missing values in either field; in_apple_playlists: 0 missing; in_deezer_playlists: 0 missing; in_apple_playlists converted from string: 953 values, 0 unparseable; in_deezer_playlists converted from string: 953 values, 0 unparseable",
+      "p_value": 0.0
+    },
+    {
+      "indicator_a": "in_apple_playlists",
+      "indicator_b": "in_deezer_charts",
+      "method": "spearman",
+      "effect_size": 0.345093,
+      "ci_low": 0.287898,
+      "ci_high": 0.399835,
+      "n": 953,
+      "missing_note": "pairwise-complete; dropped 0 of 953 rows with missing values in either field; in_apple_playlists: 0 missing; in_deezer_charts: 0 missing; in_apple_playlists converted from string: 953 values, 0 unparseable; in_deezer_charts converted from string: 953 values, 0 unparseable",
+      "p_value": 0.0
+    },
+    {
+      "indicator_a": "in_apple_playlists",
+      "indicator_b": "in_shazam_charts",
+      "method": "spearman",
+      "effect_size": 0.355872,
+      "ci_low": 0.297541,
+      "ci_high": 0.411556,
+      "n": 903,
+      "missing_note": "pairwise-complete; dropped 50 of 953 rows with missing values in either field; in_apple_playlists: 0 missing; in_shazam_charts: 50 missing; in_apple_playlists converted from string: 953 values, 0 unparseable; in_shazam_charts converted from string: 903 values, 0 unparseable",
+      "p_value": 0.0
+    },
+    {
+      "indicator_a": "in_apple_charts",
+      "indicator_b": "in_deezer_playlists",
+      "method": "spearman",
+      "effect_size": 0.321634,
+      "ci_low": 0.263512,
+      "ci_high": 0.377429,
+      "n": 953,
+      "missing_note": "pairwise-complete; dropped 0 of 953 rows with missing values in either field; in_apple_charts: 0 missing; in_deezer_playlists: 0 missing; in_apple_charts converted from string: 953 values, 0 unparseable; in_deezer_playlists converted from string: 953 values, 0 unparseable",
+      "p_value": 0.0
+    },
+    {
+      "indicator_a": "in_apple_charts",
+      "indicator_b": "in_deezer_charts",
+      "method": "spearman",
+      "effect_size": 0.41016,
+      "ci_low": 0.355927,
+      "ci_high": 0.46164,
+      "n": 953,
+      "missing_note": "pairwise-complete; dropped 0 of 953 rows with missing values in either field; in_apple_charts: 0 missing; in_deezer_charts: 0 missing; in_apple_charts converted from string: 953 values, 0 unparseable; in_deezer_charts converted from string: 953 values, 0 unparseable",
+      "p_value": 0.0
+    },
+    {
+      "indicator_a": "in_apple_charts",
+      "indicator_b": "in_shazam_charts",
+      "method": "spearman",
+      "effect_size": 0.559935,
+      "ci_low": 0.513452,
+      "ci_high": 0.603142,
+      "n": 903,
+      "missing_note": "pairwise-complete; dropped 50 of 953 rows with missing values in either field; in_apple_charts: 0 missing; in_shazam_charts: 50 missing; in_apple_charts converted from string: 953 values, 0 unparseable; in_shazam_charts converted from string: 903 values, 0 unparseable",
+      "p_value": 0.0
+    },
+    {
+      "indicator_a": "in_deezer_playlists",
+      "indicator_b": "in_deezer_charts",
+      "method": "spearman",
+      "effect_size": 0.335219,
+      "ci_low": 0.277625,
+      "ci_high": 0.390412,
+      "n": 953,
+      "missing_note": "pairwise-complete; dropped 0 of 953 rows with missing values in either field; in_deezer_playlists: 0 missing; in_deezer_charts: 0 missing; in_deezer_playlists converted from string: 953 values, 0 unparseable; in_deezer_charts converted from string: 953 values, 0 unparseable",
+      "p_value": 0.0
+    },
+    {
+      "indicator_a": "in_deezer_playlists",
+      "indicator_b": "in_shazam_charts",
+      "method": "spearman",
+      "effect_size": 0.296864,
+      "ci_low": 0.236199,
+      "ci_high": 0.355224,
+      "n": 903,
+      "missing_note": "pairwise-complete; dropped 50 of 953 rows with missing values in either field; in_deezer_playlists: 0 missing; in_shazam_charts: 50 missing; in_deezer_playlists converted from string: 953 values, 0 unparseable; in_shazam_charts converted from string: 903 values, 0 unparseable",
+      "p_value": 0.0
+    },
+    {
+      "indicator_a": "in_deezer_charts",
+      "indicator_b": "in_shazam_charts",
+      "method": "spearman",
+      "effect_size": 0.458766,
+      "ci_low": 0.405668,
+      "ci_high": 0.508777,
+      "n": 903,
+      "missing_note": "pairwise-complete; dropped 50 of 953 rows with missing values in either field; in_deezer_charts: 0 missing; in_shazam_charts: 50 missing; in_deezer_charts converted from string: 953 values, 0 unparseable; in_shazam_charts converted from string: 903 values, 0 unparseable",
+      "p_value": 0.0
+    }
+  ],
+  "platform_vs_streams": [
+    {
+      "indicator_a": "in_spotify_playlists",
+      "indicator_b": "streams",
+      "method": "spearman",
+      "effect_size": 0.831947,
+      "ci_low": 0.811294,
+      "ci_high": 0.850525,
+      "n": 952,
+      "missing_note": "pairwise-complete; dropped 1 of 953 rows with missing values in either field; in_spotify_playlists: 0 missing; streams: 1 missing; in_spotify_playlists converted from string: 953 values, 0 unparseable; streams converted from string: 952 values, 1 unparseable",
+      "p_value": 0.0,
+      "pearson_effect_size": 0.789822,
+      "pearson_ci_low": 0.764658,
+      "pearson_ci_high": 0.812582,
+      "fdr_significant": true
+    },
+    {
+      "indicator_a": "in_spotify_charts",
+      "indicator_b": "streams",
+      "method": "spearman",
+      "effect_size": 0.255055,
+      "ci_low": 0.194672,
+      "ci_high": 0.313511,
+      "n": 952,
+      "missing_note": "pairwise-complete; dropped 1 of 953 rows with missing values in either field; in_spotify_charts: 0 missing; streams: 1 missing; in_spotify_charts converted from string: 953 values, 0 unparseable; streams converted from string: 952 values, 1 unparseable",
+      "p_value": 0.0,
+      "pearson_effect_size": 0.245821,
+      "pearson_ci_low": 0.185176,
+      "pearson_ci_high": 0.304601,
+      "fdr_significant": true
+    },
+    {
+      "indicator_a": "in_apple_playlists",
+      "indicator_b": "streams",
+      "method": "spearman",
+      "effect_size": 0.667857,
+      "ci_low": 0.631099,
+      "ci_high": 0.701622,
+      "n": 952,
+      "missing_note": "pairwise-complete; dropped 1 of 953 rows with missing values in either field; in_apple_playlists: 0 missing; streams: 1 missing; in_apple_playlists converted from string: 953 values, 0 unparseable; streams converted from string: 952 values, 1 unparseable",
+      "p_value": 0.0,
+      "pearson_effect_size": 0.772063,
+      "pearson_ci_low": 0.745075,
+      "pearson_ci_high": 0.796527,
+      "fdr_significant": true
+    },
+    {
+      "indicator_a": "in_apple_charts",
+      "indicator_b": "streams",
+      "method": "spearman",
+      "effect_size": 0.33466,
+      "ci_low": 0.277013,
+      "ci_high": 0.389907,
+      "n": 952,
+      "missing_note": "pairwise-complete; dropped 1 of 953 rows with missing values in either field; in_apple_charts: 0 missing; streams: 1 missing; in_apple_charts converted from string: 953 values, 0 unparseable; streams converted from string: 952 values, 1 unparseable",
+      "p_value": 0.0,
+      "pearson_effect_size": 0.320234,
+      "pearson_ci_low": 0.262028,
+      "pearson_ci_high": 0.376119,
+      "fdr_significant": true
+    },
+    {
+      "indicator_a": "in_deezer_playlists",
+      "indicator_b": "streams",
+      "method": "spearman",
+      "effect_size": 0.739411,
+      "ci_low": 0.709192,
+      "ci_high": 0.766919,
+      "n": 952,
+      "missing_note": "pairwise-complete; dropped 1 of 953 rows with missing values in either field; in_deezer_playlists: 0 missing; streams: 1 missing; in_deezer_playlists converted from string: 953 values, 0 unparseable; streams converted from string: 952 values, 1 unparseable",
+      "p_value": 0.0,
+      "pearson_effect_size": 0.598131,
+      "pearson_ci_low": 0.555713,
+      "pearson_ci_high": 0.637443,
+      "fdr_significant": true
+    },
+    {
+      "indicator_a": "in_deezer_charts",
+      "indicator_b": "streams",
+      "method": "spearman",
+      "effect_size": 0.227719,
+      "ci_low": 0.166592,
+      "ci_high": 0.287102,
+      "n": 952,
+      "missing_note": "pairwise-complete; dropped 1 of 953 rows with missing values in either field; in_deezer_charts: 0 missing; streams: 1 missing; in_deezer_charts converted from string: 953 values, 0 unparseable; streams converted from string: 952 values, 1 unparseable",
+      "p_value": 0.0,
+      "pearson_effect_size": 0.228598,
+      "pearson_ci_low": 0.167493,
+      "pearson_ci_high": 0.287953,
+      "fdr_significant": true
+    },
+    {
+      "indicator_a": "in_shazam_charts",
+      "indicator_b": "streams",
+      "method": "spearman",
+      "effect_size": 0.200553,
+      "ci_low": 0.137072,
+      "ci_high": 0.262394,
+      "n": 902,
+      "missing_note": "pairwise-complete; dropped 51 of 953 rows with missing values in either field; in_shazam_charts: 50 missing; streams: 1 missing; in_shazam_charts converted from string: 903 values, 0 unparseable; streams converted from string: 952 values, 1 unparseable",
+      "p_value": 0.0,
+      "pearson_effect_size": 0.024981,
+      "pearson_ci_low": -0.04036,
+      "pearson_ci_high": 0.09011,
+      "fdr_significant": true
+    }
+  ],
+  "streams_ranking": [
+    {
+      "rank": 1,
+      "indicator": "in_spotify_playlists",
+      "effect_size": 0.831947,
+      "direction": "positive",
+      "strength": "strong",
+      "ci_low": 0.811294,
+      "ci_high": 0.850525,
+      "n": 952,
+      "fdr_significant": true
+    },
+    {
+      "rank": 2,
+      "indicator": "in_deezer_playlists",
+      "effect_size": 0.739411,
+      "direction": "positive",
+      "strength": "strong",
+      "ci_low": 0.709192,
+      "ci_high": 0.766919,
+      "n": 952,
+      "fdr_significant": true
+    },
+    {
+      "rank": 3,
+      "indicator": "in_apple_playlists",
+      "effect_size": 0.667857,
+      "direction": "positive",
+      "strength": "strong",
+      "ci_low": 0.631099,
+      "ci_high": 0.701622,
+      "n": 952,
+      "fdr_significant": true
+    },
+    {
+      "rank": 4,
+      "indicator": "in_apple_charts",
+      "effect_size": 0.33466,
+      "direction": "positive",
+      "strength": "moderate",
+      "ci_low": 0.277013,
+      "ci_high": 0.389907,
+      "n": 952,
+      "fdr_significant": true
+    },
+    {
+      "rank": 5,
+      "indicator": "in_spotify_charts",
+      "effect_size": 0.255055,
+      "direction": "positive",
+      "strength": "weak",
+      "ci_low": 0.194672,
+      "ci_high": 0.313511,
+      "n": 952,
+      "fdr_significant": true
+    },
+    {
+      "rank": 6,
+      "indicator": "in_deezer_charts",
+      "effect_size": 0.227719,
+      "direction": "positive",
+      "strength": "weak",
+      "ci_low": 0.166592,
+      "ci_high": 0.287102,
+      "n": 952,
+      "fdr_significant": true
+    },
+    {
+      "rank": 7,
+      "indicator": "in_shazam_charts",
+      "effect_size": 0.200553,
+      "direction": "positive",
+      "strength": "weak",
+      "ci_low": 0.137072,
+      "ci_high": 0.262394,
+      "n": 902,
+      "fdr_significant": true
+    }
+  ],
+  "scale_coding_summary": [
+    {
+      "indicator": "in_spotify_playlists",
+      "min": 31.0,
+      "max": 52898.0,
+      "unique_count": 879,
+      "converted_count": 953,
+      "missing_count": 0
+    },
+    {
+      "indicator": "in_spotify_charts",
+      "min": 0.0,
+      "max": 147.0,
+      "unique_count": 82,
+      "converted_count": 953,
+      "missing_count": 0
+    },
+    {
+      "indicator": "in_apple_playlists",
+      "min": 0.0,
+      "max": 672.0,
+      "unique_count": 234,
+      "converted_count": 953,
+      "missing_count": 0
+    },
+    {
+      "indicator": "in_apple_charts",
+      "min": 0.0,
+      "max": 275.0,
+      "unique_count": 172,
+      "converted_count": 953,
+      "missing_count": 0
+    },
+    {
+      "indicator": "in_deezer_playlists",
+      "min": 0.0,
+      "max": 12367.0,
+      "unique_count": 348,
+      "converted_count": 953,
+      "missing_count": 0
+    },
+    {
+      "indicator": "in_deezer_charts",
+      "min": 0.0,
+      "max": 58.0,
+      "unique_count": 34,
+      "converted_count": 953,
+      "missing_count": 0
+    },
+    {
+      "indicator": "in_shazam_charts",
+      "min": 0.0,
+      "max": 1451.0,
+      "unique_count": 198,
+      "converted_count": 903,
+      "missing_count": 50
+    }
+  ],
+  "missingness_handling": {
+    "in_spotify_playlists": {
+      "missing_count": 0,
+      "converted_count": 953,
+      "failure_count": 0,
+      "handling": "pairwise-complete deletion (rows with missing values in either field dropped per pair)"
+    },
+    "in_spotify_charts": {
+      "missing_count": 0,
+      "converted_count": 953,
+      "failure_count": 0,
+      "handling": "pairwise-complete deletion (rows with missing values in either field dropped per pair)"
+    },
+    "in_apple_playlists": {
+      "missing_count": 0,
+      "converted_count": 953,
+      "failure_count": 0,
+      "handling": "pairwise-complete deletion (rows with missing values in either field dropped per pair)"
+    },
+    "in_apple_charts": {
+      "missing_count": 0,
+      "converted_count": 953,
+      "failure_count": 0,
+      "handling": "pairwise-complete deletion (rows with missing values in either field dropped per pair)"
+    },
+    "in_deezer_playlists": {
+      "missing_count": 0,
+      "converted_count": 953,
+      "failure_count": 0,
+      "handling": "pairwise-complete deletion (rows with missing values in either field dropped per pair)"
+    },
+    "in_deezer_charts": {
+      "missing_count": 0,
+      "converted_count": 953,
+      "failure_count": 0,
+      "handling": "pairwise-complete deletion (rows with missing values in either field dropped per pair)"
+    },
+    "in_shazam_charts": {
+      "missing_count": 50,
+      "converted_count": 903,
+      "failure_count": 0,
+      "handling": "pairwise-complete deletion (rows with missing values in either field dropped per pair)"
+    }
+  },
+  "key_conclusions": {
+    "most_consistently_associated_with_streams": [
+      "in_spotify_playlists",
+      "in_deezer_playlists",
+      "in_apple_playlists"
+    ],
+    "summary": "Rank-based (Spearman) associations computed on pairwise-complete data. Indicators ranked by absolute effect size vs streams; direction and strength reported per indicator."
+  },
+  "limitations": [
+    "Observational/descriptive associations only; no causal inference.",
+    "Chart fields may encode rank/presence semantics, so rank-based measures are primary.",
+    "Pairwise-complete deletion may bias estimates if missingness is non-random.",
+    "Numeric-coded string fields were coerced; unparseable values become missing."
+  ],
+  "evidence_artifacts": [
+    {
+      "artifact_id": "R3_T3_E01",
+      "path": "output/runs/spotify_plan_01/evidence/R3_T3/platform_indicator_associations.csv",
+      "format": "csv",
+      "description": "Complete pairwise cross-platform indicator association table and each platform indicator's association with streams, including scale/coding and missingness notes.",
+      "columns": [
+        "indicator_a",
+        "indicator_b",
+        "method",
+        "effect_size",
+        "ci_low",
+        "ci_high",
+        "n",
+        "missing_note"
+      ],
+      "record_count": 28,
+      "purpose": "Detailed supporting evidence for T3 cross-platform association conclusions."
+    },
+    {
+      "artifact_id": "R3_T3_E02",
+      "path": "output/runs/spotify_plan_01/evidence/R3_T3/platform_indicator_scale_summary.csv",
+      "format": "csv",
+      "description": "Scale and coding summary for each platform indicator: range, cardinality, string-to-numeric conversion counts, and missing counts.",
+      "columns": [
+        "indicator",
+        "min",
+        "max",
+        "unique_count",
+        "converted_count",
+        "missing_count"
+      ],
+      "record_count": 7,
+      "purpose": "Supporting evidence for scale and coding caveats in T3."
+    }
+  ]
+}

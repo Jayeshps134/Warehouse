@@ -1,0 +1,43 @@
+You are implementing task T2 of responsibility R7 (predictive modeling) in the warehouse workspace. Work only on T2. Do not implement, answer, or modify anything belonging to T1, T3, or T4 beyond reading T1's outputs as a dependency.
+
+TASK OBJECTIVE
+Specify a small set of candidate model families for the plausible music-performance outcome types supported by this dataset: (a) a continuous streaming outcome if streams can be used in numeric form after prior preparation, (b) a count/rank platform chart or playlist outcome, and (c) any existing binary chart indicator only if one is already available. Justify each model family using: dataset size (verify the actual row/column count from the loaded data; the profile reports 953 rows and 24 columns), mixed numeric and categorical predictors, potential nonlinearity and interactions, the need for an interpretable baseline, missingness in fields such as key and in_shazam_charts, and the likely measurement scale of the outcome. State required preprocessing and model assumptions at a modeling-specification level. Map each supported outcome type to the model families to be developed, consistent with the T1 recommendation. Do NOT fit any models and do NOT make any performance claims.
+
+DEPENDENCY AND INPUTS
+- T1 is a dependency. Read the T1 finding at output/runs/spotify_plan_01/findings/R7_T1.json and the T1 evidence at output/runs/spotify_plan_01/evidence/R7_T1/outcome_candidate_comparison.csv and output/runs/spotify_plan_01/evidence/R7_T1/outcome_recommendation.json to obtain the recommended primary outcome, alternative outcome(s), and their modeling types. Your outcome-type mapping must be consistent with that recommendation. If T1 outputs are missing, report this in errors/limitations and set status accordingly rather than fabricating a recommendation.
+- Use the responsibility-local loader src/responsibilities/predictive_modeling/data_loader.py (functions load_analysis_frame, get_predictor_registry, get_candidate_predictor_columns) for all data access. Do not duplicate loading logic. Read this file first to confirm its actual signatures before calling it.
+- The processed feature CSVs exist at data/processed/spotify_songs_audio_attribute_features.csv, data/processed/spotify_songs_platform_engagement_numeric.csv, and data/processed/spotify_songs_release_timing_features.csv; the raw file is data/raw/spotify-songs-2023.csv. Treat data/raw/ as read-only.
+- Verify observed dataset dimensions, column dtypes, and missingness (e.g., key, in_shazam_charts) from the actually loaded data, not from the profile. Report any discrepancy from the profile evidence.
+
+FILES TO CREATE / MODIFY
+- Create src/responsibilities/predictive_modeling/model_family_specification.py (this file does not yet exist in the snapshot; create it directly with write_file). Implement exactly these owned functions: enumerate_supported_outcome_types, specify_candidate_model_families, document_preprocessing_and_assumptions, map_model_families_to_outcome_types, run_model_family_specification. Add a module-level entry so run_model_family_specification(run_id, responsibility_id, task_id) writes the finding JSON and evidence artifacts.
+- Update src/responsibilities/predictive_modeling/pipeline.py so that a task-scoped run with --run-id spotify_plan_01 --responsibility-id R7 --task-id T2 dispatches to run_model_family_specification and executes only T2. Read the existing pipeline.py first to preserve its current dispatch behavior for other tasks; do not break T1 dispatch. If T3/T4 dispatch is not yet present, do not add it.
+- Do not modify data_loader.py, outcome_selection.py, or any other responsibility's files. Do not create unit tests or test directories.
+
+IMPLEMENTATION STEPS
+1. Read src/responsibilities/predictive_modeling/data_loader.py and src/responsibilities/predictive_modeling/pipeline.py to confirm signatures and existing dispatch.
+2. Read the T1 finding and evidence files listed above.
+3. In model_family_specification.py, load the analysis frame via the loader and compute observed dimensions, per-column dtype, and missingness for at least key and in_shazam_charts (and any other columns referenced in justifications).
+4. enumerate_supported_outcome_types: return the supported outcome types (continuous streaming outcome; count/rank platform chart or playlist outcome; existing binary chart indicator only if one is actually available in the data — verify presence of a binary indicator before declaring it supported).
+5. specify_candidate_model_families: for each supported outcome type, specify a small set of candidate model families with an interpretable baseline and a flexible alternative where appropriate (e.g., regularized linear regression baseline and a tree-based/ensemble alternative for continuous; count/negative-binomial or regularized regression for count/rank; ordinal/rank model if order is meaningful; logistic regression only for an already-defined binary indicator). Justify each against dataset size, mixed predictors, nonlinearity/interactions, interpretability, missingness, and outcome scale.
+6. document_preprocessing_and_assumptions: state required preprocessing (e.g., numeric coercion of streams if a numeric analysis-ready representation is supplied, categorical encoding of key/mode with a missing category, scaling, missing-value handling strategy) and key model assumptions at specification level.
+7. map_model_families_to_outcome_types: produce the outcome_type -> model_families mapping consistent with T1.
+8. run_model_family_specification: assemble the finding JSON and write both evidence artifacts, then write the finding JSON. Explicitly state in the finding that no models were fitted and no performance claims are made.
+
+EVIDENCE ARTIFACTS (mandatory, generated from actual execution)
+- R7_T2_E01: output/runs/spotify_plan_01/evidence/R7_T2/model_family_specification.csv (CSV). One row per (outcome_type, model_family). Required columns exactly: outcome_type, model_family, role, justification_summary, required_preprocessing, key_assumptions, development_status. development_status must indicate specified-only/not-fitted. Cover every supported outcome type and every specified model family; do not truncate.
+- R7_T2_E02: output/runs/spotify_plan_01/evidence/R7_T2/outcome_type_to_model_family_map.json (JSON). Structured mapping with fields outcome_type, supported, model_families, notes for each supported outcome type, consistent with the T1 recommendation.
+- Do not create empty or redundant evidence files. Do not fabricate records, counts, or metadata.
+
+FINDING OUTPUT
+- Write output/runs/spotify_plan_01/findings/R7_T2.json. Keep it compact but retain: supported outcome types, model families per type with justification summaries, required preprocessing and assumptions summary, the outcome-type-to-model-family mapping, observed dataset dimensions and missingness values used in justifications, explicit statement that no models were fitted and no performance claims are made, consistency with T1 recommendation, evidence artifact references, checks, limitations, and errors.
+- Do not overwrite other tasks' findings or prior runs.
+
+VALIDATION
+- Execute the task via the pipeline: python -m src.responsibilities.predictive_modeling.pipeline --run-id spotify_plan_01 --responsibility-id R7 --task-id T2 (or the equivalent invocation matching the existing pipeline entry point). Inspect the real exit status.
+- Confirm the finding JSON and both evidence artifacts were actually written at the exact paths above, and that the CSV has the required columns and covers all supported outcome types and model families.
+- Confirm the finding JSON states no models were fitted and no performance claims are made, and that the mapping is consistent with T1.
+- Do not create unit tests or invoke test frameworks. Report actual results only; if any step fails, report it honestly in errors/limitations and set status accordingly.
+
+RETURN VALUE
+Return a JSON object with at least: responsibility_id ("R7"), task_id ("T2"), status (completed|partial|blocked|failed), findings (object with actual observed results), evidence (array of source columns, counts, calculations, or output references), evidence_artifacts (array of references to the two evidence files), checks (array of {name, passed, details}), execution (object with exit_code, files_created, files_modified, functions_added, functions_reused), artifacts (array of warehouse-relative paths), limitations (array), errors (array).

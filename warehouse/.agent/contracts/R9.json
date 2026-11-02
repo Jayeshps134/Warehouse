@@ -1,0 +1,292 @@
+{
+  "responsibility_id": "R9",
+  "objective": "Consolidate upstream data-quality, association, segmentation, anomaly, and predictive-modeling findings into a structured limitation register, a non-causal domain narrative, an interpretive account of segments and anomalies, and a qualified actionable-insight synthesis with an explicit withheld-claims list.",
+  "code_structure": [
+    {
+      "path": "src/responsibilities/interpretation_synthesis/__init__.py",
+      "purpose": "Package marker for the interpretation and synthesis responsibility."
+    },
+    {
+      "path": "src/responsibilities/interpretation_synthesis/data_loader.py",
+      "purpose": "Responsibility-local shared loader that reads upstream findings JSONs and evidence artifacts from output/runs/<run_id>/findings/ and output/runs/<run_id>/evidence/, normalizes paths, and exposes typed accessors used by all four tasks."
+    },
+    {
+      "path": "src/responsibilities/interpretation_synthesis/limitation_register.py",
+      "purpose": "Task T1 implementation: consolidate dataset-profile evidence and upstream data-quality findings into a structured limitation register with affected variables, consequences, and qualifying language."
+    },
+    {
+      "path": "src/responsibilities/interpretation_synthesis/association_narrative.py",
+      "purpose": "Task T2 implementation: synthesize upstream exploratory and statistical association findings into a plain-language, non-causal narrative with robustness qualifiers."
+    },
+    {
+      "path": "src/responsibilities/interpretation_synthesis/segment_anomaly_interpretation.py",
+      "purpose": "Task T3 implementation: integrate upstream segmentation and anomaly-detection results into an interpretive account of success profiles and anomaly classifications."
+    },
+    {
+      "path": "src/responsibilities/interpretation_synthesis/predictive_insight_synthesis.py",
+      "purpose": "Task T4 implementation: translate upstream modeling and evaluation results into qualified actionable insights and an explicit withheld-claims list."
+    },
+    {
+      "path": "src/responsibilities/interpretation_synthesis/pipeline.py",
+      "purpose": "Responsibility-level reproducible entry point accepting --run-id, --responsibility-id, and --task-id; dispatches to the requested task module and writes output/runs/<run_id>/findings/R9_<task_id>.json."
+    }
+  ],
+  "shared_files": [
+    "src/responsibilities/interpretation_synthesis/data_loader.py"
+  ],
+  "task_ownership": {
+    "T1": {
+      "functions": [
+        "load_profile_evidence",
+        "load_upstream_quality_findings",
+        "build_limitation_register",
+        "attach_qualifying_language",
+        "write_limitation_register_evidence",
+        "run_limitation_register"
+      ],
+      "files": [
+        "src/responsibilities/interpretation_synthesis/limitation_register.py"
+      ]
+    },
+    "T2": {
+      "functions": [
+        "load_upstream_association_findings",
+        "extract_association_records",
+        "classify_association_robustness",
+        "compose_non_causal_narrative",
+        "write_association_narrative_evidence",
+        "run_association_narrative"
+      ],
+      "files": [
+        "src/responsibilities/interpretation_synthesis/association_narrative.py"
+      ]
+    },
+    "T3": {
+      "functions": [
+        "load_upstream_segmentation_findings",
+        "load_upstream_anomaly_findings",
+        "characterize_segment_profiles",
+        "classify_anomalies_as_artifact_or_genuine",
+        "compose_segment_anomaly_interpretation",
+        "write_segment_anomaly_evidence",
+        "run_segment_anomaly_interpretation"
+      ],
+      "files": [
+        "src/responsibilities/interpretation_synthesis/segment_anomaly_interpretation.py"
+      ]
+    },
+    "T4": {
+      "functions": [
+        "load_upstream_modeling_and_evaluation_findings",
+        "summarize_model_scope_and_limits",
+        "derive_prioritized_actionable_insights",
+        "link_insights_to_evidence_and_limitations",
+        "enumerate_withheld_claims",
+        "write_predictive_insight_evidence",
+        "run_predictive_insight_synthesis"
+      ],
+      "files": [
+        "src/responsibilities/interpretation_synthesis/predictive_insight_synthesis.py"
+      ]
+    }
+  },
+  "dependencies": {
+    "T1": [],
+    "T2": [],
+    "T3": [],
+    "T4": [
+      "T1"
+    ]
+  },
+  "acceptance_criteria": {
+    "T1": [
+      "Running pipeline.py with --task-id T1 writes output/runs/spotify_plan_01/findings/R9_T1.json containing a limitation register with at least one entry for each of: missing 'key' values, missing 'in_shazam_charts' values, text-typed 'streams', text-typed 'in_deezer_playlists', absence of a designated target column, wide release-year span, and unequal platform metric ranges.",
+      "Each limitation entry in R9_T1.json includes affected_variables, likely_consequence, and qualifying_language fields, and the observed missingness percentages are validated against the actual data rather than copied from the profile.",
+      "Evidence artifact R9_T1_E01 (limitation_register.csv) exists with columns limitation_id, affected_variables, observed_value, likely_consequence, qualifying_language, and evidence_source.",
+      "Evidence artifact R9_T1_E02 (limitation_register.md) exists and renders the register in human-readable form with one section per limitation.",
+      "R9_T1.json references both evidence artifacts and reports a validation outcome confirming each profile-evidence item was checked against the actual dataset."
+    ],
+    "T2": [
+      "Running pipeline.py with --task-id T2 writes output/runs/spotify_plan_01/findings/R9_T2.json containing a narrative of associations among audio features, platform indicators, and streams/popularity measures.",
+      "Every stated relationship in R9_T2.json is phrased as an association and includes a robustness label drawn from {robust, weak_or_noisy, inconclusive} with the supporting upstream finding reference.",
+      "R9_T2.json contains a causal_language_audit section listing any causal terms detected in the draft narrative and confirming they were removed or rephrased.",
+      "Evidence artifact R9_T2_E01 (association_narrative_records.csv) exists with columns relationship_id, variables, direction, robustness_label, upstream_finding_reference, and narrative_sentence.",
+      "Evidence artifact R9_T2_E02 (association_narrative.md) exists and presents the plain-language narrative organized by feature family and platform indicator family."
+    ],
+    "T3": [
+      "Running pipeline.py with --task-id T3 writes output/runs/spotify_plan_01/findings/R9_T3.json containing an interpretive account of each upstream segment and each detected anomaly.",
+      "Each segment entry in R9_T3.json describes popularity, platform presence, release timing, artist participation, and musical attributes, citing the upstream segmentation finding it draws from.",
+      "Each anomaly entry in R9_T3.json is classified as data_quality_artifact or genuine_exceptional_case with a cited evidence field, and the classification is consistent with the documented missingness and zero-value evidence.",
+      "Evidence artifact R9_T3_E01 (segment_profiles.csv) exists with columns segment_id, segment_source, popularity_summary, platform_presence_summary, release_timing_summary, artist_participation_summary, audio_attribute_summary, upstream_reference.",
+      "Evidence artifact R9_T3_E02 (anomaly_classification.csv) exists with columns anomaly_id, anomaly_source, classification, cited_evidence, upstream_reference.",
+      "Evidence artifact R9_T3_E03 (segment_anomaly_interpretation.md) exists and presents the integrated interpretive account."
+    ],
+    "T4": [
+      "Running pipeline.py with --task-id T4 writes output/runs/spotify_plan_01/findings/R9_T4.json containing a model-scope summary, a prioritized actionable-insight list, and a withheld-claims list.",
+      "Each actionable insight in R9_T4.json includes supporting_evidence_reference and qualifying_limitation_reference fields, and every qualifying_limitation_reference resolves to a limitation_id present in R9_T1.json.",
+      "The withheld_claims list in R9_T4.json contains at least one entry for each of: causal claims about audio features driving streams, causal claims about platform presence driving popularity, and overconfident predictive claims given target_column = None and documented missingness; each entry states the reason it is unsupported.",
+      "Evidence artifact R9_T4_E01 (actionable_insights.csv) exists with columns insight_id, priority_rank, insight_text, supporting_evidence_reference, qualifying_limitation_reference.",
+      "Evidence artifact R9_T4_E02 (withheld_claims.csv) exists with columns claim_id, withheld_claim, reason_unsupported, related_limitation_id.",
+      "Evidence artifact R9_T4_E03 (predictive_insight_synthesis.md) exists and presents the model-scope summary, prioritized insights, and withheld-claims list in human-readable form."
+    ]
+  },
+  "global_acceptance_criteria": [
+    "pipeline.py accepts --run-id, --responsibility-id, and --task-id and executes only the requested task, writing output/runs/<run_id>/findings/R9_<task_id>.json.",
+    "A full responsibility run (no --task-id) produces all four task findings R9_T1.json through R9_T4.json and all declared evidence artifacts.",
+    "All findings and evidence are written beneath output/runs/spotify_plan_01/ and no source file writes outside that directory or data/processed/.",
+    "No task reads or writes data/raw/ files directly; upstream findings are read from output/runs/<run_id>/findings/ and evidence from output/runs/<run_id>/evidence/.",
+    "Every task finding JSON references its declared evidence artifacts by artifact_id and path.",
+    "No unit-test files or test directories are created."
+  ],
+  "common_rules": [
+    "Use workspace-relative paths only; never use absolute paths or '..'.",
+    "Reuse src/responsibilities/interpretation_synthesis/data_loader.py for all upstream findings and evidence loading; do not duplicate loading logic in task modules.",
+    "Do not modify or rewrite upstream responsibility modules; this responsibility only reads their outputs.",
+    "Keep primary finding JSONs compact; push exhaustive per-item detail into declared evidence artifacts.",
+    "Do not introduce new third-party dependencies; use the standard library and packages already present in the workspace.",
+    "Do not create unit tests or test directories; verify through execution and generated artifacts.",
+    "Do not write to data/raw/; this responsibility produces no processed datasets, so data_outputs is empty for all tasks.",
+    "Task T4 must not run before T1 because it resolves qualifying_limitation_reference against the limitation register produced by T1."
+  ],
+  "evidence_artifacts": {
+    "T1": [
+      {
+        "artifact_id": "R9_T1_E01",
+        "path": "output/runs/spotify_plan_01/evidence/R9_T1/limitation_register.csv",
+        "format": "csv",
+        "description": "Structured limitation register covering every material data-quality and coverage issue named in the task, with affected variables, observed values validated against the actual data, likely consequence, qualifying language, and evidence source.",
+        "required_columns": [
+          "limitation_id",
+          "affected_variables",
+          "observed_value",
+          "likely_consequence",
+          "qualifying_language",
+          "evidence_source"
+        ],
+        "purpose": "Detailed tabular evidence supporting the limitation register conclusions.",
+        "required": true
+      },
+      {
+        "artifact_id": "R9_T1_E02",
+        "path": "output/runs/spotify_plan_01/evidence/R9_T1/limitation_register.md",
+        "format": "md",
+        "description": "Human-readable rendering of the limitation register with one section per limitation, including the qualifying language that must accompany conclusions depending on each limitation.",
+        "required_columns": [],
+        "purpose": "Narrative evidence supporting the limitation register conclusions.",
+        "required": true
+      }
+    ],
+    "T2": [
+      {
+        "artifact_id": "R9_T2_E01",
+        "path": "output/runs/spotify_plan_01/evidence/R9_T2/association_narrative_records.csv",
+        "format": "csv",
+        "description": "Per-relationship records for every association stated in the narrative, covering audio features, platform indicators, and streams/popularity measures, with direction, robustness label, upstream finding reference, and the exact narrative sentence.",
+        "required_columns": [
+          "relationship_id",
+          "variables",
+          "direction",
+          "robustness_label",
+          "upstream_finding_reference",
+          "narrative_sentence"
+        ],
+        "purpose": "Detailed tabular evidence supporting the association narrative.",
+        "required": true
+      },
+      {
+        "artifact_id": "R9_T2_E02",
+        "path": "output/runs/spotify_plan_01/evidence/R9_T2/association_narrative.md",
+        "format": "md",
+        "description": "Plain-language non-causal narrative organized by feature family and platform indicator family, with robustness qualifiers and explicit association phrasing.",
+        "required_columns": [],
+        "purpose": "Narrative evidence supporting the association narrative conclusions.",
+        "required": true
+      }
+    ],
+    "T3": [
+      {
+        "artifact_id": "R9_T3_E01",
+        "path": "output/runs/spotify_plan_01/evidence/R9_T3/segment_profiles.csv",
+        "format": "csv",
+        "description": "Per-segment interpretive profiles covering popularity, platform presence, release timing, artist participation, and musical attributes, with upstream references.",
+        "required_columns": [
+          "segment_id",
+          "segment_source",
+          "popularity_summary",
+          "platform_presence_summary",
+          "release_timing_summary",
+          "artist_participation_summary",
+          "audio_attribute_summary",
+          "upstream_reference"
+        ],
+        "purpose": "Detailed tabular evidence supporting segment interpretation.",
+        "required": true
+      },
+      {
+        "artifact_id": "R9_T3_E02",
+        "path": "output/runs/spotify_plan_01/evidence/R9_T3/anomaly_classification.csv",
+        "format": "csv",
+        "description": "Per-anomaly classification as data_quality_artifact or genuine_exceptional_case with the specific cited evidence and upstream reference.",
+        "required_columns": [
+          "anomaly_id",
+          "anomaly_source",
+          "classification",
+          "cited_evidence",
+          "upstream_reference"
+        ],
+        "purpose": "Detailed tabular evidence supporting anomaly classification.",
+        "required": true
+      },
+      {
+        "artifact_id": "R9_T3_E03",
+        "path": "output/runs/spotify_plan_01/evidence/R9_T3/segment_anomaly_interpretation.md",
+        "format": "md",
+        "description": "Integrated interpretive account describing each segment as a distinct success profile and each anomaly as either a data-quality artifact or a genuine exceptional case.",
+        "required_columns": [],
+        "purpose": "Narrative evidence supporting the segment and anomaly interpretation.",
+        "required": true
+      }
+    ],
+    "T4": [
+      {
+        "artifact_id": "R9_T4_E01",
+        "path": "output/runs/spotify_plan_01/evidence/R9_T4/actionable_insights.csv",
+        "format": "csv",
+        "description": "Prioritized actionable insights, each linked to supporting analytical evidence and to the limitation(s) that qualify it.",
+        "required_columns": [
+          "insight_id",
+          "priority_rank",
+          "insight_text",
+          "supporting_evidence_reference",
+          "qualifying_limitation_reference"
+        ],
+        "purpose": "Detailed tabular evidence supporting the actionable-insight synthesis.",
+        "required": true
+      },
+      {
+        "artifact_id": "R9_T4_E02",
+        "path": "output/runs/spotify_plan_01/evidence/R9_T4/withheld_claims.csv",
+        "format": "csv",
+        "description": "Explicit list of causal or overconfident predictive claims that must be withheld, with the reason each is unsupported and the related limitation.",
+        "required_columns": [
+          "claim_id",
+          "withheld_claim",
+          "reason_unsupported",
+          "related_limitation_id"
+        ],
+        "purpose": "Detailed tabular evidence supporting the withheld-claims list.",
+        "required": true
+      },
+      {
+        "artifact_id": "R9_T4_E03",
+        "path": "output/runs/spotify_plan_01/evidence/R9_T4/predictive_insight_synthesis.md",
+        "format": "md",
+        "description": "Human-readable synthesis presenting the model-scope summary, prioritized actionable insights with evidence and limitation links, and the withheld-claims list.",
+        "required_columns": [],
+        "purpose": "Narrative evidence supporting the predictive insight synthesis.",
+        "required": true
+      }
+    ]
+  },
+  "data_outputs": {}
+}

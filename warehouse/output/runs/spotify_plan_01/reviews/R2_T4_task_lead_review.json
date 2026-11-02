@@ -1,0 +1,683 @@
+{
+  "task_ref": {
+    "run_id": "spotify_plan_01",
+    "responsibility_id": "R2",
+    "task_id": "T4"
+  },
+  "prompt_source": "cto_generated",
+  "prompt_artifact": ".agent/prompts/spotify_plan_01/R2_T4.txt",
+  "ready_to_proceed": true,
+  "final_review": {
+    "review_type": "requirements_coverage_only",
+    "task_ref": {
+      "run_id": "spotify_plan_01",
+      "responsibility_id": "R2",
+      "task_id": "T4"
+    },
+    "review_status": "coverage_complete",
+    "summary": "The T4 result reports all required deliverables: descriptive bivariate screening results across audio features, release timing, artist_count, and platform indicators against streams and chart metrics; per-pair direction, statistic, n, and missingness caveats; the explicit no-inference/no-causality statement; documented streams conversion outcomes with failure counts and example failures; and references to all four declared evidence artifacts (E01-E04) with matching paths, formats, and required columns. Deterministic pre-checks report no identity or evidence-artifact issues, and the evidence validation report marks all four required artifacts valid. No missing, incomplete, ambiguous, or conflicting items were found for this task.",
+    "expected_deliverables": [
+      {
+        "name": "R2_T4.json finding",
+        "requirement": "Pipeline run with --task-id T4 writes output/runs/spotify_plan_01/findings/R2_T4.json containing descriptive bivariate screening results.",
+        "status": "present",
+        "evidence_refs": [
+          "$.findings",
+          "$.execution.files_created",
+          "$.checks[1]"
+        ],
+        "details": "Finding object reports objective, scope, methods, per-pair screening results, most pronounced patterns, conversion outcomes, validation, and limitations."
+      },
+      {
+        "name": "R2_T4_E01 bivariate_screening_table.csv",
+        "requirement": "CSV with columns attribute, outcome, method, statistic, direction, n, missing_note.",
+        "status": "present",
+        "evidence_refs": [
+          "$.evidence_artifacts[0]",
+          "$.evidence[0]"
+        ],
+        "details": "Reference declares path output/runs/spotify_plan_01/evidence/R2_T4/bivariate_screening_table.csv, format csv, all required columns, record_count 285; deterministic validation reports no issues."
+      },
+      {
+        "name": "R2_T4_E02 grouped_medians_by_attribute.csv",
+        "requirement": "CSV with columns attribute, group, outcome, n, median, mean.",
+        "status": "present",
+        "evidence_refs": [
+          "$.evidence_artifacts[1]",
+          "$.evidence[1]"
+        ],
+        "details": "Reference declares correct path, format csv, all required columns, record_count 400; deterministic validation reports no issues."
+      },
+      {
+        "name": "R2_T4_E03 streams_conversion_failures.csv",
+        "requirement": "CSV with columns field, total_rows, converted_count, failure_count, example_failures.",
+        "status": "present",
+        "evidence_refs": [
+          "$.evidence_artifacts[2]",
+          "$.evidence[2]"
+        ],
+        "details": "Reference declares correct path, format csv, all required columns, record_count 3; deterministic validation reports no issues."
+      },
+      {
+        "name": "R2_T4_E04 screening_effect_direction_summary.png",
+        "requirement": "PNG visual summary of effect directions and relative magnitudes.",
+        "status": "present",
+        "evidence_refs": [
+          "$.evidence_artifacts[3]",
+          "$.evidence[3]"
+        ],
+        "details": "Reference declares correct path, format png, purpose; deterministic validation reports no issues."
+      }
+    ],
+    "criteria": [
+      {
+        "criterion_id": "T4-AC1",
+        "source": "task contract acceptance_criteria.T4",
+        "requirement": "Finding contains descriptive bivariate screening results for audio features, release timing, artist_count, and available platform playlist/chart indicators against streams and chart metrics.",
+        "status": "present",
+        "evidence_refs": [
+          "$.findings.screening_scope",
+          "$.findings.outcomes_screened",
+          "$.findings.screening_results_count",
+          "$.findings.screening_results_sample"
+        ],
+        "details": "Scope lists all candidate attribute groups and outcomes; screening_results_count=190 with sample entries.",
+        "required_action": ""
+      },
+      {
+        "criterion_id": "T4-AC2",
+        "source": "task contract acceptance_criteria.T4",
+        "requirement": "Finding reports effect directions, tentative patterns, sample sizes, and missingness caveats for each screened attribute-outcome pair.",
+        "status": "present",
+        "evidence_refs": [
+          "$.findings.screening_results_sample",
+          "$.findings.most_pronounced_patterns",
+          "$.findings.methods"
+        ],
+        "details": "Per-pair entries include attribute, outcome, method, statistic, direction, n, missing_note; most_pronounced_patterns lists tentative patterns.",
+        "required_action": ""
+      },
+      {
+        "criterion_id": "T4-AC3",
+        "source": "task contract acceptance_criteria.T4",
+        "requirement": "Finding explicitly states that no formal inferential tests, models, or causal claims were performed and results are for prioritization only.",
+        "status": "present",
+        "evidence_refs": [
+          "$.findings.no_inference_statement",
+          "$.checks[2]"
+        ],
+        "details": "Explicit statement present in findings and confirmed by self-reported check.",
+        "required_action": ""
+      },
+      {
+        "criterion_id": "T4-AC4",
+        "source": "task contract acceptance_criteria.T4",
+        "requirement": "Finding records documented temporary numeric conversion of streams for screening and any conversion failures.",
+        "status": "present",
+        "evidence_refs": [
+          "$.findings.streams_conversion_outcomes",
+          "$.findings.discrepancies_vs_profile_evidence",
+          "$.limitations[1]"
+        ],
+        "details": "converted_count=952, failure_count=1, example_failures recorded; discrepancy note and limitation also present.",
+        "required_action": ""
+      },
+      {
+        "criterion_id": "T4-AC5",
+        "source": "task contract acceptance_criteria.T4",
+        "requirement": "Declared evidence artifacts for T4 exist at the declared paths and are non-empty.",
+        "status": "present",
+        "evidence_refs": [
+          "$.evidence_artifacts",
+          "$.evidence",
+          "$.checks[7]",
+          "$.checks[8]",
+          "$.checks[9]",
+          "$.checks[10]"
+        ],
+        "details": "All four artifacts referenced with matching paths/formats/columns; deterministic evidence validation report valid=true with no issues.",
+        "required_action": ""
+      },
+      {
+        "criterion_id": "T4-PROMPT-1",
+        "source": "task prompt",
+        "requirement": "Report discrepancies from profile evidence rather than manipulating results to match it.",
+        "status": "present",
+        "evidence_refs": [
+          "$.findings.discrepancies_vs_profile_evidence",
+          "$.limitations"
+        ],
+        "details": "Discrepancy note addresses streams string dtype and missingness in string-typed fields.",
+        "required_action": ""
+      },
+      {
+        "criterion_id": "T4-PROMPT-2",
+        "source": "task prompt",
+        "requirement": "Report validation/check outcomes and limitations.",
+        "status": "present",
+        "evidence_refs": [
+          "$.checks",
+          "$.limitations",
+          "$.findings.validation"
+        ],
+        "details": "Checks array and limitations array populated.",
+        "required_action": ""
+      },
+      {
+        "criterion_id": "T4-PROMPT-3",
+        "source": "task prompt",
+        "requirement": "Report execution metadata: exit_code, files_created, files_modified, functions_added, functions_reused.",
+        "status": "present",
+        "evidence_refs": [
+          "$.execution"
+        ],
+        "details": "Execution object includes exit_code=0, files_created, files_modified, functions_added, functions_reused.",
+        "required_action": ""
+      },
+      {
+        "criterion_id": "T4-PROMPT-4",
+        "source": "task prompt",
+        "requirement": "Report errors array and status.",
+        "status": "present",
+        "evidence_refs": [
+          "$.errors",
+          "$.status"
+        ],
+        "details": "errors=[] and status=completed reported.",
+        "required_action": ""
+      },
+      {
+        "criterion_id": "T4-DATAOUT",
+        "source": "task contract data_outputs",
+        "requirement": "No data_outputs declared for T4; processed_datasets not required.",
+        "status": "not_applicable",
+        "evidence_refs": [],
+        "details": "Contract data_outputs is empty.",
+        "required_action": ""
+      },
+      {
+        "criterion_id": "T4-IDENTITY",
+        "source": "deterministic pre-checks",
+        "requirement": "Result identifies the correct responsibility and task.",
+        "status": "present",
+        "evidence_refs": [
+          "$.responsibility_id",
+          "$.task_id"
+        ],
+        "details": "responsibility_id=R2, task_id=T4; deterministic identity_issues empty.",
+        "required_action": ""
+      }
+    ],
+    "missing_items": [],
+    "deferred_global_requirements": [
+      "Full responsibility execution (no --task-id) produces all four task findings R2_T1.json through R2_T4.json.",
+      "No code modifies files under data/raw/; raw CSV remains read-only.",
+      "No transformed datasets written to output/ or src/; any processed dataset goes under data/processed/ with descriptive filename.",
+      "No task writes to another task's finding or evidence paths.",
+      "No new third-party dependencies introduced beyond permitted environment packages."
+    ],
+    "repair_instructions": [],
+    "review_errors": [],
+    "independent_code_verification": false,
+    "independent_numeric_verification": false
+  },
+  "review_history": [
+    {
+      "review_type": "requirements_coverage_only",
+      "task_ref": {
+        "run_id": "spotify_plan_01",
+        "responsibility_id": "R2",
+        "task_id": "T4"
+      },
+      "review_status": "needs_changes",
+      "summary": "The result reports the T4 objective, methods, no-inference statement, and execution metadata, but it fails required evidence-artifact reporting: evidence_artifacts is an array of bare path strings rather than objects with artifact_id/path/format/description/columns/purpose, and the deterministic validator reports all four required artifacts as missing_reference. Additionally, the finding defers key screening results (per-pair directions, statistics, n, missingness caveats, most pronounced patterns) to evidence files instead of retaining them in the primary JSON, and the streams conversion counts are not reported in the finding (only referenced to E03). These are report-completeness gaps requiring targeted repair.",
+      "expected_deliverables": [
+        {
+          "name": "R2_T4.json finding with screening results",
+          "requirement": "Finding JSON containing descriptive bivariate screening results for audio features, release timing, artist_count, and platform indicators against streams and chart metrics, with per-pair direction, statistic, n, and missingness caveats.",
+          "status": "incomplete",
+          "evidence_refs": [
+            "$.findings.screening_scope",
+            "$.findings.methods",
+            "$.findings.screening_table_rows",
+            "$.findings.most_pronounced_patterns"
+          ],
+          "details": "Scope and methods are reported, but per-pair screening results (direction, statistic, n, missingness caveat) and the most pronounced patterns are not retained in the primary JSON; they are deferred to R2_T4_E01/E04."
+        },
+        {
+          "name": "No-inference/no-causality statement",
+          "requirement": "Explicit statement that no formal inferential tests, models, or causal claims were performed and results are for prioritization only.",
+          "status": "present",
+          "evidence_refs": [
+            "$.findings.no_inference_statement"
+          ],
+          "details": "Statement present and explicit."
+        },
+        {
+          "name": "Streams conversion outcomes",
+          "requirement": "Finding records documented temporary numeric conversion of streams with converted_count, failure_count, and example_failures.",
+          "status": "incomplete",
+          "evidence_refs": [
+            "$.findings.streams_conversion"
+          ],
+          "details": "The finding states streams was string-typed and converted, but converted_count, failure_count, and example_failures are reported only as 'recorded in R2_T4_E03' rather than as actual values in the finding."
+        },
+        {
+          "name": "Evidence artifact references (R2_T4_E01–E04)",
+          "requirement": "Each required evidence artifact referenced as an object with artifact_id, path, format, description, columns where applicable, record_count where supplied, and purpose, matching contract declarations.",
+          "status": "missing",
+          "evidence_refs": [
+            "$.evidence_artifacts",
+            "$.evidence"
+          ],
+          "details": "evidence_artifacts is an array of bare path strings; deterministic validator reports invalid_reference for all four entries and missing_reference for R2_T4_E01–E04. The $.evidence array lists artifact IDs and row counts but lacks path/format/description/purpose and is not the contract-declared reference structure."
+        }
+      ],
+      "criteria": [
+        {
+          "criterion_id": "T4-AC1",
+          "source": "task contract acceptance_criteria.T4",
+          "requirement": "Running pipeline.py with --task-id T4 writes output/runs/spotify_plan_01/findings/R2_T4.json containing descriptive bivariate screening results for audio features, release timing, artist_count, and available platform playlist/chart indicators against streams and chart metrics.",
+          "status": "incomplete",
+          "evidence_refs": [
+            "$.findings.screening_scope",
+            "$.findings.methods",
+            "$.findings.screening_table_rows",
+            "$.checks[0]"
+          ],
+          "details": "Scope and methods are described and execution is claimed, but actual screening results are not retained in the finding; they are deferred to evidence files.",
+          "required_action": "Include compact per-attribute-outcome screening results in the finding JSON."
+        },
+        {
+          "criterion_id": "T4-AC2",
+          "source": "task contract acceptance_criteria.T4",
+          "requirement": "The finding reports effect directions, tentative patterns, sample sizes, and missingness caveats for each screened attribute-outcome pair.",
+          "status": "missing",
+          "evidence_refs": [
+            "$.findings.most_pronounced_patterns"
+          ],
+          "details": "The finding only points to R2_T4_E01/E04 for directions and magnitudes; no per-pair direction, statistic, n, or missingness caveat is present in the primary JSON.",
+          "required_action": "Add per-pair direction, statistic, n, and missingness caveat entries (or a compact summary table) to the finding."
+        },
+        {
+          "criterion_id": "T4-AC3",
+          "source": "task contract acceptance_criteria.T4",
+          "requirement": "The finding explicitly states that no formal inferential tests, models, or causal claims were performed and that results are for prioritization only.",
+          "status": "present",
+          "evidence_refs": [
+            "$.findings.no_inference_statement"
+          ],
+          "details": "Explicit statement present.",
+          "required_action": ""
+        },
+        {
+          "criterion_id": "T4-AC4",
+          "source": "task contract acceptance_criteria.T4",
+          "requirement": "The finding records documented temporary numeric conversion of streams for screening and any conversion failures.",
+          "status": "incomplete",
+          "evidence_refs": [
+            "$.findings.streams_conversion"
+          ],
+          "details": "Conversion is acknowledged but converted_count, failure_count, and example_failures are not reported as values in the finding.",
+          "required_action": "Report converted_count, failure_count, and example_failures directly in the finding."
+        },
+        {
+          "criterion_id": "T4-AC5",
+          "source": "task contract acceptance_criteria.T4",
+          "requirement": "Declared evidence artifacts for T4 exist at the declared paths and are non-empty.",
+          "status": "missing",
+          "evidence_refs": [
+            "$.evidence_artifacts",
+            "$.evidence"
+          ],
+          "details": "Deterministic validator reports all four required artifacts as missing_reference and invalid_reference; the result's evidence_artifacts entries are bare strings, not object references.",
+          "required_action": "Provide evidence_artifacts as objects with artifact_id, path, format, description, columns (for CSVs), record_count, and purpose matching the contract."
+        },
+        {
+          "criterion_id": "T4-PROMPT-EVIDENCE-REFS",
+          "source": "task prompt EVIDENCE ARTIFACTS",
+          "requirement": "All four mandatory evidence artifacts (R2_T4_E01–E04) must be referenced with their declared paths and required columns.",
+          "status": "missing",
+          "evidence_refs": [
+            "$.evidence_artifacts",
+            "$.evidence"
+          ],
+          "details": "Paths are listed as strings, but required columns, formats, descriptions, and purposes are not attached to each reference; validator flags missing_reference for all four.",
+          "required_action": "Attach full object references for each artifact including required_columns for CSVs."
+        },
+        {
+          "criterion_id": "T4-PROMPT-MOST-PRONOUNCED",
+          "source": "task prompt FINDINGS OUTPUT",
+          "requirement": "Finding retains the most pronounced preliminary patterns.",
+          "status": "missing",
+          "evidence_refs": [
+            "$.findings.most_pronounced_patterns"
+          ],
+          "details": "The field only points to evidence files; no actual patterns are stated.",
+          "required_action": "State the most pronounced preliminary patterns explicitly in the finding."
+        },
+        {
+          "criterion_id": "T4-PROMPT-VALIDATION",
+          "source": "task prompt VALIDATION",
+          "requirement": "Report validation/check outcomes and limitations.",
+          "status": "present",
+          "evidence_refs": [
+            "$.checks",
+            "$.limitations"
+          ],
+          "details": "Checks and limitations are reported (self-reported; not independently verified).",
+          "required_action": ""
+        },
+        {
+          "criterion_id": "T4-PROMPT-EXECUTION",
+          "source": "task prompt RETURN VALUE",
+          "requirement": "Report execution metadata: exit_code, files_created, files_modified, functions_added, functions_reused.",
+          "status": "present",
+          "evidence_refs": [
+            "$.execution"
+          ],
+          "details": "Execution object present with required fields.",
+          "required_action": ""
+        },
+        {
+          "criterion_id": "T4-PROMPT-NO-TESTS",
+          "source": "task prompt FILES AND OWNERSHIP",
+          "requirement": "Do not create unit-test files or test directories.",
+          "status": "conflict",
+          "evidence_refs": [
+            "$.changed_files"
+          ],
+          "details": "changed_files lists 'verify_t4.py', which is not an owned file and suggests an ad-hoc verification script was created; this conflicts with the no-test-files instruction and with the declared files_created list.",
+          "required_action": "Remove verify_t4.py or clarify it is not a test file; ensure changed_files matches files_created/files_modified and contains no test artifacts."
+        },
+        {
+          "criterion_id": "T4-PROMPT-NO-DATA-OUTPUTS",
+          "source": "task contract data_outputs / common rules",
+          "requirement": "No data_outputs declared for T4; no transformed datasets written to output/ or src/.",
+          "status": "not_applicable",
+          "evidence_refs": [],
+          "details": "No processed_datasets required; result does not claim any.",
+          "required_action": ""
+        },
+        {
+          "criterion_id": "T4-IDENTITY",
+          "source": "deterministic_checks_json",
+          "requirement": "responsibility_id and task_id must match R2/T4.",
+          "status": "present",
+          "evidence_refs": [
+            "$.responsibility_id",
+            "$.task_id"
+          ],
+          "details": "Identity matches; no identity issues reported.",
+          "required_action": ""
+        }
+      ],
+      "missing_items": [
+        "Evidence artifact references R2_T4_E01–E04 as structured objects (artifact_id, path, format, description, columns, record_count, purpose); currently bare strings and flagged missing_reference/invalid_reference by the deterministic validator.",
+        "Per-attribute-outcome screening results in the primary finding: direction, statistic, n, and missingness caveat.",
+        "Most pronounced preliminary patterns stated explicitly in the finding.",
+        "Streams conversion values (converted_count, failure_count, example_failures) reported directly in the finding rather than only referenced to E03.",
+        "Resolution of the 'verify_t4.py' entry in changed_files, which conflicts with the no-test-files rule and with files_created.",
+        "Required evidence artifact <unknown>: invalid_reference. Each evidence_artifacts entry must be a JSON object.",
+        "Required evidence artifact R2_T4_E01: missing_reference. The finding does not reference the evidence artifact declared by the responsibility contract.",
+        "Required evidence artifact R2_T4_E02: missing_reference. The finding does not reference the evidence artifact declared by the responsibility contract.",
+        "Required evidence artifact R2_T4_E03: missing_reference. The finding does not reference the evidence artifact declared by the responsibility contract.",
+        "Required evidence artifact R2_T4_E04: missing_reference. The finding does not reference the evidence artifact declared by the responsibility contract."
+      ],
+      "deferred_global_requirements": [
+        "Full responsibility execution (no --task-id) producing R2_T1.json through R2_T4.json — assessable only after all tasks complete.",
+        "No writes to other tasks' finding/evidence paths — assessable across the full run.",
+        "No new third-party dependencies — assessable at consolidated review."
+      ],
+      "repair_instructions": [
+        "Rewrite evidence_artifacts as an array of objects, one per R2_T4_E01–E04, each with artifact_id, path (matching contract), format, description, required columns (for CSVs), record_count, and purpose.",
+        "Add to the finding a compact per-pair screening results section (or table) reporting attribute, outcome, method, statistic, direction, n, and missingness caveat for each screened pair.",
+        "Replace the pointer-only most_pronounced_patterns field with explicit statements of the most pronounced preliminary patterns.",
+        "Report streams conversion outcomes directly in the finding: converted_count, failure_count, and example_failures values.",
+        "Reconcile changed_files with files_created/files_modified and remove or justify 'verify_t4.py' so no test/verification script is claimed as created.",
+        "Re-run the pipeline for T4 and re-submit so the deterministic evidence validator can confirm all four required artifacts are referenced and structurally valid.",
+        "Resolve this deterministic application check: Required evidence artifact <unknown>: invalid_reference. Each evidence_artifacts entry must be a JSON object.",
+        "Resolve this deterministic application check: Required evidence artifact R2_T4_E01: missing_reference. The finding does not reference the evidence artifact declared by the responsibility contract.",
+        "Resolve this deterministic application check: Required evidence artifact R2_T4_E02: missing_reference. The finding does not reference the evidence artifact declared by the responsibility contract.",
+        "Resolve this deterministic application check: Required evidence artifact R2_T4_E03: missing_reference. The finding does not reference the evidence artifact declared by the responsibility contract.",
+        "Resolve this deterministic application check: Required evidence artifact R2_T4_E04: missing_reference. The finding does not reference the evidence artifact declared by the responsibility contract."
+      ],
+      "review_errors": [],
+      "independent_code_verification": false,
+      "independent_numeric_verification": false
+    },
+    {
+      "review_type": "requirements_coverage_only",
+      "task_ref": {
+        "run_id": "spotify_plan_01",
+        "responsibility_id": "R2",
+        "task_id": "T4"
+      },
+      "review_status": "coverage_complete",
+      "summary": "The T4 result reports all required deliverables: descriptive bivariate screening results across audio features, release timing, artist_count, and platform indicators against streams and chart metrics; per-pair direction, statistic, n, and missingness caveats; the explicit no-inference/no-causality statement; documented streams conversion outcomes with failure counts and example failures; and references to all four declared evidence artifacts (E01-E04) with matching paths, formats, and required columns. Deterministic pre-checks report no identity or evidence-artifact issues, and the evidence validation report marks all four required artifacts valid. No missing, incomplete, ambiguous, or conflicting items were found for this task.",
+      "expected_deliverables": [
+        {
+          "name": "R2_T4.json finding",
+          "requirement": "Pipeline run with --task-id T4 writes output/runs/spotify_plan_01/findings/R2_T4.json containing descriptive bivariate screening results.",
+          "status": "present",
+          "evidence_refs": [
+            "$.findings",
+            "$.execution.files_created",
+            "$.checks[1]"
+          ],
+          "details": "Finding object reports objective, scope, methods, per-pair screening results, most pronounced patterns, conversion outcomes, validation, and limitations."
+        },
+        {
+          "name": "R2_T4_E01 bivariate_screening_table.csv",
+          "requirement": "CSV with columns attribute, outcome, method, statistic, direction, n, missing_note.",
+          "status": "present",
+          "evidence_refs": [
+            "$.evidence_artifacts[0]",
+            "$.evidence[0]"
+          ],
+          "details": "Reference declares path output/runs/spotify_plan_01/evidence/R2_T4/bivariate_screening_table.csv, format csv, all required columns, record_count 285; deterministic validation reports no issues."
+        },
+        {
+          "name": "R2_T4_E02 grouped_medians_by_attribute.csv",
+          "requirement": "CSV with columns attribute, group, outcome, n, median, mean.",
+          "status": "present",
+          "evidence_refs": [
+            "$.evidence_artifacts[1]",
+            "$.evidence[1]"
+          ],
+          "details": "Reference declares correct path, format csv, all required columns, record_count 400; deterministic validation reports no issues."
+        },
+        {
+          "name": "R2_T4_E03 streams_conversion_failures.csv",
+          "requirement": "CSV with columns field, total_rows, converted_count, failure_count, example_failures.",
+          "status": "present",
+          "evidence_refs": [
+            "$.evidence_artifacts[2]",
+            "$.evidence[2]"
+          ],
+          "details": "Reference declares correct path, format csv, all required columns, record_count 3; deterministic validation reports no issues."
+        },
+        {
+          "name": "R2_T4_E04 screening_effect_direction_summary.png",
+          "requirement": "PNG visual summary of effect directions and relative magnitudes.",
+          "status": "present",
+          "evidence_refs": [
+            "$.evidence_artifacts[3]",
+            "$.evidence[3]"
+          ],
+          "details": "Reference declares correct path, format png, purpose; deterministic validation reports no issues."
+        }
+      ],
+      "criteria": [
+        {
+          "criterion_id": "T4-AC1",
+          "source": "task contract acceptance_criteria.T4",
+          "requirement": "Finding contains descriptive bivariate screening results for audio features, release timing, artist_count, and available platform playlist/chart indicators against streams and chart metrics.",
+          "status": "present",
+          "evidence_refs": [
+            "$.findings.screening_scope",
+            "$.findings.outcomes_screened",
+            "$.findings.screening_results_count",
+            "$.findings.screening_results_sample"
+          ],
+          "details": "Scope lists all candidate attribute groups and outcomes; screening_results_count=190 with sample entries.",
+          "required_action": ""
+        },
+        {
+          "criterion_id": "T4-AC2",
+          "source": "task contract acceptance_criteria.T4",
+          "requirement": "Finding reports effect directions, tentative patterns, sample sizes, and missingness caveats for each screened attribute-outcome pair.",
+          "status": "present",
+          "evidence_refs": [
+            "$.findings.screening_results_sample",
+            "$.findings.most_pronounced_patterns",
+            "$.findings.methods"
+          ],
+          "details": "Per-pair entries include attribute, outcome, method, statistic, direction, n, missing_note; most_pronounced_patterns lists tentative patterns.",
+          "required_action": ""
+        },
+        {
+          "criterion_id": "T4-AC3",
+          "source": "task contract acceptance_criteria.T4",
+          "requirement": "Finding explicitly states that no formal inferential tests, models, or causal claims were performed and results are for prioritization only.",
+          "status": "present",
+          "evidence_refs": [
+            "$.findings.no_inference_statement",
+            "$.checks[2]"
+          ],
+          "details": "Explicit statement present in findings and confirmed by self-reported check.",
+          "required_action": ""
+        },
+        {
+          "criterion_id": "T4-AC4",
+          "source": "task contract acceptance_criteria.T4",
+          "requirement": "Finding records documented temporary numeric conversion of streams for screening and any conversion failures.",
+          "status": "present",
+          "evidence_refs": [
+            "$.findings.streams_conversion_outcomes",
+            "$.findings.discrepancies_vs_profile_evidence",
+            "$.limitations[1]"
+          ],
+          "details": "converted_count=952, failure_count=1, example_failures recorded; discrepancy note and limitation also present.",
+          "required_action": ""
+        },
+        {
+          "criterion_id": "T4-AC5",
+          "source": "task contract acceptance_criteria.T4",
+          "requirement": "Declared evidence artifacts for T4 exist at the declared paths and are non-empty.",
+          "status": "present",
+          "evidence_refs": [
+            "$.evidence_artifacts",
+            "$.evidence",
+            "$.checks[7]",
+            "$.checks[8]",
+            "$.checks[9]",
+            "$.checks[10]"
+          ],
+          "details": "All four artifacts referenced with matching paths/formats/columns; deterministic evidence validation report valid=true with no issues.",
+          "required_action": ""
+        },
+        {
+          "criterion_id": "T4-PROMPT-1",
+          "source": "task prompt",
+          "requirement": "Report discrepancies from profile evidence rather than manipulating results to match it.",
+          "status": "present",
+          "evidence_refs": [
+            "$.findings.discrepancies_vs_profile_evidence",
+            "$.limitations"
+          ],
+          "details": "Discrepancy note addresses streams string dtype and missingness in string-typed fields.",
+          "required_action": ""
+        },
+        {
+          "criterion_id": "T4-PROMPT-2",
+          "source": "task prompt",
+          "requirement": "Report validation/check outcomes and limitations.",
+          "status": "present",
+          "evidence_refs": [
+            "$.checks",
+            "$.limitations",
+            "$.findings.validation"
+          ],
+          "details": "Checks array and limitations array populated.",
+          "required_action": ""
+        },
+        {
+          "criterion_id": "T4-PROMPT-3",
+          "source": "task prompt",
+          "requirement": "Report execution metadata: exit_code, files_created, files_modified, functions_added, functions_reused.",
+          "status": "present",
+          "evidence_refs": [
+            "$.execution"
+          ],
+          "details": "Execution object includes exit_code=0, files_created, files_modified, functions_added, functions_reused.",
+          "required_action": ""
+        },
+        {
+          "criterion_id": "T4-PROMPT-4",
+          "source": "task prompt",
+          "requirement": "Report errors array and status.",
+          "status": "present",
+          "evidence_refs": [
+            "$.errors",
+            "$.status"
+          ],
+          "details": "errors=[] and status=completed reported.",
+          "required_action": ""
+        },
+        {
+          "criterion_id": "T4-DATAOUT",
+          "source": "task contract data_outputs",
+          "requirement": "No data_outputs declared for T4; processed_datasets not required.",
+          "status": "not_applicable",
+          "evidence_refs": [],
+          "details": "Contract data_outputs is empty.",
+          "required_action": ""
+        },
+        {
+          "criterion_id": "T4-IDENTITY",
+          "source": "deterministic pre-checks",
+          "requirement": "Result identifies the correct responsibility and task.",
+          "status": "present",
+          "evidence_refs": [
+            "$.responsibility_id",
+            "$.task_id"
+          ],
+          "details": "responsibility_id=R2, task_id=T4; deterministic identity_issues empty.",
+          "required_action": ""
+        }
+      ],
+      "missing_items": [],
+      "deferred_global_requirements": [
+        "Full responsibility execution (no --task-id) produces all four task findings R2_T1.json through R2_T4.json.",
+        "No code modifies files under data/raw/; raw CSV remains read-only.",
+        "No transformed datasets written to output/ or src/; any processed dataset goes under data/processed/ with descriptive filename.",
+        "No task writes to another task's finding or evidence paths.",
+        "No new third-party dependencies introduced beyond permitted environment packages."
+      ],
+      "repair_instructions": [],
+      "review_errors": [],
+      "independent_code_verification": false,
+      "independent_numeric_verification": false
+    }
+  ],
+  "repair_attempts": 1,
+  "review_generation_error": false,
+  "orchestration_error": "",
+  "evidence_validation": {
+    "responsibility_id": "R2",
+    "task_id": "T4",
+    "run_id": "spotify_plan_01",
+    "evidence_dir": "output/runs/spotify_plan_01/evidence/R2_T4",
+    "declared_artifact_count": 4,
+    "referenced_artifact_count": 4,
+    "issues": [],
+    "required_issues": [],
+    "valid": true,
+    "required_valid": true
+  },
+  "evidence_validation_artifact": "output/runs/spotify_plan_01/reviews/R2_T4_evidence_validation.json",
+  "independent_code_verification": false,
+  "independent_numeric_verification": false,
+  "independent_evidence_verification": false
+}

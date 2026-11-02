@@ -1,0 +1,1990 @@
+{
+  "task_ref": {
+    "run_id": "spotify_plan_01",
+    "responsibility_id": "R8",
+    "task_id": "T3"
+  },
+  "prompt_source": "cto_generated",
+  "prompt_artifact": ".agent/prompts/spotify_plan_01/R8_T3.txt",
+  "ready_to_proceed": false,
+  "final_review": {
+    "review_type": "requirements_coverage_only",
+    "task_ref": {
+      "run_id": "spotify_plan_01",
+      "responsibility_id": "R8",
+      "task_id": "T3"
+    },
+    "review_status": "needs_changes",
+    "summary": "The result reports the required deliverables and evidence artifacts, and the deterministic pre-checks and evidence validation report no identity or artifact issues. However, the task prompt requires the finding JSON to list EACH audited feature with its leakage-risk classification and rationale, and the result's findings.feature_audit array contains only the 7 high-risk platform metrics while the summary claims 47 features were audited (the remaining 40 are only referenced as being in the evidence CSV). This is an incomplete report of a required finding field. Additionally, the result's changed_files lists 'verify_t3.py', which is not an owned file and suggests a test/verification script was created contrary to the 'do not create unit tests or test directories' rule; this should be clarified or removed. The feature-set sensitivity reporting is present but degenerate (full == mitigated) with an explanation, which is acceptable as reported.",
+    "expected_deliverables": [
+      {
+        "name": "R8_T3.json finding JSON",
+        "requirement": "Compact but complete finding JSON at output/runs/spotify_plan_01/findings/R8_T3.json listing each audited feature with leakage-risk classification and rationale, performance with/without leaky features per model and metric, random vs grouped split performance by artist_name and track_name with group definition and split counts, key deltas, conclusions, exceptions, checks, limitations, and evidence references.",
+        "status": "incomplete",
+        "evidence_refs": [
+          "$.findings.feature_audit",
+          "$.findings.feature_audit_summary",
+          "$.findings.outcome_specifications",
+          "$.findings.main_conclusions",
+          "$.findings.exceptions",
+          "$.findings.n_fold_records"
+        ],
+        "details": "Most required sections are present. However, findings.feature_audit contains only 7 entries (the high-risk platform metrics), while feature_audit_summary states 47 features were audited and that the full per-feature listing is in the evidence CSV. The task prompt requires the finding JSON itself to list each audited feature with classification and rationale."
+      },
+      {
+        "name": "R8_T3_E01 leakage_feature_audit.csv",
+        "requirement": "CSV at output/runs/spotify_plan_01/evidence/R8_T3/leakage_feature_audit.csv with required columns feature, leakage_risk, rationale.",
+        "status": "present",
+        "evidence_refs": [
+          "$.evidence_artifacts[0]",
+          "$.evidence[1]"
+        ],
+        "details": "Reported with required columns plus extra 'outcomes' column and record_count 47. Deterministic evidence validation reports no issues."
+      },
+      {
+        "name": "R8_T3_E02 leakage_sensitivity_metrics.csv",
+        "requirement": "CSV at output/runs/spotify_plan_01/evidence/R8_T3/leakage_sensitivity_metrics.csv with required columns model, metric, split_strategy, feature_set, value.",
+        "status": "present",
+        "evidence_refs": [
+          "$.evidence_artifacts[1]",
+          "$.evidence[2]"
+        ],
+        "details": "Reported with required columns plus extra fold, outcome, outcome_type columns and record_count 480. Deterministic evidence validation reports no issues."
+      },
+      {
+        "name": "R8_T3_E03 leakage_sensitivity_plot.png",
+        "requirement": "PNG at output/runs/spotify_plan_01/evidence/R8_T3/leakage_sensitivity_plot.png visualizing performance differences across feature sets and split strategies.",
+        "status": "present",
+        "evidence_refs": [
+          "$.evidence_artifacts[2]",
+          "$.evidence[3]"
+        ],
+        "details": "Reported as generated (96894 bytes). Deterministic evidence validation reports no issues."
+      }
+    ],
+    "criteria": [
+      {
+        "criterion_id": "T3-AC1",
+        "source": "task contract acceptance_criteria.T3",
+        "requirement": "The finding JSON lists each audited feature, its leakage-risk classification, and the rationale referencing contemporaneous platform popularity/chart/playlist metrics.",
+        "status": "incomplete",
+        "evidence_refs": [
+          "$.findings.feature_audit",
+          "$.findings.feature_audit_summary"
+        ],
+        "details": "Only 7 of the 47 audited features are listed in findings.feature_audit; the summary states the remaining 40 are in the evidence CSV. The task prompt requires the finding JSON to list each audited feature.",
+        "required_action": "Include all 47 audited features in findings.feature_audit (or an equivalent findings field) with feature, leakage_risk, and rationale, or explicitly state in the finding JSON that the full listing is in R8_T3_E01 and provide a compact per-feature classification summary covering all 47 features."
+      },
+      {
+        "criterion_id": "T3-AC2",
+        "source": "task contract acceptance_criteria.T3",
+        "requirement": "The finding JSON reports performance with and without potentially leaky features for each candidate model and metric.",
+        "status": "present",
+        "evidence_refs": [
+          "$.findings.outcome_specifications[*].performance_summary",
+          "$.findings.exceptions"
+        ],
+        "details": "performance_summary reports random_cv_full and random_cv_leakage_mitigated per model and metric for both outcomes. The result explains that the mitigated set equals the full set because R7 already excluded the high-risk features, so deltas are zero by construction.",
+        "required_action": ""
+      },
+      {
+        "criterion_id": "T3-AC3",
+        "source": "task contract acceptance_criteria.T3",
+        "requirement": "The finding JSON reports performance under random splits versus group-aware splits by artist(s)_name and track_name, with the group definition and split counts.",
+        "status": "present",
+        "evidence_refs": [
+          "$.findings.outcome_specifications[*].group_definitions",
+          "$.findings.outcome_specifications[*].performance_summary"
+        ],
+        "details": "group_definitions report artist_name and track_name with n_groups, n_splits, n_rows, max_group_size; performance_summary reports grouped_artist_name and grouped_track_name values per model and metric.",
+        "required_action": ""
+      },
+      {
+        "criterion_id": "T3-AC4",
+        "source": "task contract acceptance_criteria.T3",
+        "requirement": "The evidence CSV lists per-model, per-metric, per-split-strategy, per-feature-set values with columns including model, metric, split_strategy, feature_set, value.",
+        "status": "present",
+        "evidence_refs": [
+          "$.evidence_artifacts[1]"
+        ],
+        "details": "Reported with required columns and 480 records; deterministic evidence validation reports no issues.",
+        "required_action": ""
+      },
+      {
+        "criterion_id": "T3-AC5",
+        "source": "task contract acceptance_criteria.T3",
+        "requirement": "The leakage sensitivity plot visualizes performance differences across feature sets and split strategies.",
+        "status": "present",
+        "evidence_refs": [
+          "$.evidence_artifacts[2]"
+        ],
+        "details": "Reported as generated; deterministic evidence validation reports no issues.",
+        "required_action": ""
+      },
+      {
+        "criterion_id": "T3-PROMPT-TARGET-PREP",
+        "source": "task prompt",
+        "requirement": "Verify target preparation (e.g., streams parsed from string to numeric) and record the observed dtype/parse outcome; report discrepancies actually observed.",
+        "status": "present",
+        "evidence_refs": [
+          "$.findings.target_preparation_and_profile",
+          "$.findings.profile_discrepancies"
+        ],
+        "details": "Reports streams observed as float64 with 948 unique non-null values vs profile string/949, parse not required, and notes artist column naming and row/track counts.",
+        "required_action": ""
+      },
+      {
+        "criterion_id": "T3-PROMPT-GROUP-LEAKAGE",
+        "source": "task prompt",
+        "requirement": "Use group-aware train/test splits or grouped CV by artist(s)_name or track_name and compare against standard random splits.",
+        "status": "present",
+        "evidence_refs": [
+          "$.findings.outcome_specifications[*].group_definitions",
+          "$.findings.outcome_specifications[*].performance_summary",
+          "$.findings.key_deltas"
+        ],
+        "details": "Grouped CV by artist_name and track_name reported with group counts and split counts, compared against random CV, with key deltas.",
+        "required_action": ""
+      },
+      {
+        "criterion_id": "T3-PROMPT-SUMMARY",
+        "source": "task prompt",
+        "requirement": "summarize_leakage_sensitivity computes performance deltas and states main conclusions, including cases where performance drops materially.",
+        "status": "present",
+        "evidence_refs": [
+          "$.findings.key_deltas",
+          "$.findings.main_conclusions",
+          "$.findings.exceptions"
+        ],
+        "details": "Key deltas with material flags, main conclusions, and exceptions are reported.",
+        "required_action": ""
+      },
+      {
+        "criterion_id": "T3-PROMPT-RETURN",
+        "source": "task prompt",
+        "requirement": "Return a JSON object with responsibility_id, task_id, status, findings, evidence, evidence_artifacts, checks, execution, artifacts, limitations, errors.",
+        "status": "present",
+        "evidence_refs": [
+          "$.responsibility_id",
+          "$.task_id",
+          "$.status",
+          "$.findings",
+          "$.evidence",
+          "$.evidence_artifacts",
+          "$.checks",
+          "$.execution",
+          "$.artifacts",
+          "$.limitations",
+          "$.errors"
+        ],
+        "details": "All required top-level fields are present.",
+        "required_action": ""
+      },
+      {
+        "criterion_id": "T3-PROMPT-NO-TESTS",
+        "source": "task prompt / common_rules",
+        "requirement": "Do not create unit tests or test directories; verify through execution results and generated artifacts.",
+        "status": "ambiguous",
+        "evidence_refs": [
+          "$.changed_files"
+        ],
+        "details": "changed_files lists 'verify_t3.py', which is not an owned file and suggests a verification/test script may have been created. The result does not explain what this file is or whether it is a test.",
+        "required_action": "Remove 'verify_t3.py' from changed_files if it is not part of the deliverable, or explain its purpose and confirm it is not a unit test/test directory."
+      },
+      {
+        "criterion_id": "T3-PROMPT-PIPELINE",
+        "source": "task prompt",
+        "requirement": "Update pipeline.py to accept --run-id, --responsibility-id, --task-id, dispatch to run_leakage_audit for T3, and preserve behavior for other task IDs.",
+        "status": "present",
+        "evidence_refs": [
+          "$.execution.files_modified",
+          "$.checks[0]"
+        ],
+        "details": "Reports pipeline.py modified and a successful T3 pipeline invocation with exit code 0. This is a self-reported check, not independently verified.",
+        "required_action": ""
+      },
+      {
+        "criterion_id": "T3-PROMPT-OWNED-FUNCTIONS",
+        "source": "task contract task_ownership.T3",
+        "requirement": "Implement audit_target_leakage_features, reevaluate_without_leaky_features, compare_random_vs_grouped_splits, summarize_leakage_sensitivity, run_leakage_audit in leakage_audit.py.",
+        "status": "present",
+        "evidence_refs": [
+          "$.execution.functions_added",
+          "$.execution.files_created"
+        ],
+        "details": "All five owned functions are reported as added in leakage_audit.py.",
+        "required_action": ""
+      },
+      {
+        "criterion_id": "T3-PROMPT-REUSE",
+        "source": "task prompt / common_rules",
+        "requirement": "Reuse shared modules and R7 artifacts; do not refit models outside the evaluation protocol.",
+        "status": "present",
+        "evidence_refs": [
+          "$.execution.functions_reused",
+          "$.limitations"
+        ],
+        "details": "Reports reuse of data_loader, evaluation_metrics, validation_protocol functions and refitting only within CV folds using R7 hyperparameters.",
+        "required_action": ""
+      },
+      {
+        "criterion_id": "T3-GLOBAL-EVIDENCE-DIR",
+        "source": "global_acceptance_criteria",
+        "requirement": "All evidence artifacts are written under output/runs/spotify_plan_01/evidence/R8_<task_id>/ and match declared formats and required columns.",
+        "status": "present",
+        "evidence_refs": [
+          "$.evidence_artifacts",
+          "$.artifacts"
+        ],
+        "details": "All three artifacts are reported under output/runs/spotify_plan_01/evidence/R8_T3/ with declared formats and required columns; deterministic evidence validation reports valid=true.",
+        "required_action": ""
+      },
+      {
+        "criterion_id": "T3-GLOBAL-RAW-DATA",
+        "source": "global_acceptance_criteria",
+        "requirement": "No raw data files under data/raw/ are modified.",
+        "status": "present",
+        "evidence_refs": [
+          "$.execution.files_modified",
+          "$.artifacts"
+        ],
+        "details": "No data/raw/ paths appear in files_modified or artifacts.",
+        "required_action": ""
+      },
+      {
+        "criterion_id": "T3-GLOBAL-TASK-SCOPED",
+        "source": "global_acceptance_criteria",
+        "requirement": "A task-scoped run produces only that task's finding and evidence artifacts and does not fail due to missing findings from other tasks.",
+        "status": "present",
+        "evidence_refs": [
+          "$.checks[0]",
+          "$.artifacts"
+        ],
+        "details": "Reports a successful T3-scoped pipeline run producing only R8_T3 artifacts.",
+        "required_action": ""
+      },
+      {
+        "criterion_id": "T3-DATA-OUTPUTS",
+        "source": "task contract data_outputs",
+        "requirement": "If the contract's data_outputs has entries for the current task, require each to be reported in processed_datasets.",
+        "status": "not_applicable",
+        "evidence_refs": [],
+        "details": "The contract's data_outputs is empty, so no processed_datasets reporting is required.",
+        "required_action": ""
+      }
+    ],
+    "missing_items": [
+      "findings.feature_audit does not list all 47 audited features; only the 7 high-risk platform metrics are listed, with the remaining 40 referenced only via the evidence CSV.",
+      "changed_files includes 'verify_t3.py', which is not an owned deliverable and may violate the no-tests rule; its purpose is unexplained."
+    ],
+    "deferred_global_requirements": [
+      "All four task findings (R8_T1.json, R8_T2.json, R8_T3.json, R8_T4.json) exist after a full responsibility run — deferred until all tasks complete.",
+      "Full responsibility run does not fail due to missing findings from other tasks — deferred until all tasks complete."
+    ],
+    "repair_instructions": [
+      "Update findings.feature_audit (or add an equivalent findings field) to include all 47 audited features with feature, leakage_risk, and rationale, so the finding JSON itself lists each audited feature as required by the task prompt and acceptance criterion T3-AC1. Alternatively, if the intent is to keep the finding compact, explicitly state in the finding JSON that the complete per-feature listing is in R8_T3_E01 and provide a compact classification summary covering all 47 features (e.g., counts by risk level and the full list of feature names with risk levels).",
+      "Remove 'verify_t3.py' from changed_files if it is not a deliverable, or explain its purpose and confirm it is not a unit test or test directory, to resolve the ambiguity regarding the no-tests rule."
+    ],
+    "review_errors": [],
+    "independent_code_verification": false,
+    "independent_numeric_verification": false
+  },
+  "review_history": [
+    {
+      "review_type": "requirements_coverage_only",
+      "task_ref": {
+        "run_id": "spotify_plan_01",
+        "responsibility_id": "R8",
+        "task_id": "T3"
+      },
+      "review_status": "needs_changes",
+      "summary": "The Coding Agent result is not a completed task result. It is an intermediate agent envelope with status 'partial', empty findings, no evidence artifacts, no checks, no execution metadata, and an error stating the iteration limit was reached. None of the T3 acceptance criteria are reported as satisfied, and the deterministic pre-checks report all three required evidence artifacts as missing references. The result must be repaired by actually completing the task and returning a proper structured result.",
+      "expected_deliverables": [
+        {
+          "name": "R8_T3.json finding",
+          "requirement": "Write output/runs/spotify_plan_01/findings/R8_T3.json listing each audited feature with leakage-risk classification and rationale, performance with/without leaky features per model and metric, and random vs grouped split performance by artist(s)_name and track_name with group definition and split counts.",
+          "status": "missing",
+          "evidence_refs": [
+            "$.findings",
+            "$.status"
+          ],
+          "details": "The result contains an empty findings object and status 'partial'; no finding JSON content is reported."
+        },
+        {
+          "name": "R8_T3_E01 leakage_feature_audit.csv",
+          "requirement": "CSV with columns feature, leakage_risk, rationale auditing each feature used by R7 models.",
+          "status": "missing",
+          "evidence_refs": [
+            "$.evidence_artifacts",
+            "$.artifacts"
+          ],
+          "details": "No evidence artifact reference is reported; deterministic pre-check reports missing_reference for R8_T3_E01."
+        },
+        {
+          "name": "R8_T3_E02 leakage_sensitivity_metrics.csv",
+          "requirement": "CSV with columns model, metric, split_strategy, feature_set, value.",
+          "status": "missing",
+          "evidence_refs": [
+            "$.evidence_artifacts",
+            "$.artifacts"
+          ],
+          "details": "No evidence artifact reference is reported; deterministic pre-check reports missing_reference for R8_T3_E02."
+        },
+        {
+          "name": "R8_T3_E03 leakage_sensitivity_plot.png",
+          "requirement": "PNG plot visualizing performance differences across feature sets and split strategies.",
+          "status": "missing",
+          "evidence_refs": [
+            "$.evidence_artifacts",
+            "$.artifacts"
+          ],
+          "details": "No evidence artifact reference is reported; deterministic pre-check reports missing_reference for R8_T3_E03."
+        },
+        {
+          "name": "leakage_audit.py implementation",
+          "requirement": "Create src/responsibilities/model_evaluation_validation/leakage_audit.py with the five owned functions.",
+          "status": "missing",
+          "evidence_refs": [
+            "$.changed_files",
+            "$.execution"
+          ],
+          "details": "changed_files is empty and execution metadata is empty; no implementation is reported."
+        },
+        {
+          "name": "pipeline.py T3 dispatch",
+          "requirement": "Update pipeline.py to accept --run-id/--responsibility-id/--task-id and dispatch T3 to run_leakage_audit.",
+          "status": "missing",
+          "evidence_refs": [
+            "$.changed_files",
+            "$.execution"
+          ],
+          "details": "No file modifications or execution metadata are reported."
+        }
+      ],
+      "criteria": [
+        {
+          "criterion_id": "T3-AC1",
+          "source": "task contract acceptance_criteria.T3",
+          "requirement": "R8_T3.json lists each audited feature with leakage-risk classification and rationale referencing contemporaneous platform popularity/chart/playlist metrics.",
+          "status": "missing",
+          "evidence_refs": [
+            "$.findings"
+          ],
+          "details": "findings is empty; no feature audit is reported.",
+          "required_action": "Complete the audit and report each feature with leakage_risk and rationale in the finding JSON."
+        },
+        {
+          "criterion_id": "T3-AC2",
+          "source": "task contract acceptance_criteria.T3",
+          "requirement": "Finding JSON reports performance with and without potentially leaky features for each candidate model and metric.",
+          "status": "missing",
+          "evidence_refs": [
+            "$.findings"
+          ],
+          "details": "No performance values are reported.",
+          "required_action": "Report per-model, per-metric full vs leakage-mitigated feature-set performance."
+        },
+        {
+          "criterion_id": "T3-AC3",
+          "source": "task contract acceptance_criteria.T3",
+          "requirement": "Finding JSON reports random-split vs group-aware-split performance by artist(s)_name and track_name, with group definition and split counts.",
+          "status": "missing",
+          "evidence_refs": [
+            "$.findings"
+          ],
+          "details": "No split comparison is reported.",
+          "required_action": "Report random vs grouped split performance, group definitions, number of groups, and split counts."
+        },
+        {
+          "criterion_id": "T3-AC4",
+          "source": "task contract acceptance_criteria.T3",
+          "requirement": "leakage_sensitivity_metrics.csv has columns model, metric, split_strategy, feature_set, value.",
+          "status": "missing",
+          "evidence_refs": [
+            "$.evidence_artifacts"
+          ],
+          "details": "Artifact not referenced; deterministic pre-check reports missing_reference.",
+          "required_action": "Generate the CSV and reference it in evidence_artifacts with path, format, columns, and purpose."
+        },
+        {
+          "criterion_id": "T3-AC5",
+          "source": "task contract acceptance_criteria.T3",
+          "requirement": "leakage_sensitivity_plot.png visualizes performance differences across feature sets and split strategies.",
+          "status": "missing",
+          "evidence_refs": [
+            "$.evidence_artifacts"
+          ],
+          "details": "Artifact not referenced; deterministic pre-check reports missing_reference.",
+          "required_action": "Generate the plot and reference it in evidence_artifacts."
+        },
+        {
+          "criterion_id": "T3-AC6",
+          "source": "task contract acceptance_criteria.T3",
+          "requirement": "leakage_feature_audit.csv has columns feature, leakage_risk, rationale.",
+          "status": "missing",
+          "evidence_refs": [
+            "$.evidence_artifacts"
+          ],
+          "details": "Artifact not referenced; deterministic pre-check reports missing_reference.",
+          "required_action": "Generate the CSV and reference it in evidence_artifacts."
+        },
+        {
+          "criterion_id": "T3-PROMPT-TARGET-PREP",
+          "source": "task prompt",
+          "requirement": "Verify target preparation (streams parsed from string to numeric) and record observed dtype/parse outcome.",
+          "status": "missing",
+          "evidence_refs": [
+            "$.findings"
+          ],
+          "details": "No target-preparation verification is reported.",
+          "required_action": "Report observed dtype and parse outcome for the target."
+        },
+        {
+          "criterion_id": "T3-PROMPT-PROFILE",
+          "source": "task prompt",
+          "requirement": "Report observed discrepancies vs profile evidence (953 rows, 943 unique track_name, 645 unique artist(s)_name, top artist up to 34, streams string dtype with 949 unique).",
+          "status": "missing",
+          "evidence_refs": [
+            "$.findings"
+          ],
+          "details": "No profile verification results are reported.",
+          "required_action": "Report observed counts and any discrepancies."
+        },
+        {
+          "criterion_id": "T3-PROMPT-EXECUTION",
+          "source": "task prompt",
+          "requirement": "Run the pipeline entry point and report real exit_code, files_created, files_modified, functions_added, functions_reused.",
+          "status": "missing",
+          "evidence_refs": [
+            "$.execution"
+          ],
+          "details": "execution is empty; no exit code or file changes reported.",
+          "required_action": "Run the pipeline and report execution metadata."
+        },
+        {
+          "criterion_id": "T3-PROMPT-CHECKS",
+          "source": "task prompt",
+          "requirement": "Report checks array of {name, passed, details} reflecting actual validation outcomes.",
+          "status": "missing",
+          "evidence_refs": [
+            "$.checks"
+          ],
+          "details": "checks is empty.",
+          "required_action": "Report actual checks performed and their pass/fail status."
+        },
+        {
+          "criterion_id": "T3-PROMPT-STATUS",
+          "source": "task prompt",
+          "requirement": "Return status completed|partial|blocked|failed with real result; never claim a check passed unless it ran.",
+          "status": "incomplete",
+          "evidence_refs": [
+            "$.status",
+            "$.errors"
+          ],
+          "details": "Status is 'partial' with error 'Missing or invalid coding result status: max_iterations_reached'; the result is an intermediate envelope, not a completed task result.",
+          "required_action": "Complete the task and return a proper structured result with a valid status."
+        },
+        {
+          "criterion_id": "T3-EVIDENCE-REFS",
+          "source": "task contract evidence_artifacts.T3",
+          "requirement": "Each required evidence artifact is referenced in the result with artifact_id, path, format, description, columns where applicable, record_count where supplied, and purpose.",
+          "status": "missing",
+          "evidence_refs": [
+            "$.evidence_artifacts"
+          ],
+          "details": "evidence_artifacts is empty; deterministic pre-check reports missing_reference for all three required artifacts.",
+          "required_action": "Reference all three required artifacts with full metadata."
+        },
+        {
+          "criterion_id": "T3-COMMON-RULES",
+          "source": "common rules",
+          "requirement": "Reuse R7 artifacts, use consistent validation protocol, keep findings compact with detail in evidence, no unit tests, workspace-relative paths only.",
+          "status": "ambiguous",
+          "evidence_refs": [
+            "$.approach",
+            "$.action_records"
+          ],
+          "details": "The agent reports reading shared modules but no implementation or execution is reported, so compliance cannot be assessed.",
+          "required_action": "Report implementation and execution demonstrating compliance."
+        },
+        {
+          "criterion_id": "T3-DATA-OUTPUTS",
+          "source": "task contract data_outputs",
+          "requirement": "Contract data_outputs is empty for T3; processed_datasets not required.",
+          "status": "not_applicable",
+          "evidence_refs": [],
+          "details": "No data_outputs entries for T3.",
+          "required_action": ""
+        }
+      ],
+      "missing_items": [
+        "R8_T3.json finding content (feature audit, feature-set comparison, split comparison, deltas, conclusions, limitations)",
+        "R8_T3_E01 leakage_feature_audit.csv reference and content",
+        "R8_T3_E02 leakage_sensitivity_metrics.csv reference and content",
+        "R8_T3_E03 leakage_sensitivity_plot.png reference",
+        "leakage_audit.py implementation with the five owned functions",
+        "pipeline.py T3 dispatch update",
+        "Target preparation verification (dtype/parse outcome)",
+        "Profile evidence verification results",
+        "Execution metadata (exit_code, files_created, files_modified, functions_added, functions_reused)",
+        "Checks array with actual pass/fail results",
+        "Valid final status",
+        "Required evidence artifact R8_T3_E01: missing_reference. The finding does not reference the evidence artifact declared by the responsibility contract.",
+        "Required evidence artifact R8_T3_E02: missing_reference. The finding does not reference the evidence artifact declared by the responsibility contract.",
+        "Required evidence artifact R8_T3_E03: missing_reference. The finding does not reference the evidence artifact declared by the responsibility contract."
+      ],
+      "deferred_global_requirements": [
+        "All four R8 task findings exist after a full responsibility run (T1, T2, T4 not in scope for this task).",
+        "Task-scoped run produces only this task's finding and evidence artifacts.",
+        "No raw data under data/raw/ modified; transformed datasets written to data/processed/ with descriptive filename.",
+        "Pipeline accepts --run-id, --responsibility-id, --task-id as reproducible entry point."
+      ],
+      "repair_instructions": [
+        "Complete the implementation: create src/responsibilities/model_evaluation_validation/leakage_audit.py with audit_target_leakage_features, reevaluate_without_leaky_features, compare_random_vs_grouped_splits, summarize_leakage_sensitivity, run_leakage_audit, reusing shared modules and R7 artifacts.",
+        "Update pipeline.py to accept --run-id, --responsibility-id, --task-id and dispatch T3 to run_leakage_audit while preserving other task behavior.",
+        "Run the pipeline entry point and capture the real exit code.",
+        "Write output/runs/spotify_plan_01/findings/R8_T3.json with: per-feature leakage_risk and rationale (explicitly flagging in_spotify_playlists, in_spotify_charts, in_apple_playlists, in_apple_charts, in_deezer_playlists, in_deezer_charts, in_shazam_charts as high risk when outcome is streams/popularity); per-model per-metric full vs leakage-mitigated performance; random vs grouped split performance by artist(s)_name and track_name with group definition, number of groups, and split counts; key deltas; conclusions; exceptions; limitations; target-preparation dtype/parse outcome; observed profile counts and discrepancies.",
+        "Generate and reference all three required evidence artifacts (R8_T3_E01, R8_T3_E02, R8_T3_E03) in evidence_artifacts with artifact_id, path, format, description, required columns, record_count where applicable, and purpose.",
+        "Return a proper structured result with status completed|partial|blocked|failed, populated findings, evidence, evidence_artifacts, checks (with actual pass/fail), execution (exit_code, files_created, files_modified, functions_added, functions_reused), artifacts, limitations, and errors. Do not return an intermediate agent envelope.",
+        "Resolve this deterministic application check: Required evidence artifact R8_T3_E01: missing_reference. The finding does not reference the evidence artifact declared by the responsibility contract.",
+        "Resolve this deterministic application check: Required evidence artifact R8_T3_E02: missing_reference. The finding does not reference the evidence artifact declared by the responsibility contract.",
+        "Resolve this deterministic application check: Required evidence artifact R8_T3_E03: missing_reference. The finding does not reference the evidence artifact declared by the responsibility contract."
+      ],
+      "review_errors": [],
+      "independent_code_verification": false,
+      "independent_numeric_verification": false
+    },
+    {
+      "review_type": "requirements_coverage_only",
+      "task_ref": {
+        "run_id": "spotify_plan_01",
+        "responsibility_id": "R8",
+        "task_id": "T3"
+      },
+      "review_status": "needs_changes",
+      "summary": "The result reports the required T3 deliverables: a feature leakage audit, leakage-mitigated re-evaluation, random-vs-grouped split comparison, key deltas, conclusions, limitations, and three evidence artifact references. However, the deterministic evidence validation reports incomplete_metadata for R8_T3_E01 and R8_T3_E02 because the evidence reference 'columns' fields do not list the contract-required columns. Additionally, the result reports that artist(s)_name grouping was unavailable, so the required group-aware comparison by artist(s)_name is not reported; only track_name grouping is covered. These gaps require targeted repair.",
+      "expected_deliverables": [
+        {
+          "name": "R8_T3.json finding JSON",
+          "requirement": "Write output/runs/spotify_plan_01/findings/R8_T3.json with feature audit, leakage-mitigated performance, random vs grouped split comparison, deltas, conclusions, limitations, and evidence references.",
+          "status": "present",
+          "evidence_refs": [
+            "$.findings",
+            "$.artifacts[0]"
+          ],
+          "details": "Finding content is reported in $.findings with validation protocol, target preparation, feature audit summary, outcome specifications, key deltas, main conclusions, and n_fold_records."
+        },
+        {
+          "name": "R8_T3_E01 leakage_feature_audit.csv",
+          "requirement": "CSV with required columns feature, leakage_risk, rationale; audit of each feature used by R7 models.",
+          "status": "incomplete",
+          "evidence_refs": [
+            "$.evidence_artifacts[0]",
+            "$.evidence[0]"
+          ],
+          "details": "Artifact is referenced with path, format, description, record_count, and purpose, but the evidence reference 'columns' field lists ['feature','leakage_risk','rationale','outcomes'] rather than the contract-required columns ['feature','leakage_risk','rationale']. Deterministic validation reports incomplete_metadata."
+        },
+        {
+          "name": "R8_T3_E02 leakage_sensitivity_metrics.csv",
+          "requirement": "CSV with required columns model, metric, split_strategy, feature_set, value.",
+          "status": "incomplete",
+          "evidence_refs": [
+            "$.evidence_artifacts[1]",
+            "$.evidence[1]"
+          ],
+          "details": "Artifact is referenced with path, format, description, record_count, and purpose, but the evidence reference 'columns' field lists ['model','metric','split_strategy','feature_set','value','fold','outcome','outcome_type'] rather than the contract-required columns ['model','metric','split_strategy','feature_set','value']. Deterministic validation reports incomplete_metadata."
+        },
+        {
+          "name": "R8_T3_E03 leakage_sensitivity_plot.png",
+          "requirement": "PNG plot of performance differences across feature sets and split strategies.",
+          "status": "present",
+          "evidence_refs": [
+            "$.evidence_artifacts[2]",
+            "$.evidence[2]"
+          ],
+          "details": "Referenced with artifact_id, path, format, description, and purpose. No deterministic issue reported for this artifact."
+        }
+      ],
+      "criteria": [
+        {
+          "criterion_id": "T3-AC1",
+          "source": "task contract acceptance_criteria.T3",
+          "requirement": "R8_T3.json lists each audited feature with leakage-risk classification and rationale referencing contemporaneous platform popularity/chart/playlist metrics.",
+          "status": "present",
+          "evidence_refs": [
+            "$.findings.feature_audit_summary",
+            "$.findings.main_conclusions",
+            "$.evidence_artifacts[0]"
+          ],
+          "details": "Reports 40 features audited, high_risk_features_in_r7_predictors = 0, and a note explicitly naming the contemporaneous platform popularity/chart/playlist metrics. Per-feature rows are delegated to R8_T3_E01, which is acceptable as detailed evidence, though the reference metadata is incomplete.",
+          "required_action": ""
+        },
+        {
+          "criterion_id": "T3-AC2",
+          "source": "task contract acceptance_criteria.T3",
+          "requirement": "R8_T3.json reports performance with and without potentially leaky features for each candidate model and metric.",
+          "status": "present",
+          "evidence_refs": [
+            "$.findings.outcome_specifications",
+            "$.findings.main_conclusions"
+          ],
+          "details": "Outcome specifications list candidate models, metrics, removed_high_risk_features, and key_deltas including leakage_mitigated_minus_full. The result states no high-risk features were present in R7 predictor sets, so full and mitigated performance are identical; this is reported rather than omitted.",
+          "required_action": ""
+        },
+        {
+          "criterion_id": "T3-AC3",
+          "source": "task contract acceptance_criteria.T3",
+          "requirement": "R8_T3.json reports performance under random splits versus group-aware splits by artist(s)_name and track_name, with group definition and split counts.",
+          "status": "incomplete",
+          "evidence_refs": [
+            "$.findings.outcome_specifications[*].group_definitions",
+            "$.findings.main_conclusions",
+            "$.limitations"
+          ],
+          "details": "track_name grouping is reported with n_groups, n_splits, n_rows, and max_group_size, and random-vs-grouped deltas are reported. However, artist(s)_name grouping is reported as available=false with n_groups=0 and n_splits=0, and limitations state artist(s)_name grouping was unavailable. The task prompt explicitly requires group-aware splits by artist(s)_name and separately by track_name, so the artist(s)_name comparison is not reported.",
+          "required_action": ""
+        },
+        {
+          "criterion_id": "T3-AC4",
+          "source": "task contract acceptance_criteria.T3",
+          "requirement": "leakage_sensitivity_metrics.csv has columns model, metric, split_strategy, feature_set, value.",
+          "status": "incomplete",
+          "evidence_refs": [
+            "$.evidence_artifacts[1]",
+            "$.evidence[1]"
+          ],
+          "details": "The evidence reference columns field does not list the required columns; deterministic validation reports incomplete_metadata. The reported header includes the required columns plus extras, but the reference metadata must list the required columns.",
+          "required_action": ""
+        },
+        {
+          "criterion_id": "T3-AC5",
+          "source": "task contract acceptance_criteria.T3",
+          "requirement": "leakage_sensitivity_plot.png visualizes performance differences across feature sets and split strategies.",
+          "status": "present",
+          "evidence_refs": [
+            "$.evidence_artifacts[2]",
+            "$.evidence[2]"
+          ],
+          "details": "Referenced with path, format, description, and purpose; no deterministic issue reported.",
+          "required_action": ""
+        },
+        {
+          "criterion_id": "T3-AC6",
+          "source": "task contract acceptance_criteria.T3",
+          "requirement": "leakage_feature_audit.csv has columns feature, leakage_risk, rationale.",
+          "status": "incomplete",
+          "evidence_refs": [
+            "$.evidence_artifacts[0]",
+            "$.evidence[0]"
+          ],
+          "details": "The evidence reference columns field does not list the required columns; deterministic validation reports incomplete_metadata. The reported header includes the required columns plus an extra 'outcomes' column, but the reference metadata must list the required columns.",
+          "required_action": ""
+        },
+        {
+          "criterion_id": "T3-PROMPT-TARGET-PREP",
+          "source": "task prompt",
+          "requirement": "Verify target preparation (e.g., streams parsed from string to numeric) and record the observed dtype/parse outcome.",
+          "status": "present",
+          "evidence_refs": [
+            "$.findings.target_preparation_and_profile"
+          ],
+          "details": "Reports outcome dtype float64, missing counts, unique counts, parse_attempted, n_rows, and n_unique_track_name for streams and in_spotify_playlists.",
+          "required_action": ""
+        },
+        {
+          "criterion_id": "T3-PROMPT-DELTAS",
+          "source": "task prompt",
+          "requirement": "summarize_leakage_sensitivity computes performance deltas (full vs mitigated; random vs grouped) per model and metric and states main conclusions including material drops.",
+          "status": "present",
+          "evidence_refs": [
+            "$.findings.key_deltas",
+            "$.findings.main_conclusions"
+          ],
+          "details": "Key deltas and main conclusions are reported, including a material r2 drop for streams_ridge_baseline under track_name-grouped CV.",
+          "required_action": ""
+        },
+        {
+          "criterion_id": "T3-PROMPT-EXECUTION",
+          "source": "task prompt",
+          "requirement": "Report execution metadata: exit_code, files_created, files_modified, functions_added, functions_reused.",
+          "status": "present",
+          "evidence_refs": [
+            "$.execution"
+          ],
+          "details": "Execution object reports exit_code 0, files_created, files_modified, functions_added, and functions_reused.",
+          "required_action": ""
+        },
+        {
+          "criterion_id": "T3-PROMPT-ARTIFACTS",
+          "source": "task prompt",
+          "requirement": "Report artifacts array of warehouse-relative paths.",
+          "status": "present",
+          "evidence_refs": [
+            "$.artifacts"
+          ],
+          "details": "Artifacts array lists the finding JSON and three evidence artifact paths.",
+          "required_action": ""
+        },
+        {
+          "criterion_id": "T3-PROMPT-LIMITATIONS-ERRORS",
+          "source": "task prompt",
+          "requirement": "Report limitations and errors arrays.",
+          "status": "present",
+          "evidence_refs": [
+            "$.limitations",
+            "$.errors"
+          ],
+          "details": "Limitations array present; errors array present and empty.",
+          "required_action": ""
+        },
+        {
+          "criterion_id": "T3-PROMPT-NO-TESTS",
+          "source": "task prompt / common rules",
+          "requirement": "Do not create unit tests or test directories.",
+          "status": "conflict",
+          "evidence_refs": [
+            "$.changed_files"
+          ],
+          "details": "changed_files lists verify_t3.py and verify_t3b.py, which appear to be ad-hoc verification scripts rather than unit tests, but the task prompt prohibits creating test directories and the common rules prohibit unit tests. The result does not clearly state whether these are test files; this is ambiguous/conflicting with the no-tests rule and should be clarified or removed.",
+          "required_action": ""
+        },
+        {
+          "criterion_id": "T3-COMMON-RAW-DATA",
+          "source": "common rules",
+          "requirement": "Do not modify raw data under data/raw/.",
+          "status": "present",
+          "evidence_refs": [
+            "$.execution.files_modified",
+            "$.changed_files"
+          ],
+          "details": "No data/raw/ paths are reported as modified.",
+          "required_action": ""
+        },
+        {
+          "criterion_id": "T3-COMMON-PATHS",
+          "source": "common rules",
+          "requirement": "Use workspace-relative paths; write findings/evidence only under output/runs/spotify_plan_01/ and transformed datasets under data/processed/.",
+          "status": "present",
+          "evidence_refs": [
+            "$.artifacts",
+            "$.evidence_artifacts"
+          ],
+          "details": "Reported artifact paths are workspace-relative under output/runs/spotify_plan_01/.",
+          "required_action": ""
+        },
+        {
+          "criterion_id": "T3-COMMON-REUSE-R7",
+          "source": "common rules / task prompt",
+          "requirement": "Reuse R7 model artifacts and outcome definition; do not refit outside the evaluation protocol.",
+          "status": "present",
+          "evidence_refs": [
+            "$.execution.functions_reused",
+            "$.limitations"
+          ],
+          "details": "Reports reuse of resolve_r7_outcomes, resolve_model_artifact_references, and validation protocol helpers; limitations state models are refit inside CV folds using R7 hyperparameters, which is within the evaluation protocol.",
+          "required_action": ""
+        },
+        {
+          "criterion_id": "T3-COMMON-VALIDATION-PROTOCOL",
+          "source": "common rules",
+          "requirement": "Use a single consistent validation protocol via validation_protocol.py; T3 additionally uses group-aware splits.",
+          "status": "present",
+          "evidence_refs": [
+            "$.findings.validation_protocol",
+            "$.execution.functions_reused"
+          ],
+          "details": "Reports repeated 5-fold CV with 3 repeats, random_state 42, and reuse of make_repeated_cv, iter_repeated_cv_splits, make_held_out_split, iter_group_cv_splits, protocol_description.",
+          "required_action": ""
+        },
+        {
+          "criterion_id": "T3-COMMON-COMPACT-FINDINGS",
+          "source": "common rules",
+          "requirement": "Keep per-task findings compact; place exhaustive per-fold records in evidence artifacts.",
+          "status": "present",
+          "evidence_refs": [
+            "$.findings.n_fold_records",
+            "$.evidence_artifacts[1]"
+          ],
+          "details": "Findings report n_fold_records = 420 and delegate per-fold records to R8_T3_E02.",
+          "required_action": ""
+        },
+        {
+          "criterion_id": "T3-EVIDENCE-METADATA",
+          "source": "task prompt / evidence validation",
+          "requirement": "Each evidence reference includes artifact_id, path, format, description, columns where applicable, record_count where supplied, and purpose; columns must match contract declaration.",
+          "status": "incomplete",
+          "evidence_refs": [
+            "$.evidence_artifacts[0].required_columns",
+            "$.evidence_artifacts[1].required_columns",
+            "$.evidence[0].columns",
+            "$.evidence[1].columns"
+          ],
+          "details": "Deterministic validation reports incomplete_metadata for R8_T3_E01 and R8_T3_E02: the evidence reference columns fields do not list the contract-required columns. R8_T3_E03 has no required columns and no issue.",
+          "required_action": ""
+        },
+        {
+          "criterion_id": "T3-IDENTITY",
+          "source": "deterministic checks",
+          "requirement": "Result must identify responsibility R8 and task T3.",
+          "status": "present",
+          "evidence_refs": [
+            "$.responsibility_id",
+            "$.task_id"
+          ],
+          "details": "Result reports responsibility_id R8 and task_id T3; deterministic identity_issues is empty.",
+          "required_action": ""
+        }
+      ],
+      "missing_items": [
+        "Group-aware split comparison by artist(s)_name is not reported; only track_name grouping is available/reported.",
+        "R8_T3_E01 evidence reference columns field does not list the contract-required columns feature, leakage_risk, rationale.",
+        "R8_T3_E02 evidence reference columns field does not list the contract-required columns model, metric, split_strategy, feature_set, value.",
+        "Clarification needed on verify_t3.py and verify_t3b.py in changed_files relative to the no-tests rule.",
+        "Required evidence artifact R8_T3_E01: incomplete_metadata. Evidence reference columns must list the required columns.",
+        "Required evidence artifact R8_T3_E02: incomplete_metadata. Evidence reference columns must list the required columns."
+      ],
+      "deferred_global_requirements": [
+        "All four task findings R8_T1.json through R8_T4.json exist after a full responsibility run.",
+        "A task-scoped run produces only that task's finding and evidence artifacts and does not fail due to missing findings from other tasks.",
+        "All evidence artifacts are written under output/runs/spotify_plan_01/evidence/R8_<task_id>/ and match declared formats and required columns.",
+        "No raw data files under data/raw/ are modified; transformed datasets go to data/processed/ with descriptive filenames.",
+        "The pipeline accepts --run-id, --responsibility-id, and --task-id as the reproducible entry point."
+      ],
+      "repair_instructions": [
+        "Update the R8_T3_E01 evidence reference so its columns field lists the contract-required columns ['feature','leakage_risk','rationale'] (extras may be noted separately, but the required columns must be present in the reference metadata).",
+        "Update the R8_T3_E02 evidence reference so its columns field lists the contract-required columns ['model','metric','split_strategy','feature_set','value'] (extras may be noted separately, but the required columns must be present in the reference metadata).",
+        "Report the artist(s)_name group-aware split comparison required by the task prompt. If artist(s)_name grouping is genuinely unavailable in the resolved frame, report the specific reason and the observed data condition (e.g., missing column, all-null values) in findings and limitations, and state explicitly that the required artist(s)_name comparison could not be performed; do not silently substitute track_name-only grouping for the required artist(s)_name comparison.",
+        "Clarify whether verify_t3.py and verify_t3b.py are ad-hoc verification scripts or test files. If they are test files or test directories, remove them and report the removal; the task prohibits creating unit tests or test directories.",
+        "Re-run the deterministic evidence validation after updating the evidence reference metadata and confirm no required_issues remain.",
+        "Resolve this deterministic application check: Required evidence artifact R8_T3_E01: incomplete_metadata. Evidence reference columns must list the required columns.",
+        "Resolve this deterministic application check: Required evidence artifact R8_T3_E02: incomplete_metadata. Evidence reference columns must list the required columns."
+      ],
+      "review_errors": [],
+      "independent_code_verification": false,
+      "independent_numeric_verification": false
+    },
+    {
+      "review_type": "requirements_coverage_only",
+      "task_ref": {
+        "run_id": "spotify_plan_01",
+        "responsibility_id": "R8",
+        "task_id": "T3"
+      },
+      "review_status": "needs_changes",
+      "summary": "The supplied Coding Agent result is a minimal envelope that reports only validation protocol parameters, changed files, and a run status. It does not contain the required findings for T3: no per-feature leakage-risk audit, no performance with/without leaky features, no random-vs-grouped split comparison, no deltas/conclusions, no evidence_artifacts array, and no checks/execution/limitations/errors. The deterministic pre-checks also report that evidence_artifacts is not a JSON array and that none of the three required T3 evidence artifacts (R8_T3_E01, R8_T3_E02, R8_T3_E03) are referenced. Coverage is therefore incomplete and needs changes.",
+      "expected_deliverables": [
+        {
+          "name": "R8_T3.json finding file",
+          "requirement": "Write output/runs/spotify_plan_01/findings/R8_T3.json with compact but complete T3 findings.",
+          "status": "missing",
+          "evidence_refs": [],
+          "details": "The result does not report a findings path or any findings content for R8_T3.json."
+        },
+        {
+          "name": "Per-feature leakage-risk audit",
+          "requirement": "List each audited feature used by R7 models with leakage_risk classification and rationale referencing contemporaneous platform popularity/chart/playlist metrics.",
+          "status": "missing",
+          "evidence_refs": [],
+          "details": "No feature audit rows, classifications, or rationales are present in the supplied result."
+        },
+        {
+          "name": "Performance with and without leaky features",
+          "requirement": "Report per-model, per-metric performance under the full R7 feature set and the leakage-mitigated feature set.",
+          "status": "missing",
+          "evidence_refs": [],
+          "details": "No per-model/per-metric values or feature-set comparison is reported."
+        },
+        {
+          "name": "Random vs grouped split comparison",
+          "requirement": "Report per-model, per-metric performance under random splits versus group-aware splits by artist(s)_name and track_name, including group definition and split counts.",
+          "status": "missing",
+          "evidence_refs": [],
+          "details": "No split-strategy comparison, group definitions, or split counts are reported."
+        },
+        {
+          "name": "Leakage sensitivity summary",
+          "requirement": "Report deltas (full vs mitigated feature set; random vs grouped splits) and main conclusions/exceptions.",
+          "status": "missing",
+          "evidence_refs": [],
+          "details": "No deltas, conclusions, or exceptions are reported."
+        },
+        {
+          "name": "Evidence artifact R8_T3_E01",
+          "requirement": "Reference output/runs/spotify_plan_01/evidence/R8_T3/leakage_feature_audit.csv with required columns feature, leakage_risk, rationale.",
+          "status": "missing",
+          "evidence_refs": [],
+          "details": "Deterministic pre-check reports missing_reference for R8_T3_E01; the result has no evidence_artifacts array."
+        },
+        {
+          "name": "Evidence artifact R8_T3_E02",
+          "requirement": "Reference output/runs/spotify_plan_01/evidence/R8_T3/leakage_sensitivity_metrics.csv with required columns model, metric, split_strategy, feature_set, value.",
+          "status": "missing",
+          "evidence_refs": [],
+          "details": "Deterministic pre-check reports missing_reference for R8_T3_E02; the result has no evidence_artifacts array."
+        },
+        {
+          "name": "Evidence artifact R8_T3_E03",
+          "requirement": "Reference output/runs/spotify_plan_01/evidence/R8_T3/leakage_sensitivity_plot.png.",
+          "status": "missing",
+          "evidence_refs": [],
+          "details": "Deterministic pre-check reports missing_reference for R8_T3_E03; the result has no evidence_artifacts array."
+        },
+        {
+          "name": "Execution and validation report",
+          "requirement": "Report execution metadata (exit_code, files_created, files_modified, functions_added, functions_reused), checks, limitations, and errors.",
+          "status": "incomplete",
+          "evidence_refs": [
+            "$.changed_files",
+            "$.agent_run_status"
+          ],
+          "details": "Only changed_files and agent_run_status are reported. No exit_code, files_created, functions_added/reused, checks, limitations, or errors are present."
+        }
+      ],
+      "criteria": [
+        {
+          "criterion_id": "T3-AC1",
+          "source": "task contract acceptance_criteria.T3",
+          "requirement": "R8_T3.json lists each audited feature with leakage-risk classification and rationale referencing contemporaneous platform popularity/chart/playlist metrics.",
+          "status": "missing",
+          "evidence_refs": [],
+          "details": "No feature audit content is present in the supplied result.",
+          "required_action": "Include the per-feature audit (feature, leakage_risk, rationale) in the findings JSON, explicitly flagging in_spotify_playlists, in_spotify_charts, in_apple_playlists, in_apple_charts, in_deezer_playlists, in_deezer_charts, and in_shazam_charts as high risk when the outcome is streams or another popularity measure."
+        },
+        {
+          "criterion_id": "T3-AC2",
+          "source": "task contract acceptance_criteria.T3",
+          "requirement": "R8_T3.json reports performance with and without potentially leaky features for each candidate model and metric.",
+          "status": "missing",
+          "evidence_refs": [],
+          "details": "No per-model/per-metric full-vs-mitigated feature-set values are reported.",
+          "required_action": "Report per-model, per-metric values for the full R7 feature set and the leakage-mitigated feature set."
+        },
+        {
+          "criterion_id": "T3-AC3",
+          "source": "task contract acceptance_criteria.T3",
+          "requirement": "R8_T3.json reports performance under random splits versus group-aware splits by artist(s)_name and track_name, with group definition and split counts.",
+          "status": "missing",
+          "evidence_refs": [],
+          "details": "No split-strategy comparison, group definitions, or split counts are reported.",
+          "required_action": "Report per-model, per-metric values for random splits and for group-aware splits by artist(s)_name and by track_name, including group definition and number of groups/splits."
+        },
+        {
+          "criterion_id": "T3-AC4",
+          "source": "task contract acceptance_criteria.T3",
+          "requirement": "The evidence CSV lists per-model, per-metric, per-split-strategy, per-feature-set values with columns including model, metric, split_strategy, feature_set, value.",
+          "status": "missing",
+          "evidence_refs": [],
+          "details": "Deterministic pre-check reports R8_T3_E02 missing_reference; no evidence_artifacts array is present.",
+          "required_action": "Add an evidence_artifacts array entry for R8_T3_E02 with artifact_id, path, format, description, required columns, record_count, and purpose."
+        },
+        {
+          "criterion_id": "T3-AC5",
+          "source": "task contract acceptance_criteria.T3",
+          "requirement": "The leakage sensitivity plot visualizes performance differences across feature sets and split strategies.",
+          "status": "missing",
+          "evidence_refs": [],
+          "details": "Deterministic pre-check reports R8_T3_E03 missing_reference; no evidence_artifacts array is present.",
+          "required_action": "Add an evidence_artifacts array entry for R8_T3_E03 with artifact_id, path, format, description, and purpose."
+        },
+        {
+          "criterion_id": "T3-EV01",
+          "source": "task contract evidence_artifacts.T3",
+          "requirement": "Reference R8_T3_E01 leakage_feature_audit.csv with required columns feature, leakage_risk, rationale.",
+          "status": "missing",
+          "evidence_refs": [],
+          "details": "Deterministic pre-check reports missing_reference for R8_T3_E01.",
+          "required_action": "Add an evidence_artifacts array entry for R8_T3_E01 with artifact_id, path, format, description, required columns, record_count, and purpose."
+        },
+        {
+          "criterion_id": "T3-EV02",
+          "source": "task contract evidence_artifacts.T3",
+          "requirement": "Reference R8_T3_E02 leakage_sensitivity_metrics.csv with required columns model, metric, split_strategy, feature_set, value.",
+          "status": "missing",
+          "evidence_refs": [],
+          "details": "Deterministic pre-check reports missing_reference for R8_T3_E02.",
+          "required_action": "Add an evidence_artifacts array entry for R8_T3_E02 with artifact_id, path, format, description, required columns, record_count, and purpose."
+        },
+        {
+          "criterion_id": "T3-EV03",
+          "source": "task contract evidence_artifacts.T3",
+          "requirement": "Reference R8_T3_E03 leakage_sensitivity_plot.png.",
+          "status": "missing",
+          "evidence_refs": [],
+          "details": "Deterministic pre-check reports missing_reference for R8_T3_E03.",
+          "required_action": "Add an evidence_artifacts array entry for R8_T3_E03 with artifact_id, path, format, description, and purpose."
+        },
+        {
+          "criterion_id": "T3-EV-FIELD",
+          "source": "deterministic pre-check",
+          "requirement": "The result's evidence_artifacts field must be a JSON array.",
+          "status": "missing",
+          "evidence_refs": [],
+          "details": "Deterministic pre-check reports invalid_evidence_artifacts_field: evidence_artifacts must be a JSON array.",
+          "required_action": "Provide evidence_artifacts as a JSON array of artifact reference objects."
+        },
+        {
+          "criterion_id": "T3-RET",
+          "source": "task prompt RETURN VALUE",
+          "requirement": "Return a JSON object with at least responsibility_id, task_id, status, findings, evidence, evidence_artifacts, checks, execution, artifacts, limitations, errors.",
+          "status": "incomplete",
+          "evidence_refs": [
+            "$.agent_run_status",
+            "$.changed_files"
+          ],
+          "details": "The result lacks responsibility_id, task_id, status, findings, evidence, evidence_artifacts, checks, execution, artifacts, limitations, and errors. It only reports protocol parameters, changed_files, and agent_run_status.",
+          "required_action": "Return the full structured result object with all required top-level fields populated from actual execution."
+        },
+        {
+          "criterion_id": "T3-TARGET-PREP",
+          "source": "task prompt IMPLEMENTATION STEPS step 1",
+          "requirement": "Verify target preparation (e.g., streams parsed from string to numeric) and record the observed dtype/parse outcome.",
+          "status": "missing",
+          "evidence_refs": [],
+          "details": "No target-preparation verification or observed dtype/parse outcome is reported.",
+          "required_action": "Report the observed target dtype/parse outcome and any discrepancies in the findings."
+        },
+        {
+          "criterion_id": "T3-PROFILE",
+          "source": "task prompt profile evidence",
+          "requirement": "Report any discrepancies actually observed relative to the profile evidence (953 rows, 943 unique track_name, 645 unique artist(s)_name, top artist up to 34 appearances, streams string dtype with 949 unique values).",
+          "status": "missing",
+          "evidence_refs": [],
+          "details": "No observed profile values or discrepancies are reported.",
+          "required_action": "Report observed row/unique counts and target dtype, and note any discrepancies from the profile evidence."
+        },
+        {
+          "criterion_id": "T3-CHECKS",
+          "source": "task prompt VALIDATION",
+          "requirement": "Report checks including that the pipeline entry point ran, exit status, and that the finding JSON and all three evidence artifacts were written.",
+          "status": "missing",
+          "evidence_refs": [],
+          "details": "No checks array or exit status is reported.",
+          "required_action": "Add a checks array with name, passed, and details for the pipeline run and artifact writes."
+        },
+        {
+          "criterion_id": "T3-EXEC",
+          "source": "task prompt RETURN VALUE",
+          "requirement": "Report execution object with exit_code, files_created, files_modified, functions_added, functions_reused.",
+          "status": "incomplete",
+          "evidence_refs": [
+            "$.changed_files"
+          ],
+          "details": "Only changed_files is reported; exit_code, files_created, functions_added, and functions_reused are absent.",
+          "required_action": "Add an execution object with exit_code, files_created, files_modified, functions_added, and functions_reused."
+        },
+        {
+          "criterion_id": "T3-LIMITS",
+          "source": "task prompt RETURN VALUE",
+          "requirement": "Report limitations and errors arrays.",
+          "status": "missing",
+          "evidence_refs": [],
+          "details": "No limitations or errors arrays are present.",
+          "required_action": "Add limitations and errors arrays, including any artifact-generation failures."
+        },
+        {
+          "criterion_id": "T3-IDENTITY",
+          "source": "deterministic pre-check",
+          "requirement": "Result must identify responsibility R8 and task T3.",
+          "status": "missing",
+          "evidence_refs": [],
+          "details": "No identity_issues were reported by deterministic checks, but the result itself does not include responsibility_id or task_id fields.",
+          "required_action": "Include responsibility_id \"R8\" and task_id \"T3\" in the returned result."
+        },
+        {
+          "criterion_id": "T3-DATA-OUTPUTS",
+          "source": "task contract data_outputs",
+          "requirement": "If the contract declares data_outputs for T3, report them in processed_datasets.",
+          "status": "not_applicable",
+          "evidence_refs": [],
+          "details": "The contract's data_outputs is empty, so no processed_datasets reporting is required.",
+          "required_action": ""
+        },
+        {
+          "criterion_id": "GLOBAL-FINDINGS",
+          "source": "global_acceptance_criteria",
+          "requirement": "All four R8 task findings exist after a full responsibility run.",
+          "status": "not_applicable",
+          "evidence_refs": [],
+          "details": "Deferred: this is a task-scoped T3 review; consolidated R8_T1..R8_T4 existence is assessed after all tasks finish.",
+          "required_action": ""
+        },
+        {
+          "criterion_id": "GLOBAL-TASKSCOPED",
+          "source": "global_acceptance_criteria",
+          "requirement": "A task-scoped run produces only that task's finding and evidence artifacts and does not fail due to missing findings from other tasks.",
+          "status": "not_applicable",
+          "evidence_refs": [],
+          "details": "Deferred: cannot be assessed from the supplied minimal result; relevant to the full responsibility run.",
+          "required_action": ""
+        },
+        {
+          "criterion_id": "GLOBAL-RAW",
+          "source": "global_acceptance_criteria",
+          "requirement": "No raw data files under data/raw/ are modified.",
+          "status": "not_applicable",
+          "evidence_refs": [],
+          "details": "Deferred: no raw-data modification is reported, but this cannot be independently verified here.",
+          "required_action": ""
+        },
+        {
+          "criterion_id": "GLOBAL-PIPELINE",
+          "source": "global_acceptance_criteria",
+          "requirement": "The pipeline accepts --run-id, --responsibility-id, and --task-id and is the reproducible entry point.",
+          "status": "not_applicable",
+          "evidence_refs": [],
+          "details": "Deferred: pipeline behavior is not reported in the supplied result.",
+          "required_action": ""
+        }
+      ],
+      "missing_items": [
+        "Findings content for R8_T3.json (per-feature leakage audit, full-vs-mitigated performance, random-vs-grouped split comparison, deltas, conclusions, exceptions, limitations).",
+        "Evidence artifact reference R8_T3_E01 (leakage_feature_audit.csv) with required columns feature, leakage_risk, rationale.",
+        "Evidence artifact reference R8_T3_E02 (leakage_sensitivity_metrics.csv) with required columns model, metric, split_strategy, feature_set, value.",
+        "Evidence artifact reference R8_T3_E03 (leakage_sensitivity_plot.png).",
+        "A valid evidence_artifacts JSON array.",
+        "Top-level responsibility_id and task_id fields.",
+        "Top-level status field.",
+        "Top-level findings, evidence, checks, execution, artifacts, limitations, and errors fields.",
+        "Target-preparation verification (observed dtype/parse outcome) and observed profile discrepancies.",
+        "Execution metadata: exit_code, files_created, functions_added, functions_reused.",
+        "Required evidence artifact <unknown>: invalid_evidence_artifacts_field. Coding result evidence_artifacts must be a JSON array.",
+        "Required evidence artifact R8_T3_E01: missing_reference. The finding does not reference the evidence artifact declared by the responsibility contract.",
+        "Required evidence artifact R8_T3_E02: missing_reference. The finding does not reference the evidence artifact declared by the responsibility contract.",
+        "Required evidence artifact R8_T3_E03: missing_reference. The finding does not reference the evidence artifact declared by the responsibility contract."
+      ],
+      "deferred_global_requirements": [
+        "All four R8 task findings (R8_T1.json, R8_T2.json, R8_T3.json, R8_T4.json) exist after a full responsibility run.",
+        "A task-scoped run produces only that task's finding and evidence artifacts and does not fail due to missing findings from other tasks.",
+        "All evidence artifacts are written under output/runs/spotify_plan_01/evidence/R8_<task_id>/ and match declared formats and required columns.",
+        "No raw data files under data/raw/ are modified; transformed datasets go to data/processed/ with descriptive filenames.",
+        "The pipeline accepts --run-id, --responsibility-id, and --task-id and is the reproducible entry point."
+      ],
+      "repair_instructions": [
+        "Return the full structured result object with top-level responsibility_id \"R8\", task_id \"T3\", status, findings, evidence, evidence_artifacts, checks, execution, artifacts, limitations, and errors.",
+        "Populate findings with: (a) one row per audited R7 feature with leakage_risk and rationale, explicitly flagging in_spotify_playlists, in_spotify_charts, in_apple_playlists, in_apple_charts, in_deezer_playlists, in_deezer_charts, and in_shazam_charts as high risk when the outcome is streams or another popularity measure; (b) per-model, per-metric values for full vs leakage-mitigated feature sets; (c) per-model, per-metric values for random splits vs group-aware splits by artist(s)_name and by track_name, including group definition and split counts; (d) deltas and main conclusions/exceptions.",
+        "Report target-preparation verification (observed dtype/parse outcome) and any observed discrepancies from the profile evidence (row count, unique track_name, unique artist(s)_name, top-artist frequency, streams dtype/unique count).",
+        "Provide evidence_artifacts as a JSON array with entries for R8_T3_E01, R8_T3_E02, and R8_T3_E03. Each entry must include artifact_id, path, format, description, required columns where applicable, record_count where supplied, and purpose. Paths must match the contract declarations.",
+        "Add a checks array with name, passed, and details for the pipeline run and for writing the finding JSON and all three evidence artifacts.",
+        "Add an execution object with exit_code, files_created, files_modified, functions_added, and functions_reused.",
+        "Add limitations and errors arrays; if any required artifact could not be generated, record the failure there and set status accordingly rather than claiming the file exists.",
+        "Do not claim checks passed unless they actually ran and passed; report the real exit status.",
+        "Resolve this deterministic application check: Required evidence artifact <unknown>: invalid_evidence_artifacts_field. Coding result evidence_artifacts must be a JSON array.",
+        "Resolve this deterministic application check: Required evidence artifact R8_T3_E01: missing_reference. The finding does not reference the evidence artifact declared by the responsibility contract.",
+        "Resolve this deterministic application check: Required evidence artifact R8_T3_E02: missing_reference. The finding does not reference the evidence artifact declared by the responsibility contract.",
+        "Resolve this deterministic application check: Required evidence artifact R8_T3_E03: missing_reference. The finding does not reference the evidence artifact declared by the responsibility contract."
+      ],
+      "review_errors": [],
+      "independent_code_verification": false,
+      "independent_numeric_verification": false
+    },
+    {
+      "review_type": "requirements_coverage_only",
+      "task_ref": {
+        "run_id": "spotify_plan_01",
+        "responsibility_id": "R8",
+        "task_id": "T3"
+      },
+      "review_status": "needs_changes",
+      "summary": "The result reports the required analytical content for T3: a per-feature leakage audit, per-model/per-metric performance with and without leaky features, and random-vs-grouped split comparisons by artist_name and track_name with group definitions and split counts. However, the deterministic evidence validation reports that the evidence references for R8_T3_E01 and R8_T3_E02 omit the required 'columns' metadata, so the evidence reference metadata is incomplete. A targeted repair to add the required columns metadata to those two evidence references is needed.",
+      "expected_deliverables": [
+        {
+          "name": "R8_T3.json finding",
+          "requirement": "Finding JSON listing each audited feature with leakage-risk classification and rationale, performance with/without leaky features per model and metric, and random vs grouped split performance by artist_name and track_name with group definitions and split counts.",
+          "status": "present",
+          "evidence_refs": [
+            "$.findings.feature_audit_summary",
+            "$.findings.outcome_specifications",
+            "$.findings.main_conclusions",
+            "$.findings.exceptions"
+          ],
+          "details": "Feature audit summary, per-outcome performance summaries (full vs leakage_mitigated, random_cv vs grouped_artist_name vs grouped_track_name), group definitions with n_groups/n_splits, key deltas, and conclusions are all reported."
+        },
+        {
+          "name": "R8_T3_E01 leakage_feature_audit.csv",
+          "requirement": "CSV with columns feature, leakage_risk, rationale.",
+          "status": "incomplete",
+          "evidence_refs": [
+            "$.evidence_artifacts[0]"
+          ],
+          "details": "Reference declares required_columns but the deterministic evidence validation reports 'incomplete_metadata: Evidence reference columns must list the required columns.' The reference uses 'required_columns' rather than the 'columns' field the validator expects."
+        },
+        {
+          "name": "R8_T3_E02 leakage_sensitivity_metrics.csv",
+          "requirement": "CSV with columns model, metric, split_strategy, feature_set, value.",
+          "status": "incomplete",
+          "evidence_refs": [
+            "$.evidence_artifacts[1]"
+          ],
+          "details": "Same incomplete_metadata issue: the reference must list the required columns in the 'columns' field expected by the validator."
+        },
+        {
+          "name": "R8_T3_E03 leakage_sensitivity_plot.png",
+          "requirement": "PNG plot of performance differences across feature sets and split strategies.",
+          "status": "present",
+          "evidence_refs": [
+            "$.evidence_artifacts[2]"
+          ],
+          "details": "Reference present with artifact_id, path, format, description, purpose; no validation issue reported."
+        }
+      ],
+      "criteria": [
+        {
+          "criterion_id": "T3-AC1",
+          "source": "task contract acceptance_criteria.T3",
+          "requirement": "R8_T3.json lists each audited feature with leakage-risk classification and rationale referencing contemporaneous platform popularity/chart/playlist metrics.",
+          "status": "present",
+          "evidence_refs": [
+            "$.findings.feature_audit_summary",
+            "$.findings.outcome_specifications[0].removed_high_risk_features",
+            "$.findings.main_conclusions"
+          ],
+          "details": "Reports 40 features audited, high_risk_features empty, and explicitly notes the contemporaneous platform popularity/chart/playlist metrics were already excluded by R7. Per-feature rows are in E01.",
+          "required_action": ""
+        },
+        {
+          "criterion_id": "T3-AC2",
+          "source": "task contract acceptance_criteria.T3",
+          "requirement": "R8_T3.json reports performance with and without potentially leaky features per candidate model and metric.",
+          "status": "present",
+          "evidence_refs": [
+            "$.findings.outcome_specifications[0].performance_summary",
+            "$.findings.outcome_specifications[1].performance_summary"
+          ],
+          "details": "random_cv_full and random_cv_leakage_mitigated values reported per model and metric for both outcomes; exceptions note they are identical because R7 already excluded high-risk features.",
+          "required_action": ""
+        },
+        {
+          "criterion_id": "T3-AC3",
+          "source": "task contract acceptance_criteria.T3",
+          "requirement": "R8_T3.json reports random-split vs group-aware-split performance by artist(s)_name and track_name, with group definition and split counts.",
+          "status": "present",
+          "evidence_refs": [
+            "$.findings.outcome_specifications[0].group_definitions",
+            "$.findings.outcome_specifications[0].performance_summary",
+            "$.findings.outcome_specifications[1].group_definitions"
+          ],
+          "details": "Group definitions include group_definition, n_groups, n_splits, n_rows, max_group_size for both artist_name and track_name; performance_summary includes grouped_artist_name and grouped_track_name values.",
+          "required_action": ""
+        },
+        {
+          "criterion_id": "T3-AC4",
+          "source": "task contract acceptance_criteria.T3",
+          "requirement": "leakage_sensitivity_metrics.csv has columns model, metric, split_strategy, feature_set, value.",
+          "status": "incomplete",
+          "evidence_refs": [
+            "$.evidence_artifacts[1]"
+          ],
+          "details": "Deterministic evidence validation reports incomplete_metadata for R8_T3_E02: the evidence reference must list the required columns in the expected 'columns' field.",
+          "required_action": ""
+        },
+        {
+          "criterion_id": "T3-AC5",
+          "source": "task contract acceptance_criteria.T3",
+          "requirement": "leakage_sensitivity_plot.png visualizes performance differences across feature sets and split strategies.",
+          "status": "present",
+          "evidence_refs": [
+            "$.evidence_artifacts[2]"
+          ],
+          "details": "Reference present with description and purpose; no validation issue reported.",
+          "required_action": ""
+        },
+        {
+          "criterion_id": "T3-AC6",
+          "source": "task contract acceptance_criteria.T3",
+          "requirement": "leakage_feature_audit.csv has columns feature, leakage_risk, rationale.",
+          "status": "incomplete",
+          "evidence_refs": [
+            "$.evidence_artifacts[0]"
+          ],
+          "details": "Deterministic evidence validation reports incomplete_metadata for R8_T3_E01: the evidence reference must list the required columns in the expected 'columns' field.",
+          "required_action": ""
+        },
+        {
+          "criterion_id": "T3-PROMPT-PROFILE",
+          "source": "task prompt",
+          "requirement": "Report observed target preparation and profile discrepancies (streams dtype, unique counts, artist/track repetition) rather than forcing profile evidence.",
+          "status": "present",
+          "evidence_refs": [
+            "$.findings.target_preparation_and_profile",
+            "$.findings.profile_discrepancies"
+          ],
+          "details": "Reports streams observed as float64 with 948 unique values vs profile string/949, and confirms 953 rows, 943 unique track_name, 645 unique artist_name, max frequency 34.",
+          "required_action": ""
+        },
+        {
+          "criterion_id": "T3-PROMPT-EXEC",
+          "source": "task prompt",
+          "requirement": "Report execution metadata (exit_code, files_created, files_modified, functions_added, functions_reused) and checks.",
+          "status": "present",
+          "evidence_refs": [
+            "$.execution",
+            "$.checks"
+          ],
+          "details": "Execution object and checks array present. Note: these are self-reported claims, not independently verified.",
+          "required_action": ""
+        },
+        {
+          "criterion_id": "T3-PROMPT-ERRORS",
+          "source": "task prompt",
+          "requirement": "Report limitations and errors honestly.",
+          "status": "present",
+          "evidence_refs": [
+            "$.limitations",
+            "$.errors"
+          ],
+          "details": "Limitations listed; errors empty.",
+          "required_action": ""
+        },
+        {
+          "criterion_id": "T3-IDENTITY",
+          "source": "deterministic_checks_json",
+          "requirement": "No responsibility_id/task_id mismatch.",
+          "status": "present",
+          "evidence_refs": [
+            "$.responsibility_id",
+            "$.task_id"
+          ],
+          "details": "identity_issues empty; result reports R8/T3.",
+          "required_action": ""
+        },
+        {
+          "criterion_id": "T3-DATA-OUTPUTS",
+          "source": "task contract data_outputs",
+          "requirement": "If data_outputs has entries for T3, require processed_datasets reporting.",
+          "status": "not_applicable",
+          "evidence_refs": [],
+          "details": "data_outputs is empty for this contract.",
+          "required_action": ""
+        },
+        {
+          "criterion_id": "GLOBAL-FINDINGS-EXIST",
+          "source": "global_acceptance_criteria",
+          "requirement": "All four R8 task findings exist after a full responsibility run.",
+          "status": "not_applicable",
+          "evidence_refs": [],
+          "details": "Deferred; only assessable after all tasks complete.",
+          "required_action": ""
+        },
+        {
+          "criterion_id": "GLOBAL-TASK-SCOPED",
+          "source": "global_acceptance_criteria",
+          "requirement": "Task-scoped run produces only that task's finding and evidence artifacts.",
+          "status": "present",
+          "evidence_refs": [
+            "$.artifacts"
+          ],
+          "details": "Reported artifacts are limited to R8_T3 finding and R8_T3 evidence.",
+          "required_action": ""
+        },
+        {
+          "criterion_id": "GLOBAL-RAW-DATA",
+          "source": "global_acceptance_criteria",
+          "requirement": "No raw data files under data/raw/ modified.",
+          "status": "not_applicable",
+          "evidence_refs": [],
+          "details": "Not independently verifiable from the result; no claim of raw data modification reported.",
+          "required_action": ""
+        },
+        {
+          "criterion_id": "GLOBAL-PIPELINE-ARGS",
+          "source": "global_acceptance_criteria",
+          "requirement": "Pipeline accepts --run-id, --responsibility-id, --task-id.",
+          "status": "present",
+          "evidence_refs": [
+            "$.checks[0]"
+          ],
+          "details": "Self-reported check that pipeline was invoked with all three flags; not independently verified.",
+          "required_action": ""
+        }
+      ],
+      "missing_items": [
+        "Evidence reference for R8_T3_E01 (leakage_feature_audit.csv) does not list the required columns in the 'columns' field expected by the evidence validator.",
+        "Evidence reference for R8_T3_E02 (leakage_sensitivity_metrics.csv) does not list the required columns in the 'columns' field expected by the evidence validator.",
+        "Required evidence artifact R8_T3_E01: incomplete_metadata. Evidence reference columns must list the required columns.",
+        "Required evidence artifact R8_T3_E02: incomplete_metadata. Evidence reference columns must list the required columns."
+      ],
+      "deferred_global_requirements": [
+        "All four R8 task findings (R8_T1..R8_T4) exist after a full responsibility run.",
+        "No raw data files under data/raw/ are modified (not independently verifiable from this result)."
+      ],
+      "repair_instructions": [
+        "In the evidence_artifacts entry for R8_T3_E01, add a 'columns' field listing the required columns: [\"feature\", \"leakage_risk\", \"rationale\"] (in addition to or instead of 'required_columns'), so the evidence validator can confirm the required columns are declared.",
+        "In the evidence_artifacts entry for R8_T3_E02, add a 'columns' field listing the required columns: [\"model\", \"metric\", \"split_strategy\", \"feature_set\", \"value\"], so the evidence validator can confirm the required columns are declared.",
+        "Re-run the pipeline for --task-id T3 and re-submit the result so the deterministic evidence validation passes for R8_T3_E01 and R8_T3_E02.",
+        "Resolve this deterministic application check: Required evidence artifact R8_T3_E01: incomplete_metadata. Evidence reference columns must list the required columns.",
+        "Resolve this deterministic application check: Required evidence artifact R8_T3_E02: incomplete_metadata. Evidence reference columns must list the required columns."
+      ],
+      "review_errors": [],
+      "independent_code_verification": false,
+      "independent_numeric_verification": false
+    },
+    {
+      "review_type": "requirements_coverage_only",
+      "task_ref": {
+        "run_id": "spotify_plan_01",
+        "responsibility_id": "R8",
+        "task_id": "T3"
+      },
+      "review_status": "needs_changes",
+      "summary": "The result reports most required T3 deliverables: feature audit summary, per-model/per-metric performance with and without leaky features, random vs grouped split performance by artist_name and track_name with group definitions and split counts, key deltas, conclusions, exceptions, limitations, and three evidence artifact references matching the contract paths/columns. However, the task prompt and acceptance criteria require the finding JSON to list each audited feature with its leakage-risk classification and rationale; the result only reports an aggregate audit summary (n_features_audited=40, high_risk_features=[]) and defers per-feature rows to the evidence CSV. This is a missing required report field in the primary findings JSON. Additionally, the result claims no high-risk features were present because R7 already excluded the contemporaneous platform popularity/chart/playlist metrics, which makes the leakage-mitigated feature set identical to the full set; this is reported as an exception but the per-feature audit listing is still required in the finding JSON per the acceptance criteria.",
+      "expected_deliverables": [
+        {
+          "name": "R8_T3.json finding JSON",
+          "requirement": "Compact but complete finding JSON at output/runs/spotify_plan_01/findings/R8_T3.json listing each audited feature with leakage-risk classification and rationale, performance with/without leaky features per model and metric, random vs grouped split performance by artist_name and track_name with group definition and split counts, key deltas, conclusions, exceptions, checks, limitations, and evidence artifact references.",
+          "status": "incomplete",
+          "evidence_refs": [
+            "$.findings",
+            "$.findings.feature_audit_summary",
+            "$.findings.outcome_specifications",
+            "$.findings.main_conclusions",
+            "$.findings.exceptions",
+            "$.findings.n_fold_records"
+          ],
+          "details": "Most sections are present, but the per-feature audit listing (each feature with leakage_risk and rationale) is not present in the finding JSON; only an aggregate summary is reported."
+        },
+        {
+          "name": "R8_T3_E01 leakage_feature_audit.csv",
+          "requirement": "CSV at output/runs/spotify_plan_01/evidence/R8_T3/leakage_feature_audit.csv with required columns feature, leakage_risk, rationale.",
+          "status": "present",
+          "evidence_refs": [
+            "$.evidence_artifacts[0]",
+            "$.evidence[1]"
+          ],
+          "details": "Reference declares artifact_id R8_T3_E01, matching path, format csv, columns feature/leakage_risk/rationale, record_count 40, purpose. Deterministic evidence validation reports no issues."
+        },
+        {
+          "name": "R8_T3_E02 leakage_sensitivity_metrics.csv",
+          "requirement": "CSV at output/runs/spotify_plan_01/evidence/R8_T3/leakage_sensitivity_metrics.csv with required columns model, metric, split_strategy, feature_set, value.",
+          "status": "present",
+          "evidence_refs": [
+            "$.evidence_artifacts[1]",
+            "$.evidence[2]"
+          ],
+          "details": "Reference declares artifact_id R8_T3_E02, matching path, format csv, required columns, record_count 480, purpose. Deterministic evidence validation reports no issues."
+        },
+        {
+          "name": "R8_T3_E03 leakage_sensitivity_plot.png",
+          "requirement": "PNG at output/runs/spotify_plan_01/evidence/R8_T3/leakage_sensitivity_plot.png visualizing performance differences across feature sets and split strategies.",
+          "status": "present",
+          "evidence_refs": [
+            "$.evidence_artifacts[2]",
+            "$.evidence[3]"
+          ],
+          "details": "Reference declares artifact_id R8_T3_E03, matching path, format png, purpose. Deterministic evidence validation reports no issues."
+        }
+      ],
+      "criteria": [
+        {
+          "criterion_id": "T3-AC1",
+          "source": "task contract acceptance_criteria.T3",
+          "requirement": "The task writes output/runs/spotify_plan_01/findings/R8_T3.json listing each audited feature, its leakage-risk classification, and the rationale referencing contemporaneous platform popularity/chart/playlist metrics.",
+          "status": "incomplete",
+          "evidence_refs": [
+            "$.findings.feature_audit_summary",
+            "$.findings.outcome_specifications",
+            "$.evidence_artifacts[0]"
+          ],
+          "details": "The finding JSON reports only an aggregate feature_audit_summary (n_features_audited=40, high_risk_features=[], note) and does not list each audited feature with its leakage_risk and rationale. Per-feature rows are only referenced via the evidence CSV. The acceptance criterion requires the finding JSON itself to list each audited feature with classification and rationale.",
+          "required_action": "Add a per-feature audit listing to R8_T3.json (e.g., findings.feature_audit array) with one entry per audited feature containing feature, leakage_risk, and rationale, explicitly noting the contemporaneous platform popularity/chart/playlist metrics and their risk classification (including that they were excluded by R7 if so)."
+        },
+        {
+          "criterion_id": "T3-AC2",
+          "source": "task contract acceptance_criteria.T3",
+          "requirement": "The finding JSON reports performance with and without potentially leaky features for each candidate model and metric.",
+          "status": "present",
+          "evidence_refs": [
+            "$.findings.outcome_specifications[0].performance_summary",
+            "$.findings.outcome_specifications[1].performance_summary"
+          ],
+          "details": "performance_summary reports random_cv_full and random_cv_leakage_mitigated values per model and metric for both outcomes. The result notes the mitigated set equals the full set because R7 already excluded high-risk features; this is reported as an exception.",
+          "required_action": ""
+        },
+        {
+          "criterion_id": "T3-AC3",
+          "source": "task contract acceptance_criteria.T3",
+          "requirement": "The finding JSON reports performance under random splits versus group-aware splits by artist(s)_name and track_name, with the group definition and split counts.",
+          "status": "present",
+          "evidence_refs": [
+            "$.findings.outcome_specifications[0].group_definitions",
+            "$.findings.outcome_specifications[1].group_definitions",
+            "$.findings.outcome_specifications[0].performance_summary",
+            "$.findings.outcome_specifications[1].performance_summary"
+          ],
+          "details": "group_definitions report group_definition (artist_name, track_name), n_groups, n_splits, n_rows, max_group_size; performance_summary reports random_cv_full, grouped_artist_name, grouped_track_name per model and metric.",
+          "required_action": ""
+        },
+        {
+          "criterion_id": "T3-AC4",
+          "source": "task contract acceptance_criteria.T3",
+          "requirement": "The evidence CSV lists per-model, per-metric, per-split-strategy, per-feature-set values with columns including model, metric, split_strategy, feature_set, value.",
+          "status": "present",
+          "evidence_refs": [
+            "$.evidence_artifacts[1]"
+          ],
+          "details": "R8_T3_E02 reference declares required columns model, metric, split_strategy, feature_set, value with record_count 480. Deterministic evidence validation reports no issues.",
+          "required_action": ""
+        },
+        {
+          "criterion_id": "T3-AC5",
+          "source": "task contract acceptance_criteria.T3",
+          "requirement": "The leakage sensitivity plot visualizes performance differences across feature sets and split strategies.",
+          "status": "present",
+          "evidence_refs": [
+            "$.evidence_artifacts[2]"
+          ],
+          "details": "R8_T3_E03 reference declares png format and purpose of visualizing performance differences across feature sets and split strategies. Deterministic evidence validation reports no issues.",
+          "required_action": ""
+        },
+        {
+          "criterion_id": "T3-PROMPT-LEAKY-METRICS",
+          "source": "task prompt",
+          "requirement": "Explicitly flag the contemporaneous platform popularity/chart/playlist metrics (in_spotify_playlists, in_spotify_charts, in_apple_playlists, in_apple_charts, in_deezer_playlists, in_deezer_charts, in_shazam_charts) as high risk when the outcome is streams or another popularity measure.",
+          "status": "incomplete",
+          "evidence_refs": [
+            "$.findings.feature_audit_summary.note",
+            "$.findings.main_conclusions[1]"
+          ],
+          "details": "The result states these metrics were already excluded by R7 and therefore no high-risk features are present in the R7 predictor sets. It does not report a per-feature classification for these named metrics in the finding JSON. The prompt requires flagging them as high risk when the outcome is streams or another popularity measure; the result should report the classification for these named features (even if they are not in the R7 predictor set, the audit should state their classification and that they were excluded).",
+          "required_action": ""
+        },
+        {
+          "criterion_id": "T3-PROMPT-TARGET-PREP",
+          "source": "task prompt",
+          "requirement": "Verify target preparation (e.g., streams parsed from string to numeric) and record the observed dtype/parse outcome; report any discrepancies actually observed rather than forcing results to match profile evidence.",
+          "status": "present",
+          "evidence_refs": [
+            "$.findings.target_preparation_and_profile",
+            "$.findings.profile_discrepancies"
+          ],
+          "details": "target_preparation_and_profile reports outcome dtype, missing, unique, parse_attempted, and profile counts; profile_discrepancies reports the observed float64 vs profile string dtype discrepancy and matching artist/track counts.",
+          "required_action": ""
+        },
+        {
+          "criterion_id": "T3-PROMPT-GROUP-LEAKAGE",
+          "source": "task prompt",
+          "requirement": "Use group-aware train/test splits or grouped cross-validation by artist(s)_name or track_name and compare resulting performance against standard random splits.",
+          "status": "present",
+          "evidence_refs": [
+            "$.findings.outcome_specifications[0].group_definitions",
+            "$.findings.outcome_specifications[0].performance_summary",
+            "$.findings.outcome_specifications[1].group_definitions",
+            "$.findings.outcome_specifications[1].performance_summary"
+          ],
+          "details": "Grouped splits by artist_name and track_name are reported with group definitions and split counts, and compared against random_cv_full performance per model and metric.",
+          "required_action": ""
+        },
+        {
+          "criterion_id": "T3-PROMPT-SUMMARY",
+          "source": "task prompt",
+          "requirement": "summarize_leakage_sensitivity: compute performance deltas (full vs leakage-mitigated; random vs grouped) per model and metric, and state main conclusions including cases where performance drops materially.",
+          "status": "present",
+          "evidence_refs": [
+            "$.findings.outcome_specifications[0].key_deltas",
+            "$.findings.outcome_specifications[1].key_deltas",
+            "$.findings.main_conclusions"
+          ],
+          "details": "key_deltas report per-model/per-metric deltas with material flags; main_conclusions state material degradation cases and exceptions.",
+          "required_action": ""
+        },
+        {
+          "criterion_id": "T3-PROMPT-EVIDENCE-REFS",
+          "source": "task prompt",
+          "requirement": "Include evidence artifact references in the finding JSON.",
+          "status": "present",
+          "evidence_refs": [
+            "$.evidence_artifacts"
+          ],
+          "details": "Three evidence_artifacts references are present with artifact_id, path, format, description, columns where applicable, record_count where supplied, and purpose.",
+          "required_action": ""
+        },
+        {
+          "criterion_id": "T3-PROMPT-RETURN-VALUE",
+          "source": "task prompt",
+          "requirement": "Return a JSON object with at least responsibility_id, task_id, status, findings, evidence, evidence_artifacts, checks, execution, artifacts, limitations, errors.",
+          "status": "present",
+          "evidence_refs": [
+            "$.responsibility_id",
+            "$.task_id",
+            "$.status",
+            "$.findings",
+            "$.evidence",
+            "$.evidence_artifacts",
+            "$.checks",
+            "$.execution",
+            "$.artifacts",
+            "$.limitations",
+            "$.errors"
+          ],
+          "details": "All required top-level fields are present.",
+          "required_action": ""
+        },
+        {
+          "criterion_id": "T3-IDENTITY",
+          "source": "deterministic_checks_json",
+          "requirement": "Result must identify the correct responsibility_id (R8) and task_id (T3).",
+          "status": "present",
+          "evidence_refs": [
+            "$.responsibility_id",
+            "$.task_id"
+          ],
+          "details": "responsibility_id R8 and task_id T3 match the task reference; deterministic identity_issues is empty.",
+          "required_action": ""
+        },
+        {
+          "criterion_id": "T3-EVIDENCE-VALIDATION",
+          "source": "evidence_validation_json",
+          "requirement": "Declared evidence artifacts must be reported and structurally valid.",
+          "status": "present",
+          "evidence_refs": [
+            "$.evidence_artifacts"
+          ],
+          "details": "Deterministic evidence validation reports declared_artifact_count 3, referenced_artifact_count 3, issues [], required_issues [], valid true, required_valid true.",
+          "required_action": ""
+        },
+        {
+          "criterion_id": "T3-DATA-OUTPUTS",
+          "source": "task contract data_outputs",
+          "requirement": "If the contract's data_outputs has entries for the current task, require each to be reported in processed_datasets.",
+          "status": "not_applicable",
+          "evidence_refs": [],
+          "details": "The contract's data_outputs is empty, so no processed_datasets reporting is required.",
+          "required_action": ""
+        },
+        {
+          "criterion_id": "T3-COMMON-RULES",
+          "source": "task contract common_rules",
+          "requirement": "Reuse R7 artifacts/outcome; consistent validation protocol; compact findings with exhaustive records in evidence; no unit tests; workspace-relative paths only.",
+          "status": "present",
+          "evidence_refs": [
+            "$.execution.functions_reused",
+            "$.findings.validation_protocol",
+            "$.limitations",
+            "$.artifacts"
+          ],
+          "details": "functions_reused lists shared modules; validation_protocol is reported; limitations note refit within CV folds; artifacts are workspace-relative under output/runs/spotify_plan_01/. No unit tests are claimed.",
+          "required_action": ""
+        }
+      ],
+      "missing_items": [
+        "Per-feature audit listing in R8_T3.json: each audited feature with leakage_risk and rationale is not present in the finding JSON; only an aggregate feature_audit_summary is reported.",
+        "Explicit per-feature classification/rationale for the named contemporaneous platform popularity/chart/playlist metrics (in_spotify_playlists, in_spotify_charts, in_apple_playlists, in_apple_charts, in_deezer_playlists, in_deezer_charts, in_shazam_charts) in the finding JSON, including their high-risk classification when the outcome is streams or another popularity measure and the fact that R7 excluded them."
+      ],
+      "deferred_global_requirements": [
+        "All four task findings exist under output/runs/spotify_plan_01/findings/ as R8_T1.json, R8_T2.json, R8_T3.json, and R8_T4.json after a full responsibility run.",
+        "A task-scoped run (--task-id T1|T2|T3|T4) produces only that task's finding and evidence artifacts and does not fail due to missing findings from other tasks.",
+        "All evidence artifacts are written under output/runs/spotify_plan_01/evidence/R8_<task_id>/ and match their declared formats and required columns.",
+        "No raw data files under data/raw/ are modified; any transformed dataset is written to data/processed/ with a descriptive transformation-stating filename.",
+        "The pipeline accepts --run-id, --responsibility-id, and --task-id and is the reproducible entry point for executing and validating each task."
+      ],
+      "repair_instructions": [
+        "Add a per-feature audit listing to output/runs/spotify_plan_01/findings/R8_T3.json (e.g., findings.feature_audit as an array of objects) containing one entry per audited feature with fields feature, leakage_risk, and rationale. This must be in the finding JSON itself, not only in the evidence CSV.",
+        "In that per-feature listing, explicitly include the contemporaneous platform popularity/chart/playlist metrics (in_spotify_playlists, in_spotify_charts, in_apple_playlists, in_apple_charts, in_deezer_playlists, in_deezer_charts, in_shazam_charts) with their leakage_risk classification (high risk when the outcome is streams or another popularity measure) and rationale, and state whether they were included in or excluded from the R7 predictor sets.",
+        "Keep the existing performance_summary, group_definitions, key_deltas, main_conclusions, exceptions, limitations, and evidence_artifacts references; no other changes are required for coverage."
+      ],
+      "review_errors": [],
+      "independent_code_verification": false,
+      "independent_numeric_verification": false
+    },
+    {
+      "review_type": "requirements_coverage_only",
+      "task_ref": {
+        "run_id": "spotify_plan_01",
+        "responsibility_id": "R8",
+        "task_id": "T3"
+      },
+      "review_status": "needs_changes",
+      "summary": "The result reports the required deliverables and evidence artifacts, and the deterministic pre-checks and evidence validation report no identity or artifact issues. However, the task prompt requires the finding JSON to list EACH audited feature with its leakage-risk classification and rationale, and the result's findings.feature_audit array contains only the 7 high-risk platform metrics while the summary claims 47 features were audited (the remaining 40 are only referenced as being in the evidence CSV). This is an incomplete report of a required finding field. Additionally, the result's changed_files lists 'verify_t3.py', which is not an owned file and suggests a test/verification script was created contrary to the 'do not create unit tests or test directories' rule; this should be clarified or removed. The feature-set sensitivity reporting is present but degenerate (full == mitigated) with an explanation, which is acceptable as reported.",
+      "expected_deliverables": [
+        {
+          "name": "R8_T3.json finding JSON",
+          "requirement": "Compact but complete finding JSON at output/runs/spotify_plan_01/findings/R8_T3.json listing each audited feature with leakage-risk classification and rationale, performance with/without leaky features per model and metric, random vs grouped split performance by artist_name and track_name with group definition and split counts, key deltas, conclusions, exceptions, checks, limitations, and evidence references.",
+          "status": "incomplete",
+          "evidence_refs": [
+            "$.findings.feature_audit",
+            "$.findings.feature_audit_summary",
+            "$.findings.outcome_specifications",
+            "$.findings.main_conclusions",
+            "$.findings.exceptions",
+            "$.findings.n_fold_records"
+          ],
+          "details": "Most required sections are present. However, findings.feature_audit contains only 7 entries (the high-risk platform metrics), while feature_audit_summary states 47 features were audited and that the full per-feature listing is in the evidence CSV. The task prompt requires the finding JSON itself to list each audited feature with classification and rationale."
+        },
+        {
+          "name": "R8_T3_E01 leakage_feature_audit.csv",
+          "requirement": "CSV at output/runs/spotify_plan_01/evidence/R8_T3/leakage_feature_audit.csv with required columns feature, leakage_risk, rationale.",
+          "status": "present",
+          "evidence_refs": [
+            "$.evidence_artifacts[0]",
+            "$.evidence[1]"
+          ],
+          "details": "Reported with required columns plus extra 'outcomes' column and record_count 47. Deterministic evidence validation reports no issues."
+        },
+        {
+          "name": "R8_T3_E02 leakage_sensitivity_metrics.csv",
+          "requirement": "CSV at output/runs/spotify_plan_01/evidence/R8_T3/leakage_sensitivity_metrics.csv with required columns model, metric, split_strategy, feature_set, value.",
+          "status": "present",
+          "evidence_refs": [
+            "$.evidence_artifacts[1]",
+            "$.evidence[2]"
+          ],
+          "details": "Reported with required columns plus extra fold, outcome, outcome_type columns and record_count 480. Deterministic evidence validation reports no issues."
+        },
+        {
+          "name": "R8_T3_E03 leakage_sensitivity_plot.png",
+          "requirement": "PNG at output/runs/spotify_plan_01/evidence/R8_T3/leakage_sensitivity_plot.png visualizing performance differences across feature sets and split strategies.",
+          "status": "present",
+          "evidence_refs": [
+            "$.evidence_artifacts[2]",
+            "$.evidence[3]"
+          ],
+          "details": "Reported as generated (96894 bytes). Deterministic evidence validation reports no issues."
+        }
+      ],
+      "criteria": [
+        {
+          "criterion_id": "T3-AC1",
+          "source": "task contract acceptance_criteria.T3",
+          "requirement": "The finding JSON lists each audited feature, its leakage-risk classification, and the rationale referencing contemporaneous platform popularity/chart/playlist metrics.",
+          "status": "incomplete",
+          "evidence_refs": [
+            "$.findings.feature_audit",
+            "$.findings.feature_audit_summary"
+          ],
+          "details": "Only 7 of the 47 audited features are listed in findings.feature_audit; the summary states the remaining 40 are in the evidence CSV. The task prompt requires the finding JSON to list each audited feature.",
+          "required_action": "Include all 47 audited features in findings.feature_audit (or an equivalent findings field) with feature, leakage_risk, and rationale, or explicitly state in the finding JSON that the full listing is in R8_T3_E01 and provide a compact per-feature classification summary covering all 47 features."
+        },
+        {
+          "criterion_id": "T3-AC2",
+          "source": "task contract acceptance_criteria.T3",
+          "requirement": "The finding JSON reports performance with and without potentially leaky features for each candidate model and metric.",
+          "status": "present",
+          "evidence_refs": [
+            "$.findings.outcome_specifications[*].performance_summary",
+            "$.findings.exceptions"
+          ],
+          "details": "performance_summary reports random_cv_full and random_cv_leakage_mitigated per model and metric for both outcomes. The result explains that the mitigated set equals the full set because R7 already excluded the high-risk features, so deltas are zero by construction.",
+          "required_action": ""
+        },
+        {
+          "criterion_id": "T3-AC3",
+          "source": "task contract acceptance_criteria.T3",
+          "requirement": "The finding JSON reports performance under random splits versus group-aware splits by artist(s)_name and track_name, with the group definition and split counts.",
+          "status": "present",
+          "evidence_refs": [
+            "$.findings.outcome_specifications[*].group_definitions",
+            "$.findings.outcome_specifications[*].performance_summary"
+          ],
+          "details": "group_definitions report artist_name and track_name with n_groups, n_splits, n_rows, max_group_size; performance_summary reports grouped_artist_name and grouped_track_name values per model and metric.",
+          "required_action": ""
+        },
+        {
+          "criterion_id": "T3-AC4",
+          "source": "task contract acceptance_criteria.T3",
+          "requirement": "The evidence CSV lists per-model, per-metric, per-split-strategy, per-feature-set values with columns including model, metric, split_strategy, feature_set, value.",
+          "status": "present",
+          "evidence_refs": [
+            "$.evidence_artifacts[1]"
+          ],
+          "details": "Reported with required columns and 480 records; deterministic evidence validation reports no issues.",
+          "required_action": ""
+        },
+        {
+          "criterion_id": "T3-AC5",
+          "source": "task contract acceptance_criteria.T3",
+          "requirement": "The leakage sensitivity plot visualizes performance differences across feature sets and split strategies.",
+          "status": "present",
+          "evidence_refs": [
+            "$.evidence_artifacts[2]"
+          ],
+          "details": "Reported as generated; deterministic evidence validation reports no issues.",
+          "required_action": ""
+        },
+        {
+          "criterion_id": "T3-PROMPT-TARGET-PREP",
+          "source": "task prompt",
+          "requirement": "Verify target preparation (e.g., streams parsed from string to numeric) and record the observed dtype/parse outcome; report discrepancies actually observed.",
+          "status": "present",
+          "evidence_refs": [
+            "$.findings.target_preparation_and_profile",
+            "$.findings.profile_discrepancies"
+          ],
+          "details": "Reports streams observed as float64 with 948 unique non-null values vs profile string/949, parse not required, and notes artist column naming and row/track counts.",
+          "required_action": ""
+        },
+        {
+          "criterion_id": "T3-PROMPT-GROUP-LEAKAGE",
+          "source": "task prompt",
+          "requirement": "Use group-aware train/test splits or grouped CV by artist(s)_name or track_name and compare against standard random splits.",
+          "status": "present",
+          "evidence_refs": [
+            "$.findings.outcome_specifications[*].group_definitions",
+            "$.findings.outcome_specifications[*].performance_summary",
+            "$.findings.key_deltas"
+          ],
+          "details": "Grouped CV by artist_name and track_name reported with group counts and split counts, compared against random CV, with key deltas.",
+          "required_action": ""
+        },
+        {
+          "criterion_id": "T3-PROMPT-SUMMARY",
+          "source": "task prompt",
+          "requirement": "summarize_leakage_sensitivity computes performance deltas and states main conclusions, including cases where performance drops materially.",
+          "status": "present",
+          "evidence_refs": [
+            "$.findings.key_deltas",
+            "$.findings.main_conclusions",
+            "$.findings.exceptions"
+          ],
+          "details": "Key deltas with material flags, main conclusions, and exceptions are reported.",
+          "required_action": ""
+        },
+        {
+          "criterion_id": "T3-PROMPT-RETURN",
+          "source": "task prompt",
+          "requirement": "Return a JSON object with responsibility_id, task_id, status, findings, evidence, evidence_artifacts, checks, execution, artifacts, limitations, errors.",
+          "status": "present",
+          "evidence_refs": [
+            "$.responsibility_id",
+            "$.task_id",
+            "$.status",
+            "$.findings",
+            "$.evidence",
+            "$.evidence_artifacts",
+            "$.checks",
+            "$.execution",
+            "$.artifacts",
+            "$.limitations",
+            "$.errors"
+          ],
+          "details": "All required top-level fields are present.",
+          "required_action": ""
+        },
+        {
+          "criterion_id": "T3-PROMPT-NO-TESTS",
+          "source": "task prompt / common_rules",
+          "requirement": "Do not create unit tests or test directories; verify through execution results and generated artifacts.",
+          "status": "ambiguous",
+          "evidence_refs": [
+            "$.changed_files"
+          ],
+          "details": "changed_files lists 'verify_t3.py', which is not an owned file and suggests a verification/test script may have been created. The result does not explain what this file is or whether it is a test.",
+          "required_action": "Remove 'verify_t3.py' from changed_files if it is not part of the deliverable, or explain its purpose and confirm it is not a unit test/test directory."
+        },
+        {
+          "criterion_id": "T3-PROMPT-PIPELINE",
+          "source": "task prompt",
+          "requirement": "Update pipeline.py to accept --run-id, --responsibility-id, --task-id, dispatch to run_leakage_audit for T3, and preserve behavior for other task IDs.",
+          "status": "present",
+          "evidence_refs": [
+            "$.execution.files_modified",
+            "$.checks[0]"
+          ],
+          "details": "Reports pipeline.py modified and a successful T3 pipeline invocation with exit code 0. This is a self-reported check, not independently verified.",
+          "required_action": ""
+        },
+        {
+          "criterion_id": "T3-PROMPT-OWNED-FUNCTIONS",
+          "source": "task contract task_ownership.T3",
+          "requirement": "Implement audit_target_leakage_features, reevaluate_without_leaky_features, compare_random_vs_grouped_splits, summarize_leakage_sensitivity, run_leakage_audit in leakage_audit.py.",
+          "status": "present",
+          "evidence_refs": [
+            "$.execution.functions_added",
+            "$.execution.files_created"
+          ],
+          "details": "All five owned functions are reported as added in leakage_audit.py.",
+          "required_action": ""
+        },
+        {
+          "criterion_id": "T3-PROMPT-REUSE",
+          "source": "task prompt / common_rules",
+          "requirement": "Reuse shared modules and R7 artifacts; do not refit models outside the evaluation protocol.",
+          "status": "present",
+          "evidence_refs": [
+            "$.execution.functions_reused",
+            "$.limitations"
+          ],
+          "details": "Reports reuse of data_loader, evaluation_metrics, validation_protocol functions and refitting only within CV folds using R7 hyperparameters.",
+          "required_action": ""
+        },
+        {
+          "criterion_id": "T3-GLOBAL-EVIDENCE-DIR",
+          "source": "global_acceptance_criteria",
+          "requirement": "All evidence artifacts are written under output/runs/spotify_plan_01/evidence/R8_<task_id>/ and match declared formats and required columns.",
+          "status": "present",
+          "evidence_refs": [
+            "$.evidence_artifacts",
+            "$.artifacts"
+          ],
+          "details": "All three artifacts are reported under output/runs/spotify_plan_01/evidence/R8_T3/ with declared formats and required columns; deterministic evidence validation reports valid=true.",
+          "required_action": ""
+        },
+        {
+          "criterion_id": "T3-GLOBAL-RAW-DATA",
+          "source": "global_acceptance_criteria",
+          "requirement": "No raw data files under data/raw/ are modified.",
+          "status": "present",
+          "evidence_refs": [
+            "$.execution.files_modified",
+            "$.artifacts"
+          ],
+          "details": "No data/raw/ paths appear in files_modified or artifacts.",
+          "required_action": ""
+        },
+        {
+          "criterion_id": "T3-GLOBAL-TASK-SCOPED",
+          "source": "global_acceptance_criteria",
+          "requirement": "A task-scoped run produces only that task's finding and evidence artifacts and does not fail due to missing findings from other tasks.",
+          "status": "present",
+          "evidence_refs": [
+            "$.checks[0]",
+            "$.artifacts"
+          ],
+          "details": "Reports a successful T3-scoped pipeline run producing only R8_T3 artifacts.",
+          "required_action": ""
+        },
+        {
+          "criterion_id": "T3-DATA-OUTPUTS",
+          "source": "task contract data_outputs",
+          "requirement": "If the contract's data_outputs has entries for the current task, require each to be reported in processed_datasets.",
+          "status": "not_applicable",
+          "evidence_refs": [],
+          "details": "The contract's data_outputs is empty, so no processed_datasets reporting is required.",
+          "required_action": ""
+        }
+      ],
+      "missing_items": [
+        "findings.feature_audit does not list all 47 audited features; only the 7 high-risk platform metrics are listed, with the remaining 40 referenced only via the evidence CSV.",
+        "changed_files includes 'verify_t3.py', which is not an owned deliverable and may violate the no-tests rule; its purpose is unexplained."
+      ],
+      "deferred_global_requirements": [
+        "All four task findings (R8_T1.json, R8_T2.json, R8_T3.json, R8_T4.json) exist after a full responsibility run — deferred until all tasks complete.",
+        "Full responsibility run does not fail due to missing findings from other tasks — deferred until all tasks complete."
+      ],
+      "repair_instructions": [
+        "Update findings.feature_audit (or add an equivalent findings field) to include all 47 audited features with feature, leakage_risk, and rationale, so the finding JSON itself lists each audited feature as required by the task prompt and acceptance criterion T3-AC1. Alternatively, if the intent is to keep the finding compact, explicitly state in the finding JSON that the complete per-feature listing is in R8_T3_E01 and provide a compact classification summary covering all 47 features (e.g., counts by risk level and the full list of feature names with risk levels).",
+        "Remove 'verify_t3.py' from changed_files if it is not a deliverable, or explain its purpose and confirm it is not a unit test or test directory, to resolve the ambiguity regarding the no-tests rule."
+      ],
+      "review_errors": [],
+      "independent_code_verification": false,
+      "independent_numeric_verification": false
+    }
+  ],
+  "repair_attempts": 5,
+  "review_generation_error": false,
+  "orchestration_error": "",
+  "evidence_validation": {
+    "responsibility_id": "R8",
+    "task_id": "T3",
+    "run_id": "spotify_plan_01",
+    "evidence_dir": "output/runs/spotify_plan_01/evidence/R8_T3",
+    "declared_artifact_count": 3,
+    "referenced_artifact_count": 3,
+    "issues": [],
+    "required_issues": [],
+    "valid": true,
+    "required_valid": true
+  },
+  "evidence_validation_artifact": "output/runs/spotify_plan_01/reviews/R8_T3_evidence_validation.json",
+  "independent_code_verification": false,
+  "independent_numeric_verification": false,
+  "independent_evidence_verification": false
+}

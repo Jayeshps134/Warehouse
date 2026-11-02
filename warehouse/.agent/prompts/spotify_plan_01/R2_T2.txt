@@ -1,0 +1,40 @@
+Implement task T2 of responsibility R2 (descriptive_distribution_analysis) in the warehouse workspace. Run ID is spotify_plan_01. Do not implement or answer any other task (T1, T3, T4).
+
+ANALYTICAL OBJECTIVE
+Answer: "What release-timing and artist-participation patterns are present in the song sample?" Produce descriptive summaries of released_year, released_month, released_day, and artist_count (counts, missingness, central tendency, spread, range). Describe concentration across release periods and collaboration levels. Identify the most frequently occurring artists and the distribution of songs per artist. Compare artist-count groups by release timing where sample sizes permit, explicitly flagging groups with insufficient sample size. Highlight notable concentration or sparse periods. Do NOT perform inferential tests, model fitting, or causal claims. Treat the profile_evidence as values to verify against the actual data, not as values to reproduce regardless of results (e.g., released_year range 1930-2023, mean 2018.24, median 2022; artist_count mean 1.56, median 1, max 8; artist(s)_name 645 unique with Taylor Swift 34, The Weeknd 22, Bad Bunny 19, SZA 19). Report any discrepancies rather than forcing results to match.
+
+FILES AND OWNERSHIP
+- Create the new file src/responsibilities/descriptive_distribution_analysis/release_artist_summary.py (it does not exist in the snapshot; create it directly with write_file, which creates parent directories).
+- Implement exactly these owned functions in that file: summarize_release_timing, summarize_artist_count, compute_artist_song_frequency, compare_artist_count_by_release_timing, run_release_artist_summary.
+- Reuse the existing loader src/responsibilities/descriptive_distribution_analysis/data_loader.py (functions load_raw_songs, coerce_numeric_with_tracking, coerce_string_numeric_fields) rather than re-implementing file reading. Read that file first to confirm its exact signatures before calling it.
+- The responsibility pipeline src/responsibilities/descriptive_distribution_analysis/pipeline.py already exists (build_parser, main). Read it first, then extend it minimally so that running with --task-id T2 dispatches to run_release_artist_summary and writes the T2 finding. Preserve existing behavior for other task IDs and for full-responsibility runs. Do not modify distribution_summary.py or other tasks' modules.
+- Input dataset: data/raw/spotify-songs-2023.csv (read-only; never modify, overwrite, rename, or delete anything under data/raw/).
+- Do not create unit-test files or test directories. Do not add third-party dependencies beyond what is already available. Use workspace-relative paths only; no absolute paths or '..'.
+
+IMPLEMENTATION STEPS
+1. Read src/responsibilities/descriptive_distribution_analysis/data_loader.py and pipeline.py to learn the loader API and dispatch pattern.
+2. In release_artist_summary.py, load the raw songs via the existing loader. Identify the actual column names for released_year, released_month, released_day, artist_count, and artist(s)_name (verify against the real header; the artist column name contains parentheses).
+3. summarize_release_timing: for released_year, released_month, released_day compute count, missing, min, q1, median, q3, mean, max, std (numeric coercion of these fields only if needed, documented as exploratory). Also produce frequency counts per year and per month to characterize concentration and sparse periods.
+4. summarize_artist_count: same distribution statistics for artist_count, plus frequency counts per distinct artist_count value.
+5. compute_artist_song_frequency: split artist(s)_name on the dataset's actual multi-artist delimiter (inspect a few values to determine it, e.g. comma), count songs per artist, and return the full sorted frequency table plus the distribution of songs-per-artist (e.g. how many artists have 1 song, 2 songs, etc.) and the top artists with counts.
+6. compare_artist_count_by_release_timing: group by artist_count and by release period (year and month), compute n, median_release_year, mean_release_year per group; flag any group with small n (state the threshold used, e.g. n < 5) as insufficient sample size.
+7. run_release_artist_summary: orchestrate the above, assemble a compact findings dict, write the primary finding JSON to output/runs/spotify_plan_01/findings/R2_T2.json, and write the four required evidence artifacts (below). Return the findings/evidence structure.
+8. Extend pipeline.py so --task-id T2 calls run_release_artist_summary; keep --run-id, --responsibility-id, --task-id arguments working and write findings to output/runs/<run_id>/findings/<responsibility_id>_<task_id>.json.
+
+EVIDENCE ARTIFACTS (all mandatory; generate from actual execution; do not fabricate; do not truncate; deterministic ordering; preserve required column names)
+- R2_T2_E01 -> output/runs/spotify_plan_01/evidence/R2_T2/release_timing_distribution_table.csv (csv). Full distribution summary for released_year, released_month, released_day, artist_count. Required columns: field, count, missing, min, q1, median, q3, mean, max, std. Supports release-timing and artist-count conclusions.
+- R2_T2_E02 -> output/runs/spotify_plan_01/evidence/R2_T2/artist_song_frequency.csv (csv). Complete artist-level song frequency table for all artists in artist(s)_name, sorted by song count descending. Required columns: artist, song_count. Supports artist concentration conclusions.
+- R2_T2_E03 -> output/runs/spotify_plan_01/evidence/R2_T2/artist_count_by_release_timing.csv (csv). Descriptive comparison of artist-count groups by release timing (year and month) with group sample sizes. Required columns: artist_count, release_period, n, median_release_year, mean_release_year. Supports artist-count-by-release-timing comparisons.
+- R2_T2_E04 -> output/runs/spotify_plan_01/evidence/R2_T2/release_year_distribution.png (png). Histogram or bar chart of released_year across the full 1930-2023 range showing concentration in recent years. Supports temporal concentration conclusions.
+If any required artifact cannot be generated, record the failure in errors and limitations, do not claim the file exists, and set status accordingly.
+
+PRIMARY FINDING JSON (output/runs/spotify_plan_01/findings/R2_T2.json)
+Keep compact but retain: distributions of the four fields with counts/missingness/central tendency/spread/range; top artists with song counts; songs-per-artist distribution summary; artist-count-by-release-timing comparisons with sample sizes and flagged insufficient groups; notable concentration/sparse periods; missing-value totals; validation/check outcomes; limitations; evidence artifact references. Do not overwrite other tasks' findings or prior runs.
+
+VALIDATION
+- Run the actual pipeline: python -m src.responsibilities.descriptive_distribution_analysis.pipeline --run-id spotify_plan_01 --responsibility-id R2 --task-id T2 (or the equivalent invocation matching the existing pipeline's entry point). Inspect the real exit status.
+- Confirm output/runs/spotify_plan_01/findings/R2_T2.json exists and is valid JSON with the required fields.
+- Confirm all four evidence artifacts exist at the exact paths above and are non-empty, with the required columns present.
+- Do not claim any check passed unless it actually ran and passed. Report real results honestly.
+
+RETURN a JSON object with at least: responsibility_id ("R2"), task_id ("T2"), status (completed|partial|blocked|failed), findings (object with actual calculated/observed results), evidence (array of source columns, counts, calculations, output references), evidence_artifacts (array of references to the four evidence files), checks (array of {name, passed, details}), execution (object with exit_code, files_created, files_modified, functions_added, functions_reused), artifacts (array of warehouse-relative paths), limitations (array), errors (array).

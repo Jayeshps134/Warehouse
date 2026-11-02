@@ -1,0 +1,841 @@
+{
+  "responsibility_id": "R1",
+  "task_id": "T3",
+  "status": "completed",
+  "row_count": 953,
+  "column_count": 24,
+  "missing_marker_rule": "A value is missing if None, NaN, or an empty/whitespace-only string (reusing _is_missing from the T2 module).",
+  "per_field_missingness": [
+    {
+      "column": "track_name",
+      "missing_count": 0,
+      "missing_pct": 0.0,
+      "zero_count": 0,
+      "non_null_count": 953
+    },
+    {
+      "column": "artist(s)_name",
+      "missing_count": 0,
+      "missing_pct": 0.0,
+      "zero_count": 0,
+      "non_null_count": 953
+    },
+    {
+      "column": "artist_count",
+      "missing_count": 0,
+      "missing_pct": 0.0,
+      "zero_count": 0,
+      "non_null_count": 953
+    },
+    {
+      "column": "released_year",
+      "missing_count": 0,
+      "missing_pct": 0.0,
+      "zero_count": 0,
+      "non_null_count": 953
+    },
+    {
+      "column": "released_month",
+      "missing_count": 0,
+      "missing_pct": 0.0,
+      "zero_count": 0,
+      "non_null_count": 953
+    },
+    {
+      "column": "released_day",
+      "missing_count": 0,
+      "missing_pct": 0.0,
+      "zero_count": 0,
+      "non_null_count": 953
+    },
+    {
+      "column": "in_spotify_playlists",
+      "missing_count": 0,
+      "missing_pct": 0.0,
+      "zero_count": 0,
+      "non_null_count": 953
+    },
+    {
+      "column": "in_spotify_charts",
+      "missing_count": 0,
+      "missing_pct": 0.0,
+      "zero_count": 405,
+      "non_null_count": 953
+    },
+    {
+      "column": "streams",
+      "missing_count": 0,
+      "missing_pct": 0.0,
+      "zero_count": 0,
+      "non_null_count": 953
+    },
+    {
+      "column": "in_apple_playlists",
+      "missing_count": 0,
+      "missing_pct": 0.0,
+      "zero_count": 23,
+      "non_null_count": 953
+    },
+    {
+      "column": "in_apple_charts",
+      "missing_count": 0,
+      "missing_pct": 0.0,
+      "zero_count": 100,
+      "non_null_count": 953
+    },
+    {
+      "column": "in_deezer_playlists",
+      "missing_count": 0,
+      "missing_pct": 0.0,
+      "zero_count": 24,
+      "non_null_count": 953
+    },
+    {
+      "column": "in_deezer_charts",
+      "missing_count": 0,
+      "missing_pct": 0.0,
+      "zero_count": 558,
+      "non_null_count": 953
+    },
+    {
+      "column": "in_shazam_charts",
+      "missing_count": 50,
+      "missing_pct": 5.25,
+      "zero_count": 344,
+      "non_null_count": 903
+    },
+    {
+      "column": "bpm",
+      "missing_count": 0,
+      "missing_pct": 0.0,
+      "zero_count": 0,
+      "non_null_count": 953
+    },
+    {
+      "column": "key",
+      "missing_count": 95,
+      "missing_pct": 9.97,
+      "zero_count": 0,
+      "non_null_count": 858
+    },
+    {
+      "column": "mode",
+      "missing_count": 0,
+      "missing_pct": 0.0,
+      "zero_count": 0,
+      "non_null_count": 953
+    },
+    {
+      "column": "danceability_%",
+      "missing_count": 0,
+      "missing_pct": 0.0,
+      "zero_count": 0,
+      "non_null_count": 953
+    },
+    {
+      "column": "valence_%",
+      "missing_count": 0,
+      "missing_pct": 0.0,
+      "zero_count": 0,
+      "non_null_count": 953
+    },
+    {
+      "column": "energy_%",
+      "missing_count": 0,
+      "missing_pct": 0.0,
+      "zero_count": 0,
+      "non_null_count": 953
+    },
+    {
+      "column": "acousticness_%",
+      "missing_count": 0,
+      "missing_pct": 0.0,
+      "zero_count": 60,
+      "non_null_count": 953
+    },
+    {
+      "column": "instrumentalness_%",
+      "missing_count": 0,
+      "missing_pct": 0.0,
+      "zero_count": 866,
+      "non_null_count": 953
+    },
+    {
+      "column": "liveness_%",
+      "missing_count": 0,
+      "missing_pct": 0.0,
+      "zero_count": 0,
+      "non_null_count": 953
+    },
+    {
+      "column": "speechiness_%",
+      "missing_count": 0,
+      "missing_pct": 0.0,
+      "zero_count": 0,
+      "non_null_count": 953
+    }
+  ],
+  "profile_claim_verification": {
+    "key": {
+      "claimed_missing_count": 95,
+      "claimed_missing_pct": 9.97,
+      "observed_missing_count": 95,
+      "observed_missing_pct": 9.97,
+      "confirmed": true
+    },
+    "in_shazam_charts": {
+      "claimed_missing_count": 50,
+      "claimed_missing_pct": 5.25,
+      "observed_missing_count": 50,
+      "observed_missing_pct": 5.25,
+      "confirmed": true
+    },
+    "other_columns_with_missing": []
+  },
+  "co_missingness": {
+    "fields": [
+      "key",
+      "in_shazam_charts"
+    ],
+    "row_count": 953,
+    "missing_both": 9,
+    "missing_only_key": 86,
+    "missing_only_in_shazam_charts": 41,
+    "missing_neither": 817,
+    "per_field_missing": {
+      "key": 95,
+      "in_shazam_charts": 50
+    }
+  },
+  "zero_vs_missing": {
+    "zero_counts": {
+      "in_spotify_playlists": 0,
+      "in_spotify_charts": 405,
+      "in_apple_playlists": 23,
+      "in_apple_charts": 100,
+      "in_deezer_playlists": 24,
+      "in_deezer_charts": 558,
+      "in_shazam_charts": 344
+    },
+    "missing_counts": {
+      "in_spotify_playlists": 0,
+      "in_spotify_charts": 0,
+      "in_apple_playlists": 0,
+      "in_apple_charts": 0,
+      "in_deezer_playlists": 0,
+      "in_deezer_charts": 0,
+      "in_shazam_charts": 50
+    },
+    "interpretation": "Platform chart/playlist metrics (in_spotify_charts, in_apple_playlists, in_apple_charts, in_deezer_charts, in_spotify_playlists, in_deezer_playlists, in_shazam_charts) are documented as counts of appearances on the respective platform. A value of 0 is a genuine observed count meaning the track had no presence on that platform, which is distinct from a missing value (NaN/blank) that indicates the count is unavailable/unknown. Zeros should therefore be treated as 'no presence' rather than 'unavailable', but because a track absent from a platform's catalog could also be recorded as 0, zeros are ambiguous for cross-platform presence comparisons and should not be conflated with missing."
+  },
+  "coverage": {
+    "release_year_coverage": [
+      {
+        "released_year": 1930,
+        "row_count": 1,
+        "key_missing_count": 0,
+        "in_shazam_charts_missing_count": 0,
+        "platform_metric_zero_count": 4
+      },
+      {
+        "released_year": 1942,
+        "row_count": 1,
+        "key_missing_count": 0,
+        "in_shazam_charts_missing_count": 0,
+        "platform_metric_zero_count": 3
+      },
+      {
+        "released_year": 1946,
+        "row_count": 1,
+        "key_missing_count": 0,
+        "in_shazam_charts_missing_count": 0,
+        "platform_metric_zero_count": 3
+      },
+      {
+        "released_year": 1950,
+        "row_count": 1,
+        "key_missing_count": 0,
+        "in_shazam_charts_missing_count": 0,
+        "platform_metric_zero_count": 3
+      },
+      {
+        "released_year": 1952,
+        "row_count": 1,
+        "key_missing_count": 1,
+        "in_shazam_charts_missing_count": 0,
+        "platform_metric_zero_count": 3
+      },
+      {
+        "released_year": 1957,
+        "row_count": 2,
+        "key_missing_count": 0,
+        "in_shazam_charts_missing_count": 1,
+        "platform_metric_zero_count": 5
+      },
+      {
+        "released_year": 1958,
+        "row_count": 3,
+        "key_missing_count": 0,
+        "in_shazam_charts_missing_count": 1,
+        "platform_metric_zero_count": 7
+      },
+      {
+        "released_year": 1959,
+        "row_count": 2,
+        "key_missing_count": 0,
+        "in_shazam_charts_missing_count": 0,
+        "platform_metric_zero_count": 6
+      },
+      {
+        "released_year": 1963,
+        "row_count": 3,
+        "key_missing_count": 0,
+        "in_shazam_charts_missing_count": 0,
+        "platform_metric_zero_count": 8
+      },
+      {
+        "released_year": 1968,
+        "row_count": 1,
+        "key_missing_count": 1,
+        "in_shazam_charts_missing_count": 0,
+        "platform_metric_zero_count": 1
+      },
+      {
+        "released_year": 1970,
+        "row_count": 2,
+        "key_missing_count": 0,
+        "in_shazam_charts_missing_count": 0,
+        "platform_metric_zero_count": 7
+      },
+      {
+        "released_year": 1971,
+        "row_count": 1,
+        "key_missing_count": 0,
+        "in_shazam_charts_missing_count": 0,
+        "platform_metric_zero_count": 3
+      },
+      {
+        "released_year": 1973,
+        "row_count": 1,
+        "key_missing_count": 0,
+        "in_shazam_charts_missing_count": 0,
+        "platform_metric_zero_count": 5
+      },
+      {
+        "released_year": 1975,
+        "row_count": 2,
+        "key_missing_count": 1,
+        "in_shazam_charts_missing_count": 0,
+        "platform_metric_zero_count": 1
+      },
+      {
+        "released_year": 1979,
+        "row_count": 1,
+        "key_missing_count": 0,
+        "in_shazam_charts_missing_count": 0,
+        "platform_metric_zero_count": 4
+      },
+      {
+        "released_year": 1982,
+        "row_count": 2,
+        "key_missing_count": 0,
+        "in_shazam_charts_missing_count": 0,
+        "platform_metric_zero_count": 5
+      },
+      {
+        "released_year": 1983,
+        "row_count": 1,
+        "key_missing_count": 0,
+        "in_shazam_charts_missing_count": 0,
+        "platform_metric_zero_count": 1
+      },
+      {
+        "released_year": 1984,
+        "row_count": 4,
+        "key_missing_count": 1,
+        "in_shazam_charts_missing_count": 1,
+        "platform_metric_zero_count": 10
+      },
+      {
+        "released_year": 1985,
+        "row_count": 2,
+        "key_missing_count": 0,
+        "in_shazam_charts_missing_count": 0,
+        "platform_metric_zero_count": 3
+      },
+      {
+        "released_year": 1986,
+        "row_count": 2,
+        "key_missing_count": 0,
+        "in_shazam_charts_missing_count": 0,
+        "platform_metric_zero_count": 6
+      },
+      {
+        "released_year": 1987,
+        "row_count": 1,
+        "key_missing_count": 0,
+        "in_shazam_charts_missing_count": 0,
+        "platform_metric_zero_count": 0
+      },
+      {
+        "released_year": 1991,
+        "row_count": 2,
+        "key_missing_count": 0,
+        "in_shazam_charts_missing_count": 0,
+        "platform_metric_zero_count": 2
+      },
+      {
+        "released_year": 1992,
+        "row_count": 1,
+        "key_missing_count": 0,
+        "in_shazam_charts_missing_count": 0,
+        "platform_metric_zero_count": 0
+      },
+      {
+        "released_year": 1994,
+        "row_count": 1,
+        "key_missing_count": 0,
+        "in_shazam_charts_missing_count": 1,
+        "platform_metric_zero_count": 2
+      },
+      {
+        "released_year": 1995,
+        "row_count": 2,
+        "key_missing_count": 0,
+        "in_shazam_charts_missing_count": 1,
+        "platform_metric_zero_count": 5
+      },
+      {
+        "released_year": 1996,
+        "row_count": 1,
+        "key_missing_count": 0,
+        "in_shazam_charts_missing_count": 0,
+        "platform_metric_zero_count": 3
+      },
+      {
+        "released_year": 1997,
+        "row_count": 1,
+        "key_missing_count": 0,
+        "in_shazam_charts_missing_count": 0,
+        "platform_metric_zero_count": 4
+      },
+      {
+        "released_year": 1998,
+        "row_count": 1,
+        "key_missing_count": 0,
+        "in_shazam_charts_missing_count": 0,
+        "platform_metric_zero_count": 2
+      },
+      {
+        "released_year": 1999,
+        "row_count": 5,
+        "key_missing_count": 0,
+        "in_shazam_charts_missing_count": 0,
+        "platform_metric_zero_count": 9
+      },
+      {
+        "released_year": 2000,
+        "row_count": 4,
+        "key_missing_count": 1,
+        "in_shazam_charts_missing_count": 0,
+        "platform_metric_zero_count": 8
+      },
+      {
+        "released_year": 2002,
+        "row_count": 6,
+        "key_missing_count": 0,
+        "in_shazam_charts_missing_count": 0,
+        "platform_metric_zero_count": 6
+      },
+      {
+        "released_year": 2003,
+        "row_count": 2,
+        "key_missing_count": 0,
+        "in_shazam_charts_missing_count": 0,
+        "platform_metric_zero_count": 3
+      },
+      {
+        "released_year": 2004,
+        "row_count": 4,
+        "key_missing_count": 1,
+        "in_shazam_charts_missing_count": 0,
+        "platform_metric_zero_count": 4
+      },
+      {
+        "released_year": 2005,
+        "row_count": 1,
+        "key_missing_count": 0,
+        "in_shazam_charts_missing_count": 0,
+        "platform_metric_zero_count": 3
+      },
+      {
+        "released_year": 2007,
+        "row_count": 1,
+        "key_missing_count": 1,
+        "in_shazam_charts_missing_count": 0,
+        "platform_metric_zero_count": 0
+      },
+      {
+        "released_year": 2008,
+        "row_count": 2,
+        "key_missing_count": 0,
+        "in_shazam_charts_missing_count": 0,
+        "platform_metric_zero_count": 3
+      },
+      {
+        "released_year": 2010,
+        "row_count": 7,
+        "key_missing_count": 1,
+        "in_shazam_charts_missing_count": 0,
+        "platform_metric_zero_count": 9
+      },
+      {
+        "released_year": 2011,
+        "row_count": 10,
+        "key_missing_count": 1,
+        "in_shazam_charts_missing_count": 1,
+        "platform_metric_zero_count": 14
+      },
+      {
+        "released_year": 2012,
+        "row_count": 10,
+        "key_missing_count": 1,
+        "in_shazam_charts_missing_count": 3,
+        "platform_metric_zero_count": 12
+      },
+      {
+        "released_year": 2013,
+        "row_count": 13,
+        "key_missing_count": 2,
+        "in_shazam_charts_missing_count": 1,
+        "platform_metric_zero_count": 19
+      },
+      {
+        "released_year": 2014,
+        "row_count": 13,
+        "key_missing_count": 0,
+        "in_shazam_charts_missing_count": 1,
+        "platform_metric_zero_count": 12
+      },
+      {
+        "released_year": 2015,
+        "row_count": 11,
+        "key_missing_count": 2,
+        "in_shazam_charts_missing_count": 1,
+        "platform_metric_zero_count": 11
+      },
+      {
+        "released_year": 2016,
+        "row_count": 18,
+        "key_missing_count": 0,
+        "in_shazam_charts_missing_count": 1,
+        "platform_metric_zero_count": 25
+      },
+      {
+        "released_year": 2017,
+        "row_count": 23,
+        "key_missing_count": 2,
+        "in_shazam_charts_missing_count": 2,
+        "platform_metric_zero_count": 32
+      },
+      {
+        "released_year": 2018,
+        "row_count": 10,
+        "key_missing_count": 0,
+        "in_shazam_charts_missing_count": 1,
+        "platform_metric_zero_count": 13
+      },
+      {
+        "released_year": 2019,
+        "row_count": 36,
+        "key_missing_count": 3,
+        "in_shazam_charts_missing_count": 7,
+        "platform_metric_zero_count": 43
+      },
+      {
+        "released_year": 2020,
+        "row_count": 37,
+        "key_missing_count": 8,
+        "in_shazam_charts_missing_count": 7,
+        "platform_metric_zero_count": 43
+      },
+      {
+        "released_year": 2021,
+        "row_count": 119,
+        "key_missing_count": 12,
+        "in_shazam_charts_missing_count": 16,
+        "platform_metric_zero_count": 201
+      },
+      {
+        "released_year": 2022,
+        "row_count": 402,
+        "key_missing_count": 40,
+        "in_shazam_charts_missing_count": 4,
+        "platform_metric_zero_count": 737
+      },
+      {
+        "released_year": 2023,
+        "row_count": 175,
+        "key_missing_count": 16,
+        "in_shazam_charts_missing_count": 0,
+        "platform_metric_zero_count": 141
+      }
+    ],
+    "platform_coverage": {
+      "in_spotify_playlists": {
+        "non_null_count": 953,
+        "zero_count": 0,
+        "nonzero_count": 953
+      },
+      "in_spotify_charts": {
+        "non_null_count": 953,
+        "zero_count": 405,
+        "nonzero_count": 548
+      },
+      "in_apple_playlists": {
+        "non_null_count": 953,
+        "zero_count": 23,
+        "nonzero_count": 930
+      },
+      "in_apple_charts": {
+        "non_null_count": 953,
+        "zero_count": 100,
+        "nonzero_count": 853
+      },
+      "in_deezer_playlists": {
+        "non_null_count": 953,
+        "zero_count": 24,
+        "nonzero_count": 929
+      },
+      "in_deezer_charts": {
+        "non_null_count": 953,
+        "zero_count": 558,
+        "nonzero_count": 395
+      },
+      "in_shazam_charts": {
+        "non_null_count": 903,
+        "zero_count": 344,
+        "nonzero_count": 559
+      }
+    },
+    "artist_field": "artist(s)_name",
+    "top_artists": [
+      {
+        "artist": "Taylor Swift",
+        "record_count": 34,
+        "key_missing_count": 5,
+        "in_shazam_charts_missing_count": 0
+      },
+      {
+        "artist": "The Weeknd",
+        "record_count": 22,
+        "key_missing_count": 5,
+        "in_shazam_charts_missing_count": 3
+      },
+      {
+        "artist": "Bad Bunny",
+        "record_count": 19,
+        "key_missing_count": 3,
+        "in_shazam_charts_missing_count": 0
+      },
+      {
+        "artist": "SZA",
+        "record_count": 19,
+        "key_missing_count": 2,
+        "in_shazam_charts_missing_count": 0
+      },
+      {
+        "artist": "Harry Styles",
+        "record_count": 17,
+        "key_missing_count": 4,
+        "in_shazam_charts_missing_count": 2
+      },
+      {
+        "artist": "Kendrick Lamar",
+        "record_count": 12,
+        "key_missing_count": 0,
+        "in_shazam_charts_missing_count": 0
+      },
+      {
+        "artist": "Morgan Wallen",
+        "record_count": 11,
+        "key_missing_count": 2,
+        "in_shazam_charts_missing_count": 0
+      },
+      {
+        "artist": "Ed Sheeran",
+        "record_count": 9,
+        "key_missing_count": 0,
+        "in_shazam_charts_missing_count": 2
+      },
+      {
+        "artist": "BTS",
+        "record_count": 8,
+        "key_missing_count": 0,
+        "in_shazam_charts_missing_count": 1
+      },
+      {
+        "artist": "Feid",
+        "record_count": 8,
+        "key_missing_count": 0,
+        "in_shazam_charts_missing_count": 0
+      }
+    ],
+    "audio_feature_coverage": {
+      "danceability_%": {
+        "non_null_count": 953,
+        "missing_count": 0,
+        "coverage_pct": 100.0
+      },
+      "valence_%": {
+        "non_null_count": 953,
+        "missing_count": 0,
+        "coverage_pct": 100.0
+      },
+      "energy_%": {
+        "non_null_count": 953,
+        "missing_count": 0,
+        "coverage_pct": 100.0
+      },
+      "acousticness_%": {
+        "non_null_count": 953,
+        "missing_count": 0,
+        "coverage_pct": 100.0
+      },
+      "instrumentalness_%": {
+        "non_null_count": 953,
+        "missing_count": 0,
+        "coverage_pct": 100.0
+      },
+      "liveness_%": {
+        "non_null_count": 953,
+        "missing_count": 0,
+        "coverage_pct": 100.0
+      },
+      "speechiness_%": {
+        "non_null_count": 953,
+        "missing_count": 0,
+        "coverage_pct": 100.0
+      },
+      "bpm": {
+        "non_null_count": 953,
+        "missing_count": 0,
+        "coverage_pct": 100.0
+      },
+      "key": {
+        "non_null_count": 858,
+        "missing_count": 95,
+        "coverage_pct": 90.03
+      },
+      "mode": {
+        "non_null_count": 953,
+        "missing_count": 0,
+        "coverage_pct": 100.0
+      }
+    }
+  },
+  "fields_with_incomplete_coverage": [
+    {
+      "field": "in_shazam_charts",
+      "missing_count": 50,
+      "missing_pct": 5.25,
+      "implication": "Missing values reduce usable sample size for subgroup and cross-platform comparisons involving this field."
+    },
+    {
+      "field": "key",
+      "missing_count": 95,
+      "missing_pct": 9.97,
+      "implication": "Missing values reduce usable sample size for subgroup and cross-platform comparisons involving this field."
+    }
+  ],
+  "downstream_implications": "key and in_shazam_charts have incomplete coverage; subgroup analyses involving these fields (e.g. by musical key or Shazam presence) will have reduced sample sizes and potential selection bias. Platform metrics contain zeros that mean 'no presence' rather than 'unavailable', so cross-platform comparisons must treat zeros and missing distinctly.",
+  "evidence_artifacts": [
+    {
+      "artifact_id": "R1_T3_E01",
+      "path": "output/runs/spotify_plan_01/evidence/R1_T3/per_field_missingness.csv",
+      "format": "csv",
+      "description": "Complete per-field missingness table for all 24 columns including zero counts for platform metrics.",
+      "columns": [
+        "column",
+        "missing_count",
+        "missing_pct",
+        "zero_count",
+        "non_null_count"
+      ],
+      "record_count": 24,
+      "purpose": "Supports completeness and zero-vs-missing conclusions."
+    },
+    {
+      "artifact_id": "R1_T3_E02",
+      "path": "output/runs/spotify_plan_01/evidence/R1_T3/coverage_by_release_year.csv",
+      "format": "csv",
+      "description": "Complete coverage table by release year for key fields, platform metrics, and audio features.",
+      "columns": [
+        "released_year",
+        "row_count",
+        "key_missing_count",
+        "in_shazam_charts_missing_count",
+        "platform_metric_zero_count"
+      ],
+      "record_count": 50,
+      "purpose": "Supports coverage-across-release-periods conclusions."
+    }
+  ],
+  "checks": [
+    {
+      "name": "all_24_columns_profiled",
+      "passed": true,
+      "details": "Profiled 24 columns."
+    },
+    {
+      "name": "key_missingness_claim",
+      "passed": true,
+      "details": "Observed key missing_count=95, missing_pct=9.97."
+    },
+    {
+      "name": "in_shazam_charts_missingness_claim",
+      "passed": true,
+      "details": "Observed in_shazam_charts missing_count=50, missing_pct=5.25."
+    },
+    {
+      "name": "co_missingness_breakdown_present",
+      "passed": true,
+      "details": "Co-missingness breakdown sums to 953 rows."
+    },
+    {
+      "name": "evidence_e01_written",
+      "passed": true,
+      "details": "output/runs/spotify_plan_01/evidence/R1_T3/per_field_missingness.csv"
+    },
+    {
+      "name": "evidence_e02_written",
+      "passed": true,
+      "details": "output/runs/spotify_plan_01/evidence/R1_T3/coverage_by_release_year.csv"
+    }
+  ],
+  "execution": {
+    "exit_code": 0,
+    "files_created": [
+      "output/runs/spotify_plan_01/evidence/R1_T3/per_field_missingness.csv",
+      "output/runs/spotify_plan_01/evidence/R1_T3/coverage_by_release_year.csv"
+    ],
+    "files_modified": [],
+    "functions_added": [
+      "quantify_missingness",
+      "analyze_co_missingness",
+      "distinguish_zero_vs_missing",
+      "assess_coverage_by_group",
+      "run_missingness_coverage"
+    ],
+    "functions_reused": [
+      "load_spotify_songs",
+      "_is_missing"
+    ]
+  },
+  "artifacts": [
+    "output/runs/spotify_plan_01/evidence/R1_T3/per_field_missingness.csv",
+    "output/runs/spotify_plan_01/evidence/R1_T3/coverage_by_release_year.csv"
+  ],
+  "limitations": [],
+  "errors": []
+}

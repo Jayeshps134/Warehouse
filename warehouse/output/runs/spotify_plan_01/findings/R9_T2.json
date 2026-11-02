@@ -1,0 +1,1361 @@
+{
+  "responsibility_id": "R9",
+  "task_id": "T2",
+  "run_id": "spotify_plan_01",
+  "status": "completed",
+  "narrative": "# Association Narrative (R9 T2)\n\nThis narrative summarizes observational associations among audio features, platform playlist/chart indicators, and streams/popularity measures. Every statement is phrased as an association only. Robustness labels: robust, weak_or_noisy, inconclusive.\n\n## Audio features and popularity/outcome measures\n\n- bpm is associated with streams in a positive direction (an inconclusive association; Spearman rho = 0.004). [robustness: inconclusive; ref: R3_T1:association_results@output/runs/spotify_plan_01/findings/R3_T1.json]\n- bpm is associated with in_spotify_playlists in a positive direction (an inconclusive association; Spearman rho = 0.000). [robustness: inconclusive; ref: R3_T1:association_results@output/runs/spotify_plan_01/findings/R3_T1.json]\n- bpm is associated with in_spotify_charts in a positive direction (a weak or noisy association; Spearman rho = 0.056). [robustness: weak_or_noisy; ref: R3_T1:association_results@output/runs/spotify_plan_01/findings/R3_T1.json]\n- bpm is associated with in_apple_playlists in a positive direction (an inconclusive association; Spearman rho = 0.018). [robustness: inconclusive; ref: R3_T1:association_results@output/runs/spotify_plan_01/findings/R3_T1.json]\n- bpm is associated with in_apple_charts in a positive direction (an inconclusive association; Spearman rho = 0.039). [robustness: inconclusive; ref: R3_T1:association_results@output/runs/spotify_plan_01/findings/R3_T1.json]\n- bpm is associated with in_deezer_playlists in a positive direction (an inconclusive association; Spearman rho = 0.019). [robustness: inconclusive; ref: R3_T1:association_results@output/runs/spotify_plan_01/findings/R3_T1.json]\n- bpm is associated with in_deezer_charts in a positive direction (an inconclusive association; Spearman rho = 0.037). [robustness: inconclusive; ref: R3_T1:association_results@output/runs/spotify_plan_01/findings/R3_T1.json]\n- bpm is associated with in_shazam_charts in a positive direction (a weak or noisy association; Spearman rho = 0.055). [robustness: weak_or_noisy; ref: R3_T1:association_results@output/runs/spotify_plan_01/findings/R3_T1.json]\n- danceability_% is associated with streams in a negative direction (a weak or noisy association; Spearman rho = -0.082). [robustness: weak_or_noisy; ref: R3_T1:association_results@output/runs/spotify_plan_01/findings/R3_T1.json]\n- danceability_% is associated with in_spotify_playlists in a negative direction (a weak or noisy association; Spearman rho = -0.107). [robustness: weak_or_noisy; ref: R3_T1:association_results@output/runs/spotify_plan_01/findings/R3_T1.json]\n- danceability_% is associated with in_spotify_charts in a positive direction (a weak or noisy association; Spearman rho = 0.037). [robustness: weak_or_noisy; ref: R3_T1:association_results@output/runs/spotify_plan_01/findings/R3_T1.json]\n- danceability_% is associated with in_apple_playlists in a positive direction (a weak or noisy association; Spearman rho = 0.001). [robustness: weak_or_noisy; ref: R3_T1:association_results@output/runs/spotify_plan_01/findings/R3_T1.json]\n- danceability_% is associated with in_apple_charts in a negative direction (a weak or noisy association; Spearman rho = -0.018). [robustness: weak_or_noisy; ref: R3_T1:association_results@output/runs/spotify_plan_01/findings/R3_T1.json]\n- danceability_% is associated with in_deezer_playlists in a negative direction (a weak or noisy association; Spearman rho = -0.070). [robustness: weak_or_noisy; ref: R3_T1:association_results@output/runs/spotify_plan_01/findings/R3_T1.json]\n- danceability_% is associated with in_deezer_charts in a positive direction (a weak or noisy association; Spearman rho = 0.108). [robustness: weak_or_noisy; ref: R3_T1:association_results@output/runs/spotify_plan_01/findings/R3_T1.json]\n- danceability_% is associated with in_shazam_charts in a positive direction (a weak or noisy association; Spearman rho = 0.001). [robustness: weak_or_noisy; ref: R3_T1:association_results@output/runs/spotify_plan_01/findings/R3_T1.json]\n- valence_% is associated with streams in a negative direction (an inconclusive association; Spearman rho = -0.038). [robustness: inconclusive; ref: R3_T1:association_results@output/runs/spotify_plan_01/findings/R3_T1.json]\n- valence_% is associated with in_spotify_playlists in a negative direction (a weak or noisy association; Spearman rho = -0.077). [robustness: weak_or_noisy; ref: R3_T1:association_results@output/runs/spotify_plan_01/findings/R3_T1.json]\n- valence_% is associated with in_spotify_charts in a positive direction (an inconclusive association; Spearman rho = 0.047). [robustness: inconclusive; ref: R3_T1:association_results@output/runs/spotify_plan_01/findings/R3_T1.json]\n- valence_% is associated with in_apple_playlists in a positive direction (an inconclusive association; Spearman rho = 0.020). [robustness: inconclusive; ref: R3_T1:association_results@output/runs/spotify_plan_01/findings/R3_T1.json]\n- valence_% is associated with in_apple_charts in a positive direction (an inconclusive association; Spearman rho = 0.037). [robustness: inconclusive; ref: R3_T1:association_results@output/runs/spotify_plan_01/findings/R3_T1.json]\n- valence_% is associated with in_deezer_playlists in a negative direction (an inconclusive association; Spearman rho = -0.018). [robustness: inconclusive; ref: R3_T1:association_results@output/runs/spotify_plan_01/findings/R3_T1.json]\n- valence_% is associated with in_deezer_charts in a positive direction (a robust association; Spearman rho = 0.126). [robustness: robust; ref: R3_T1:association_results@output/runs/spotify_plan_01/findings/R3_T1.json]\n- valence_% is associated with in_shazam_charts in a negative direction (an inconclusive association; Spearman rho = -0.002). [robustness: inconclusive; ref: R3_T1:association_results@output/runs/spotify_plan_01/findings/R3_T1.json]\n- energy_% is associated with streams in a negative direction (an inconclusive association; Spearman rho = -0.032). [robustness: inconclusive; ref: R3_T1:association_results@output/runs/spotify_plan_01/findings/R3_T1.json]\n- energy_% is associated with in_spotify_playlists in a negative direction (an inconclusive association; Spearman rho = -0.026). [robustness: inconclusive; ref: R3_T1:association_results@output/runs/spotify_plan_01/findings/R3_T1.json]\n- energy_% is associated with in_spotify_charts in a positive direction (a robust association; Spearman rho = 0.101). [robustness: robust; ref: R3_T1:association_results@output/runs/spotify_plan_01/findings/R3_T1.json]\n- energy_% is associated with in_apple_playlists in a positive direction (a weak or noisy association; Spearman rho = 0.059). [robustness: weak_or_noisy; ref: R3_T1:association_results@output/runs/spotify_plan_01/findings/R3_T1.json]\n- energy_% is associated with in_apple_charts in a positive direction (a robust association; Spearman rho = 0.108). [robustness: robust; ref: R3_T1:association_results@output/runs/spotify_plan_01/findings/R3_T1.json]\n- energy_% is associated with in_deezer_playlists in a positive direction (an inconclusive association; Spearman rho = 0.031). [robustness: inconclusive; ref: R3_T1:association_results@output/runs/spotify_plan_01/findings/R3_T1.json]\n- energy_% is associated with in_deezer_charts in a positive direction (a robust association; Spearman rho = 0.137). [robustness: robust; ref: R3_T1:association_results@output/runs/spotify_plan_01/findings/R3_T1.json]\n- energy_% is associated with in_shazam_charts in a positive direction (a weak or noisy association; Spearman rho = 0.073). [robustness: weak_or_noisy; ref: R3_T1:association_results@output/runs/spotify_plan_01/findings/R3_T1.json]\n- acousticness_% is associated with streams in a negative direction (a weak or noisy association; Spearman rho = -0.060). [robustness: weak_or_noisy; ref: R3_T1:association_results@output/runs/spotify_plan_01/findings/R3_T1.json]\n- acousticness_% is associated with in_spotify_playlists in a negative direction (a weak or noisy association; Spearman rho = -0.087). [robustness: weak_or_noisy; ref: R3_T1:association_results@output/runs/spotify_plan_01/findings/R3_T1.json]\n- acousticness_% is associated with in_spotify_charts in a negative direction (a weak or noisy association; Spearman rho = -0.059). [robustness: weak_or_noisy; ref: R3_T1:association_results@output/runs/spotify_plan_01/findings/R3_T1.json]\n- acousticness_% is associated with in_apple_playlists in a negative direction (a robust association; Spearman rho = -0.129). [robustness: robust; ref: R3_T1:association_results@output/runs/spotify_plan_01/findings/R3_T1.json]\n- acousticness_% is associated with in_apple_charts in a negative direction (a weak or noisy association; Spearman rho = -0.081). [robustness: weak_or_noisy; ref: R3_T1:association_results@output/runs/spotify_plan_01/findings/R3_T1.json]\n- acousticness_% is associated with in_deezer_playlists in a negative direction (a weak or noisy association; Spearman rho = -0.084). [robustness: weak_or_noisy; ref: R3_T1:association_results@output/runs/spotify_plan_01/findings/R3_T1.json]\n- acousticness_% is associated with in_deezer_charts in a negative direction (an inconclusive association; Spearman rho = -0.024). [robustness: inconclusive; ref: R3_T1:association_results@output/runs/spotify_plan_01/findings/R3_T1.json]\n- acousticness_% is associated with in_shazam_charts in a negative direction (an inconclusive association; Spearman rho = -0.049). [robustness: inconclusive; ref: R3_T1:association_results@output/runs/spotify_plan_01/findings/R3_T1.json]\n- instrumentalness_% is associated with streams in a negative direction (an inconclusive association; Spearman rho = -0.005). [robustness: inconclusive; ref: R3_T1:association_results@output/runs/spotify_plan_01/findings/R3_T1.json]\n- instrumentalness_% is associated with in_spotify_playlists in a positive direction (an inconclusive association; Spearman rho = 0.048). [robustness: inconclusive; ref: R3_T1:association_results@output/runs/spotify_plan_01/findings/R3_T1.json]\n- instrumentalness_% is associated with in_spotify_charts in a negative direction (an inconclusive association; Spearman rho = -0.032). [robustness: inconclusive; ref: R3_T1:association_results@output/runs/spotify_plan_01/findings/R3_T1.json]\n- instrumentalness_% is associated with in_apple_playlists in a negative direction (an inconclusive association; Spearman rho = -0.044). [robustness: inconclusive; ref: R3_T1:association_results@output/runs/spotify_plan_01/findings/R3_T1.json]\n- instrumentalness_% is associated with in_apple_charts in a negative direction (an inconclusive association; Spearman rho = -0.043). [robustness: inconclusive; ref: R3_T1:association_results@output/runs/spotify_plan_01/findings/R3_T1.json]\n- instrumentalness_% is associated with in_deezer_playlists in a negative direction (an inconclusive association; Spearman rho = -0.001). [robustness: inconclusive; ref: R3_T1:association_results@output/runs/spotify_plan_01/findings/R3_T1.json]\n- instrumentalness_% is associated with in_deezer_charts in a negative direction (an inconclusive association; Spearman rho = -0.033). [robustness: inconclusive; ref: R3_T1:association_results@output/runs/spotify_plan_01/findings/R3_T1.json]\n- instrumentalness_% is associated with in_shazam_charts in a negative direction (an inconclusive association; Spearman rho = -0.025). [robustness: inconclusive; ref: R3_T1:association_results@output/runs/spotify_plan_01/findings/R3_T1.json]\n- liveness_% is associated with streams in a negative direction (a weak or noisy association; Spearman rho = -0.060). [robustness: weak_or_noisy; ref: R3_T1:association_results@output/runs/spotify_plan_01/findings/R3_T1.json]\n- liveness_% is associated with in_spotify_playlists in a negative direction (an inconclusive association; Spearman rho = -0.040). [robustness: inconclusive; ref: R3_T1:association_results@output/runs/spotify_plan_01/findings/R3_T1.json]\n- liveness_% is associated with in_spotify_charts in a negative direction (an inconclusive association; Spearman rho = -0.040). [robustness: inconclusive; ref: R3_T1:association_results@output/runs/spotify_plan_01/findings/R3_T1.json]\n- liveness_% is associated with in_apple_playlists in a negative direction (an inconclusive association; Spearman rho = -0.030). [robustness: inconclusive; ref: R3_T1:association_results@output/runs/spotify_plan_01/findings/R3_T1.json]\n- liveness_% is associated with in_apple_charts in a negative direction (an inconclusive association; Spearman rho = -0.007). [robustness: inconclusive; ref: R3_T1:association_results@output/runs/spotify_plan_01/findings/R3_T1.json]\n- liveness_% is associated with in_deezer_playlists in a negative direction (an inconclusive association; Spearman rho = -0.009). [robustness: inconclusive; ref: R3_T1:association_results@output/runs/spotify_plan_01/findings/R3_T1.json]\n- liveness_% is associated with in_deezer_charts in a positive direction (an inconclusive association; Spearman rho = 0.020). [robustness: inconclusive; ref: R3_T1:association_results@output/runs/spotify_plan_01/findings/R3_T1.json]\n- liveness_% is associated with in_shazam_charts in a negative direction (an inconclusive association; Spearman rho = -0.030). [robustness: inconclusive; ref: R3_T1:association_results@output/runs/spotify_plan_01/findings/R3_T1.json]\n- speechiness_% is associated with streams in a negative direction (a weak or noisy association; Spearman rho = -0.108). [robustness: weak_or_noisy; ref: R3_T1:association_results@output/runs/spotify_plan_01/findings/R3_T1.json]\n- speechiness_% is associated with in_spotify_playlists in a negative direction (a weak or noisy association; Spearman rho = -0.062). [robustness: weak_or_noisy; ref: R3_T1:association_results@output/runs/spotify_plan_01/findings/R3_T1.json]\n- speechiness_% is associated with in_spotify_charts in a negative direction (a weak or noisy association; Spearman rho = -0.088). [robustness: weak_or_noisy; ref: R3_T1:association_results@output/runs/spotify_plan_01/findings/R3_T1.json]\n- speechiness_% is associated with in_apple_playlists in a negative direction (a weak or noisy association; Spearman rho = -0.077). [robustness: weak_or_noisy; ref: R3_T1:association_results@output/runs/spotify_plan_01/findings/R3_T1.json]\n- speechiness_% is associated with in_apple_charts in a negative direction (a weak or noisy association; Spearman rho = -0.119). [robustness: weak_or_noisy; ref: R3_T1:association_results@output/runs/spotify_plan_01/findings/R3_T1.json]\n- speechiness_% is associated with in_deezer_playlists in a negative direction (a weak or noisy association; Spearman rho = -0.099). [robustness: weak_or_noisy; ref: R3_T1:association_results@output/runs/spotify_plan_01/findings/R3_T1.json]\n- speechiness_% is associated with in_deezer_charts in a negative direction (a weak or noisy association; Spearman rho = -0.030). [robustness: weak_or_noisy; ref: R3_T1:association_results@output/runs/spotify_plan_01/findings/R3_T1.json]\n- speechiness_% is associated with in_shazam_charts in a negative direction (a weak or noisy association; Spearman rho = -0.098). [robustness: weak_or_noisy; ref: R3_T1:association_results@output/runs/spotify_plan_01/findings/R3_T1.json]\n- key is associated with streams in a null direction (an inconclusive association; Spearman rho = 0.000). [robustness: inconclusive; ref: R3_T1:association_results@output/runs/spotify_plan_01/findings/R3_T1.json]\n- key is associated with in_spotify_playlists in a positive direction (an inconclusive association; Spearman rho = 0.000). [robustness: inconclusive; ref: R3_T1:association_results@output/runs/spotify_plan_01/findings/R3_T1.json]\n- key is associated with in_spotify_charts in a positive direction (an inconclusive association; Spearman rho = 0.006). [robustness: inconclusive; ref: R3_T1:association_results@output/runs/spotify_plan_01/findings/R3_T1.json]\n- key is associated with in_apple_playlists in a positive direction (an inconclusive association; Spearman rho = 0.000). [robustness: inconclusive; ref: R3_T1:association_results@output/runs/spotify_plan_01/findings/R3_T1.json]\n- key is associated with in_apple_charts in a null direction (an inconclusive association; Spearman rho = 0.000). [robustness: inconclusive; ref: R3_T1:association_results@output/runs/spotify_plan_01/findings/R3_T1.json]\n- key is associated with in_deezer_playlists in a positive direction (an inconclusive association; Spearman rho = 0.001). [robustness: inconclusive; ref: R3_T1:association_results@output/runs/spotify_plan_01/findings/R3_T1.json]\n- key is associated with in_deezer_charts in a positive direction (an inconclusive association; Spearman rho = 0.001). [robustness: inconclusive; ref: R3_T1:association_results@output/runs/spotify_plan_01/findings/R3_T1.json]\n- key is associated with in_shazam_charts in a null direction (an inconclusive association; Spearman rho = 0.000). [robustness: inconclusive; ref: R3_T1:association_results@output/runs/spotify_plan_01/findings/R3_T1.json]\n- mode is associated with streams in a positive direction (a weak or noisy association; Spearman rho = 0.002). [robustness: weak_or_noisy; ref: R3_T1:association_results@output/runs/spotify_plan_01/findings/R3_T1.json]\n- mode is associated with in_spotify_playlists in a positive direction (a weak or noisy association; Spearman rho = 0.003). [robustness: weak_or_noisy; ref: R3_T1:association_results@output/runs/spotify_plan_01/findings/R3_T1.json]\n- mode is associated with in_spotify_charts in a null direction (a weak or noisy association; Spearman rho = 0.000). [robustness: weak_or_noisy; ref: R3_T1:association_results@output/runs/spotify_plan_01/findings/R3_T1.json]\n- mode is associated with in_apple_playlists in a positive direction (a weak or noisy association; Spearman rho = 0.003). [robustness: weak_or_noisy; ref: R3_T1:association_results@output/runs/spotify_plan_01/findings/R3_T1.json]\n- mode is associated with in_apple_charts in a null direction (a weak or noisy association; Spearman rho = 0.000). [robustness: weak_or_noisy; ref: R3_T1:association_results@output/runs/spotify_plan_01/findings/R3_T1.json]\n- mode is associated with in_deezer_playlists in a positive direction (a weak or noisy association; Spearman rho = 0.002). [robustness: weak_or_noisy; ref: R3_T1:association_results@output/runs/spotify_plan_01/findings/R3_T1.json]\n- mode is associated with in_deezer_charts in a positive direction (a weak or noisy association; Spearman rho = 0.001). [robustness: weak_or_noisy; ref: R3_T1:association_results@output/runs/spotify_plan_01/findings/R3_T1.json]\n- mode is associated with in_shazam_charts in a null direction (a weak or noisy association; Spearman rho = 0.000). [robustness: weak_or_noisy; ref: R3_T1:association_results@output/runs/spotify_plan_01/findings/R3_T1.json]\n\n## Platform indicators and streams\n\n- in_spotify_playlists is associated with streams in a positive direction (a robust association; Spearman rho = 0.832). [robustness: robust; ref: R3_T3:platform_vs_streams@output/runs/spotify_plan_01/findings/R3_T3.json]\n- in_spotify_charts is associated with streams in a positive direction (a robust association; Spearman rho = 0.255). [robustness: robust; ref: R3_T3:platform_vs_streams@output/runs/spotify_plan_01/findings/R3_T3.json]\n- in_apple_playlists is associated with streams in a positive direction (a robust association; Spearman rho = 0.668). [robustness: robust; ref: R3_T3:platform_vs_streams@output/runs/spotify_plan_01/findings/R3_T3.json]\n- in_apple_charts is associated with streams in a positive direction (a robust association; Spearman rho = 0.335). [robustness: robust; ref: R3_T3:platform_vs_streams@output/runs/spotify_plan_01/findings/R3_T3.json]\n- in_deezer_playlists is associated with streams in a positive direction (a robust association; Spearman rho = 0.739). [robustness: robust; ref: R3_T3:platform_vs_streams@output/runs/spotify_plan_01/findings/R3_T3.json]\n- in_deezer_charts is associated with streams in a positive direction (a robust association; Spearman rho = 0.228). [robustness: robust; ref: R3_T3:platform_vs_streams@output/runs/spotify_plan_01/findings/R3_T3.json]\n- in_shazam_charts is associated with streams in a positive direction (a robust association; Spearman rho = 0.201). [robustness: robust; ref: R3_T3:platform_vs_streams@output/runs/spotify_plan_01/findings/R3_T3.json]\n\n## Platform indicators and other platform indicators\n\n- in_spotify_playlists is associated with in_spotify_charts in a positive direction (a robust association; Spearman rho = 0.128). [robustness: robust; ref: R3_T3:cross_platform_associations@output/runs/spotify_plan_01/findings/R3_T3.json]\n- in_spotify_playlists is associated with in_apple_playlists in a positive direction (a robust association; Spearman rho = 0.781). [robustness: robust; ref: R3_T3:cross_platform_associations@output/runs/spotify_plan_01/findings/R3_T3.json]\n- in_spotify_playlists is associated with in_apple_charts in a positive direction (a robust association; Spearman rho = 0.262). [robustness: robust; ref: R3_T3:cross_platform_associations@output/runs/spotify_plan_01/findings/R3_T3.json]\n- in_spotify_playlists is associated with in_deezer_playlists in a positive direction (a robust association; Spearman rho = 0.848). [robustness: robust; ref: R3_T3:cross_platform_associations@output/runs/spotify_plan_01/findings/R3_T3.json]\n- in_spotify_playlists is associated with in_deezer_charts in a positive direction (a robust association; Spearman rho = 0.210). [robustness: robust; ref: R3_T3:cross_platform_associations@output/runs/spotify_plan_01/findings/R3_T3.json]\n- in_spotify_playlists is associated with in_shazam_charts in a positive direction (a robust association; Spearman rho = 0.176). [robustness: robust; ref: R3_T3:cross_platform_associations@output/runs/spotify_plan_01/findings/R3_T3.json]\n- in_spotify_charts is associated with in_apple_playlists in a positive direction (a robust association; Spearman rho = 0.205). [robustness: robust; ref: R3_T3:cross_platform_associations@output/runs/spotify_plan_01/findings/R3_T3.json]\n- in_spotify_charts is associated with in_apple_charts in a positive direction (a robust association; Spearman rho = 0.521). [robustness: robust; ref: R3_T3:cross_platform_associations@output/runs/spotify_plan_01/findings/R3_T3.json]\n- in_spotify_charts is associated with in_deezer_playlists in a positive direction (a robust association; Spearman rho = 0.206). [robustness: robust; ref: R3_T3:cross_platform_associations@output/runs/spotify_plan_01/findings/R3_T3.json]\n- in_spotify_charts is associated with in_deezer_charts in a positive direction (a robust association; Spearman rho = 0.589). [robustness: robust; ref: R3_T3:cross_platform_associations@output/runs/spotify_plan_01/findings/R3_T3.json]\n- in_spotify_charts is associated with in_shazam_charts in a positive direction (a robust association; Spearman rho = 0.573). [robustness: robust; ref: R3_T3:cross_platform_associations@output/runs/spotify_plan_01/findings/R3_T3.json]\n- in_apple_playlists is associated with in_apple_charts in a positive direction (a robust association; Spearman rho = 0.447). [robustness: robust; ref: R3_T3:cross_platform_associations@output/runs/spotify_plan_01/findings/R3_T3.json]\n- in_apple_playlists is associated with in_deezer_playlists in a positive direction (a robust association; Spearman rho = 0.804). [robustness: robust; ref: R3_T3:cross_platform_associations@output/runs/spotify_plan_01/findings/R3_T3.json]\n- in_apple_playlists is associated with in_deezer_charts in a positive direction (a robust association; Spearman rho = 0.345). [robustness: robust; ref: R3_T3:cross_platform_associations@output/runs/spotify_plan_01/findings/R3_T3.json]\n- in_apple_playlists is associated with in_shazam_charts in a positive direction (a robust association; Spearman rho = 0.356). [robustness: robust; ref: R3_T3:cross_platform_associations@output/runs/spotify_plan_01/findings/R3_T3.json]\n- in_apple_charts is associated with in_deezer_playlists in a positive direction (a robust association; Spearman rho = 0.322). [robustness: robust; ref: R3_T3:cross_platform_associations@output/runs/spotify_plan_01/findings/R3_T3.json]\n- in_apple_charts is associated with in_deezer_charts in a positive direction (a robust association; Spearman rho = 0.410). [robustness: robust; ref: R3_T3:cross_platform_associations@output/runs/spotify_plan_01/findings/R3_T3.json]\n- in_apple_charts is associated with in_shazam_charts in a positive direction (a robust association; Spearman rho = 0.560). [robustness: robust; ref: R3_T3:cross_platform_associations@output/runs/spotify_plan_01/findings/R3_T3.json]\n- in_deezer_playlists is associated with in_deezer_charts in a positive direction (a robust association; Spearman rho = 0.335). [robustness: robust; ref: R3_T3:cross_platform_associations@output/runs/spotify_plan_01/findings/R3_T3.json]\n- in_deezer_playlists is associated with in_shazam_charts in a positive direction (a robust association; Spearman rho = 0.297). [robustness: robust; ref: R3_T3:cross_platform_associations@output/runs/spotify_plan_01/findings/R3_T3.json]\n- in_deezer_charts is associated with in_shazam_charts in a positive direction (a robust association; Spearman rho = 0.459). [robustness: robust; ref: R3_T3:cross_platform_associations@output/runs/spotify_plan_01/findings/R3_T3.json]\n\n## Metadata (release year, artist count) and outcomes\n\n- released_year is associated with streams in a negative direction (a robust association; Spearman rho = -0.682). [robustness: robust; ref: R3_T2:release_year_continuous_associations@output/runs/spotify_plan_01/findings/R3_T2.json]\n- released_year is associated with in_spotify_playlists in a negative direction (a robust association; Spearman rho = -0.660). [robustness: robust; ref: R3_T2:release_year_continuous_associations@output/runs/spotify_plan_01/findings/R3_T2.json]\n- released_year is associated with in_spotify_charts in a positive direction (a robust association; Spearman rho = 0.146). [robustness: robust; ref: R3_T2:release_year_continuous_associations@output/runs/spotify_plan_01/findings/R3_T2.json]\n- released_year is associated with in_apple_playlists in a negative direction (a robust association; Spearman rho = -0.406). [robustness: robust; ref: R3_T2:release_year_continuous_associations@output/runs/spotify_plan_01/findings/R3_T2.json]\n- released_year is associated with in_apple_charts in a negative direction (an inconclusive association; Spearman rho = -0.022). [robustness: inconclusive; ref: R3_T2:release_year_continuous_associations@output/runs/spotify_plan_01/findings/R3_T2.json]\n- released_year is associated with in_deezer_playlists in a negative direction (a robust association; Spearman rho = -0.549). [robustness: robust; ref: R3_T2:release_year_continuous_associations@output/runs/spotify_plan_01/findings/R3_T2.json]\n- released_year is associated with in_deezer_charts in a positive direction (a robust association; Spearman rho = 0.155). [robustness: robust; ref: R3_T2:release_year_continuous_associations@output/runs/spotify_plan_01/findings/R3_T2.json]\n- released_year is associated with in_shazam_charts in a positive direction (a robust association; Spearman rho = 0.150). [robustness: robust; ref: R3_T2:release_year_continuous_associations@output/runs/spotify_plan_01/findings/R3_T2.json]\n- artist_count is associated with streams in a negative direction (a robust association; Spearman rho = -0.155). [robustness: robust; ref: R3_T2:artist_count_continuous_associations@output/runs/spotify_plan_01/findings/R3_T2.json]\n- artist_count is associated with in_spotify_playlists in a negative direction (a robust association; Spearman rho = -0.112). [robustness: robust; ref: R3_T2:artist_count_continuous_associations@output/runs/spotify_plan_01/findings/R3_T2.json]\n- artist_count is associated with in_spotify_charts in a positive direction (an inconclusive association; Spearman rho = 0.010). [robustness: inconclusive; ref: R3_T2:artist_count_continuous_associations@output/runs/spotify_plan_01/findings/R3_T2.json]\n- artist_count is associated with in_apple_playlists in a negative direction (an inconclusive association; Spearman rho = -0.021). [robustness: inconclusive; ref: R3_T2:artist_count_continuous_associations@output/runs/spotify_plan_01/findings/R3_T2.json]\n- artist_count is associated with in_apple_charts in a negative direction (a weak or noisy association; Spearman rho = -0.066). [robustness: weak_or_noisy; ref: R3_T2:artist_count_continuous_associations@output/runs/spotify_plan_01/findings/R3_T2.json]\n- artist_count is associated with in_deezer_playlists in a negative direction (a weak or noisy association; Spearman rho = -0.087). [robustness: weak_or_noisy; ref: R3_T2:artist_count_continuous_associations@output/runs/spotify_plan_01/findings/R3_T2.json]\n- artist_count is associated with in_deezer_charts in a positive direction (a weak or noisy association; Spearman rho = 0.062). [robustness: weak_or_noisy; ref: R3_T2:artist_count_continuous_associations@output/runs/spotify_plan_01/findings/R3_T2.json]\n- artist_count is associated with in_shazam_charts in a negative direction (an inconclusive association; Spearman rho = -0.036). [robustness: inconclusive; ref: R3_T2:artist_count_continuous_associations@output/runs/spotify_plan_01/findings/R3_T2.json]\n",
+  "robustness_thresholds": {
+    "robust_min_abs_effect": 0.1,
+    "weak_min_abs_effect": 0.05,
+    "small_min_abs_effect": 0.02,
+    "min_robust_n": 100,
+    "description": "robust: |effect|>=0.10 and CI excludes 0 or FDR-significant and consistency not direction_inconsistent/weak_or_noise and n>=100; weak_or_noisy: |effect|>=0.05 or (|effect|>=0.02 and significant) or consistency flagged; inconclusive: |effect|<0.02 or n<100."
+  },
+  "causal_language_audit": {
+    "terms_scanned": [
+      "cause",
+      "causes",
+      "caused",
+      "causing",
+      "drive",
+      "drives",
+      "driven",
+      "lead to",
+      "leads to",
+      "led to",
+      "effect of",
+      "impact",
+      "impacts",
+      "influence",
+      "influences",
+      "because of",
+      "results in",
+      "result in",
+      "produces",
+      "determines",
+      "predicts causally",
+      "causal",
+      "causally"
+    ],
+    "draft_sentences_scanned": [
+      "bpm is associated with streams in a positive direction (an inconclusive association; Spearman rho = 0.004).",
+      "bpm is associated with in_spotify_playlists in a positive direction (an inconclusive association; Spearman rho = 0.000).",
+      "bpm is associated with in_spotify_charts in a positive direction (a weak or noisy association; Spearman rho = 0.056).",
+      "bpm is associated with in_apple_playlists in a positive direction (an inconclusive association; Spearman rho = 0.018).",
+      "bpm is associated with in_apple_charts in a positive direction (an inconclusive association; Spearman rho = 0.039).",
+      "bpm is associated with in_deezer_playlists in a positive direction (an inconclusive association; Spearman rho = 0.019).",
+      "bpm is associated with in_deezer_charts in a positive direction (an inconclusive association; Spearman rho = 0.037).",
+      "bpm is associated with in_shazam_charts in a positive direction (a weak or noisy association; Spearman rho = 0.055).",
+      "danceability_% is associated with streams in a negative direction (a weak or noisy association; Spearman rho = -0.082).",
+      "danceability_% is associated with in_spotify_playlists in a negative direction (a weak or noisy association; Spearman rho = -0.107).",
+      "danceability_% is associated with in_spotify_charts in a positive direction (a weak or noisy association; Spearman rho = 0.037).",
+      "danceability_% is associated with in_apple_playlists in a positive direction (a weak or noisy association; Spearman rho = 0.001).",
+      "danceability_% is associated with in_apple_charts in a negative direction (a weak or noisy association; Spearman rho = -0.018).",
+      "danceability_% is associated with in_deezer_playlists in a negative direction (a weak or noisy association; Spearman rho = -0.070).",
+      "danceability_% is associated with in_deezer_charts in a positive direction (a weak or noisy association; Spearman rho = 0.108).",
+      "danceability_% is associated with in_shazam_charts in a positive direction (a weak or noisy association; Spearman rho = 0.001).",
+      "valence_% is associated with streams in a negative direction (an inconclusive association; Spearman rho = -0.038).",
+      "valence_% is associated with in_spotify_playlists in a negative direction (a weak or noisy association; Spearman rho = -0.077).",
+      "valence_% is associated with in_spotify_charts in a positive direction (an inconclusive association; Spearman rho = 0.047).",
+      "valence_% is associated with in_apple_playlists in a positive direction (an inconclusive association; Spearman rho = 0.020).",
+      "valence_% is associated with in_apple_charts in a positive direction (an inconclusive association; Spearman rho = 0.037).",
+      "valence_% is associated with in_deezer_playlists in a negative direction (an inconclusive association; Spearman rho = -0.018).",
+      "valence_% is associated with in_deezer_charts in a positive direction (a robust association; Spearman rho = 0.126).",
+      "valence_% is associated with in_shazam_charts in a negative direction (an inconclusive association; Spearman rho = -0.002).",
+      "energy_% is associated with streams in a negative direction (an inconclusive association; Spearman rho = -0.032).",
+      "energy_% is associated with in_spotify_playlists in a negative direction (an inconclusive association; Spearman rho = -0.026).",
+      "energy_% is associated with in_spotify_charts in a positive direction (a robust association; Spearman rho = 0.101).",
+      "energy_% is associated with in_apple_playlists in a positive direction (a weak or noisy association; Spearman rho = 0.059).",
+      "energy_% is associated with in_apple_charts in a positive direction (a robust association; Spearman rho = 0.108).",
+      "energy_% is associated with in_deezer_playlists in a positive direction (an inconclusive association; Spearman rho = 0.031).",
+      "energy_% is associated with in_deezer_charts in a positive direction (a robust association; Spearman rho = 0.137).",
+      "energy_% is associated with in_shazam_charts in a positive direction (a weak or noisy association; Spearman rho = 0.073).",
+      "acousticness_% is associated with streams in a negative direction (a weak or noisy association; Spearman rho = -0.060).",
+      "acousticness_% is associated with in_spotify_playlists in a negative direction (a weak or noisy association; Spearman rho = -0.087).",
+      "acousticness_% is associated with in_spotify_charts in a negative direction (a weak or noisy association; Spearman rho = -0.059).",
+      "acousticness_% is associated with in_apple_playlists in a negative direction (a robust association; Spearman rho = -0.129).",
+      "acousticness_% is associated with in_apple_charts in a negative direction (a weak or noisy association; Spearman rho = -0.081).",
+      "acousticness_% is associated with in_deezer_playlists in a negative direction (a weak or noisy association; Spearman rho = -0.084).",
+      "acousticness_% is associated with in_deezer_charts in a negative direction (an inconclusive association; Spearman rho = -0.024).",
+      "acousticness_% is associated with in_shazam_charts in a negative direction (an inconclusive association; Spearman rho = -0.049).",
+      "instrumentalness_% is associated with streams in a negative direction (an inconclusive association; Spearman rho = -0.005).",
+      "instrumentalness_% is associated with in_spotify_playlists in a positive direction (an inconclusive association; Spearman rho = 0.048).",
+      "instrumentalness_% is associated with in_spotify_charts in a negative direction (an inconclusive association; Spearman rho = -0.032).",
+      "instrumentalness_% is associated with in_apple_playlists in a negative direction (an inconclusive association; Spearman rho = -0.044).",
+      "instrumentalness_% is associated with in_apple_charts in a negative direction (an inconclusive association; Spearman rho = -0.043).",
+      "instrumentalness_% is associated with in_deezer_playlists in a negative direction (an inconclusive association; Spearman rho = -0.001).",
+      "instrumentalness_% is associated with in_deezer_charts in a negative direction (an inconclusive association; Spearman rho = -0.033).",
+      "instrumentalness_% is associated with in_shazam_charts in a negative direction (an inconclusive association; Spearman rho = -0.025).",
+      "liveness_% is associated with streams in a negative direction (a weak or noisy association; Spearman rho = -0.060).",
+      "liveness_% is associated with in_spotify_playlists in a negative direction (an inconclusive association; Spearman rho = -0.040).",
+      "liveness_% is associated with in_spotify_charts in a negative direction (an inconclusive association; Spearman rho = -0.040).",
+      "liveness_% is associated with in_apple_playlists in a negative direction (an inconclusive association; Spearman rho = -0.030).",
+      "liveness_% is associated with in_apple_charts in a negative direction (an inconclusive association; Spearman rho = -0.007).",
+      "liveness_% is associated with in_deezer_playlists in a negative direction (an inconclusive association; Spearman rho = -0.009).",
+      "liveness_% is associated with in_deezer_charts in a positive direction (an inconclusive association; Spearman rho = 0.020).",
+      "liveness_% is associated with in_shazam_charts in a negative direction (an inconclusive association; Spearman rho = -0.030).",
+      "speechiness_% is associated with streams in a negative direction (a weak or noisy association; Spearman rho = -0.108).",
+      "speechiness_% is associated with in_spotify_playlists in a negative direction (a weak or noisy association; Spearman rho = -0.062).",
+      "speechiness_% is associated with in_spotify_charts in a negative direction (a weak or noisy association; Spearman rho = -0.088).",
+      "speechiness_% is associated with in_apple_playlists in a negative direction (a weak or noisy association; Spearman rho = -0.077).",
+      "speechiness_% is associated with in_apple_charts in a negative direction (a weak or noisy association; Spearman rho = -0.119).",
+      "speechiness_% is associated with in_deezer_playlists in a negative direction (a weak or noisy association; Spearman rho = -0.099).",
+      "speechiness_% is associated with in_deezer_charts in a negative direction (a weak or noisy association; Spearman rho = -0.030).",
+      "speechiness_% is associated with in_shazam_charts in a negative direction (a weak or noisy association; Spearman rho = -0.098).",
+      "key is associated with streams in a null direction (an inconclusive association; Spearman rho = 0.000).",
+      "key is associated with in_spotify_playlists in a positive direction (an inconclusive association; Spearman rho = 0.000).",
+      "key is associated with in_spotify_charts in a positive direction (an inconclusive association; Spearman rho = 0.006).",
+      "key is associated with in_apple_playlists in a positive direction (an inconclusive association; Spearman rho = 0.000).",
+      "key is associated with in_apple_charts in a null direction (an inconclusive association; Spearman rho = 0.000).",
+      "key is associated with in_deezer_playlists in a positive direction (an inconclusive association; Spearman rho = 0.001).",
+      "key is associated with in_deezer_charts in a positive direction (an inconclusive association; Spearman rho = 0.001).",
+      "key is associated with in_shazam_charts in a null direction (an inconclusive association; Spearman rho = 0.000).",
+      "mode is associated with streams in a positive direction (a weak or noisy association; Spearman rho = 0.002).",
+      "mode is associated with in_spotify_playlists in a positive direction (a weak or noisy association; Spearman rho = 0.003).",
+      "mode is associated with in_spotify_charts in a null direction (a weak or noisy association; Spearman rho = 0.000).",
+      "mode is associated with in_apple_playlists in a positive direction (a weak or noisy association; Spearman rho = 0.003).",
+      "mode is associated with in_apple_charts in a null direction (a weak or noisy association; Spearman rho = 0.000).",
+      "mode is associated with in_deezer_playlists in a positive direction (a weak or noisy association; Spearman rho = 0.002).",
+      "mode is associated with in_deezer_charts in a positive direction (a weak or noisy association; Spearman rho = 0.001).",
+      "mode is associated with in_shazam_charts in a null direction (a weak or noisy association; Spearman rho = 0.000).",
+      "in_spotify_playlists is associated with in_spotify_charts in a positive direction (a robust association; Spearman rho = 0.128).",
+      "in_spotify_playlists is associated with in_apple_playlists in a positive direction (a robust association; Spearman rho = 0.781).",
+      "in_spotify_playlists is associated with in_apple_charts in a positive direction (a robust association; Spearman rho = 0.262).",
+      "in_spotify_playlists is associated with in_deezer_playlists in a positive direction (a robust association; Spearman rho = 0.848).",
+      "in_spotify_playlists is associated with in_deezer_charts in a positive direction (a robust association; Spearman rho = 0.210).",
+      "in_spotify_playlists is associated with in_shazam_charts in a positive direction (a robust association; Spearman rho = 0.176).",
+      "in_spotify_charts is associated with in_apple_playlists in a positive direction (a robust association; Spearman rho = 0.205).",
+      "in_spotify_charts is associated with in_apple_charts in a positive direction (a robust association; Spearman rho = 0.521).",
+      "in_spotify_charts is associated with in_deezer_playlists in a positive direction (a robust association; Spearman rho = 0.206).",
+      "in_spotify_charts is associated with in_deezer_charts in a positive direction (a robust association; Spearman rho = 0.589).",
+      "in_spotify_charts is associated with in_shazam_charts in a positive direction (a robust association; Spearman rho = 0.573).",
+      "in_apple_playlists is associated with in_apple_charts in a positive direction (a robust association; Spearman rho = 0.447).",
+      "in_apple_playlists is associated with in_deezer_playlists in a positive direction (a robust association; Spearman rho = 0.804).",
+      "in_apple_playlists is associated with in_deezer_charts in a positive direction (a robust association; Spearman rho = 0.345).",
+      "in_apple_playlists is associated with in_shazam_charts in a positive direction (a robust association; Spearman rho = 0.356).",
+      "in_apple_charts is associated with in_deezer_playlists in a positive direction (a robust association; Spearman rho = 0.322).",
+      "in_apple_charts is associated with in_deezer_charts in a positive direction (a robust association; Spearman rho = 0.410).",
+      "in_apple_charts is associated with in_shazam_charts in a positive direction (a robust association; Spearman rho = 0.560).",
+      "in_deezer_playlists is associated with in_deezer_charts in a positive direction (a robust association; Spearman rho = 0.335).",
+      "in_deezer_playlists is associated with in_shazam_charts in a positive direction (a robust association; Spearman rho = 0.297).",
+      "in_deezer_charts is associated with in_shazam_charts in a positive direction (a robust association; Spearman rho = 0.459).",
+      "in_spotify_playlists is associated with streams in a positive direction (a robust association; Spearman rho = 0.832).",
+      "in_spotify_charts is associated with streams in a positive direction (a robust association; Spearman rho = 0.255).",
+      "in_apple_playlists is associated with streams in a positive direction (a robust association; Spearman rho = 0.668).",
+      "in_apple_charts is associated with streams in a positive direction (a robust association; Spearman rho = 0.335).",
+      "in_deezer_playlists is associated with streams in a positive direction (a robust association; Spearman rho = 0.739).",
+      "in_deezer_charts is associated with streams in a positive direction (a robust association; Spearman rho = 0.228).",
+      "in_shazam_charts is associated with streams in a positive direction (a robust association; Spearman rho = 0.201).",
+      "released_year is associated with streams in a negative direction (a robust association; Spearman rho = -0.682).",
+      "released_year is associated with in_spotify_playlists in a negative direction (a robust association; Spearman rho = -0.660).",
+      "released_year is associated with in_spotify_charts in a positive direction (a robust association; Spearman rho = 0.146).",
+      "released_year is associated with in_apple_playlists in a negative direction (a robust association; Spearman rho = -0.406).",
+      "released_year is associated with in_apple_charts in a negative direction (an inconclusive association; Spearman rho = -0.022).",
+      "released_year is associated with in_deezer_playlists in a negative direction (a robust association; Spearman rho = -0.549).",
+      "released_year is associated with in_deezer_charts in a positive direction (a robust association; Spearman rho = 0.155).",
+      "released_year is associated with in_shazam_charts in a positive direction (a robust association; Spearman rho = 0.150).",
+      "artist_count is associated with streams in a negative direction (a robust association; Spearman rho = -0.155).",
+      "artist_count is associated with in_spotify_playlists in a negative direction (a robust association; Spearman rho = -0.112).",
+      "artist_count is associated with in_spotify_charts in a positive direction (an inconclusive association; Spearman rho = 0.010).",
+      "artist_count is associated with in_apple_playlists in a negative direction (an inconclusive association; Spearman rho = -0.021).",
+      "artist_count is associated with in_apple_charts in a negative direction (a weak or noisy association; Spearman rho = -0.066).",
+      "artist_count is associated with in_deezer_playlists in a negative direction (a weak or noisy association; Spearman rho = -0.087).",
+      "artist_count is associated with in_deezer_charts in a positive direction (a weak or noisy association; Spearman rho = 0.062).",
+      "artist_count is associated with in_shazam_charts in a negative direction (an inconclusive association; Spearman rho = -0.036)."
+    ],
+    "draft_sentence_count": 124,
+    "detected": [],
+    "detected_count": 0,
+    "rephrasings": [],
+    "all_removed_or_rephrased": true,
+    "note": "Draft narrative sentences were scanned for causal terms; none were present because the draft was composed using explicit association phrasing ('is associated with', 'tends to co-occur with'). Final narrative retains association phrasing only."
+  },
+  "relationships": [
+    {
+      "relationship_id": "REL_0001",
+      "variables": "bpm vs streams",
+      "direction": "positive",
+      "robustness_label": "inconclusive",
+      "upstream_finding_reference": "R3_T1:association_results@output/runs/spotify_plan_01/findings/R3_T1.json",
+      "narrative_sentence": "bpm is associated with streams in a positive direction (an inconclusive association; Spearman rho = 0.004)."
+    },
+    {
+      "relationship_id": "REL_0002",
+      "variables": "bpm vs in_spotify_playlists",
+      "direction": "positive",
+      "robustness_label": "inconclusive",
+      "upstream_finding_reference": "R3_T1:association_results@output/runs/spotify_plan_01/findings/R3_T1.json",
+      "narrative_sentence": "bpm is associated with in_spotify_playlists in a positive direction (an inconclusive association; Spearman rho = 0.000)."
+    },
+    {
+      "relationship_id": "REL_0003",
+      "variables": "bpm vs in_spotify_charts",
+      "direction": "positive",
+      "robustness_label": "weak_or_noisy",
+      "upstream_finding_reference": "R3_T1:association_results@output/runs/spotify_plan_01/findings/R3_T1.json",
+      "narrative_sentence": "bpm is associated with in_spotify_charts in a positive direction (a weak or noisy association; Spearman rho = 0.056)."
+    },
+    {
+      "relationship_id": "REL_0004",
+      "variables": "bpm vs in_apple_playlists",
+      "direction": "positive",
+      "robustness_label": "inconclusive",
+      "upstream_finding_reference": "R3_T1:association_results@output/runs/spotify_plan_01/findings/R3_T1.json",
+      "narrative_sentence": "bpm is associated with in_apple_playlists in a positive direction (an inconclusive association; Spearman rho = 0.018)."
+    },
+    {
+      "relationship_id": "REL_0005",
+      "variables": "bpm vs in_apple_charts",
+      "direction": "positive",
+      "robustness_label": "inconclusive",
+      "upstream_finding_reference": "R3_T1:association_results@output/runs/spotify_plan_01/findings/R3_T1.json",
+      "narrative_sentence": "bpm is associated with in_apple_charts in a positive direction (an inconclusive association; Spearman rho = 0.039)."
+    },
+    {
+      "relationship_id": "REL_0006",
+      "variables": "bpm vs in_deezer_playlists",
+      "direction": "positive",
+      "robustness_label": "inconclusive",
+      "upstream_finding_reference": "R3_T1:association_results@output/runs/spotify_plan_01/findings/R3_T1.json",
+      "narrative_sentence": "bpm is associated with in_deezer_playlists in a positive direction (an inconclusive association; Spearman rho = 0.019)."
+    },
+    {
+      "relationship_id": "REL_0007",
+      "variables": "bpm vs in_deezer_charts",
+      "direction": "positive",
+      "robustness_label": "inconclusive",
+      "upstream_finding_reference": "R3_T1:association_results@output/runs/spotify_plan_01/findings/R3_T1.json",
+      "narrative_sentence": "bpm is associated with in_deezer_charts in a positive direction (an inconclusive association; Spearman rho = 0.037)."
+    },
+    {
+      "relationship_id": "REL_0008",
+      "variables": "bpm vs in_shazam_charts",
+      "direction": "positive",
+      "robustness_label": "weak_or_noisy",
+      "upstream_finding_reference": "R3_T1:association_results@output/runs/spotify_plan_01/findings/R3_T1.json",
+      "narrative_sentence": "bpm is associated with in_shazam_charts in a positive direction (a weak or noisy association; Spearman rho = 0.055)."
+    },
+    {
+      "relationship_id": "REL_0009",
+      "variables": "danceability_% vs streams",
+      "direction": "negative",
+      "robustness_label": "weak_or_noisy",
+      "upstream_finding_reference": "R3_T1:association_results@output/runs/spotify_plan_01/findings/R3_T1.json",
+      "narrative_sentence": "danceability_% is associated with streams in a negative direction (a weak or noisy association; Spearman rho = -0.082)."
+    },
+    {
+      "relationship_id": "REL_0010",
+      "variables": "danceability_% vs in_spotify_playlists",
+      "direction": "negative",
+      "robustness_label": "weak_or_noisy",
+      "upstream_finding_reference": "R3_T1:association_results@output/runs/spotify_plan_01/findings/R3_T1.json",
+      "narrative_sentence": "danceability_% is associated with in_spotify_playlists in a negative direction (a weak or noisy association; Spearman rho = -0.107)."
+    },
+    {
+      "relationship_id": "REL_0011",
+      "variables": "danceability_% vs in_spotify_charts",
+      "direction": "positive",
+      "robustness_label": "weak_or_noisy",
+      "upstream_finding_reference": "R3_T1:association_results@output/runs/spotify_plan_01/findings/R3_T1.json",
+      "narrative_sentence": "danceability_% is associated with in_spotify_charts in a positive direction (a weak or noisy association; Spearman rho = 0.037)."
+    },
+    {
+      "relationship_id": "REL_0012",
+      "variables": "danceability_% vs in_apple_playlists",
+      "direction": "positive",
+      "robustness_label": "weak_or_noisy",
+      "upstream_finding_reference": "R3_T1:association_results@output/runs/spotify_plan_01/findings/R3_T1.json",
+      "narrative_sentence": "danceability_% is associated with in_apple_playlists in a positive direction (a weak or noisy association; Spearman rho = 0.001)."
+    },
+    {
+      "relationship_id": "REL_0013",
+      "variables": "danceability_% vs in_apple_charts",
+      "direction": "negative",
+      "robustness_label": "weak_or_noisy",
+      "upstream_finding_reference": "R3_T1:association_results@output/runs/spotify_plan_01/findings/R3_T1.json",
+      "narrative_sentence": "danceability_% is associated with in_apple_charts in a negative direction (a weak or noisy association; Spearman rho = -0.018)."
+    },
+    {
+      "relationship_id": "REL_0014",
+      "variables": "danceability_% vs in_deezer_playlists",
+      "direction": "negative",
+      "robustness_label": "weak_or_noisy",
+      "upstream_finding_reference": "R3_T1:association_results@output/runs/spotify_plan_01/findings/R3_T1.json",
+      "narrative_sentence": "danceability_% is associated with in_deezer_playlists in a negative direction (a weak or noisy association; Spearman rho = -0.070)."
+    },
+    {
+      "relationship_id": "REL_0015",
+      "variables": "danceability_% vs in_deezer_charts",
+      "direction": "positive",
+      "robustness_label": "weak_or_noisy",
+      "upstream_finding_reference": "R3_T1:association_results@output/runs/spotify_plan_01/findings/R3_T1.json",
+      "narrative_sentence": "danceability_% is associated with in_deezer_charts in a positive direction (a weak or noisy association; Spearman rho = 0.108)."
+    },
+    {
+      "relationship_id": "REL_0016",
+      "variables": "danceability_% vs in_shazam_charts",
+      "direction": "positive",
+      "robustness_label": "weak_or_noisy",
+      "upstream_finding_reference": "R3_T1:association_results@output/runs/spotify_plan_01/findings/R3_T1.json",
+      "narrative_sentence": "danceability_% is associated with in_shazam_charts in a positive direction (a weak or noisy association; Spearman rho = 0.001)."
+    },
+    {
+      "relationship_id": "REL_0017",
+      "variables": "valence_% vs streams",
+      "direction": "negative",
+      "robustness_label": "inconclusive",
+      "upstream_finding_reference": "R3_T1:association_results@output/runs/spotify_plan_01/findings/R3_T1.json",
+      "narrative_sentence": "valence_% is associated with streams in a negative direction (an inconclusive association; Spearman rho = -0.038)."
+    },
+    {
+      "relationship_id": "REL_0018",
+      "variables": "valence_% vs in_spotify_playlists",
+      "direction": "negative",
+      "robustness_label": "weak_or_noisy",
+      "upstream_finding_reference": "R3_T1:association_results@output/runs/spotify_plan_01/findings/R3_T1.json",
+      "narrative_sentence": "valence_% is associated with in_spotify_playlists in a negative direction (a weak or noisy association; Spearman rho = -0.077)."
+    },
+    {
+      "relationship_id": "REL_0019",
+      "variables": "valence_% vs in_spotify_charts",
+      "direction": "positive",
+      "robustness_label": "inconclusive",
+      "upstream_finding_reference": "R3_T1:association_results@output/runs/spotify_plan_01/findings/R3_T1.json",
+      "narrative_sentence": "valence_% is associated with in_spotify_charts in a positive direction (an inconclusive association; Spearman rho = 0.047)."
+    },
+    {
+      "relationship_id": "REL_0020",
+      "variables": "valence_% vs in_apple_playlists",
+      "direction": "positive",
+      "robustness_label": "inconclusive",
+      "upstream_finding_reference": "R3_T1:association_results@output/runs/spotify_plan_01/findings/R3_T1.json",
+      "narrative_sentence": "valence_% is associated with in_apple_playlists in a positive direction (an inconclusive association; Spearman rho = 0.020)."
+    },
+    {
+      "relationship_id": "REL_0021",
+      "variables": "valence_% vs in_apple_charts",
+      "direction": "positive",
+      "robustness_label": "inconclusive",
+      "upstream_finding_reference": "R3_T1:association_results@output/runs/spotify_plan_01/findings/R3_T1.json",
+      "narrative_sentence": "valence_% is associated with in_apple_charts in a positive direction (an inconclusive association; Spearman rho = 0.037)."
+    },
+    {
+      "relationship_id": "REL_0022",
+      "variables": "valence_% vs in_deezer_playlists",
+      "direction": "negative",
+      "robustness_label": "inconclusive",
+      "upstream_finding_reference": "R3_T1:association_results@output/runs/spotify_plan_01/findings/R3_T1.json",
+      "narrative_sentence": "valence_% is associated with in_deezer_playlists in a negative direction (an inconclusive association; Spearman rho = -0.018)."
+    },
+    {
+      "relationship_id": "REL_0023",
+      "variables": "valence_% vs in_deezer_charts",
+      "direction": "positive",
+      "robustness_label": "robust",
+      "upstream_finding_reference": "R3_T1:association_results@output/runs/spotify_plan_01/findings/R3_T1.json",
+      "narrative_sentence": "valence_% is associated with in_deezer_charts in a positive direction (a robust association; Spearman rho = 0.126)."
+    },
+    {
+      "relationship_id": "REL_0024",
+      "variables": "valence_% vs in_shazam_charts",
+      "direction": "negative",
+      "robustness_label": "inconclusive",
+      "upstream_finding_reference": "R3_T1:association_results@output/runs/spotify_plan_01/findings/R3_T1.json",
+      "narrative_sentence": "valence_% is associated with in_shazam_charts in a negative direction (an inconclusive association; Spearman rho = -0.002)."
+    },
+    {
+      "relationship_id": "REL_0025",
+      "variables": "energy_% vs streams",
+      "direction": "negative",
+      "robustness_label": "inconclusive",
+      "upstream_finding_reference": "R3_T1:association_results@output/runs/spotify_plan_01/findings/R3_T1.json",
+      "narrative_sentence": "energy_% is associated with streams in a negative direction (an inconclusive association; Spearman rho = -0.032)."
+    },
+    {
+      "relationship_id": "REL_0026",
+      "variables": "energy_% vs in_spotify_playlists",
+      "direction": "negative",
+      "robustness_label": "inconclusive",
+      "upstream_finding_reference": "R3_T1:association_results@output/runs/spotify_plan_01/findings/R3_T1.json",
+      "narrative_sentence": "energy_% is associated with in_spotify_playlists in a negative direction (an inconclusive association; Spearman rho = -0.026)."
+    },
+    {
+      "relationship_id": "REL_0027",
+      "variables": "energy_% vs in_spotify_charts",
+      "direction": "positive",
+      "robustness_label": "robust",
+      "upstream_finding_reference": "R3_T1:association_results@output/runs/spotify_plan_01/findings/R3_T1.json",
+      "narrative_sentence": "energy_% is associated with in_spotify_charts in a positive direction (a robust association; Spearman rho = 0.101)."
+    },
+    {
+      "relationship_id": "REL_0028",
+      "variables": "energy_% vs in_apple_playlists",
+      "direction": "positive",
+      "robustness_label": "weak_or_noisy",
+      "upstream_finding_reference": "R3_T1:association_results@output/runs/spotify_plan_01/findings/R3_T1.json",
+      "narrative_sentence": "energy_% is associated with in_apple_playlists in a positive direction (a weak or noisy association; Spearman rho = 0.059)."
+    },
+    {
+      "relationship_id": "REL_0029",
+      "variables": "energy_% vs in_apple_charts",
+      "direction": "positive",
+      "robustness_label": "robust",
+      "upstream_finding_reference": "R3_T1:association_results@output/runs/spotify_plan_01/findings/R3_T1.json",
+      "narrative_sentence": "energy_% is associated with in_apple_charts in a positive direction (a robust association; Spearman rho = 0.108)."
+    },
+    {
+      "relationship_id": "REL_0030",
+      "variables": "energy_% vs in_deezer_playlists",
+      "direction": "positive",
+      "robustness_label": "inconclusive",
+      "upstream_finding_reference": "R3_T1:association_results@output/runs/spotify_plan_01/findings/R3_T1.json",
+      "narrative_sentence": "energy_% is associated with in_deezer_playlists in a positive direction (an inconclusive association; Spearman rho = 0.031)."
+    },
+    {
+      "relationship_id": "REL_0031",
+      "variables": "energy_% vs in_deezer_charts",
+      "direction": "positive",
+      "robustness_label": "robust",
+      "upstream_finding_reference": "R3_T1:association_results@output/runs/spotify_plan_01/findings/R3_T1.json",
+      "narrative_sentence": "energy_% is associated with in_deezer_charts in a positive direction (a robust association; Spearman rho = 0.137)."
+    },
+    {
+      "relationship_id": "REL_0032",
+      "variables": "energy_% vs in_shazam_charts",
+      "direction": "positive",
+      "robustness_label": "weak_or_noisy",
+      "upstream_finding_reference": "R3_T1:association_results@output/runs/spotify_plan_01/findings/R3_T1.json",
+      "narrative_sentence": "energy_% is associated with in_shazam_charts in a positive direction (a weak or noisy association; Spearman rho = 0.073)."
+    },
+    {
+      "relationship_id": "REL_0033",
+      "variables": "acousticness_% vs streams",
+      "direction": "negative",
+      "robustness_label": "weak_or_noisy",
+      "upstream_finding_reference": "R3_T1:association_results@output/runs/spotify_plan_01/findings/R3_T1.json",
+      "narrative_sentence": "acousticness_% is associated with streams in a negative direction (a weak or noisy association; Spearman rho = -0.060)."
+    },
+    {
+      "relationship_id": "REL_0034",
+      "variables": "acousticness_% vs in_spotify_playlists",
+      "direction": "negative",
+      "robustness_label": "weak_or_noisy",
+      "upstream_finding_reference": "R3_T1:association_results@output/runs/spotify_plan_01/findings/R3_T1.json",
+      "narrative_sentence": "acousticness_% is associated with in_spotify_playlists in a negative direction (a weak or noisy association; Spearman rho = -0.087)."
+    },
+    {
+      "relationship_id": "REL_0035",
+      "variables": "acousticness_% vs in_spotify_charts",
+      "direction": "negative",
+      "robustness_label": "weak_or_noisy",
+      "upstream_finding_reference": "R3_T1:association_results@output/runs/spotify_plan_01/findings/R3_T1.json",
+      "narrative_sentence": "acousticness_% is associated with in_spotify_charts in a negative direction (a weak or noisy association; Spearman rho = -0.059)."
+    },
+    {
+      "relationship_id": "REL_0036",
+      "variables": "acousticness_% vs in_apple_playlists",
+      "direction": "negative",
+      "robustness_label": "robust",
+      "upstream_finding_reference": "R3_T1:association_results@output/runs/spotify_plan_01/findings/R3_T1.json",
+      "narrative_sentence": "acousticness_% is associated with in_apple_playlists in a negative direction (a robust association; Spearman rho = -0.129)."
+    },
+    {
+      "relationship_id": "REL_0037",
+      "variables": "acousticness_% vs in_apple_charts",
+      "direction": "negative",
+      "robustness_label": "weak_or_noisy",
+      "upstream_finding_reference": "R3_T1:association_results@output/runs/spotify_plan_01/findings/R3_T1.json",
+      "narrative_sentence": "acousticness_% is associated with in_apple_charts in a negative direction (a weak or noisy association; Spearman rho = -0.081)."
+    },
+    {
+      "relationship_id": "REL_0038",
+      "variables": "acousticness_% vs in_deezer_playlists",
+      "direction": "negative",
+      "robustness_label": "weak_or_noisy",
+      "upstream_finding_reference": "R3_T1:association_results@output/runs/spotify_plan_01/findings/R3_T1.json",
+      "narrative_sentence": "acousticness_% is associated with in_deezer_playlists in a negative direction (a weak or noisy association; Spearman rho = -0.084)."
+    },
+    {
+      "relationship_id": "REL_0039",
+      "variables": "acousticness_% vs in_deezer_charts",
+      "direction": "negative",
+      "robustness_label": "inconclusive",
+      "upstream_finding_reference": "R3_T1:association_results@output/runs/spotify_plan_01/findings/R3_T1.json",
+      "narrative_sentence": "acousticness_% is associated with in_deezer_charts in a negative direction (an inconclusive association; Spearman rho = -0.024)."
+    },
+    {
+      "relationship_id": "REL_0040",
+      "variables": "acousticness_% vs in_shazam_charts",
+      "direction": "negative",
+      "robustness_label": "inconclusive",
+      "upstream_finding_reference": "R3_T1:association_results@output/runs/spotify_plan_01/findings/R3_T1.json",
+      "narrative_sentence": "acousticness_% is associated with in_shazam_charts in a negative direction (an inconclusive association; Spearman rho = -0.049)."
+    },
+    {
+      "relationship_id": "REL_0041",
+      "variables": "instrumentalness_% vs streams",
+      "direction": "negative",
+      "robustness_label": "inconclusive",
+      "upstream_finding_reference": "R3_T1:association_results@output/runs/spotify_plan_01/findings/R3_T1.json",
+      "narrative_sentence": "instrumentalness_% is associated with streams in a negative direction (an inconclusive association; Spearman rho = -0.005)."
+    },
+    {
+      "relationship_id": "REL_0042",
+      "variables": "instrumentalness_% vs in_spotify_playlists",
+      "direction": "positive",
+      "robustness_label": "inconclusive",
+      "upstream_finding_reference": "R3_T1:association_results@output/runs/spotify_plan_01/findings/R3_T1.json",
+      "narrative_sentence": "instrumentalness_% is associated with in_spotify_playlists in a positive direction (an inconclusive association; Spearman rho = 0.048)."
+    },
+    {
+      "relationship_id": "REL_0043",
+      "variables": "instrumentalness_% vs in_spotify_charts",
+      "direction": "negative",
+      "robustness_label": "inconclusive",
+      "upstream_finding_reference": "R3_T1:association_results@output/runs/spotify_plan_01/findings/R3_T1.json",
+      "narrative_sentence": "instrumentalness_% is associated with in_spotify_charts in a negative direction (an inconclusive association; Spearman rho = -0.032)."
+    },
+    {
+      "relationship_id": "REL_0044",
+      "variables": "instrumentalness_% vs in_apple_playlists",
+      "direction": "negative",
+      "robustness_label": "inconclusive",
+      "upstream_finding_reference": "R3_T1:association_results@output/runs/spotify_plan_01/findings/R3_T1.json",
+      "narrative_sentence": "instrumentalness_% is associated with in_apple_playlists in a negative direction (an inconclusive association; Spearman rho = -0.044)."
+    },
+    {
+      "relationship_id": "REL_0045",
+      "variables": "instrumentalness_% vs in_apple_charts",
+      "direction": "negative",
+      "robustness_label": "inconclusive",
+      "upstream_finding_reference": "R3_T1:association_results@output/runs/spotify_plan_01/findings/R3_T1.json",
+      "narrative_sentence": "instrumentalness_% is associated with in_apple_charts in a negative direction (an inconclusive association; Spearman rho = -0.043)."
+    },
+    {
+      "relationship_id": "REL_0046",
+      "variables": "instrumentalness_% vs in_deezer_playlists",
+      "direction": "negative",
+      "robustness_label": "inconclusive",
+      "upstream_finding_reference": "R3_T1:association_results@output/runs/spotify_plan_01/findings/R3_T1.json",
+      "narrative_sentence": "instrumentalness_% is associated with in_deezer_playlists in a negative direction (an inconclusive association; Spearman rho = -0.001)."
+    },
+    {
+      "relationship_id": "REL_0047",
+      "variables": "instrumentalness_% vs in_deezer_charts",
+      "direction": "negative",
+      "robustness_label": "inconclusive",
+      "upstream_finding_reference": "R3_T1:association_results@output/runs/spotify_plan_01/findings/R3_T1.json",
+      "narrative_sentence": "instrumentalness_% is associated with in_deezer_charts in a negative direction (an inconclusive association; Spearman rho = -0.033)."
+    },
+    {
+      "relationship_id": "REL_0048",
+      "variables": "instrumentalness_% vs in_shazam_charts",
+      "direction": "negative",
+      "robustness_label": "inconclusive",
+      "upstream_finding_reference": "R3_T1:association_results@output/runs/spotify_plan_01/findings/R3_T1.json",
+      "narrative_sentence": "instrumentalness_% is associated with in_shazam_charts in a negative direction (an inconclusive association; Spearman rho = -0.025)."
+    },
+    {
+      "relationship_id": "REL_0049",
+      "variables": "liveness_% vs streams",
+      "direction": "negative",
+      "robustness_label": "weak_or_noisy",
+      "upstream_finding_reference": "R3_T1:association_results@output/runs/spotify_plan_01/findings/R3_T1.json",
+      "narrative_sentence": "liveness_% is associated with streams in a negative direction (a weak or noisy association; Spearman rho = -0.060)."
+    },
+    {
+      "relationship_id": "REL_0050",
+      "variables": "liveness_% vs in_spotify_playlists",
+      "direction": "negative",
+      "robustness_label": "inconclusive",
+      "upstream_finding_reference": "R3_T1:association_results@output/runs/spotify_plan_01/findings/R3_T1.json",
+      "narrative_sentence": "liveness_% is associated with in_spotify_playlists in a negative direction (an inconclusive association; Spearman rho = -0.040)."
+    },
+    {
+      "relationship_id": "REL_0051",
+      "variables": "liveness_% vs in_spotify_charts",
+      "direction": "negative",
+      "robustness_label": "inconclusive",
+      "upstream_finding_reference": "R3_T1:association_results@output/runs/spotify_plan_01/findings/R3_T1.json",
+      "narrative_sentence": "liveness_% is associated with in_spotify_charts in a negative direction (an inconclusive association; Spearman rho = -0.040)."
+    },
+    {
+      "relationship_id": "REL_0052",
+      "variables": "liveness_% vs in_apple_playlists",
+      "direction": "negative",
+      "robustness_label": "inconclusive",
+      "upstream_finding_reference": "R3_T1:association_results@output/runs/spotify_plan_01/findings/R3_T1.json",
+      "narrative_sentence": "liveness_% is associated with in_apple_playlists in a negative direction (an inconclusive association; Spearman rho = -0.030)."
+    },
+    {
+      "relationship_id": "REL_0053",
+      "variables": "liveness_% vs in_apple_charts",
+      "direction": "negative",
+      "robustness_label": "inconclusive",
+      "upstream_finding_reference": "R3_T1:association_results@output/runs/spotify_plan_01/findings/R3_T1.json",
+      "narrative_sentence": "liveness_% is associated with in_apple_charts in a negative direction (an inconclusive association; Spearman rho = -0.007)."
+    },
+    {
+      "relationship_id": "REL_0054",
+      "variables": "liveness_% vs in_deezer_playlists",
+      "direction": "negative",
+      "robustness_label": "inconclusive",
+      "upstream_finding_reference": "R3_T1:association_results@output/runs/spotify_plan_01/findings/R3_T1.json",
+      "narrative_sentence": "liveness_% is associated with in_deezer_playlists in a negative direction (an inconclusive association; Spearman rho = -0.009)."
+    },
+    {
+      "relationship_id": "REL_0055",
+      "variables": "liveness_% vs in_deezer_charts",
+      "direction": "positive",
+      "robustness_label": "inconclusive",
+      "upstream_finding_reference": "R3_T1:association_results@output/runs/spotify_plan_01/findings/R3_T1.json",
+      "narrative_sentence": "liveness_% is associated with in_deezer_charts in a positive direction (an inconclusive association; Spearman rho = 0.020)."
+    },
+    {
+      "relationship_id": "REL_0056",
+      "variables": "liveness_% vs in_shazam_charts",
+      "direction": "negative",
+      "robustness_label": "inconclusive",
+      "upstream_finding_reference": "R3_T1:association_results@output/runs/spotify_plan_01/findings/R3_T1.json",
+      "narrative_sentence": "liveness_% is associated with in_shazam_charts in a negative direction (an inconclusive association; Spearman rho = -0.030)."
+    },
+    {
+      "relationship_id": "REL_0057",
+      "variables": "speechiness_% vs streams",
+      "direction": "negative",
+      "robustness_label": "weak_or_noisy",
+      "upstream_finding_reference": "R3_T1:association_results@output/runs/spotify_plan_01/findings/R3_T1.json",
+      "narrative_sentence": "speechiness_% is associated with streams in a negative direction (a weak or noisy association; Spearman rho = -0.108)."
+    },
+    {
+      "relationship_id": "REL_0058",
+      "variables": "speechiness_% vs in_spotify_playlists",
+      "direction": "negative",
+      "robustness_label": "weak_or_noisy",
+      "upstream_finding_reference": "R3_T1:association_results@output/runs/spotify_plan_01/findings/R3_T1.json",
+      "narrative_sentence": "speechiness_% is associated with in_spotify_playlists in a negative direction (a weak or noisy association; Spearman rho = -0.062)."
+    },
+    {
+      "relationship_id": "REL_0059",
+      "variables": "speechiness_% vs in_spotify_charts",
+      "direction": "negative",
+      "robustness_label": "weak_or_noisy",
+      "upstream_finding_reference": "R3_T1:association_results@output/runs/spotify_plan_01/findings/R3_T1.json",
+      "narrative_sentence": "speechiness_% is associated with in_spotify_charts in a negative direction (a weak or noisy association; Spearman rho = -0.088)."
+    },
+    {
+      "relationship_id": "REL_0060",
+      "variables": "speechiness_% vs in_apple_playlists",
+      "direction": "negative",
+      "robustness_label": "weak_or_noisy",
+      "upstream_finding_reference": "R3_T1:association_results@output/runs/spotify_plan_01/findings/R3_T1.json",
+      "narrative_sentence": "speechiness_% is associated with in_apple_playlists in a negative direction (a weak or noisy association; Spearman rho = -0.077)."
+    },
+    {
+      "relationship_id": "REL_0061",
+      "variables": "speechiness_% vs in_apple_charts",
+      "direction": "negative",
+      "robustness_label": "weak_or_noisy",
+      "upstream_finding_reference": "R3_T1:association_results@output/runs/spotify_plan_01/findings/R3_T1.json",
+      "narrative_sentence": "speechiness_% is associated with in_apple_charts in a negative direction (a weak or noisy association; Spearman rho = -0.119)."
+    },
+    {
+      "relationship_id": "REL_0062",
+      "variables": "speechiness_% vs in_deezer_playlists",
+      "direction": "negative",
+      "robustness_label": "weak_or_noisy",
+      "upstream_finding_reference": "R3_T1:association_results@output/runs/spotify_plan_01/findings/R3_T1.json",
+      "narrative_sentence": "speechiness_% is associated with in_deezer_playlists in a negative direction (a weak or noisy association; Spearman rho = -0.099)."
+    },
+    {
+      "relationship_id": "REL_0063",
+      "variables": "speechiness_% vs in_deezer_charts",
+      "direction": "negative",
+      "robustness_label": "weak_or_noisy",
+      "upstream_finding_reference": "R3_T1:association_results@output/runs/spotify_plan_01/findings/R3_T1.json",
+      "narrative_sentence": "speechiness_% is associated with in_deezer_charts in a negative direction (a weak or noisy association; Spearman rho = -0.030)."
+    },
+    {
+      "relationship_id": "REL_0064",
+      "variables": "speechiness_% vs in_shazam_charts",
+      "direction": "negative",
+      "robustness_label": "weak_or_noisy",
+      "upstream_finding_reference": "R3_T1:association_results@output/runs/spotify_plan_01/findings/R3_T1.json",
+      "narrative_sentence": "speechiness_% is associated with in_shazam_charts in a negative direction (a weak or noisy association; Spearman rho = -0.098)."
+    },
+    {
+      "relationship_id": "REL_0065",
+      "variables": "key vs streams",
+      "direction": "null",
+      "robustness_label": "inconclusive",
+      "upstream_finding_reference": "R3_T1:association_results@output/runs/spotify_plan_01/findings/R3_T1.json",
+      "narrative_sentence": "key is associated with streams in a null direction (an inconclusive association; Spearman rho = 0.000)."
+    },
+    {
+      "relationship_id": "REL_0066",
+      "variables": "key vs in_spotify_playlists",
+      "direction": "positive",
+      "robustness_label": "inconclusive",
+      "upstream_finding_reference": "R3_T1:association_results@output/runs/spotify_plan_01/findings/R3_T1.json",
+      "narrative_sentence": "key is associated with in_spotify_playlists in a positive direction (an inconclusive association; Spearman rho = 0.000)."
+    },
+    {
+      "relationship_id": "REL_0067",
+      "variables": "key vs in_spotify_charts",
+      "direction": "positive",
+      "robustness_label": "inconclusive",
+      "upstream_finding_reference": "R3_T1:association_results@output/runs/spotify_plan_01/findings/R3_T1.json",
+      "narrative_sentence": "key is associated with in_spotify_charts in a positive direction (an inconclusive association; Spearman rho = 0.006)."
+    },
+    {
+      "relationship_id": "REL_0068",
+      "variables": "key vs in_apple_playlists",
+      "direction": "positive",
+      "robustness_label": "inconclusive",
+      "upstream_finding_reference": "R3_T1:association_results@output/runs/spotify_plan_01/findings/R3_T1.json",
+      "narrative_sentence": "key is associated with in_apple_playlists in a positive direction (an inconclusive association; Spearman rho = 0.000)."
+    },
+    {
+      "relationship_id": "REL_0069",
+      "variables": "key vs in_apple_charts",
+      "direction": "null",
+      "robustness_label": "inconclusive",
+      "upstream_finding_reference": "R3_T1:association_results@output/runs/spotify_plan_01/findings/R3_T1.json",
+      "narrative_sentence": "key is associated with in_apple_charts in a null direction (an inconclusive association; Spearman rho = 0.000)."
+    },
+    {
+      "relationship_id": "REL_0070",
+      "variables": "key vs in_deezer_playlists",
+      "direction": "positive",
+      "robustness_label": "inconclusive",
+      "upstream_finding_reference": "R3_T1:association_results@output/runs/spotify_plan_01/findings/R3_T1.json",
+      "narrative_sentence": "key is associated with in_deezer_playlists in a positive direction (an inconclusive association; Spearman rho = 0.001)."
+    },
+    {
+      "relationship_id": "REL_0071",
+      "variables": "key vs in_deezer_charts",
+      "direction": "positive",
+      "robustness_label": "inconclusive",
+      "upstream_finding_reference": "R3_T1:association_results@output/runs/spotify_plan_01/findings/R3_T1.json",
+      "narrative_sentence": "key is associated with in_deezer_charts in a positive direction (an inconclusive association; Spearman rho = 0.001)."
+    },
+    {
+      "relationship_id": "REL_0072",
+      "variables": "key vs in_shazam_charts",
+      "direction": "null",
+      "robustness_label": "inconclusive",
+      "upstream_finding_reference": "R3_T1:association_results@output/runs/spotify_plan_01/findings/R3_T1.json",
+      "narrative_sentence": "key is associated with in_shazam_charts in a null direction (an inconclusive association; Spearman rho = 0.000)."
+    },
+    {
+      "relationship_id": "REL_0073",
+      "variables": "mode vs streams",
+      "direction": "positive",
+      "robustness_label": "weak_or_noisy",
+      "upstream_finding_reference": "R3_T1:association_results@output/runs/spotify_plan_01/findings/R3_T1.json",
+      "narrative_sentence": "mode is associated with streams in a positive direction (a weak or noisy association; Spearman rho = 0.002)."
+    },
+    {
+      "relationship_id": "REL_0074",
+      "variables": "mode vs in_spotify_playlists",
+      "direction": "positive",
+      "robustness_label": "weak_or_noisy",
+      "upstream_finding_reference": "R3_T1:association_results@output/runs/spotify_plan_01/findings/R3_T1.json",
+      "narrative_sentence": "mode is associated with in_spotify_playlists in a positive direction (a weak or noisy association; Spearman rho = 0.003)."
+    },
+    {
+      "relationship_id": "REL_0075",
+      "variables": "mode vs in_spotify_charts",
+      "direction": "null",
+      "robustness_label": "weak_or_noisy",
+      "upstream_finding_reference": "R3_T1:association_results@output/runs/spotify_plan_01/findings/R3_T1.json",
+      "narrative_sentence": "mode is associated with in_spotify_charts in a null direction (a weak or noisy association; Spearman rho = 0.000)."
+    },
+    {
+      "relationship_id": "REL_0076",
+      "variables": "mode vs in_apple_playlists",
+      "direction": "positive",
+      "robustness_label": "weak_or_noisy",
+      "upstream_finding_reference": "R3_T1:association_results@output/runs/spotify_plan_01/findings/R3_T1.json",
+      "narrative_sentence": "mode is associated with in_apple_playlists in a positive direction (a weak or noisy association; Spearman rho = 0.003)."
+    },
+    {
+      "relationship_id": "REL_0077",
+      "variables": "mode vs in_apple_charts",
+      "direction": "null",
+      "robustness_label": "weak_or_noisy",
+      "upstream_finding_reference": "R3_T1:association_results@output/runs/spotify_plan_01/findings/R3_T1.json",
+      "narrative_sentence": "mode is associated with in_apple_charts in a null direction (a weak or noisy association; Spearman rho = 0.000)."
+    },
+    {
+      "relationship_id": "REL_0078",
+      "variables": "mode vs in_deezer_playlists",
+      "direction": "positive",
+      "robustness_label": "weak_or_noisy",
+      "upstream_finding_reference": "R3_T1:association_results@output/runs/spotify_plan_01/findings/R3_T1.json",
+      "narrative_sentence": "mode is associated with in_deezer_playlists in a positive direction (a weak or noisy association; Spearman rho = 0.002)."
+    },
+    {
+      "relationship_id": "REL_0079",
+      "variables": "mode vs in_deezer_charts",
+      "direction": "positive",
+      "robustness_label": "weak_or_noisy",
+      "upstream_finding_reference": "R3_T1:association_results@output/runs/spotify_plan_01/findings/R3_T1.json",
+      "narrative_sentence": "mode is associated with in_deezer_charts in a positive direction (a weak or noisy association; Spearman rho = 0.001)."
+    },
+    {
+      "relationship_id": "REL_0080",
+      "variables": "mode vs in_shazam_charts",
+      "direction": "null",
+      "robustness_label": "weak_or_noisy",
+      "upstream_finding_reference": "R3_T1:association_results@output/runs/spotify_plan_01/findings/R3_T1.json",
+      "narrative_sentence": "mode is associated with in_shazam_charts in a null direction (a weak or noisy association; Spearman rho = 0.000)."
+    },
+    {
+      "relationship_id": "REL_0081",
+      "variables": "in_spotify_playlists vs in_spotify_charts",
+      "direction": "positive",
+      "robustness_label": "robust",
+      "upstream_finding_reference": "R3_T3:cross_platform_associations@output/runs/spotify_plan_01/findings/R3_T3.json",
+      "narrative_sentence": "in_spotify_playlists is associated with in_spotify_charts in a positive direction (a robust association; Spearman rho = 0.128)."
+    },
+    {
+      "relationship_id": "REL_0082",
+      "variables": "in_spotify_playlists vs in_apple_playlists",
+      "direction": "positive",
+      "robustness_label": "robust",
+      "upstream_finding_reference": "R3_T3:cross_platform_associations@output/runs/spotify_plan_01/findings/R3_T3.json",
+      "narrative_sentence": "in_spotify_playlists is associated with in_apple_playlists in a positive direction (a robust association; Spearman rho = 0.781)."
+    },
+    {
+      "relationship_id": "REL_0083",
+      "variables": "in_spotify_playlists vs in_apple_charts",
+      "direction": "positive",
+      "robustness_label": "robust",
+      "upstream_finding_reference": "R3_T3:cross_platform_associations@output/runs/spotify_plan_01/findings/R3_T3.json",
+      "narrative_sentence": "in_spotify_playlists is associated with in_apple_charts in a positive direction (a robust association; Spearman rho = 0.262)."
+    },
+    {
+      "relationship_id": "REL_0084",
+      "variables": "in_spotify_playlists vs in_deezer_playlists",
+      "direction": "positive",
+      "robustness_label": "robust",
+      "upstream_finding_reference": "R3_T3:cross_platform_associations@output/runs/spotify_plan_01/findings/R3_T3.json",
+      "narrative_sentence": "in_spotify_playlists is associated with in_deezer_playlists in a positive direction (a robust association; Spearman rho = 0.848)."
+    },
+    {
+      "relationship_id": "REL_0085",
+      "variables": "in_spotify_playlists vs in_deezer_charts",
+      "direction": "positive",
+      "robustness_label": "robust",
+      "upstream_finding_reference": "R3_T3:cross_platform_associations@output/runs/spotify_plan_01/findings/R3_T3.json",
+      "narrative_sentence": "in_spotify_playlists is associated with in_deezer_charts in a positive direction (a robust association; Spearman rho = 0.210)."
+    },
+    {
+      "relationship_id": "REL_0086",
+      "variables": "in_spotify_playlists vs in_shazam_charts",
+      "direction": "positive",
+      "robustness_label": "robust",
+      "upstream_finding_reference": "R3_T3:cross_platform_associations@output/runs/spotify_plan_01/findings/R3_T3.json",
+      "narrative_sentence": "in_spotify_playlists is associated with in_shazam_charts in a positive direction (a robust association; Spearman rho = 0.176)."
+    },
+    {
+      "relationship_id": "REL_0087",
+      "variables": "in_spotify_charts vs in_apple_playlists",
+      "direction": "positive",
+      "robustness_label": "robust",
+      "upstream_finding_reference": "R3_T3:cross_platform_associations@output/runs/spotify_plan_01/findings/R3_T3.json",
+      "narrative_sentence": "in_spotify_charts is associated with in_apple_playlists in a positive direction (a robust association; Spearman rho = 0.205)."
+    },
+    {
+      "relationship_id": "REL_0088",
+      "variables": "in_spotify_charts vs in_apple_charts",
+      "direction": "positive",
+      "robustness_label": "robust",
+      "upstream_finding_reference": "R3_T3:cross_platform_associations@output/runs/spotify_plan_01/findings/R3_T3.json",
+      "narrative_sentence": "in_spotify_charts is associated with in_apple_charts in a positive direction (a robust association; Spearman rho = 0.521)."
+    },
+    {
+      "relationship_id": "REL_0089",
+      "variables": "in_spotify_charts vs in_deezer_playlists",
+      "direction": "positive",
+      "robustness_label": "robust",
+      "upstream_finding_reference": "R3_T3:cross_platform_associations@output/runs/spotify_plan_01/findings/R3_T3.json",
+      "narrative_sentence": "in_spotify_charts is associated with in_deezer_playlists in a positive direction (a robust association; Spearman rho = 0.206)."
+    },
+    {
+      "relationship_id": "REL_0090",
+      "variables": "in_spotify_charts vs in_deezer_charts",
+      "direction": "positive",
+      "robustness_label": "robust",
+      "upstream_finding_reference": "R3_T3:cross_platform_associations@output/runs/spotify_plan_01/findings/R3_T3.json",
+      "narrative_sentence": "in_spotify_charts is associated with in_deezer_charts in a positive direction (a robust association; Spearman rho = 0.589)."
+    },
+    {
+      "relationship_id": "REL_0091",
+      "variables": "in_spotify_charts vs in_shazam_charts",
+      "direction": "positive",
+      "robustness_label": "robust",
+      "upstream_finding_reference": "R3_T3:cross_platform_associations@output/runs/spotify_plan_01/findings/R3_T3.json",
+      "narrative_sentence": "in_spotify_charts is associated with in_shazam_charts in a positive direction (a robust association; Spearman rho = 0.573)."
+    },
+    {
+      "relationship_id": "REL_0092",
+      "variables": "in_apple_playlists vs in_apple_charts",
+      "direction": "positive",
+      "robustness_label": "robust",
+      "upstream_finding_reference": "R3_T3:cross_platform_associations@output/runs/spotify_plan_01/findings/R3_T3.json",
+      "narrative_sentence": "in_apple_playlists is associated with in_apple_charts in a positive direction (a robust association; Spearman rho = 0.447)."
+    },
+    {
+      "relationship_id": "REL_0093",
+      "variables": "in_apple_playlists vs in_deezer_playlists",
+      "direction": "positive",
+      "robustness_label": "robust",
+      "upstream_finding_reference": "R3_T3:cross_platform_associations@output/runs/spotify_plan_01/findings/R3_T3.json",
+      "narrative_sentence": "in_apple_playlists is associated with in_deezer_playlists in a positive direction (a robust association; Spearman rho = 0.804)."
+    },
+    {
+      "relationship_id": "REL_0094",
+      "variables": "in_apple_playlists vs in_deezer_charts",
+      "direction": "positive",
+      "robustness_label": "robust",
+      "upstream_finding_reference": "R3_T3:cross_platform_associations@output/runs/spotify_plan_01/findings/R3_T3.json",
+      "narrative_sentence": "in_apple_playlists is associated with in_deezer_charts in a positive direction (a robust association; Spearman rho = 0.345)."
+    },
+    {
+      "relationship_id": "REL_0095",
+      "variables": "in_apple_playlists vs in_shazam_charts",
+      "direction": "positive",
+      "robustness_label": "robust",
+      "upstream_finding_reference": "R3_T3:cross_platform_associations@output/runs/spotify_plan_01/findings/R3_T3.json",
+      "narrative_sentence": "in_apple_playlists is associated with in_shazam_charts in a positive direction (a robust association; Spearman rho = 0.356)."
+    },
+    {
+      "relationship_id": "REL_0096",
+      "variables": "in_apple_charts vs in_deezer_playlists",
+      "direction": "positive",
+      "robustness_label": "robust",
+      "upstream_finding_reference": "R3_T3:cross_platform_associations@output/runs/spotify_plan_01/findings/R3_T3.json",
+      "narrative_sentence": "in_apple_charts is associated with in_deezer_playlists in a positive direction (a robust association; Spearman rho = 0.322)."
+    },
+    {
+      "relationship_id": "REL_0097",
+      "variables": "in_apple_charts vs in_deezer_charts",
+      "direction": "positive",
+      "robustness_label": "robust",
+      "upstream_finding_reference": "R3_T3:cross_platform_associations@output/runs/spotify_plan_01/findings/R3_T3.json",
+      "narrative_sentence": "in_apple_charts is associated with in_deezer_charts in a positive direction (a robust association; Spearman rho = 0.410)."
+    },
+    {
+      "relationship_id": "REL_0098",
+      "variables": "in_apple_charts vs in_shazam_charts",
+      "direction": "positive",
+      "robustness_label": "robust",
+      "upstream_finding_reference": "R3_T3:cross_platform_associations@output/runs/spotify_plan_01/findings/R3_T3.json",
+      "narrative_sentence": "in_apple_charts is associated with in_shazam_charts in a positive direction (a robust association; Spearman rho = 0.560)."
+    },
+    {
+      "relationship_id": "REL_0099",
+      "variables": "in_deezer_playlists vs in_deezer_charts",
+      "direction": "positive",
+      "robustness_label": "robust",
+      "upstream_finding_reference": "R3_T3:cross_platform_associations@output/runs/spotify_plan_01/findings/R3_T3.json",
+      "narrative_sentence": "in_deezer_playlists is associated with in_deezer_charts in a positive direction (a robust association; Spearman rho = 0.335)."
+    },
+    {
+      "relationship_id": "REL_0100",
+      "variables": "in_deezer_playlists vs in_shazam_charts",
+      "direction": "positive",
+      "robustness_label": "robust",
+      "upstream_finding_reference": "R3_T3:cross_platform_associations@output/runs/spotify_plan_01/findings/R3_T3.json",
+      "narrative_sentence": "in_deezer_playlists is associated with in_shazam_charts in a positive direction (a robust association; Spearman rho = 0.297)."
+    },
+    {
+      "relationship_id": "REL_0101",
+      "variables": "in_deezer_charts vs in_shazam_charts",
+      "direction": "positive",
+      "robustness_label": "robust",
+      "upstream_finding_reference": "R3_T3:cross_platform_associations@output/runs/spotify_plan_01/findings/R3_T3.json",
+      "narrative_sentence": "in_deezer_charts is associated with in_shazam_charts in a positive direction (a robust association; Spearman rho = 0.459)."
+    },
+    {
+      "relationship_id": "REL_0102",
+      "variables": "in_spotify_playlists vs streams",
+      "direction": "positive",
+      "robustness_label": "robust",
+      "upstream_finding_reference": "R3_T3:platform_vs_streams@output/runs/spotify_plan_01/findings/R3_T3.json",
+      "narrative_sentence": "in_spotify_playlists is associated with streams in a positive direction (a robust association; Spearman rho = 0.832)."
+    },
+    {
+      "relationship_id": "REL_0103",
+      "variables": "in_spotify_charts vs streams",
+      "direction": "positive",
+      "robustness_label": "robust",
+      "upstream_finding_reference": "R3_T3:platform_vs_streams@output/runs/spotify_plan_01/findings/R3_T3.json",
+      "narrative_sentence": "in_spotify_charts is associated with streams in a positive direction (a robust association; Spearman rho = 0.255)."
+    },
+    {
+      "relationship_id": "REL_0104",
+      "variables": "in_apple_playlists vs streams",
+      "direction": "positive",
+      "robustness_label": "robust",
+      "upstream_finding_reference": "R3_T3:platform_vs_streams@output/runs/spotify_plan_01/findings/R3_T3.json",
+      "narrative_sentence": "in_apple_playlists is associated with streams in a positive direction (a robust association; Spearman rho = 0.668)."
+    },
+    {
+      "relationship_id": "REL_0105",
+      "variables": "in_apple_charts vs streams",
+      "direction": "positive",
+      "robustness_label": "robust",
+      "upstream_finding_reference": "R3_T3:platform_vs_streams@output/runs/spotify_plan_01/findings/R3_T3.json",
+      "narrative_sentence": "in_apple_charts is associated with streams in a positive direction (a robust association; Spearman rho = 0.335)."
+    },
+    {
+      "relationship_id": "REL_0106",
+      "variables": "in_deezer_playlists vs streams",
+      "direction": "positive",
+      "robustness_label": "robust",
+      "upstream_finding_reference": "R3_T3:platform_vs_streams@output/runs/spotify_plan_01/findings/R3_T3.json",
+      "narrative_sentence": "in_deezer_playlists is associated with streams in a positive direction (a robust association; Spearman rho = 0.739)."
+    },
+    {
+      "relationship_id": "REL_0107",
+      "variables": "in_deezer_charts vs streams",
+      "direction": "positive",
+      "robustness_label": "robust",
+      "upstream_finding_reference": "R3_T3:platform_vs_streams@output/runs/spotify_plan_01/findings/R3_T3.json",
+      "narrative_sentence": "in_deezer_charts is associated with streams in a positive direction (a robust association; Spearman rho = 0.228)."
+    },
+    {
+      "relationship_id": "REL_0108",
+      "variables": "in_shazam_charts vs streams",
+      "direction": "positive",
+      "robustness_label": "robust",
+      "upstream_finding_reference": "R3_T3:platform_vs_streams@output/runs/spotify_plan_01/findings/R3_T3.json",
+      "narrative_sentence": "in_shazam_charts is associated with streams in a positive direction (a robust association; Spearman rho = 0.201)."
+    },
+    {
+      "relationship_id": "REL_0109",
+      "variables": "released_year vs streams",
+      "direction": "negative",
+      "robustness_label": "robust",
+      "upstream_finding_reference": "R3_T2:release_year_continuous_associations@output/runs/spotify_plan_01/findings/R3_T2.json",
+      "narrative_sentence": "released_year is associated with streams in a negative direction (a robust association; Spearman rho = -0.682)."
+    },
+    {
+      "relationship_id": "REL_0110",
+      "variables": "released_year vs in_spotify_playlists",
+      "direction": "negative",
+      "robustness_label": "robust",
+      "upstream_finding_reference": "R3_T2:release_year_continuous_associations@output/runs/spotify_plan_01/findings/R3_T2.json",
+      "narrative_sentence": "released_year is associated with in_spotify_playlists in a negative direction (a robust association; Spearman rho = -0.660)."
+    },
+    {
+      "relationship_id": "REL_0111",
+      "variables": "released_year vs in_spotify_charts",
+      "direction": "positive",
+      "robustness_label": "robust",
+      "upstream_finding_reference": "R3_T2:release_year_continuous_associations@output/runs/spotify_plan_01/findings/R3_T2.json",
+      "narrative_sentence": "released_year is associated with in_spotify_charts in a positive direction (a robust association; Spearman rho = 0.146)."
+    },
+    {
+      "relationship_id": "REL_0112",
+      "variables": "released_year vs in_apple_playlists",
+      "direction": "negative",
+      "robustness_label": "robust",
+      "upstream_finding_reference": "R3_T2:release_year_continuous_associations@output/runs/spotify_plan_01/findings/R3_T2.json",
+      "narrative_sentence": "released_year is associated with in_apple_playlists in a negative direction (a robust association; Spearman rho = -0.406)."
+    },
+    {
+      "relationship_id": "REL_0113",
+      "variables": "released_year vs in_apple_charts",
+      "direction": "negative",
+      "robustness_label": "inconclusive",
+      "upstream_finding_reference": "R3_T2:release_year_continuous_associations@output/runs/spotify_plan_01/findings/R3_T2.json",
+      "narrative_sentence": "released_year is associated with in_apple_charts in a negative direction (an inconclusive association; Spearman rho = -0.022)."
+    },
+    {
+      "relationship_id": "REL_0114",
+      "variables": "released_year vs in_deezer_playlists",
+      "direction": "negative",
+      "robustness_label": "robust",
+      "upstream_finding_reference": "R3_T2:release_year_continuous_associations@output/runs/spotify_plan_01/findings/R3_T2.json",
+      "narrative_sentence": "released_year is associated with in_deezer_playlists in a negative direction (a robust association; Spearman rho = -0.549)."
+    },
+    {
+      "relationship_id": "REL_0115",
+      "variables": "released_year vs in_deezer_charts",
+      "direction": "positive",
+      "robustness_label": "robust",
+      "upstream_finding_reference": "R3_T2:release_year_continuous_associations@output/runs/spotify_plan_01/findings/R3_T2.json",
+      "narrative_sentence": "released_year is associated with in_deezer_charts in a positive direction (a robust association; Spearman rho = 0.155)."
+    },
+    {
+      "relationship_id": "REL_0116",
+      "variables": "released_year vs in_shazam_charts",
+      "direction": "positive",
+      "robustness_label": "robust",
+      "upstream_finding_reference": "R3_T2:release_year_continuous_associations@output/runs/spotify_plan_01/findings/R3_T2.json",
+      "narrative_sentence": "released_year is associated with in_shazam_charts in a positive direction (a robust association; Spearman rho = 0.150)."
+    },
+    {
+      "relationship_id": "REL_0117",
+      "variables": "artist_count vs streams",
+      "direction": "negative",
+      "robustness_label": "robust",
+      "upstream_finding_reference": "R3_T2:artist_count_continuous_associations@output/runs/spotify_plan_01/findings/R3_T2.json",
+      "narrative_sentence": "artist_count is associated with streams in a negative direction (a robust association; Spearman rho = -0.155)."
+    },
+    {
+      "relationship_id": "REL_0118",
+      "variables": "artist_count vs in_spotify_playlists",
+      "direction": "negative",
+      "robustness_label": "robust",
+      "upstream_finding_reference": "R3_T2:artist_count_continuous_associations@output/runs/spotify_plan_01/findings/R3_T2.json",
+      "narrative_sentence": "artist_count is associated with in_spotify_playlists in a negative direction (a robust association; Spearman rho = -0.112)."
+    },
+    {
+      "relationship_id": "REL_0119",
+      "variables": "artist_count vs in_spotify_charts",
+      "direction": "positive",
+      "robustness_label": "inconclusive",
+      "upstream_finding_reference": "R3_T2:artist_count_continuous_associations@output/runs/spotify_plan_01/findings/R3_T2.json",
+      "narrative_sentence": "artist_count is associated with in_spotify_charts in a positive direction (an inconclusive association; Spearman rho = 0.010)."
+    },
+    {
+      "relationship_id": "REL_0120",
+      "variables": "artist_count vs in_apple_playlists",
+      "direction": "negative",
+      "robustness_label": "inconclusive",
+      "upstream_finding_reference": "R3_T2:artist_count_continuous_associations@output/runs/spotify_plan_01/findings/R3_T2.json",
+      "narrative_sentence": "artist_count is associated with in_apple_playlists in a negative direction (an inconclusive association; Spearman rho = -0.021)."
+    },
+    {
+      "relationship_id": "REL_0121",
+      "variables": "artist_count vs in_apple_charts",
+      "direction": "negative",
+      "robustness_label": "weak_or_noisy",
+      "upstream_finding_reference": "R3_T2:artist_count_continuous_associations@output/runs/spotify_plan_01/findings/R3_T2.json",
+      "narrative_sentence": "artist_count is associated with in_apple_charts in a negative direction (a weak or noisy association; Spearman rho = -0.066)."
+    },
+    {
+      "relationship_id": "REL_0122",
+      "variables": "artist_count vs in_deezer_playlists",
+      "direction": "negative",
+      "robustness_label": "weak_or_noisy",
+      "upstream_finding_reference": "R3_T2:artist_count_continuous_associations@output/runs/spotify_plan_01/findings/R3_T2.json",
+      "narrative_sentence": "artist_count is associated with in_deezer_playlists in a negative direction (a weak or noisy association; Spearman rho = -0.087)."
+    },
+    {
+      "relationship_id": "REL_0123",
+      "variables": "artist_count vs in_deezer_charts",
+      "direction": "positive",
+      "robustness_label": "weak_or_noisy",
+      "upstream_finding_reference": "R3_T2:artist_count_continuous_associations@output/runs/spotify_plan_01/findings/R3_T2.json",
+      "narrative_sentence": "artist_count is associated with in_deezer_charts in a positive direction (a weak or noisy association; Spearman rho = 0.062)."
+    },
+    {
+      "relationship_id": "REL_0124",
+      "variables": "artist_count vs in_shazam_charts",
+      "direction": "negative",
+      "robustness_label": "inconclusive",
+      "upstream_finding_reference": "R3_T2:artist_count_continuous_associations@output/runs/spotify_plan_01/findings/R3_T2.json",
+      "narrative_sentence": "artist_count is associated with in_shazam_charts in a negative direction (an inconclusive association; Spearman rho = -0.036)."
+    }
+  ],
+  "counts": {
+    "total_relationships": 124,
+    "by_robustness": {
+      "robust": 42,
+      "weak_or_noisy": 38,
+      "inconclusive": 44
+    },
+    "upstream_sources": [
+      "T1",
+      "T2",
+      "T3",
+      "T4"
+    ]
+  },
+  "main_conclusions": [
+    "valence_% vs in_deezer_charts shows a robust positive association (rho=0.126).",
+    "energy_% vs in_spotify_charts shows a robust positive association (rho=0.101).",
+    "energy_% vs in_apple_charts shows a robust positive association (rho=0.108).",
+    "energy_% vs in_deezer_charts shows a robust positive association (rho=0.137).",
+    "acousticness_% vs in_apple_playlists shows a robust negative association (rho=-0.129).",
+    "in_spotify_playlists vs in_spotify_charts shows a robust positive association (rho=0.128).",
+    "in_spotify_playlists vs in_apple_playlists shows a robust positive association (rho=0.781).",
+    "in_spotify_playlists vs in_apple_charts shows a robust positive association (rho=0.262).",
+    "in_spotify_playlists vs in_deezer_playlists shows a robust positive association (rho=0.848).",
+    "in_spotify_playlists vs in_deezer_charts shows a robust positive association (rho=0.210).",
+    "in_spotify_playlists vs in_shazam_charts shows a robust positive association (rho=0.176).",
+    "in_spotify_charts vs in_apple_playlists shows a robust positive association (rho=0.205).",
+    "in_spotify_charts vs in_apple_charts shows a robust positive association (rho=0.521).",
+    "in_spotify_charts vs in_deezer_playlists shows a robust positive association (rho=0.206).",
+    "in_spotify_charts vs in_deezer_charts shows a robust positive association (rho=0.589).",
+    "in_spotify_charts vs in_shazam_charts shows a robust positive association (rho=0.573).",
+    "in_apple_playlists vs in_apple_charts shows a robust positive association (rho=0.447).",
+    "in_apple_playlists vs in_deezer_playlists shows a robust positive association (rho=0.804).",
+    "in_apple_playlists vs in_deezer_charts shows a robust positive association (rho=0.345).",
+    "in_apple_playlists vs in_shazam_charts shows a robust positive association (rho=0.356).",
+    "in_apple_charts vs in_deezer_playlists shows a robust positive association (rho=0.322).",
+    "in_apple_charts vs in_deezer_charts shows a robust positive association (rho=0.410).",
+    "in_apple_charts vs in_shazam_charts shows a robust positive association (rho=0.560).",
+    "in_deezer_playlists vs in_deezer_charts shows a robust positive association (rho=0.335).",
+    "in_deezer_playlists vs in_shazam_charts shows a robust positive association (rho=0.297).",
+    "in_deezer_charts vs in_shazam_charts shows a robust positive association (rho=0.459).",
+    "in_spotify_playlists vs streams shows a robust positive association (rho=0.832).",
+    "in_spotify_charts vs streams shows a robust positive association (rho=0.255).",
+    "in_apple_playlists vs streams shows a robust positive association (rho=0.668).",
+    "in_apple_charts vs streams shows a robust positive association (rho=0.335).",
+    "in_deezer_playlists vs streams shows a robust positive association (rho=0.739).",
+    "in_deezer_charts vs streams shows a robust positive association (rho=0.228).",
+    "in_shazam_charts vs streams shows a robust positive association (rho=0.201).",
+    "released_year vs streams shows a robust negative association (rho=-0.682).",
+    "released_year vs in_spotify_playlists shows a robust negative association (rho=-0.660).",
+    "released_year vs in_spotify_charts shows a robust positive association (rho=0.146).",
+    "released_year vs in_apple_playlists shows a robust negative association (rho=-0.406).",
+    "released_year vs in_deezer_playlists shows a robust negative association (rho=-0.549).",
+    "released_year vs in_deezer_charts shows a robust positive association (rho=0.155).",
+    "released_year vs in_shazam_charts shows a robust positive association (rho=0.150).",
+    "artist_count vs streams shows a robust negative association (rho=-0.155).",
+    "artist_count vs in_spotify_playlists shows a robust negative association (rho=-0.112)."
+  ],
+  "exceptions": [
+    "bpm vs streams is inconclusive (rho=0.003626).",
+    "bpm vs in_spotify_playlists is inconclusive (rho=0.000202).",
+    "bpm vs in_apple_playlists is inconclusive (rho=0.018112).",
+    "bpm vs in_apple_charts is inconclusive (rho=0.038948).",
+    "bpm vs in_deezer_playlists is inconclusive (rho=0.019225).",
+    "bpm vs in_deezer_charts is inconclusive (rho=0.036769).",
+    "valence_% vs streams is inconclusive (rho=-0.037821).",
+    "valence_% vs in_spotify_charts is inconclusive (rho=0.046598).",
+    "valence_% vs in_apple_playlists is inconclusive (rho=0.020476).",
+    "valence_% vs in_apple_charts is inconclusive (rho=0.036502).",
+    "valence_% vs in_deezer_playlists is inconclusive (rho=-0.017847).",
+    "valence_% vs in_shazam_charts is inconclusive (rho=-0.002206).",
+    "energy_% vs streams is inconclusive (rho=-0.032472).",
+    "energy_% vs in_spotify_playlists is inconclusive (rho=-0.026339).",
+    "energy_% vs in_deezer_playlists is inconclusive (rho=0.030841).",
+    "acousticness_% vs in_deezer_charts is inconclusive (rho=-0.024339).",
+    "acousticness_% vs in_shazam_charts is inconclusive (rho=-0.049113).",
+    "instrumentalness_% vs streams is inconclusive (rho=-0.004567).",
+    "instrumentalness_% vs in_spotify_playlists is inconclusive (rho=0.047737).",
+    "instrumentalness_% vs in_spotify_charts is inconclusive (rho=-0.0323).",
+    "instrumentalness_% vs in_apple_playlists is inconclusive (rho=-0.043843).",
+    "instrumentalness_% vs in_apple_charts is inconclusive (rho=-0.042557).",
+    "instrumentalness_% vs in_deezer_playlists is inconclusive (rho=-0.000707).",
+    "instrumentalness_% vs in_deezer_charts is inconclusive (rho=-0.03321).",
+    "instrumentalness_% vs in_shazam_charts is inconclusive (rho=-0.024714).",
+    "liveness_% vs in_spotify_playlists is inconclusive (rho=-0.04041).",
+    "liveness_% vs in_spotify_charts is inconclusive (rho=-0.040161).",
+    "liveness_% vs in_apple_playlists is inconclusive (rho=-0.029576).",
+    "liveness_% vs in_apple_charts is inconclusive (rho=-0.006746).",
+    "liveness_% vs in_deezer_playlists is inconclusive (rho=-0.00868).",
+    "liveness_% vs in_deezer_charts is inconclusive (rho=0.020446).",
+    "liveness_% vs in_shazam_charts is inconclusive (rho=-0.029746).",
+    "key vs streams is inconclusive (rho=0.0).",
+    "key vs in_spotify_playlists is inconclusive (rho=0.000463).",
+    "key vs in_spotify_charts is inconclusive (rho=0.005747).",
+    "key vs in_apple_playlists is inconclusive (rho=0.000228).",
+    "key vs in_apple_charts is inconclusive (rho=0.0).",
+    "key vs in_deezer_playlists is inconclusive (rho=0.000532).",
+    "key vs in_deezer_charts is inconclusive (rho=0.000612).",
+    "key vs in_shazam_charts is inconclusive (rho=0.0).",
+    "released_year vs in_apple_charts is inconclusive (rho=-0.02225).",
+    "artist_count vs in_spotify_charts is inconclusive (rho=0.010451).",
+    "artist_count vs in_apple_playlists is inconclusive (rho=-0.021039).",
+    "artist_count vs in_shazam_charts is inconclusive (rho=-0.036417)."
+  ],
+  "profile_evidence_comparison": {
+    "description": "Comparison of supplied profile_evidence context against actual upstream descriptive findings; discrepancies reported honestly.",
+    "observed_source": "R2_T3:marginal_summary",
+    "items": [
+      {
+        "variable": "danceability_%",
+        "supplied": {
+          "mean": 66.97,
+          "std": 14.63
+        },
+        "observed": {
+          "mean": 66.96957,
+          "std": 14.63061,
+          "median": 69.0
+        },
+        "discrepancies": [],
+        "status": "match"
+      },
+      {
+        "variable": "energy_%",
+        "supplied": {
+          "mean": 64.28,
+          "std": 16.55
+        },
+        "observed": {
+          "mean": 64.279119,
+          "std": 16.550526,
+          "median": 66.0
+        },
+        "discrepancies": [],
+        "status": "match"
+      },
+      {
+        "variable": "acousticness_%",
+        "supplied": {
+          "mean": 27.06,
+          "std": 26.0
+        },
+        "observed": {
+          "mean": 27.057712,
+          "std": 25.996077,
+          "median": 18.0
+        },
+        "discrepancies": [],
+        "status": "match"
+      },
+      {
+        "variable": "in_spotify_playlists",
+        "supplied": {
+          "mean": 5200.12,
+          "median": 2224.0
+        },
+        "observed": null,
+        "status": "not_verifiable_from_upstream",
+        "note": "No upstream descriptive finding available to verify this profile_evidence value; reported as unverified."
+      }
+    ]
+  },
+  "evidence_artifacts": [
+    {
+      "artifact_id": "R9_T2_E01",
+      "path": "output/runs/spotify_plan_01/evidence/R9_T2/association_narrative_records.csv",
+      "format": "csv",
+      "description": "Per-relationship records for every association stated in the narrative, covering audio features, platform indicators, and streams/popularity measures, with direction, robustness label, upstream finding reference, and the exact narrative sentence.",
+      "purpose": "Detailed tabular evidence supporting the association narrative.",
+      "row_count": 124,
+      "columns": [
+        "relationship_id",
+        "variables",
+        "direction",
+        "robustness_label",
+        "upstream_finding_reference",
+        "narrative_sentence"
+      ]
+    },
+    {
+      "artifact_id": "R9_T2_E02",
+      "path": "output/runs/spotify_plan_01/evidence/R9_T2/association_narrative.md",
+      "format": "md",
+      "description": "Plain-language non-causal narrative organized by feature family and platform indicator family, with robustness qualifiers and explicit association phrasing.",
+      "purpose": "Narrative evidence supporting the association narrative conclusions."
+    }
+  ],
+  "validation": {
+    "causal_terms_detected": 0,
+    "all_relationships_have_robustness": true,
+    "all_relationships_have_reference": true
+  },
+  "limitations": [],
+  "errors": []
+}

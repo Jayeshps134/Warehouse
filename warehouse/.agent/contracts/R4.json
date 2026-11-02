@@ -1,0 +1,296 @@
+{
+  "responsibility_id": "R4",
+  "objective": "Define and implement the feature-engineering and modeling-readiness layer for the Spotify songs dataset: numeric conversion of platform engagement fields, release-timing feature derivation, audio-feature/key/mode/artist_count representation, and leakage-safe outcome/explanatory variable specification, producing documented specifications and processed datasets for downstream modeling.",
+  "code_structure": [
+    {
+      "path": "src/responsibilities/feature_engineering_modeling_readiness/__init__.py",
+      "purpose": "Package marker for the feature-engineering and modeling-readiness responsibility."
+    },
+    {
+      "path": "src/responsibilities/feature_engineering_modeling_readiness/data_loader.py",
+      "purpose": "Responsibility-local shared loader that reads data/raw/spotify-songs-2023.csv and any prior data/processed/ inputs, applies consistent column normalization, and exposes a single load function reused by all four tasks."
+    },
+    {
+      "path": "src/responsibilities/feature_engineering_modeling_readiness/platform_engagement_conversion.py",
+      "purpose": "Task T1 implementation: numeric conversion of streams, in_deezer_playlists, in_shazam_charts with conversion-failure tracking, and candidate outcome/engagement variable table with units, ranges, zero/missing counts, and comparability notes."
+    },
+    {
+      "path": "src/responsibilities/feature_engineering_modeling_readiness/release_timing_features.py",
+      "purpose": "Task T2 implementation: derivation of release_year, release_month, release_day, quarter, season, release_age relative to 2023, and cyclical month encodings, with internal-consistency validation and a release-timing feature specification."
+    },
+    {
+      "path": "src/responsibilities/feature_engineering_modeling_readiness/audio_attribute_encoding.py",
+      "purpose": "Task T3 implementation: skew/collinearity profiling of bpm and percentage audio features, scaled/transformed representations, key missing-category encoding, mode and artist_count encoding, and an analysis-ready feature matrix specification."
+    },
+    {
+      "path": "src/responsibilities/feature_engineering_modeling_readiness/modeling_variable_specification.py",
+      "purpose": "Task T4 implementation: outcome/explanatory/exclusion classification, leakage-risk assessment for streams and platform playlist/chart fields, same-platform vs cross-platform feature restrictions, and a leakage-safe modeling dataset specification."
+    },
+    {
+      "path": "src/responsibilities/feature_engineering_modeling_readiness/pipeline.py",
+      "purpose": "Responsibility-level reproducible entry point accepting --run-id, --responsibility-id, --task-id; dispatches to the requested task module, writes per-task findings to output/runs/<run_id>/findings/R4_<task_id>.json, and writes evidence artifacts under output/runs/<run_id>/evidence/R4_<task_id>/."
+    }
+  ],
+  "shared_files": [
+    "src/responsibilities/feature_engineering_modeling_readiness/data_loader.py"
+  ],
+  "task_ownership": {
+    "T1": {
+      "functions": [
+        "convert_platform_engagement_fields",
+        "document_conversion_failures",
+        "build_candidate_engagement_variable_table",
+        "assess_platform_scale_comparability",
+        "run_platform_engagement_conversion"
+      ],
+      "files": [
+        "src/responsibilities/feature_engineering_modeling_readiness/platform_engagement_conversion.py"
+      ]
+    },
+    "T2": {
+      "functions": [
+        "derive_release_calendar_features",
+        "derive_release_age_and_cyclical_month",
+        "validate_release_timing_consistency",
+        "build_release_timing_feature_specification",
+        "run_release_timing_features"
+      ],
+      "files": [
+        "src/responsibilities/feature_engineering_modeling_readiness/release_timing_features.py"
+      ]
+    },
+    "T3": {
+      "functions": [
+        "profile_audio_feature_skew_and_collinearity",
+        "build_scaled_audio_feature_representations",
+        "encode_key_with_missing_category",
+        "encode_mode_and_artist_count",
+        "build_analysis_ready_feature_matrix_specification",
+        "run_audio_attribute_encoding"
+      ],
+      "files": [
+        "src/responsibilities/feature_engineering_modeling_readiness/audio_attribute_encoding.py"
+      ]
+    },
+    "T4": {
+      "functions": [
+        "classify_candidate_outcomes_and_explanatory_variables",
+        "assess_leakage_risk_for_platform_fields",
+        "define_same_platform_and_cross_platform_feature_restrictions",
+        "build_leakage_safe_modeling_dataset_specification",
+        "run_modeling_variable_specification"
+      ],
+      "files": [
+        "src/responsibilities/feature_engineering_modeling_readiness/modeling_variable_specification.py"
+      ]
+    }
+  },
+  "dependencies": {
+    "T1": [],
+    "T2": [],
+    "T3": [],
+    "T4": [
+      "T1",
+      "T2",
+      "T3"
+    ]
+  },
+  "acceptance_criteria": {
+    "T1": [
+      "streams, in_deezer_playlists, and in_shazam_charts are converted to numeric dtype with missing values preserved (not coerced to zero); a conversion-failure record lists every value that failed parsing with its source column and count.",
+      "A candidate engagement variable table is produced covering streams, in_spotify_playlists, in_spotify_charts, in_apple_playlists, in_apple_charts, in_deezer_playlists, in_deezer_charts, and in_shazam_charts, with columns for unit, observed min/max, zero count, missing count, and a comparability note.",
+      "Platform-specific playlist and chart fields are retained as separate measures (no collapsing into a single composite) and the comparability note explicitly references the observed scale differences (e.g., in_spotify_playlists max vs in_apple_playlists max vs in_deezer_charts max).",
+      "A processed dataset with the numeric-converted engagement fields is written to data/processed/ with a transformation-descriptive filename (not the raw filename).",
+      "The task finding JSON at output/runs/spotify_plan_01/findings/R4_T1.json is compact and references the detailed evidence artifacts."
+    ],
+    "T2": [
+      "release_year, release_month, release_day, quarter, season, release_age (relative to max observed release year 2023), and cyclical month encodings (sin/cos) are derived and present in the output.",
+      "Internal-consistency validation confirms quarter matches month, season matches month, and release_age equals 2023 minus released_year for every row; any inconsistency is reported with row counts.",
+      "A release-timing feature specification is produced documenting each derived feature's definition, dtype, and intended modeling use.",
+      "A processed dataset with derived release-timing features is written to data/processed/ with a transformation-descriptive filename.",
+      "The task finding JSON at output/runs/spotify_plan_01/findings/R4_T2.json is compact and references the detailed evidence artifacts."
+    ],
+    "T3": [
+      "Skew and collinearity profiling is produced for bpm and all percentage audio features, with skew statistics and a collinearity summary (e.g., correlation matrix or high-correlation pairs) reported.",
+      "Scaled or transformed audio-feature representations are created where justified by the skew/collinearity evidence, and the justification is documented per feature.",
+      "key is encoded with an explicit missing-key category (or a documented alternative missingness treatment) so that the 95 missing values are not silently dropped without documentation.",
+      "mode and artist_count are encoded with documented schemes (e.g., binary for mode, categorical or count handling for artist_count) and the chosen scheme is justified.",
+      "An analysis-ready feature matrix specification is produced listing each music-attribute feature, its encoding, and its dtype.",
+      "A processed dataset with the encoded audio-attribute features is written to data/processed/ with a transformation-descriptive filename.",
+      "The task finding JSON at output/runs/spotify_plan_01/findings/R4_T3.json is compact and references the detailed evidence artifacts."
+    ],
+    "T4": [
+      "Candidate target outcomes and feature sets are explicitly classified for at least one modeling scenario, with streams and each platform playlist/chart field labeled as outcome or leakage-prone predictor as appropriate.",
+      "Leakage-risk assessment documents, for each platform popularity/engagement field, whether it is excluded from predictors when predicting a given popularity measure, and the rationale.",
+      "Same-platform versus cross-platform feature restrictions are documented, including excluded variables and any comparability assumptions.",
+      "A leakage-safe modeling dataset specification is produced that references the processed datasets from T1, T2, and T3 and states which columns are outcomes, predictors, and exclusions per scenario.",
+      "The task finding JSON at output/runs/spotify_plan_01/findings/R4_T4.json is compact and references the detailed evidence artifacts."
+    ]
+  },
+  "global_acceptance_criteria": [
+    "All four task findings exist at output/runs/spotify_plan_01/findings/R4_T1.json through R4_T4.json after a full responsibility run, and each is compact with references to its evidence artifacts.",
+    "Every declared evidence artifact exists at its declared path with the declared format and required columns, and no evidence artifact is written outside output/runs/spotify_plan_01/evidence/R4_<task_id>/.",
+    "Every processed dataset is written under data/processed/ with a transformation-descriptive filename that does not reuse the raw filename, and no code writes to data/raw/.",
+    "The pipeline.py entry point accepts --run-id, --responsibility-id, and --task-id, executes only the requested task for a task-scoped run, and writes that task's finding to output/runs/<run_id>/findings/R4_<task_id>.json.",
+    "No unit-test files or test directories are created, and no source file is named with an opaque responsibility or task ID.",
+    "The responsibility-local data_loader.py is the single shared loader used by all four task modules, and no responsibility-specific helper is placed in src/common/."
+  ],
+  "common_rules": [
+    "Read data/raw/spotify-songs-2023.csv as read-only input; never modify, overwrite, rename, or delete raw files.",
+    "Use workspace-relative paths only; do not use absolute paths or paths containing '..'.",
+    "Write per-task findings to output/runs/spotify_plan_01/findings/R4_<task_id>.json and evidence artifacts to output/runs/spotify_plan_01/evidence/R4_<task_id>/.",
+    "Write transformed datasets to data/processed/ with transformation-descriptive filenames; do not write datasets to output/ or src/.",
+    "Keep the primary finding JSON compact; move exhaustive tables, full conversion-failure lists, and large cross-tabulations to declared evidence artifacts.",
+    "Do not add third-party dependencies unless genuinely required and permitted by the existing coding agent policy; prefer the standard library and already-available packages.",
+    "Task-owned functions must not overlap across tasks; shared loading logic lives only in data_loader.py.",
+    "T4 depends on T1, T2, and T3 because the leakage-safe modeling dataset specification must reference the processed datasets and feature specifications produced by those tasks; T1, T2, and T3 are independent of each other.",
+    "A task-scoped run must produce only that task's finding and artifacts and must not fail because findings owned by unrelated tasks have not yet been generated."
+  ],
+  "evidence_artifacts": {
+    "T1": [
+      {
+        "artifact_id": "R4_T1_E01",
+        "path": "output/runs/spotify_plan_01/evidence/R4_T1/conversion_failures.csv",
+        "format": "csv",
+        "description": "Complete list of every value that failed numeric conversion for streams, in_deezer_playlists, and in_shazam_charts, with source column, raw value, and occurrence count.",
+        "required_columns": [
+          "column",
+          "raw_value",
+          "occurrence_count"
+        ],
+        "purpose": "Detailed supporting evidence for the conversion-failure documentation in the task finding.",
+        "required": true
+      },
+      {
+        "artifact_id": "R4_T1_E02",
+        "path": "output/runs/spotify_plan_01/evidence/R4_T1/candidate_engagement_variable_table.csv",
+        "format": "csv",
+        "description": "Full candidate outcome/engagement variable table covering all eight platform fields with unit, observed min, observed max, zero count, missing count, and comparability note.",
+        "required_columns": [
+          "variable",
+          "unit",
+          "observed_min",
+          "observed_max",
+          "zero_count",
+          "missing_count",
+          "comparability_note"
+        ],
+        "purpose": "Detailed supporting evidence for the comparability assessment and variable table in the task finding.",
+        "required": true
+      },
+      {
+        "artifact_id": "R4_T1_E03",
+        "path": "output/runs/spotify_plan_01/evidence/R4_T1/platform_scale_comparison.png",
+        "format": "png",
+        "description": "Visual comparison of observed ranges across the eight platform engagement fields to support the scale-comparability conclusion.",
+        "required_columns": [],
+        "purpose": "Visual evidence supporting the comparability note.",
+        "required": false
+      }
+    ],
+    "T2": [
+      {
+        "artifact_id": "R4_T2_E01",
+        "path": "output/runs/spotify_plan_01/evidence/R4_T2/release_timing_feature_specification.csv",
+        "format": "csv",
+        "description": "Full release-timing feature specification listing each derived feature, its definition, dtype, and intended modeling use.",
+        "required_columns": [
+          "feature",
+          "definition",
+          "dtype",
+          "intended_use"
+        ],
+        "purpose": "Detailed supporting evidence for the release-timing feature specification in the task finding.",
+        "required": true
+      },
+      {
+        "artifact_id": "R4_T2_E02",
+        "path": "output/runs/spotify_plan_01/evidence/R4_T2/consistency_validation.csv",
+        "format": "csv",
+        "description": "Internal-consistency validation results per derived feature, including check name, rows checked, rows failing, and example failing rows.",
+        "required_columns": [
+          "check_name",
+          "rows_checked",
+          "rows_failing",
+          "example_failing_rows"
+        ],
+        "purpose": "Detailed supporting evidence for the consistency validation outcome in the task finding.",
+        "required": true
+      }
+    ],
+    "T3": [
+      {
+        "artifact_id": "R4_T3_E01",
+        "path": "output/runs/spotify_plan_01/evidence/R4_T3/audio_feature_skew_collinearity.csv",
+        "format": "csv",
+        "description": "Skew statistics and collinearity summary for bpm and all percentage audio features, including high-correlation pairs.",
+        "required_columns": [
+          "feature",
+          "skew",
+          "mean",
+          "median",
+          "max",
+          "high_correlation_partner",
+          "correlation"
+        ],
+        "purpose": "Detailed supporting evidence for the skew/collinearity profiling and transformation justification.",
+        "required": true
+      },
+      {
+        "artifact_id": "R4_T3_E02",
+        "path": "output/runs/spotify_plan_01/evidence/R4_T3/feature_matrix_specification.csv",
+        "format": "csv",
+        "description": "Analysis-ready feature matrix specification listing each music-attribute feature, its encoding scheme, and its dtype.",
+        "required_columns": [
+          "feature",
+          "encoding",
+          "dtype",
+          "missingness_treatment"
+        ],
+        "purpose": "Detailed supporting evidence for the analysis-ready feature matrix specification in the task finding.",
+        "required": true
+      },
+      {
+        "artifact_id": "R4_T3_E03",
+        "path": "output/runs/spotify_plan_01/evidence/R4_T3/audio_feature_correlation_heatmap.png",
+        "format": "png",
+        "description": "Correlation heatmap of bpm and percentage audio features supporting the collinearity assessment.",
+        "required_columns": [],
+        "purpose": "Visual evidence supporting the collinearity conclusion.",
+        "required": false
+      }
+    ],
+    "T4": [
+      {
+        "artifact_id": "R4_T4_E01",
+        "path": "output/runs/spotify_plan_01/evidence/R4_T4/outcome_explanatory_classification.csv",
+        "format": "csv",
+        "description": "Full classification of every candidate variable as outcome, explanatory, or excluded, per modeling scenario, with leakage rationale.",
+        "required_columns": [
+          "variable",
+          "scenario",
+          "role",
+          "leakage_rationale"
+        ],
+        "purpose": "Detailed supporting evidence for the outcome/explanatory/exclusion classification in the task finding.",
+        "required": true
+      },
+      {
+        "artifact_id": "R4_T4_E02",
+        "path": "output/runs/spotify_plan_01/evidence/R4_T4/leakage_safe_modeling_dataset_specification.csv",
+        "format": "csv",
+        "description": "Leakage-safe modeling dataset specification per scenario, listing outcome columns, predictor columns, excluded columns, and source processed dataset.",
+        "required_columns": [
+          "scenario",
+          "outcome_columns",
+          "predictor_columns",
+          "excluded_columns",
+          "source_processed_dataset"
+        ],
+        "purpose": "Detailed supporting evidence for the leakage-safe modeling dataset specification in the task finding.",
+        "required": true
+      }
+    ]
+  },
+  "data_outputs": {}
+}

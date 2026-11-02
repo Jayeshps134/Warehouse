@@ -1,0 +1,3 @@
+archetype_id,archetype_size,in_spotify_playlists_median,in_spotify_charts_median,in_apple_playlists_median,in_apple_charts_median,in_deezer_charts_median,streams_median,bpm_median,danceability_pct_median,valence_pct_median,energy_pct_median,acousticness_pct_median,instrumentalness_pct_median,liveness_pct_median,speechiness_pct_median,released_year_median,released_month_median
+0,764,1612.5,1.0,24.0,21.5,0.0,236857112.0,121.0,69.0,51.0,65.0,18.0,0.0,13.0,6.0,2022.0,6.0
+1,189,10195.0,28.0,161.0,107.0,6.0,1163620694.0,120.0,70.0,53.0,67.0,15.0,0.0,11.0,5.0,2020.0,5.0

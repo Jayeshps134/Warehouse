@@ -1,0 +1,56 @@
+{
+  "responsibility_id": "R6",
+  "task_id": "T3",
+  "run_id": "spotify_plan_01",
+  "evidence_dir": "output/runs/spotify_plan_01/evidence/R6_T3",
+  "declared_artifact_count": 2,
+  "referenced_artifact_count": 0,
+  "issues": [
+    {
+      "artifact_id": "",
+      "path": "",
+      "required": true,
+      "kind": "invalid_evidence_artifacts_field",
+      "detail": "Coding result evidence_artifacts must be a JSON array."
+    },
+    {
+      "artifact_id": "R6_T3_E01",
+      "path": "output/runs/spotify_plan_01/evidence/R6_T3/audio_anomaly_scores.csv",
+      "required": true,
+      "kind": "missing_reference",
+      "detail": "The finding does not reference the evidence artifact declared by the responsibility contract."
+    },
+    {
+      "artifact_id": "R6_T3_E02",
+      "path": "output/runs/spotify_plan_01/evidence/R6_T3/flagged_song_audio_platform_comparison.csv",
+      "required": true,
+      "kind": "missing_reference",
+      "detail": "The finding does not reference the evidence artifact declared by the responsibility contract."
+    }
+  ],
+  "required_issues": [
+    {
+      "artifact_id": "",
+      "path": "",
+      "required": true,
+      "kind": "invalid_evidence_artifacts_field",
+      "detail": "Coding result evidence_artifacts must be a JSON array."
+    },
+    {
+      "artifact_id": "R6_T3_E01",
+      "path": "output/runs/spotify_plan_01/evidence/R6_T3/audio_anomaly_scores.csv",
+      "required": true,
+      "kind": "missing_reference",
+      "detail": "The finding does not reference the evidence artifact declared by the responsibility contract."
+    },
+    {
+      "artifact_id": "R6_T3_E02",
+      "path": "output/runs/spotify_plan_01/evidence/R6_T3/flagged_song_audio_platform_comparison.csv",
+      "required": true,
+      "kind": "missing_reference",
+      "detail": "The finding does not reference the evidence artifact declared by the responsibility contract."
+    }
+  ],
+  "valid": false,
+  "required_valid": false
+}
