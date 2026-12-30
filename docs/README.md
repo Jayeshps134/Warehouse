@@ -33,6 +33,10 @@ DataMind adds that structure around the work:
   coding result reports the required information; it does not independently
   verify code or numbers.
 
+| Example | Description | Input configuration | HTML report |
+|---|---|---|---|
+| **Uber Ride Analytics 2024** | Analysis of demand, cancellations, operational efficiency, customer experience, booking value, data quality, and predictive opportunities. | [`uber_rides.json`](examples/uber_rides/uber_rides.json) | [View report](https://jayeshps134.github.io/Warehouse/uber_rides_report.html) |
+
 **Intended users:** data scientists and analysts exploring agentic workflows,
 ML engineers evaluating multi-agent analysis systems, and developers extending
 the orchestration, coding-agent, or review layers.
